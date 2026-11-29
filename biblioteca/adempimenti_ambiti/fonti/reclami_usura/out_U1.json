@@ -1,0 +1,1165 @@
+{
+ "fetta": "U1",
+ "voci": [
+  {
+   "fonte_id": "IT-L-1996-108",
+   "num": "1",
+   "comma": "1",
+   "ambito": "Disposizioni in materia di usura",
+   "macro": "Tasso soglia",
+   "obbligo": "L'art. 644 c.p. (sostituito dall'art. 1) punisce chi si fa dare o promettere interessi o altri vantaggi usurari in corrispettivo di una prestazione di denaro; la legge fissa il limite oltre il quale gli interessi sono sempre usurari. La pena è aumentata da un terzo alla metà se il colpevole agisce nell'esercizio di un'attività bancaria o di intermediazione finanziaria.",
+   "adempimento": "Non pattuire né applicare interessi e oneri oltre il tasso soglia",
+   "azioni": [
+    "Definire una policy antiusura approvata dagli organi aziendali",
+    "Bloccare a sistema la stipula di contratti con TEG superiore alla soglia della categoria",
+    "Controllare periodicamente i rapporti in essere rispetto alle soglie vigenti",
+    "Formare la rete sul reato di usura e sulle aggravanti bancarie"
+   ],
+   "processi": [
+    "P081",
+    "P082",
+    "P085",
+    "P035"
+   ],
+   "uffici": [
+    "Compliance",
+    "Crediti",
+    "IT",
+    "Legale",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "policy antiusura deliberata",
+    "log dei blocchi in fase di stipula",
+    "report periodici di verifica soglia"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "usura|usurari|tasso soglia|teg",
+   "rischio": "Reato di usura (art. 644 c.p.): reclusione da uno a sei anni e multa; pena aumentata da un terzo alla metà se il fatto è commesso nell'esercizio di attività bancaria; confisca obbligatoria dei beni pari agli interessi usurari"
+  },
+  {
+   "fonte_id": "IT-L-1996-108",
+   "num": "1",
+   "comma": "1",
+   "ambito": "Disposizioni in materia di usura",
+   "macro": "Usura in concreto",
+   "obbligo": "Sono usurari anche gli interessi inferiori al limite, e gli altri vantaggi o compensi, che, avuto riguardo alle concrete modalità del fatto e al tasso medio praticato per operazioni similari, risultano sproporzionati rispetto alla prestazione di denaro o all'opera di mediazione, quando chi li ha dati o promessi si trova in condizioni di difficoltà economica o finanziaria.",
+   "adempimento": "Valutare la sproporzione delle condizioni praticate a clienti in difficoltà economica",
+   "azioni": [
+    "Prevedere nel pricing un controllo di congruità rispetto al TEGM per clienti in difficoltà",
+    "Segnalare in istruttoria gli indicatori di difficoltà economica o finanziaria",
+    "Sottoporre a validazione rafforzata le condizioni vicine alla soglia per tali clienti",
+    "Verificare i compensi dei mediatori rispetto all'opera prestata"
+   ],
+   "processi": [
+    "P081",
+    "P085",
+    "P086",
+    "P035"
+   ],
+   "uffici": [
+    "Crediti",
+    "Compliance",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "schede di istruttoria con valutazione di congruità",
+    "delibere con motivazione del pricing"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "difficolt|sproporzion|usura|pricing",
+   "rischio": "Reato di usura (art. 644 c.p.): reclusione da uno a sei anni e multa; pena aumentata da un terzo alla metà se il fatto è commesso nell'esercizio di attività bancaria; confisca obbligatoria dei beni pari agli interessi usurari"
+  },
+  {
+   "fonte_id": "IT-L-1996-108",
+   "num": "1",
+   "comma": "1",
+   "ambito": "Disposizioni in materia di usura",
+   "macro": "Calcolo del tasso",
+   "obbligo": "Per determinare il tasso usurario si tiene conto delle commissioni, remunerazioni a qualsiasi titolo e delle spese, escluse quelle per imposte e tasse, collegate alla erogazione del credito.",
+   "adempimento": "Includere nel calcolo del tasso tutte le commissioni e spese collegate al credito",
+   "azioni": [
+    "Mappare per ogni prodotto di credito le voci di costo rilevanti ai fini usura",
+    "Configurare il motore di calcolo del TEG con tutte le commissioni e spese, escluse imposte e tasse",
+    "Validare con Compliance la mappatura in caso di nuovi prodotti o nuove spese"
+   ],
+   "processi": [
+    "P057",
+    "P081",
+    "P121",
+    "P035"
+   ],
+   "uffici": [
+    "Compliance",
+    "IT",
+    "Organizzazione",
+    "Crediti"
+   ],
+   "evidenze": [
+    "mappatura oneri per prodotto",
+    "test del motore di calcolo TEG"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "commission|spese|oneri|teg",
+   "rischio": "Reato di usura (art. 644 c.p.): reclusione da uno a sei anni e multa; pena aumentata da un terzo alla metà se il fatto è commesso nell'esercizio di attività bancaria; confisca obbligatoria dei beni pari agli interessi usurari"
+  },
+  {
+   "fonte_id": "IT-L-1996-108",
+   "num": "2",
+   "comma": "3",
+   "ambito": "Obblighi informativi - Usura",
+   "macro": "Avviso nei locali",
+   "obbligo": "Le banche e gli intermediari finanziari sono tenuti ad affiggere nella sede e in ciascuna dipendenza aperta al pubblico, in modo facilmente visibile, un apposito avviso con la classificazione delle operazioni e la rilevazione dei tassi (TEGM) pubblicata trimestralmente in Gazzetta Ufficiale.",
+   "adempimento": "Affiggere in ogni dipendenza l'avviso aggiornato con TEGM e classificazione delle operazioni",
+   "azioni": [
+    "Predisporre l'avviso a ogni nuova pubblicazione trimestrale in Gazzetta Ufficiale",
+    "Distribuire l'avviso a sede e filiali e sostituire quello scaduto",
+    "Pubblicare l'avviso anche sul sito internet della banca",
+    "Controllare a campione l'affissione nelle filiali"
+   ],
+   "processi": [
+    "P061",
+    "P032",
+    "P063"
+   ],
+   "uffici": [
+    "Compliance",
+    "Organizzazione",
+    "Rete commerciale",
+    "Marketing"
+   ],
+   "evidenze": [
+    "avvisi datati per trimestre",
+    "check list di affissione firmate dalle filiali",
+    "esiti dei controlli a campione"
+   ],
+   "termini": "trimestrale, a ogni pubblicazione in Gazzetta Ufficiale",
+   "destinatari": "tutti i clienti",
+   "parole": "tegm|avviso|tassi soglia|bacheca",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-L-1996-108",
+   "num": "2",
+   "comma": "4",
+   "ambito": "Disposizioni in materia di usura",
+   "macro": "Tasso soglia",
+   "obbligo": "Il limite oltre il quale gli interessi sono sempre usurari è il tasso medio (TEGM) dell'ultima rilevazione pubblicata in Gazzetta Ufficiale per la categoria di operazioni in cui il credito è compreso, aumentato di un quarto, cui si aggiunge un margine di ulteriori quattro punti percentuali; la differenza tra limite e tasso medio non può superare otto punti percentuali.",
+   "adempimento": "Calcolare e aggiornare ogni trimestre il tasso soglia per categoria di operazioni",
+   "azioni": [
+    "Acquisire a ogni trimestre il decreto MEF con i TEGM pubblicato in Gazzetta Ufficiale",
+    "Calcolare la soglia come TEGM x 1,25 + 4 punti, con differenza massima di 8 punti",
+    "Caricare le soglie nei sistemi con data di validità",
+    "Ricondurre ogni prodotto alla categoria di operazioni corretta"
+   ],
+   "processi": [
+    "P032",
+    "P081",
+    "P121",
+    "P085"
+   ],
+   "uffici": [
+    "Compliance",
+    "IT",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "tabelle soglie caricate con data di decorrenza",
+    "verbale di controllo del caricamento"
+   ],
+   "termini": "trimestrale",
+   "destinatari": "tutti i clienti",
+   "parole": "tasso soglia|tegm|gazzetta|categoria",
+   "rischio": "Reato di usura (art. 644 c.p.): reclusione da uno a sei anni e multa; pena aumentata da un terzo alla metà se il fatto è commesso nell'esercizio di attività bancaria; confisca obbligatoria dei beni pari agli interessi usurari"
+  },
+  {
+   "fonte_id": "IT-L-1996-108",
+   "num": "4",
+   "comma": "1",
+   "ambito": "Disposizioni in materia di usura",
+   "macro": "Contratti",
+   "obbligo": "L'art. 1815, secondo comma, c.c. (sostituito dall'art. 4) stabilisce che se sono convenuti interessi usurari la clausola è nulla e non sono dovuti interessi.",
+   "adempimento": "Gestire i contratti con interessi usurari come nulli quanto agli interessi",
+   "azioni": [
+    "Prevedere clausole contrattuali di salvaguardia che riconducano i tassi entro la soglia",
+    "Definire la procedura di ricalcolo e restituzione degli interessi in caso di superamento",
+    "Monitorare reclami e contenzioso in materia di usura",
+    "Accantonare a fondo rischi le posizioni contestate"
+   ],
+   "processi": [
+    "P082",
+    "P084",
+    "P147",
+    "P150"
+   ],
+   "uffici": [
+    "Legale",
+    "Crediti",
+    "Compliance",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "testi contrattuali con clausola di salvaguardia",
+    "registro dei ricalcoli e rimborsi",
+    "registro contenzioso usura"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "nullit|interessi usurari|1815|ricalcolo",
+   "rischio": "Nullità della clausola sugli interessi: nessun interesse è dovuto"
+  },
+  {
+   "fonte_id": "IT-L-1996-108",
+   "num": "15",
+   "comma": "1",
+   "ambito": "Disposizioni in materia di usura",
+   "macro": "Prevenzione",
+   "obbligo": "I contributi del Fondo per la prevenzione del fenomeno dell'usura assegnati ai Confidi e alle fondazioni e associazioni antiusura devono essere accreditati su conti specifici, separati dai fondi propri, con vincolo di destinazione, aperti presso una o più banche; tali conti costituiscono patrimoni distinti a tutti gli effetti.",
+   "adempimento": "Tenere separati e vincolati i conti dei fondi antiusura aperti presso la banca",
+   "azioni": [
+    "Censire con apposita causale i conti dei fondi speciali antiusura",
+    "Escludere tali conti da compensazioni e da azioni su fondi propri del titolare",
+    "Rispettare il vincolo di destinazione nelle movimentazioni"
+   ],
+   "processi": [
+    "P072",
+    "P069",
+    "P150"
+   ],
+   "uffici": [
+    "Organizzazione",
+    "Legale",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "anagrafe conti con flag fondo antiusura",
+    "contratti di conto con vincolo di destinazione"
+   ],
+   "termini": "",
+   "destinatari": "Confidi e fondazioni/associazioni antiusura",
+   "parole": "fondo antiusura|vincolo di destinazione|confidi",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-L-1996-108",
+   "num": "15",
+   "comma": "2, 6",
+   "ambito": "Disposizioni in materia di usura",
+   "macro": "Prevenzione",
+   "obbligo": "I fondi speciali antiusura dei Confidi rilasciano garanzie a prima richiesta, esplicite, incondizionate e irrevocabili fino all'80% alle banche per finanziamenti a PMI in situazione di elevato rischio finanziario (probabilità di insolvenza a un anno non inferiore al 3,6%), anche per rinegoziazioni con credito aggiuntivo di almeno il 20% del debito residuo; le fondazioni e associazioni antiusura prestano garanzie alle banche per finanziamenti a soggetti meritevoli con difficoltà di accesso al credito.",
+   "adempimento": "Gestire i finanziamenti assistiti da garanzie dei fondi antiusura secondo le condizioni di legge",
+   "azioni": [
+    "Stipulare e aggiornare le convenzioni con Confidi e fondazioni antiusura",
+    "Verificare in istruttoria i requisiti dell'impresa (elevato rischio, PD non inferiore al 3,6%)",
+    "Per le rinegoziazioni verificare il credito aggiuntivo minimo del 20% del debito residuo",
+    "Gestire l'escussione della garanzia a prima richiesta"
+   ],
+   "processi": [
+    "P081",
+    "P082",
+    "P056",
+    "P086"
+   ],
+   "uffici": [
+    "Crediti",
+    "Legale",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "convenzioni sottoscritte",
+    "pratiche di fido con garanzia antiusura",
+    "registro escussioni"
+   ],
+   "termini": "",
+   "destinatari": "PMI e soggetti con difficoltà di accesso al credito",
+   "parole": "antiusura|confidi|garanzia a prima richiesta|fondazion",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-L-1996-108",
+   "num": "16",
+   "comma": "9",
+   "ambito": "Disposizioni in materia di usura",
+   "macro": "Prevenzione",
+   "obbligo": "Salvo che il fatto costituisca reato più grave, chi, nell'esercizio di attività bancaria, di intermediazione finanziaria o di mediazione creditizia, indirizza una persona, per operazioni bancarie o finanziarie, a un soggetto non abilitato all'esercizio dell'attività bancaria o finanziaria è punito con la reclusione da due a quattro anni (il resto dell'art. 16 è abrogato dal d.lgs. 141/2010).",
+   "adempimento": "Vietare al personale di indirizzare clienti a soggetti non abilitati",
+   "azioni": [
+    "Inserire il divieto nel codice etico e nelle procedure commerciali",
+    "Verificare l'iscrizione negli albi/elenchi dei mediatori e partner prima di ogni collaborazione",
+    "Formare la rete sul divieto e sui rischi penali",
+    "Gestire le segnalazioni interne di comportamenti non conformi"
+   ],
+   "processi": [
+    "P067",
+    "P066",
+    "P131",
+    "P155"
+   ],
+   "uffici": [
+    "Compliance",
+    "Rete commerciale",
+    "Risorse umane",
+    "Legale"
+   ],
+   "evidenze": [
+    "codice etico aggiornato",
+    "verifiche di iscrizione dei mediatori",
+    "registri presenze formazione"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "non abilitat|mediator|indirizz",
+   "rischio": "Reclusione da due a quattro anni"
+  },
+  {
+   "fonte_id": "IT-L-1996-108",
+   "num": "17",
+   "comma": "6",
+   "ambito": "Disposizioni in materia di usura",
+   "macro": "Valutazione del merito creditizio",
+   "obbligo": "Per effetto della riabilitazione del debitore protestato (ottenibile trascorso un anno dal protesto, se ha adempiuto e non ha subito altri protesti) il protesto si considera a tutti gli effetti come mai avvenuto; il debitore riabilitato ha diritto alla cancellazione definitiva dei dati dal registro informatico dei protesti.",
+   "adempimento": "Non considerare nella valutazione del credito i protesti riabilitati",
+   "azioni": [
+    "Aggiornare le banche dati interne eliminando i protesti riabilitati",
+    "Non utilizzare protesti riabilitati nei modelli di valutazione del merito creditizio",
+    "Gestire le istanze del cliente che esibisce il decreto o atto di riabilitazione"
+   ],
+   "processi": [
+    "P081",
+    "P069",
+    "P160"
+   ],
+   "uffici": [
+    "Crediti",
+    "Organizzazione",
+    "IT"
+   ],
+   "evidenze": [
+    "log di aggiornamento delle anagrafi rischio",
+    "istanze e decreti di riabilitazione archiviati"
+   ],
+   "termini": "",
+   "destinatari": "debitori protestati riabilitati",
+   "parole": "protest|riabilitaz",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "BDI-USURA-ISTR-TEGM",
+   "num": "Sezione I (2)",
+   "comma": "",
+   "ambito": "Obblighi informativi - Usura",
+   "macro": "Segnalazione",
+   "obbligo": "Le banche iscritte all'albo ex art. 13 TUB devono segnalare alla Banca d'Italia i tassi effettivi globali medi praticati per le categorie di operazioni, con cadenza trimestrale (periodi gennaio-marzo, aprile-giugno, luglio-settembre, ottobre-dicembre); i dati devono pervenire entro il giorno 25 del mese successivo alla fine del trimestre, secondo le modalità della Sezione II. Sono esonerati solo gli intermediari iscritti nel trimestre che non hanno iniziato l'attività.",
+   "adempimento": "Inviare alla Banca d'Italia la segnalazione trimestrale TEGM entro il 25 del mese successivo",
+   "azioni": [
+    "Pianificare il calendario segnaletico trimestrale con scadenza al giorno 25",
+    "Estrarre e controllare i dati dai sistemi dei crediti",
+    "Far validare la segnalazione prima dell'invio",
+    "Archiviare la segnalazione inviata e la ricevuta"
+   ],
+   "processi": [
+    "P137",
+    "P046",
+    "P160"
+   ],
+   "uffici": [
+    "Segnalazioni di vigilanza",
+    "Compliance",
+    "IT",
+    "Crediti"
+   ],
+   "evidenze": [
+    "ricevute di invio trimestrali",
+    "check list di quadratura",
+    "calendario segnaletico"
+   ],
+   "termini": "trimestrale, entro il giorno 25 del mese successivo alla fine del trimestre",
+   "destinatari": "Banca d'Italia",
+   "parole": "segnalazione|tegm|usura|trimestr",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "BDI-USURA-ISTR-TEGM",
+   "num": "Sezione I (2)",
+   "comma": "",
+   "ambito": "Obblighi informativi - Usura",
+   "macro": "Classificazione delle operazioni",
+   "obbligo": "Le operazioni vanno classificate nelle categorie: 1 aperture di credito in c/c (con/senza garanzia, passaggi a debito di conti non affidati), 2 anticipi su crediti e sconto/finanziamenti all'importazione, 3 credito personale, 4 credito finalizzato fino a 75.000 euro, 5 factoring, 6 leasing, 7 mutui (durata oltre 5 anni, ipoteca, rate), 8 cessione del quinto, 9 revolving e carte di credito, 10 altri finanziamenti. I mutui a tasso misto sono a tasso variabile salvo tasso fisso per almeno 3 anni; i mutui bilanciati sono a tasso variabile se la quota variabile è almeno il 30%; le operazioni in pool sono segnalate dal capofila per l'intero importo.",
+   "adempimento": "Ricondurre ogni prodotto di credito alla corretta categoria di rilevazione usura",
+   "azioni": [
+    "Mantenere una tabella di raccordo prodotti/categorie usura",
+    "Applicare le regole su tasso misto, bilanciato, opzioni e prefinanziamenti",
+    "Rivedere la classificazione a ogni lancio o modifica di prodotto",
+    "Segnalare come capofila le operazioni in pool per l'intero ammontare"
+   ],
+   "processi": [
+    "P057",
+    "P137",
+    "P081",
+    "P121"
+   ],
+   "uffici": [
+    "Organizzazione",
+    "Segnalazioni di vigilanza",
+    "Compliance",
+    "IT"
+   ],
+   "evidenze": [
+    "tabella di raccordo prodotti/categorie approvata",
+    "verbali di revisione della classificazione"
+   ],
+   "termini": "",
+   "destinatari": "famiglie consumatrici e unità produttive private",
+   "parole": "categori|mutu|leasing|revolving|cessione del quinto|factoring",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "BDI-USURA-ISTR-TEGM",
+   "num": "Sezione I (2)",
+   "comma": "",
+   "ambito": "Disposizioni in materia di usura",
+   "macro": "Verifica della soglia",
+   "obbligo": "Sono escluse dall'obbligo di segnalazione, ma non dall'applicazione della legge 108/96, tra le altre: operazioni in valuta, sofferenze, esposizioni oggetto di concessioni deteriorate, operazioni a tasso agevolato o di favore, utilizzi per soli saldi liquidi, posizioni con utilizzo nullo, finanziamenti infragruppo, crediti rinegoziati per legge, sospensioni concordate a livello di sistema, crediti di firma, microcredito sociale. Le operazioni a tasso nominale zero vanno segnalate se gli oneri portano il TEG a tassi di mercato.",
+   "adempimento": "Verificare il rispetto della soglia anche sulle operazioni escluse dalla segnalazione",
+   "azioni": [
+    "Escludere dalla segnalazione solo le fattispecie previste, documentandone il motivo",
+    "Mantenere comunque il controllo di soglia su tali operazioni",
+    "Documentare e motivare i tassi di favore rispetto ai parametri di mercato",
+    "Includere le operazioni a tasso zero con oneri che portano il TEG a livelli di mercato"
+   ],
+   "processi": [
+    "P137",
+    "P085",
+    "P086",
+    "P035"
+   ],
+   "uffici": [
+    "Segnalazioni di vigilanza",
+    "Compliance",
+    "Crediti"
+   ],
+   "evidenze": [
+    "elenco motivato delle operazioni escluse",
+    "report di verifica soglia comprensivo delle esclusioni"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "escluse|valuta|sofferenz|tasso agevolato|tassi di favore",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "BDI-USURA-ISTR-TEGM",
+   "num": "Sezione I (2)",
+   "comma": "",
+   "ambito": "Obblighi informativi - Usura",
+   "macro": "Segnalazione",
+   "obbligo": "Formano oggetto di rilevazione le operazioni con famiglie consumatrici e unità produttive private residenti (classificazione della circolare n. 140/1991); sono esclusi i rapporti con amministrazioni pubbliche, società finanziarie, imprese pubbliche, istituzioni senza scopo di lucro, non residenti e unità non classificate.",
+   "adempimento": "Selezionare le controparti rilevanti in base al settore di attività economica",
+   "azioni": [
+    "Usare il codice di settore e sottogruppo dell'anagrafe clienti per filtrare le controparti",
+    "Verificare la correttezza della classificazione settoriale della clientela",
+    "Escludere le controparti non rilevanti dalla base segnaletica"
+   ],
+   "processi": [
+    "P069",
+    "P137",
+    "P160"
+   ],
+   "uffici": [
+    "Segnalazioni di vigilanza",
+    "Organizzazione",
+    "IT"
+   ],
+   "evidenze": [
+    "regole di estrazione documentate",
+    "controlli di qualità sull'anagrafe settoriale"
+   ],
+   "termini": "",
+   "destinatari": "famiglie consumatrici e unità produttive private",
+   "parole": "settore|sottogruppo|famiglie consumatrici|unit. produttive",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "BDI-USURA-ISTR-TEGM",
+   "num": "Sezione I (2)",
+   "comma": "",
+   "ambito": "Obblighi informativi - Usura",
+   "macro": "Classi di importo",
+   "obbligo": "Ogni rapporto va attribuito alla classe di importo dell'allegato 1 in base al fido accordato operativo a fine periodo; per le categorie 3, 4, 6, 7, 8, 9b e 10 in base al capitale finanziato; per passaggi a debito di conti non affidati e sconfinamenti in base al saldo liquido massimo negativo del trimestre; per il leasing al lordo del maxicanone e al netto delle imposte; per fidi promiscui in base al totale accordato.",
+   "adempimento": "Attribuire ogni rapporto alla classe di importo prevista per la categoria",
+   "azioni": [
+    "Configurare le regole di attribuzione delle classi per categoria",
+    "Gestire i casi particolari (sconfinamenti, SAL, leasing, fidi promiscui, carte aziendali)",
+    "Controllare a campione l'attribuzione delle classi"
+   ],
+   "processi": [
+    "P137",
+    "P121",
+    "P160"
+   ],
+   "uffici": [
+    "Segnalazioni di vigilanza",
+    "IT"
+   ],
+   "evidenze": [
+    "specifiche funzionali delle regole di classe",
+    "esiti dei controlli a campione"
+   ],
+   "termini": "",
+   "destinatari": "",
+   "parole": "classe d.importo|accordato|fido accordato|capitale finanziato",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "BDI-USURA-ISTR-TEGM",
+   "num": "Sezione I (2)",
+   "comma": "",
+   "ambito": "Obblighi informativi - Usura",
+   "macro": "Segnalazione",
+   "obbligo": "Per ciascuna categoria vanno segnalati: TEG medio (media aritmetica semplice dei TEG dei singoli rapporti), numero rapporti, importo erogato medio, compenso medio percentuale di mediazione (MED) e numero dei rapporti con mediazione; i primi tre dati per classe di importo. In assenza di operazioni nel trimestre va prodotta una segnalazione negativa.",
+   "adempimento": "Produrre per categoria TEG medio, numero rapporti, importo medio e compenso di mediazione",
+   "azioni": [
+    "Calcolare le medie aritmetiche semplici per categoria e classe",
+    "Calcolare MED e numero rapporti con mediazione",
+    "Produrre la segnalazione negativa se non vi sono operazioni"
+   ],
+   "processi": [
+    "P137",
+    "P160",
+    "P121"
+   ],
+   "uffici": [
+    "Segnalazioni di vigilanza",
+    "IT"
+   ],
+   "evidenze": [
+    "prospetti di calcolo delle medie",
+    "segnalazione negativa inviata quando dovuta"
+   ],
+   "termini": "trimestrale",
+   "destinatari": "Banca d'Italia",
+   "parole": "teg medio|importo erogato|mediazione|segnalazione negativa",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "BDI-USURA-ISTR-TEGM",
+   "num": "Sezione I (2)",
+   "comma": "",
+   "ambito": "Disposizioni in materia di usura",
+   "macro": "Verifica della soglia",
+   "obbligo": "Per le categorie 1, 2, 5 e 9a sono rilevati tutti i rapporti intrattenuti nel trimestre, anche se estinti, e tali operazioni sono soggette a verifica trimestrale sul rispetto delle soglie vigenti in ciascun periodo. Per le altre categorie si rilevano i nuovi rapporti accesi (alla stipula) e i rapporti con variazione di durata, importo, tasso o spese non prevista nel contratto originario, calcolando classe e TEG sul piano di ammortamento modificato per la durata residua.",
+   "adempimento": "Verificare ogni trimestre il rispetto della soglia sui rapporti a utilizzo flessibile e alle rinegoziazioni",
+   "azioni": [
+    "Eseguire ogni trimestre il controllo di soglia su aperture di credito, anticipi, factoring e revolving",
+    "Ricalcolare il TEG a ogni variazione contrattuale non prevista (dilazioni, ricariche)",
+    "Bloccare o ricondurre entro soglia le condizioni che la superano",
+    "Rendicontare gli esiti dei controlli a Compliance e organi aziendali"
+   ],
+   "processi": [
+    "P085",
+    "P084",
+    "P072",
+    "P035"
+   ],
+   "uffici": [
+    "Compliance",
+    "Crediti",
+    "IT",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "report trimestrali di verifica soglia",
+    "evidenza delle azioni correttive",
+    "log di ricalcolo TEG su variazioni"
+   ],
+   "termini": "trimestrale; a ogni variazione contrattuale",
+   "destinatari": "tutti i clienti",
+   "parole": "verifica soglia|sconfinament|rinegozia|dilazion|variazione contrattuale",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "BDI-USURA-ISTR-TEGM",
+   "num": "Sezione I (2)",
+   "comma": "",
+   "ambito": "Disposizioni in materia di usura",
+   "macro": "Calcolo del tasso",
+   "obbligo": "Per le categorie 1, 2, 5, 9a e le operazioni a utilizzo flessibile senza piano di rientro, TEG = (Interessi x 36.500 / Numeri debitori) + (Oneri su base annua x 100 / Accordato). Gli interessi sono le competenze maturate nel trimestre; gli oneri diversi dagli interessi, compresa la CIV, si annualizzano moltiplicando per 4 gli oneri trimestrali; gli oneri una tantum annui si ripetono nei tre trimestri successivi; gli oneri pluriennali anticipati si includono pro quota per la durata del finanziamento; nei passaggi a debito senza fido si usa il saldo liquido massimo negativo come accordato.",
+   "adempimento": "Calcolare il TEG delle aperture di credito con la formula trimestrale della Banca d'Italia",
+   "azioni": [
+    "Implementare la formula nel sistema di conto corrente",
+    "Annualizzare gli oneri trimestrali (x4) inclusa la CIV",
+    "Ripartire pro quota gli oneri pluriennali e ripetere gli oneri una tantum",
+    "Testare il calcolo con gli esempi dell'allegato 2"
+   ],
+   "processi": [
+    "P072",
+    "P121",
+    "P085",
+    "P137"
+   ],
+   "uffici": [
+    "IT",
+    "Organizzazione",
+    "Compliance",
+    "Segnalazioni di vigilanza"
+   ],
+   "evidenze": [
+    "test di calcolo sugli esempi dell'allegato 2",
+    "documentazione del motore di calcolo"
+   ],
+   "termini": "trimestrale",
+   "destinatari": "tutti i clienti",
+   "parole": "teg|civ|commissione di istruttoria veloce|numeri debitori|accordato",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "BDI-USURA-ISTR-TEGM",
+   "num": "Sezione I (2)",
+   "comma": "",
+   "ambito": "Disposizioni in materia di usura",
+   "macro": "Calcolo del tasso",
+   "obbligo": "Per le categorie 3, 4, 6, 7, 8, 9b, 10 e le operazioni con piano di rientro predefinito il TEG si calcola con la formula del TAEG (equivalenza tra prestiti e rate attualizzati), includendo nelle rate capitale, interessi e oneri inclusi. I tassi variabili si considerano al valore del parametro alla data di accensione; in presenza di opzioni si usa il tasso minore o il tasso di salvaguardia; non si considera l'effetto di derivati di copertura; per elementi non determinabili si ipotizza la scelta meno onerosa per il cliente. Imposte e tasse sono escluse dal TEG (diversamente dal TAEG di trasparenza).",
+   "adempimento": "Calcolare il TEG dei finanziamenti rateali con la formula di attualizzazione",
+   "azioni": [
+    "Configurare il calcolo attuariale per prestiti rateali, mutui, leasing e cessione del quinto",
+    "Gestire tasso misto, variabile e opzioni secondo le regole indicate",
+    "Tenere distinto il calcolo del TEG da quello del TAEG",
+    "Stimare la quota di oneri imputabile al periodo futuro in caso di rinegoziazione"
+   ],
+   "processi": [
+    "P081",
+    "P082",
+    "P121",
+    "P137"
+   ],
+   "uffici": [
+    "IT",
+    "Organizzazione",
+    "Crediti",
+    "Compliance"
+   ],
+   "evidenze": [
+    "specifiche del motore di calcolo attuariale",
+    "test di confronto TEG/TAEG"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "teg|taeg|piano di ammortamento|rata|mutu",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "BDI-USURA-ISTR-TEGM",
+   "num": "Sezione I (2)",
+   "comma": "",
+   "ambito": "Disposizioni in materia di usura",
+   "macro": "Oneri inclusi",
+   "obbligo": "Il TEG deve comprendere commissioni, remunerazioni e spese, escluse imposte e tasse, collegate all'erogazione del credito e sostenute dal cliente, note al finanziatore: spese di istruttoria e revisione; spese di chiusura pratica; spese di incasso rate e di trattenuta stipendio/pensione; costo di mediazione; spese per servizi accessori connessi (custodia pegno, perizie, spese postali); oneri per messa a disposizione fondi e CIV; ogni altra spesa contrattualmente prevista connessa al finanziamento; oneri dei Confidi direttamente riferibili all'operazione.",
+   "adempimento": "Includere nel TEG tutti gli oneri connessi al finanziamento elencati dalla Banca d'Italia",
+   "azioni": [
+    "Censire per prodotto le voci di costo incluse",
+    "Includere le spese di terzi connesse al credito (perizie, custodia pegno, Confidi)",
+    "Ripartire gli oneri dei fidi promiscui secondo le regole indicate",
+    "Verificare la mappatura a ogni nuova spesa o prodotto"
+   ],
+   "processi": [
+    "P057",
+    "P081",
+    "P121",
+    "P035"
+   ],
+   "uffici": [
+    "Compliance",
+    "Organizzazione",
+    "IT",
+    "Crediti"
+   ],
+   "evidenze": [
+    "mappatura oneri inclusi per prodotto",
+    "verbali di validazione Compliance"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "istruttoria|perizi|spese|commission|incasso rat",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "BDI-USURA-ISTR-TEGM",
+   "num": "Sezione I (2)",
+   "comma": "",
+   "ambito": "Disposizioni in materia di usura",
+   "macro": "Oneri inclusi",
+   "obbligo": "Nel TEG rientrano le spese per assicurazioni o garanzie a tutela del rimborso del credito o dei diritti del creditore se la polizza è contestuale al finanziamento o obbligatoria per ottenerlo o ottenerlo alle condizioni offerte, anche se stipulata direttamente dal cliente; CPI/PPI e polizze furto e incendio sono sempre considerate connesse; nella cessione del quinto rientrano le polizze per morte, invalidità, infermità o disoccupazione. Sono escluse le polizze del tutto accessorie non finalizzate al rimborso e le coperture obbligatorie per legge non connesse (es. RC auto); nei pacchetti complessi va inclusa solo la parte connessa al finanziamento.",
+   "adempimento": "Includere nel TEG le polizze connesse al finanziamento secondo i criteri fissati",
+   "azioni": [
+    "Classificare ogni polizza abbinata come connessa o accessoria",
+    "Includere CPI, PPI, furto e incendio e le polizze della cessione del quinto",
+    "Scorporare con stima la parte accessoria dei pacchetti assicurativi",
+    "Ripartire il premio tra più mutui sullo stesso immobile in proporzione ai capitali"
+   ],
+   "processi": [
+    "P077",
+    "P081",
+    "P082",
+    "P035"
+   ],
+   "uffici": [
+    "Compliance",
+    "Crediti",
+    "Organizzazione",
+    "Bancassurance"
+   ],
+   "evidenze": [
+    "matrice polizze connesse/accessorie",
+    "calcoli TEG con premi assicurativi"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "polizz|assicura|cpi|ppi|furto e incendio",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "BDI-USURA-ISTR-TEGM",
+   "num": "Sezione I (2)",
+   "comma": "",
+   "ambito": "Disposizioni in materia di usura",
+   "macro": "Oneri esclusi",
+   "obbligo": "Sono esclusi dal TEG: imposte e tasse (compresi bollatura cambiali e contrassegno telematico); spese notarili; costi di gestione del conto e dei mezzi di pagamento, salvo che il conto sia a servizio esclusivo del finanziamento; gli interessi di mora e gli oneri assimilabili previsti per l'inadempimento; nel factoring e leasing i compensi per servizi amministrativi non connessi; le penali di estinzione anticipata, in quanto eventuali.",
+   "adempimento": "Escludere dal TEG imposte, spese notarili, interessi di mora e penali eventuali",
+   "azioni": [
+    "Configurare nel motore TEG l'esclusione delle voci elencate",
+    "Verificare se il conto o il deposito titoli è a servizio esclusivo del finanziamento",
+    "Tenere separata la gestione degli interessi di mora dal calcolo del TEG",
+    "Documentare le esclusioni per prodotto"
+   ],
+   "processi": [
+    "P121",
+    "P072",
+    "P084",
+    "P035"
+   ],
+   "uffici": [
+    "IT",
+    "Compliance",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "mappatura oneri esclusi per prodotto",
+    "documentazione delle regole di esclusione"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "mora|notari|imposte|penal|estinzione anticipata",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "BDI-USURA-ISTR-TEGM",
+   "num": "Sezione I (2)",
+   "comma": "",
+   "ambito": "Disposizioni in materia di usura",
+   "macro": "Mediazione",
+   "obbligo": "Il costo dell'attività di mediazione sostenuto dal cliente rientra nel TEG; nel rapporto con il mediatore gli intermediari acquisiscono le informazioni sui compensi corrisposti dal cliente. La consulenza del mediatore fatturata a parte e non collegata alla mediazione non è inclusa; se non distinguibile va inclusa. Il compenso di mediazione (MED) comprende le commissioni a carico della banca e del cliente per mediatori iscritti ex art. 128-sexies TUB ed è segnalato come Commissione x 100 / Ammontare finanziato.",
+   "adempimento": "Acquisire dai mediatori i compensi pagati dal cliente e includerli nel TEG",
+   "azioni": [
+    "Prevedere nelle convenzioni l'obbligo del mediatore di comunicare i compensi del cliente",
+    "Registrare i compensi di mediazione per pratica",
+    "Includere i costi di mediazione nel TEG e calcolare il MED",
+    "Verificare l'iscrizione dei mediatori nell'elenco OAM"
+   ],
+   "processi": [
+    "P066",
+    "P081",
+    "P137",
+    "P155"
+   ],
+   "uffici": [
+    "Crediti",
+    "Rete commerciale",
+    "Segnalazioni di vigilanza",
+    "Compliance"
+   ],
+   "evidenze": [
+    "convenzioni con i mediatori",
+    "dichiarazioni dei compensi per pratica",
+    "calcolo MED"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "mediator|mediazione|compens",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "BDI-USURA-ISTR-TEGM",
+   "num": "Sezione I (2)",
+   "comma": "",
+   "ambito": "Obblighi informativi - Usura",
+   "macro": "Segnalazione",
+   "obbligo": "L'importo erogato da segnalare è: per le categorie 1, 5 e 9a il saldo medio del trimestre (numeri debitori / giorni effettivi), per il factoring senza posizioni debitorie del cedente la somma degli anticipi; per la cat. 2a la somma degli importi scontati (saldo medio per gli s.b.f.); per le altre categorie il fido accordato o il capitale finanziato.",
+   "adempimento": "Calcolare l'importo erogato medio secondo le regole per categoria",
+   "azioni": [
+    "Implementare le regole di calcolo dell'importo erogato per categoria",
+    "Quadrare l'importo erogato con i dati contabili"
+   ],
+   "processi": [
+    "P137",
+    "P160"
+   ],
+   "uffici": [
+    "Segnalazioni di vigilanza",
+    "IT"
+   ],
+   "evidenze": [
+    "prospetti di calcolo dell'importo erogato",
+    "quadrature contabili"
+   ],
+   "termini": "trimestrale",
+   "destinatari": "Banca d'Italia",
+   "parole": "importo erogato|saldo medio",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "BDI-USURA-ISTR-TEGM",
+   "num": "Sezione II (2)",
+   "comma": "",
+   "ambito": "Obblighi informativi - Usura",
+   "macro": "Segnalazione",
+   "obbligo": "I dati vanno inviati alla Banca d'Italia (Servizio Rilevazioni ed Elaborazioni Statistiche) via internet con la procedura INFOSTAT; tassi e compensi di mediazione in percentuale con tre cifre decimali senza virgola (10% = 10000), numero rapporti in unità, importo erogato medio in unità di euro, secondo le codifiche (classi di importo campo 599, tipo importo campo 350) e gli schemi dell'allegato 3. In assenza di dati va inviata la 'segnalazione negativa' (voce 31440/00) con valore 1.",
+   "adempimento": "Trasmettere la segnalazione TEGM tramite INFOSTAT con codifiche e formati previsti",
+   "azioni": [
+    "Configurare il tracciato segnaletico secondo voci e codifiche dell'allegato 3",
+    "Controllare formati (tre decimali senza virgola, unità di euro)",
+    "Inviare la segnalazione negativa 31440/00 quando non vi sono dati",
+    "Conservare ricevute e file trasmessi"
+   ],
+   "processi": [
+    "P137",
+    "P121",
+    "P046"
+   ],
+   "uffici": [
+    "Segnalazioni di vigilanza",
+    "IT"
+   ],
+   "evidenze": [
+    "file inviati e ricevute INFOSTAT",
+    "controlli formali pre-invio"
+   ],
+   "termini": "trimestrale",
+   "destinatari": "Banca d'Italia",
+   "parole": "infostat|segnalazione negativa|31440|tracciato",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "BDI-32c6a838db",
+   "num": "Art. 5",
+   "comma": "",
+   "ambito": "Disposizioni in materia di usura",
+   "macro": "Prevenzione",
+   "obbligo": "Le banche aderenti all'Accordo-Quadro e ai Protocolli d'intesa locali individuano nella propria organizzazione i Referenti, con il compito di seguire l'iter istruttorio delle pratiche di fido relative ai fondi di prevenzione dell'usura e di interloquire con Confidi, Fondazioni e Associazioni antiracket e antiusura; le nomine devono avvenire tempestivamente ed essere comunicate al Commissario Straordinario del Governo.",
+   "adempimento": "Nominare i Referenti antiusura e comunicarli al Commissario Straordinario",
+   "azioni": [
+    "Deliberare la nomina dei Referenti per i finanziamenti antiusura",
+    "Comunicare tempestivamente i nominativi al Commissario Straordinario",
+    "Aggiornare la comunicazione in caso di sostituzione",
+    "Definire compiti e flussi dei Referenti nella normativa interna"
+   ],
+   "processi": [
+    "P114",
+    "P081",
+    "P116"
+   ],
+   "uffici": [
+    "Organizzazione",
+    "Crediti",
+    "Compliance"
+   ],
+   "evidenze": [
+    "delibera di nomina",
+    "lettera di comunicazione al Commissario",
+    "normativa interna sui Referenti"
+   ],
+   "termini": "tempestivamente",
+   "destinatari": "banche aderenti all'Accordo-Quadro",
+   "parole": "referent|antiusura|commissario straordinario",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "BDI-32c6a838db",
+   "num": "Art. 6",
+   "comma": "",
+   "ambito": "Disposizioni in materia di usura",
+   "macro": "Prevenzione",
+   "obbligo": "Le banche aderenti, tenendo nella massima considerazione le relazioni dei Confidi in particolare sul rapporto garanzia/credito erogato, si impegnano ad assumere le decisioni sulle proposte di finanziamento in tempi rapidi, non superiori a trenta giorni, e a erogare con sollecitudine le somme.",
+   "adempimento": "Decidere entro 30 giorni sulle richieste di fido assistite da fondi antiusura",
+   "azioni": [
+    "Tracciare data di ricezione e di delibera delle pratiche antiusura",
+    "Prevedere un iter accelerato per tali pratiche",
+    "Monitorare il rispetto dei 30 giorni e i tempi di erogazione"
+   ],
+   "processi": [
+    "P081",
+    "P083",
+    "P085"
+   ],
+   "uffici": [
+    "Crediti",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "report sui tempi di delibera",
+    "pratiche con date di ricezione e delibera"
+   ],
+   "termini": "decisione entro 30 giorni",
+   "destinatari": "banche aderenti all'Accordo-Quadro",
+   "parole": "antiusura|confidi|delibera|30 giorni",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "BDI-32c6a838db",
+   "num": "Art. 8",
+   "comma": "",
+   "ambito": "Disposizioni in materia di usura",
+   "macro": "Prevenzione",
+   "obbligo": "Le banche, i Confidi, le Fondazioni e le Associazioni aderenti si impegnano a prevedere nelle convenzioni già stipulate moltiplicatori da applicare ai fondi antiusura nella misura minima di 2, salvo situazioni eccezionali e motivate, aggiornabili solo in misura crescente.",
+   "adempimento": "Prevedere nelle convenzioni antiusura un moltiplicatore non inferiore a 2",
+   "azioni": [
+    "Rivedere le convenzioni con Confidi e fondazioni inserendo il moltiplicatore minimo 2",
+    "Motivare per iscritto eventuali deroghe eccezionali",
+    "Aggiornare il moltiplicatore solo in aumento"
+   ],
+   "processi": [
+    "P056",
+    "P081",
+    "P150"
+   ],
+   "uffici": [
+    "Crediti",
+    "Legale"
+   ],
+   "evidenze": [
+    "convenzioni con clausola del moltiplicatore",
+    "motivazioni delle deroghe"
+   ],
+   "termini": "",
+   "destinatari": "banche aderenti all'Accordo-Quadro",
+   "parole": "moltiplicator|convenzion|antiusura",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "BDI-32c6a838db",
+   "num": "Art. 9",
+   "comma": "",
+   "ambito": "Disposizioni in materia di usura",
+   "macro": "Prevenzione",
+   "obbligo": "Le banche aderenti non possono considerare pregiudizievole la condizione di protestato (la garanzia del fondo speciale antiusura può essere deliberata dal Confidi con garanzia anche sul fondo rischi ordinario) e si impegnano ad assicurare la possibilità di 'ribancarizzare' i protestati, anche in via sperimentale con Confidi, Fondazioni e Associazioni, ricorrendo al servizio bancario di base privo di rischio di credito.",
+   "adempimento": "Non escludere i protestati e offrire loro il servizio bancario di base",
+   "azioni": [
+    "Adeguare le politiche creditizie per le pratiche antiusura con soggetti protestati",
+    "Offrire ai protestati un conto di base senza rischio di credito",
+    "Gestire con Confidi e associazioni la casistica di ribancarizzazione"
+   ],
+   "processi": [
+    "P081",
+    "P072",
+    "P070"
+   ],
+   "uffici": [
+    "Crediti",
+    "Rete commerciale",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "policy creditizia aggiornata",
+    "conti di base aperti a protestati",
+    "report sulla sperimentazione"
+   ],
+   "termini": "",
+   "destinatari": "soggetti protestati",
+   "parole": "protestat|ribancarizz|servizio bancario di base|conto di base",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "BDI-32c6a838db",
+   "num": "Art. 9",
+   "comma": "",
+   "ambito": "Disposizioni in materia di usura",
+   "macro": "Prevenzione",
+   "obbligo": "Le banche aderenti si impegnano a porre la massima attenzione alle vittime che abbiano denunciato fatti estorsivi e di usura e chiesto l'accesso al Fondo di Solidarietà, nella valutazione dei fidi in essere e delle nuove richieste, e a valutare con particolare cura la sospensione delle azioni revocatorie o esecutive nei loro confronti quando le istanze sono pendenti presso il Comitato di Solidarietà; in caso di diniego gli interessati possono rivolgersi al Comitato Ristretto dell'Osservatorio.",
+   "adempimento": "Valutare con cura fidi e sospensione delle azioni esecutive per le vittime di usura",
+   "azioni": [
+    "Identificare in anagrafe le vittime con istanza pendente al Fondo di Solidarietà",
+    "Prevedere un esame dedicato dei fidi in essere e delle nuove richieste",
+    "Valutare formalmente la sospensione di revoche e azioni esecutive",
+    "Informare il cliente, in caso di diniego, della possibilità di rivolgersi al Comitato Ristretto"
+   ],
+   "processi": [
+    "P085",
+    "P086",
+    "P147",
+    "P081"
+   ],
+   "uffici": [
+    "Crediti",
+    "Legale",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "delibere motivate sulle posizioni delle vittime",
+    "registro delle sospensioni valutate"
+   ],
+   "termini": "",
+   "destinatari": "vittime di estorsione e usura",
+   "parole": "vittim|fondo di solidariet|revocator|esecutiv|sospension",
+   "rischio": ""
+  }
+ ],
+ "esclusi": [
+  {
+   "fonte_id": "IT-L-1996-108",
+   "num": "3",
+   "motivo": "norma transitoria esaurita (periodo anteriore alla prima rilevazione)"
+  },
+  {
+   "fonte_id": "IT-L-1996-108",
+   "num": "5",
+   "motivo": "modifica della pena per abusiva attività finanziaria (art. 132 TUB), rivolta a soggetti non autorizzati"
+  },
+  {
+   "fonte_id": "IT-L-1996-108",
+   "num": "6",
+   "motivo": "rinvio a norme sulla confisca, rivolto all'autorità giudiziaria"
+  },
+  {
+   "fonte_id": "IT-L-1996-108",
+   "num": "7",
+   "motivo": "norma penale: incapacità di contrattare con la PA per i condannati"
+  },
+  {
+   "fonte_id": "IT-L-1996-108",
+   "num": "8",
+   "motivo": "norme di procedura penale (intercettazioni, ritardo provvedimenti)"
+  },
+  {
+   "fonte_id": "IT-L-1996-108",
+   "num": "9",
+   "motivo": "misure di prevenzione patrimoniali, rivolte all'autorità giudiziaria"
+  },
+  {
+   "fonte_id": "IT-L-1996-108",
+   "num": "10",
+   "motivo": "costituzione di parte civile di associazioni e fondazioni"
+  },
+  {
+   "fonte_id": "IT-L-1996-108",
+   "num": "11",
+   "motivo": "norma penale sulla prescrizione del reato di usura"
+  },
+  {
+   "fonte_id": "IT-L-1996-108",
+   "num": "12",
+   "motivo": "modifiche al Fondo per le vittime dell'estorsione, rivolte allo Stato"
+  },
+  {
+   "fonte_id": "IT-L-1996-108",
+   "num": "13",
+   "motivo": "termini per domande al Fondo di solidarietà, rivolti alle vittime e al comitato"
+  },
+  {
+   "fonte_id": "IT-L-1996-108",
+   "num": "14",
+   "motivo": "Fondo di solidarietà per le vittime dell'usura, gestito dal Commissario straordinario"
+  },
+  {
+   "fonte_id": "IT-L-1996-108",
+   "num": "14-bis",
+   "motivo": "esperto a supporto delle vittime e relativo albo, rivolto a prefetti, CONSAP ed esperti"
+  },
+  {
+   "fonte_id": "IT-L-1996-108",
+   "num": "18",
+   "motivo": "sospensione o cancellazione del protesto disposta dal presidente del tribunale"
+  },
+  {
+   "fonte_id": "BDI-USURA-ISTR-TEGM",
+   "num": "Premessa",
+   "motivo": "titolo e frontespizio delle istruzioni"
+  },
+  {
+   "fonte_id": "BDI-USURA-ISTR-TEGM",
+   "num": "Sezione I",
+   "motivo": "indice della Sezione I"
+  },
+  {
+   "fonte_id": "BDI-USURA-ISTR-TEGM",
+   "num": "Sezione II",
+   "motivo": "indice della Sezione II"
+  },
+  {
+   "fonte_id": "BDI-USURA-ISTR-TEGM",
+   "num": "Sezione I - par. 3",
+   "motivo": "frammento della tabella classi di importo (allegato 1), senza obblighi"
+  },
+  {
+   "fonte_id": "BDI-USURA-ISTR-TEGM",
+   "num": "Sezione I - par. 4",
+   "motivo": "frammento della tabella classi di importo (allegato 1), senza obblighi"
+  },
+  {
+   "fonte_id": "BDI-USURA-ISTR-TEGM",
+   "num": "Sezione I - par. 5",
+   "motivo": "frammento della tabella classi di importo (allegato 1), senza obblighi"
+  },
+  {
+   "fonte_id": "BDI-32c6a838db",
+   "num": "Premessa",
+   "motivo": "premesse e finalità dell'Accordo-Quadro"
+  },
+  {
+   "fonte_id": "BDI-32c6a838db",
+   "num": "Art. 1",
+   "motivo": "principi e impegni generali dei sottoscrittori (ABI e associazioni)"
+  },
+  {
+   "fonte_id": "BDI-32c6a838db",
+   "num": "Art. 2",
+   "motivo": "impegni dell'ABI"
+  },
+  {
+   "fonte_id": "BDI-32c6a838db",
+   "num": "Art. 3",
+   "motivo": "costituzione e composizione dell'Osservatorio"
+  },
+  {
+   "fonte_id": "BDI-32c6a838db",
+   "num": "Art. 4",
+   "motivo": "funzioni dell'Osservatorio e dei gruppi di lavoro"
+  },
+  {
+   "fonte_id": "BDI-32c6a838db",
+   "num": "Art. 7",
+   "motivo": "individuazione dei soggetti beneficiari a cura dei sottoscrittori"
+  },
+  {
+   "fonte_id": "BDI-32c6a838db",
+   "num": "Art. 10",
+   "motivo": "iniziative di informazione a cura dei sottoscrittori, non delle singole banche"
+  },
+  {
+   "fonte_id": "BDI-32c6a838db",
+   "num": "Art. 11",
+   "motivo": "diffusione dell'Accordo a cura dei sottoscrittori"
+  },
+  {
+   "fonte_id": "BDI-32c6a838db",
+   "num": "Art. 12",
+   "motivo": "modalità di adesione all'Accordo"
+  },
+  {
+   "fonte_id": "BDI-32c6a838db",
+   "num": "Art. 13",
+   "motivo": "verifica collegiale dei firmatari e firme"
+  }
+ ]
+}
