@@ -1,0 +1,2330 @@
+{
+ "fetta": "P3",
+ "voci": [
+  {
+   "fonte_id": "UE-32012R0260",
+   "num": "3",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Raggiungibilità",
+   "obbligo": "Il PSP del beneficiario raggiungibile per un bonifico nazionale secondo uno schema di pagamento deve essere raggiungibile, secondo le norme di uno schema a livello di Unione, per i bonifici disposti da un pagatore tramite un PSP situato in qualsiasi Stato membro.",
+   "adempimento": "Garantire la raggiungibilità SEPA per i bonifici in entrata da tutta l'Unione",
+   "azioni": [
+    "Verificare l'adesione allo schema SEPA Credit Transfer e la registrazione nei directory di raggiungibilità",
+    "Configurare i sistemi per ricevere bonifici da PSP di ogni Stato membro",
+    "Controllo periodico dei bonifici in entrata respinti per motivi di raggiungibilità"
+   ],
+   "processi": [
+    "P102",
+    "P142"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "contratto di adesione allo schema SCT",
+    "report di raggiungibilità e scarti"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "raggiungibil|sct|bonifico in entrata",
+   "rischio": "sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 3 d.lgs. 135/2015)"
+  },
+  {
+   "fonte_id": "UE-32012R0260",
+   "num": "3",
+   "comma": "2-3",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Raggiungibilità",
+   "obbligo": "Il PSP del pagatore raggiungibile per un addebito diretto nazionale deve essere raggiungibile, secondo uno schema a livello di Unione, per gli addebiti diretti disposti da un beneficiario tramite un PSP di qualsiasi Stato membro; l'obbligo riguarda gli addebiti diretti disponibili per i consumatori come pagatori.",
+   "adempimento": "Garantire la raggiungibilità SEPA per gli addebiti diretti disposti da tutta l'Unione",
+   "azioni": [
+    "Verificare l'adesione allo schema SEPA Direct Debit Core",
+    "Abilitare l'addebito sui conti dei clienti di incassi disposti da creditori di altri Stati membri",
+    "Monitorare gli scarti di incassi esteri"
+   ],
+   "processi": [
+    "P103",
+    "P142"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT"
+   ],
+   "evidenze": [
+    "adesione allo schema SDD Core",
+    "statistiche incassi SDD esteri"
+   ],
+   "termini": "",
+   "destinatari": "consumatori",
+   "parole": "raggiungibil|sdd|addebito diretto",
+   "rischio": "sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 3 d.lgs. 135/2015)"
+  },
+  {
+   "fonte_id": "UE-32012R0260",
+   "num": "4",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Interoperabilità",
+   "obbligo": "Gli schemi usati dai PSP per bonifici e addebiti diretti devono avere le stesse regole per operazioni nazionali e transfrontaliere nell'Unione e partecipanti che rappresentano la maggioranza dei PSP nella maggior parte degli Stati membri e nell'Unione.",
+   "adempimento": "Utilizzare solo schemi di pagamento paneuropei conformi per bonifici e addebiti",
+   "azioni": [
+    "Censire gli schemi utilizzati (SCT, SCT Inst, SDD Core, SDD B2B)",
+    "Verificare che le regole siano identiche per operazioni nazionali e transfrontaliere",
+    "Dismettere eventuali schemi solo nazionali non conformi"
+   ],
+   "processi": [
+    "P102",
+    "P103",
+    "P142"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Compliance"
+   ],
+   "evidenze": [
+    "elenco schemi aderiti",
+    "verifica di conformità degli schemi"
+   ],
+   "termini": "in vigore dal 1° febbraio 2014",
+   "destinatari": "tutti i clienti",
+   "parole": "schema di pagamento|sepa",
+   "rischio": "sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 3 d.lgs. 135/2015)"
+  },
+  {
+   "fonte_id": "UE-32012R0260",
+   "num": "4",
+   "comma": "2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Interoperabilità",
+   "obbligo": "Il gestore o, in assenza, i partecipanti a un sistema di pagamento al dettaglio garantiscono l'interoperabilità tecnica con gli altri sistemi al dettaglio dell'Unione con standard internazionali o europei e non adottano regole commerciali che la limitino.",
+   "adempimento": "Assicurare l'interoperabilità tecnica dei sistemi di pagamento al dettaglio partecipati",
+   "azioni": [
+    "Verificare con il gestore del sistema (es. CSM) l'uso di standard internazionali",
+    "Valutare le regole commerciali che possano limitare l'interoperabilità",
+    "Documentare la conformità per i sistemi partecipati"
+   ],
+   "processi": [
+    "P142",
+    "P120"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT"
+   ],
+   "evidenze": [
+    "attestazione di interoperabilità del CSM",
+    "verbali di verifica"
+   ],
+   "termini": "",
+   "destinatari": "partecipanti e gestori di sistemi di pagamento al dettaglio",
+   "parole": "interoperabil|sistema di pagamento al dettaglio|csm",
+   "rischio": "sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 3 d.lgs. 135/2015) anche per i gestori dei sistemi al dettaglio (art. 4, par. 2 e 3)"
+  },
+  {
+   "fonte_id": "UE-32012R0260",
+   "num": "4",
+   "comma": "3",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Interoperabilità",
+   "obbligo": "Il trattamento dei bonifici e degli addebiti diretti non deve essere ostacolato da impedimenti tecnici.",
+   "adempimento": "Eliminare gli impedimenti tecnici al trattamento di bonifici e addebiti diretti",
+   "azioni": [
+    "Analizzare i blocchi tecnici nei flussi SCT/SDD",
+    "Correggere le procedure che ostacolano l'elaborazione",
+    "Monitorare tempi e scarti tecnici"
+   ],
+   "processi": [
+    "P102",
+    "P103",
+    "P121"
+   ],
+   "uffici": [
+    "IT",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "log degli scarti tecnici",
+    "piano di rimozione degli impedimenti"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "impediment|scart|bonifico|addebito",
+   "rischio": "sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 3 d.lgs. 135/2015) (per i gestori, art. 4, par. 2 e 3)"
+  },
+  {
+   "fonte_id": "UE-32012R0260",
+   "num": "5",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Requisiti tecnici SEPA",
+   "obbligo": "I PSP devono usare l'IBAN per identificare i conti, i formati ISO 20022 XML quando trasmettono operazioni a un altro PSP o tramite un sistema al dettaglio, assicurare che gli USP usino l'IBAN e che gli USP non consumatori né microimprese che dispongono o ricevono bonifici o addebiti in forma aggregata usino ISO 20022 XML; su richiesta specifica dell'USP, i PSP usano tali formati anche con lui.",
+   "adempimento": "Usare IBAN e formati ISO 20022 XML in bonifici e addebiti diretti",
+   "azioni": [
+    "Configurare i sistemi per accettare solo IBAN come identificativo del conto",
+    "Adottare il formato ISO 20022 XML nei flussi interbancari e nei flussi aggregati delle imprese",
+    "Aggiornare i contratti di remote banking imprese con l'obbligo dei formati XML",
+    "Gestire le richieste dei clienti di ricevere i flussi in formato XML"
+   ],
+   "processi": [
+    "P102",
+    "P103",
+    "P079",
+    "P120"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "specifiche tecniche dei tracciati XML",
+    "contratti CBI/remote banking aggiornati"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti (formato XML obbligatorio per non consumatori e non microimprese)",
+   "parole": "iban|iso 20022|xml|flusso|tracciato",
+   "rischio": "sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 3 d.lgs. 135/2015)"
+  },
+  {
+   "fonte_id": "UE-32012R0260",
+   "num": "5",
+   "comma": "2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Bonifici: dati obbligatori",
+   "obbligo": "Il PSP del pagatore deve garantire che il pagatore fornisca i dati del punto 2 a) dell'allegato e trasmettere al PSP del beneficiario i dati del punto 2 b); il PSP del beneficiario deve fornire o mettere a disposizione del beneficiario i dati del punto 2 d).",
+   "adempimento": "Raccogliere, trasmettere e comunicare i dati obbligatori dei bonifici SEPA",
+   "azioni": [
+    "Rendere obbligatori nei canali i campi previsti dall'allegato (IBAN beneficiario, importo, ecc.)",
+    "Trasmettere al PSP del beneficiario tutti i dati del punto 2 b) senza alterazioni",
+    "Riportare in estratto conto/contabile nome del pagatore, importo e informazioni sul trasferimento"
+   ],
+   "processi": [
+    "P102",
+    "P063",
+    "P064",
+    "P072"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT"
+   ],
+   "evidenze": [
+    "specifiche dei campi obbligatori",
+    "estratti conto e contabili di accredito"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "bonifico|dati del pagatore|causale|contabile",
+   "rischio": "sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 3 d.lgs. 135/2015)"
+  },
+  {
+   "fonte_id": "UE-32012R0260",
+   "num": "5",
+   "comma": "3 (a-b)",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Addebiti diretti: mandato e dati",
+   "obbligo": "Il PSP del beneficiario deve garantire che il beneficiario fornisca i dati del punto 3 a) dell'allegato con il primo addebito, con quello una tantum e con ogni successivo; che il pagatore dia il consenso e che i mandati, con modifiche e cancellazioni, siano conservati dal beneficiario o da un terzo, informando il beneficiario di quest'obbligo; deve inoltre trasmettere al PSP del pagatore i dati del punto 3 b) e le informazioni sul mandato con ogni addebito.",
+   "adempimento": "Gestire mandati e dati degli addebiti diretti lato creditore",
+   "azioni": [
+    "Inserire nei contratti con i creditori l'obbligo di conservare i mandati e le loro modifiche",
+    "Verificare la completezza dei dati del mandato in ogni incasso presentato",
+    "Trasmettere al PSP del debitore i dati del punto 3 b) dell'allegato"
+   ],
+   "processi": [
+    "P103",
+    "P072"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Legale",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "contratti di servizio incassi SDD",
+    "controlli di completezza dei flussi"
+   ],
+   "termini": "",
+   "destinatari": "beneficiari (creditori) di addebiti diretti",
+   "parole": "mandato|sdd|incasso|creditore",
+   "rischio": "sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 3 d.lgs. 135/2015)"
+  },
+  {
+   "fonte_id": "UE-32012R0260",
+   "num": "5",
+   "comma": "3 (c)",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Addebiti diretti: dati al pagatore",
+   "obbligo": "Il PSP del pagatore deve fornire al pagatore o mettergli a disposizione i dati del punto 3 c) dell'allegato (riferimento del mandato, identificativo e nome del beneficiario, importo, informazioni sul trasferimento, codice dello schema).",
+   "adempimento": "Comunicare al debitore i dati obbligatori di ogni addebito diretto",
+   "azioni": [
+    "Riportare in estratto conto e home banking i dati del punto 3 c)",
+    "Verificare i tracciati di rendicontazione al cliente"
+   ],
+   "processi": [
+    "P103",
+    "P072",
+    "P063"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT"
+   ],
+   "evidenze": [
+    "estratti conto con dati del mandato"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "addebito diretto|estratto conto|riferimento del mandato",
+   "rischio": "sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 3 d.lgs. 135/2015)"
+  },
+  {
+   "fonte_id": "UE-32012R0260",
+   "num": "5",
+   "comma": "3 (d)",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Addebiti diretti: diritti del pagatore",
+   "obbligo": "Il pagatore ha diritto di chiedere al proprio PSP di limitare gli incassi a un importo o una periodicità, di verificare ogni addebito rispetto al mandato se questo non prevede il rimborso, di bloccare tutti gli addebiti o quelli di determinati beneficiari o autorizzare solo beneficiari determinati (white/black list); il PSP informa il pagatore di tali diritti. Non obbligatorio se né pagatore né beneficiario sono consumatori.",
+   "adempimento": "Offrire e comunicare ai debitori limiti, blocchi e liste di creditori autorizzati",
+   "azioni": [
+    "Implementare le funzioni di limite di importo/periodicità, blocco e white/black list",
+    "Rendere disponibili tali funzioni in filiale e sui canali digitali",
+    "Informare i clienti di tali diritti nella documentazione precontrattuale e contrattuale"
+   ],
+   "processi": [
+    "P103",
+    "P072",
+    "P063",
+    "P064"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT",
+    "Rete commerciale",
+    "Compliance"
+   ],
+   "evidenze": [
+    "funzionalità attive nei sistemi",
+    "fogli informativi e contratti con l'informativa sui diritti"
+   ],
+   "termini": "",
+   "destinatari": "consumatori (facoltativo se nessuna parte è consumatore)",
+   "parole": "blocco addebit|limite|white list|black list|mandato",
+   "rischio": "sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 3 d.lgs. 135/2015)"
+  },
+  {
+   "fonte_id": "UE-32012R0260",
+   "num": "5",
+   "comma": "4-5",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "IBAN del beneficiario e del pagatore",
+   "obbligo": "Il beneficiario che accetta un bonifico comunica ai pagatori l'IBAN; il pagatore comunica il proprio IBAN prima del primo addebito diretto (il BIC solo fino al 2014/2016).",
+   "adempimento": "Fornire l'IBAN della banca nei propri incassi e richiedere l'IBAN ai debitori",
+   "azioni": [
+    "Indicare l'IBAN sui documenti di incasso della banca",
+    "Richiedere l'IBAN del debitore nei moduli di mandato"
+   ],
+   "processi": [
+    "P103",
+    "P102"
+   ],
+   "uffici": [
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "moduli di mandato con IBAN"
+   ],
+   "termini": "",
+   "destinatari": "beneficiari e pagatori (inclusa la banca come creditore)",
+   "parole": "iban|mandato",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32012R0260",
+   "num": "5",
+   "comma": "6",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Addebiti senza diritto al rimborso",
+   "obbligo": "Se il contratto quadro non prevede il diritto al rimborso, il PSP del pagatore verifica ogni addebito diretto e accerta, prima dell'addebito e in base ai dati del mandato, che importo e periodicità corrispondano a quelli concordati.",
+   "adempimento": "Verificare ogni addebito B2B senza rimborso rispetto ai dati del mandato",
+   "azioni": [
+    "Registrare i dati dei mandati B2B ricevuti dal debitore",
+    "Controllare in automatico importo e periodicità prima dell'addebito",
+    "Respingere gli incassi non conformi"
+   ],
+   "processi": [
+    "P103",
+    "P072"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT"
+   ],
+   "evidenze": [
+    "archivio mandati B2B",
+    "log dei controlli e degli storni"
+   ],
+   "termini": "prima dell'addebito",
+   "destinatari": "clienti con contratti senza diritto al rimborso (es. SDD B2B)",
+   "parole": "b2b|mandato|rimborso",
+   "rischio": "sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 3 d.lgs. 135/2015)"
+  },
+  {
+   "fonte_id": "UE-32012R0260",
+   "num": "5",
+   "comma": "7",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Divieto di richiesta del BIC",
+   "obbligo": "I PSP non richiedono agli USP di indicare il BIC del PSP del pagatore o del beneficiario (dal 1° febbraio 2014 nazionali e 1° febbraio 2016 transfrontaliere).",
+   "adempimento": "Non richiedere il BIC ai clienti per bonifici e addebiti SEPA",
+   "azioni": [
+    "Rendere facoltativo o eliminare il campo BIC nei canali e nei moduli",
+    "Derivare il BIC dall'IBAN nei sistemi interni"
+   ],
+   "processi": [
+    "P102",
+    "P103",
+    "P063",
+    "P064"
+   ],
+   "uffici": [
+    "IT",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "moduli e schermate senza BIC obbligatorio"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "bic|iban only",
+   "rischio": "sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 3 d.lgs. 135/2015)"
+  },
+  {
+   "fonte_id": "UE-32012R0260",
+   "num": "5",
+   "comma": "8",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Commissioni su mandati da carta",
+   "obbligo": "PSP del pagatore e del beneficiario non applicano commissioni o oneri sul processo di lettura che genera automaticamente un mandato per pagamenti disposti con carta al punto vendita che determinano un addebito diretto.",
+   "adempimento": "Non applicare commissioni alla generazione di mandati tramite carta al POS",
+   "azioni": [
+    "Verificare il listino delle commissioni per incassi generati da carta",
+    "Eliminare oneri sul processo di lettura e generazione del mandato"
+   ],
+   "processi": [
+    "P103",
+    "P111"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Marketing",
+    "Compliance"
+   ],
+   "evidenze": [
+    "listino condizioni",
+    "controllo sulle commissioni applicate"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "commission|mandato|pos|carta",
+   "rischio": "sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 3 d.lgs. 135/2015)"
+  },
+  {
+   "fonte_id": "UE-32012R0260",
+   "num": "7",
+   "comma": "1-2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Validità dei mandati",
+   "obbligo": "In assenza di norme nazionali o accordi, l'autorizzazione rilasciata prima del 1° febbraio 2014 per addebiti periodici secondo uno schema tradizionale resta valida ed equivale al consenso al PSP del pagatore; tali mandati consentono rimborsi incondizionati e retroattivi se previsti dal mandato esistente.",
+   "adempimento": "Riconoscere i mandati preesistenti e garantire i rimborsi previsti",
+   "azioni": [
+    "Mantenere l'archivio dei mandati migrati dagli schemi nazionali (es. RID)",
+    "Applicare i rimborsi incondizionati previsti dai mandati originari",
+    "Verificare le richieste di rimborso su mandati migrati"
+   ],
+   "processi": [
+    "P103",
+    "P072"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "archivio mandati migrati",
+    "registro rimborsi"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "mandato|rid|rimborso",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32012R0260",
+   "num": "8",
+   "comma": "1-3",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Commissioni interbancarie sugli addebiti",
+   "obbligo": "Alle operazioni di addebito diretto non si applica alcuna MIF né remunerazione equivalente; per le operazioni R una MIF è ammessa solo se basata rigorosamente sui costi, non superiore ai costi del PSP più efficiente, non imputata automaticamente al pagatore e senza commissioni aggiuntive agli USP per costi già coperti; vale anche per accordi unilaterali e bilaterali.",
+   "adempimento": "Non applicare commissioni interbancarie sugli addebiti diretti salvo operazioni R conformi",
+   "azioni": [
+    "Verificare gli accordi interbancari e di schema sulle commissioni SDD",
+    "Limitare le commissioni sulle operazioni R ai costi effettivi",
+    "Controllare che i costi delle operazioni R non siano addebitati automaticamente al pagatore"
+   ],
+   "processi": [
+    "P103",
+    "P142",
+    "P145"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Compliance",
+    "Amministrazione"
+   ],
+   "evidenze": [
+    "accordi interbancari",
+    "analisi dei costi delle operazioni R"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "mif|commissione interbancaria|operazioni r|storno",
+   "rischio": "sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 3 d.lgs. 135/2015)"
+  },
+  {
+   "fonte_id": "UE-32012R0260",
+   "num": "9",
+   "comma": "1-2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Accessibilità del pagamento (no IBAN discrimination)",
+   "obbligo": "Il pagatore che effettua un bonifico e il beneficiario che accetta un bonifico o incassa con addebito diretto non specificano lo Stato membro in cui è situato il conto della controparte, se raggiungibile.",
+   "adempimento": "Accettare IBAN di qualsiasi Stato UE nei propri incassi e pagamenti",
+   "azioni": [
+    "Accettare per stipendi, rate e utenze conti di altri Stati UE",
+    "Rimuovere controlli che limitano l'IBAN al solo paese Italia",
+    "Formare la rete sul divieto di discriminazione dell'IBAN"
+   ],
+   "processi": [
+    "P103",
+    "P102",
+    "P083",
+    "P133"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Rete commerciale",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "moduli che accettano IBAN UE",
+    "controlli di sistema"
+   ],
+   "termini": "",
+   "destinatari": "pagatori e beneficiari (anche la banca quando incassa o paga)",
+   "parole": "iban|accessibilit|discriminazione",
+   "rischio": "sanzioni del codice del consumo (art. 27 d.lgs. 206/2005) tramite art. 3, c. 3, d.lgs. 135/2015"
+  },
+  {
+   "fonte_id": "UE-32012R0260",
+   "num": "11",
+   "comma": "1 quater",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Sanzioni e manutenzione programmata",
+   "obbligo": "Le sanzioni per violazione degli artt. 5 bis-5 quinquies non si applicano alla mancata raggiungibilità per bonifici istantanei dovuta a manutenzione programmata con periodi prevedibili e brevi o a fermo programmato dello schema, purché gli USP siano stati informati in anticipo. Gli altri paragrafi obbligano gli Stati membri a fissare sanzioni (per l'art. 5 quinquies almeno il 10% del fatturato o 5 milioni di euro).",
+   "adempimento": "Informare in anticipo i clienti dei fermi programmati dei bonifici istantanei",
+   "azioni": [
+    "Pianificare finestre di manutenzione brevi e prevedibili",
+    "Pubblicare preavvisi sui canali digitali e in filiale",
+    "Conservare evidenza dei preavvisi inviati"
+   ],
+   "processi": [
+    "P102",
+    "P121",
+    "P063",
+    "P064"
+   ],
+   "uffici": [
+    "IT",
+    "Sistemi di pagamento",
+    "Marketing"
+   ],
+   "evidenze": [
+    "avvisi di manutenzione pubblicati",
+    "calendario dei fermi"
+   ],
+   "termini": "preavviso prima della manutenzione",
+   "destinatari": "tutti i clienti",
+   "parole": "manutenzione|fermo|indisponibil|istantane",
+   "rischio": "senza preavviso la mancata raggiungibilità è sanzionabile"
+  },
+  {
+   "fonte_id": "UE-32012R0260",
+   "num": "15",
+   "comma": "3",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Segnalazioni alle autorità",
+   "obbligo": "I PSP segnalano alle autorità competenti ogni 12 mesi il livello delle commissioni per bonifici, bonifici istantanei e conti di pagamento e la quota di rifiuti, distinta tra nazionali e transfrontalieri, dovuti a misure restrittive finanziarie mirate; prima relazione il 9 aprile 2025 per il periodo dal 26 ottobre 2022. I restanti paragrafi riguardano relazioni della Commissione, delle autorità e dell'ABE.",
+   "adempimento": "Segnalare annualmente alla Banca d'Italia commissioni e rifiuti per misure restrittive",
+   "azioni": [
+    "Estrarre i dati sulle commissioni di bonifici, istantanei e conti",
+    "Registrare e classificare i rifiuti dovuti a misure restrittive (nazionali/transfrontalieri)",
+    "Predisporre la segnalazione sui modelli ITS ABE",
+    "Controllo di qualità prima dell'invio"
+   ],
+   "processi": [
+    "P137",
+    "P102",
+    "P160"
+   ],
+   "uffici": [
+    "Segnalazioni",
+    "Sistemi di pagamento",
+    "Compliance"
+   ],
+   "evidenze": [
+    "segnalazione inviata e ricevuta",
+    "registro dei rifiuti per misure restrittive"
+   ],
+   "termini": "ogni 12 mesi; prima relazione 9 aprile 2025",
+   "destinatari": "PSP",
+   "parole": "segnalazion|commission|rifiut|misure restrittive",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32012R0260",
+   "num": "17",
+   "comma": "2-3",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Commissioni sui pagamenti transfrontalieri",
+   "obbligo": "Modifica del reg. 924/2009 (oggi reg. 2021/1230): le commissioni per pagamenti transfrontalieri sono uguali a quelle per pagamenti nazionali dello stesso valore e valuta; commissioni supplementari sono ammesse se l'utente chiede il pagamento senza IBAN (e BIC se del caso), devono essere adeguate ai costi, concordate e comunicate prima che l'utente sia vincolato.",
+   "adempimento": "Applicare commissioni uguali a pagamenti nazionali e transfrontalieri in euro",
+   "azioni": [
+    "Allineare il listino tra bonifici nazionali e transfrontalieri in euro",
+    "Comunicare in anticipo eventuali commissioni per pagamenti senza IBAN",
+    "Controllo periodico delle commissioni applicate"
+   ],
+   "processi": [
+    "P102",
+    "P072"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Marketing",
+    "Compliance"
+   ],
+   "evidenze": [
+    "listino condizioni",
+    "fogli informativi"
+   ],
+   "termini": "prima che l'utente sia vincolato",
+   "destinatari": "tutti i clienti",
+   "parole": "commission|transfrontalier|iban",
+   "rischio": "sanzione art. 4 d.lgs. 135/2015"
+  },
+  {
+   "fonte_id": "UE-32012R0260",
+   "num": "Allegato",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Requisiti tecnici",
+   "obbligo": "Requisiti tecnici: identificativo del conto IBAN; standard ISO 20022 XML; campo informazioni di 140 caratteri; trasmissione integrale e senza alterazioni dei dati lungo la catena; trattamento completamente automatizzato (STP) anche delle eccezioni se possibile; nessuna soglia minima di importo (salvo importo zero); non obbligo oltre 999.999.999,99 EUR.",
+   "adempimento": "Rispettare i requisiti tecnici SEPA dell'allegato nei flussi di pagamento",
+   "azioni": [
+    "Verificare il campo causale da 140 caratteri nei canali",
+    "Garantire la trasmissione integrale dei dati senza troncamenti",
+    "Automatizzare l'elaborazione end-to-end e la gestione delle eccezioni",
+    "Rimuovere soglie minime di importo"
+   ],
+   "processi": [
+    "P102",
+    "P103",
+    "P120"
+   ],
+   "uffici": [
+    "IT",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "specifiche tecniche",
+    "test di integrità dei dati"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "iban|xml|140 caratteri|stp|causale",
+   "rischio": "sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 3 d.lgs. 135/2015)"
+  },
+  {
+   "fonte_id": "UE-32012R0260",
+   "num": "Allegato",
+   "comma": "2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Dati dei bonifici",
+   "obbligo": "Dati che il pagatore fornisce (nome e/o IBAN pagatore, importo, IBAN beneficiario, nome beneficiario se disponibile, informazioni), dati da trasmettere al PSP del beneficiario (inclusi codici e parte di riferimento, causale, BIC se non convenuto diversamente, codice schema, data di regolamento, riferimento del messaggio) e dati da fornire al beneficiario (nome pagatore, importo, informazioni).",
+   "adempimento": "Gestire i set di dati obbligatori dei bonifici previsti dall'allegato",
+   "azioni": [
+    "Mappare i campi dei tracciati sui dati del punto 2",
+    "Verificare la presenza dei dati nei messaggi in uscita",
+    "Esporre al beneficiario i dati del punto 2 d)"
+   ],
+   "processi": [
+    "P102",
+    "P142"
+   ],
+   "uffici": [
+    "IT",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "mappatura dei tracciati",
+    "controlli sui messaggi"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "bonifico|dati|causale|iban",
+   "rischio": "sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 3 d.lgs. 135/2015)"
+  },
+  {
+   "fonte_id": "UE-32012R0260",
+   "num": "Allegato",
+   "comma": "3",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Dati degli addebiti diretti",
+   "obbligo": "Dati degli addebiti diretti: dati forniti dal beneficiario (tipo di addebito, nomi, IBAN, riferimento unico e data del mandato, importo, identificativo del beneficiario, ecc.), dati trasmessi tra PSP (inclusi BIC, parti di riferimento, codice schema, data di regolamento, tipo di mandato) e dati da fornire al pagatore (riferimento mandato, identificativo e nome beneficiario, importo, informazioni, codice schema).",
+   "adempimento": "Gestire i set di dati obbligatori degli addebiti diretti previsti dall'allegato",
+   "azioni": [
+    "Mappare i campi dei tracciati SDD sui dati del punto 3",
+    "Controllare la presenza del riferimento unico e della data di firma del mandato",
+    "Rendere disponibili al debitore i dati del punto 3 c)"
+   ],
+   "processi": [
+    "P103",
+    "P142"
+   ],
+   "uffici": [
+    "IT",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "mappatura dei tracciati SDD",
+    "controlli di completezza"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "addebito diretto|mandato|sdd",
+   "rischio": "sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 3 d.lgs. 135/2015)"
+  },
+  {
+   "fonte_id": "UE-32012R0260",
+   "num": "5-bis",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Bonifici istantanei: offerta",
+   "obbligo": "I PSP che offrono bonifici offrono a tutti i loro USP l'invio e la ricezione di bonifici istantanei e assicurano che tutti i conti raggiungibili per i bonifici lo siano anche per gli istantanei 24 ore su 24, ogni giorno di calendario.",
+   "adempimento": "Offrire a tutti i clienti invio e ricezione di bonifici istantanei 24/7",
+   "azioni": [
+    "Abilitare SCT Inst su tutti i conti di pagamento raggiungibili per bonifici",
+    "Garantire disponibilità dei sistemi 24/7/365",
+    "Aggiornare contratti e fogli informativi del conto"
+   ],
+   "processi": [
+    "P102",
+    "P072",
+    "P121"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "elenco conti abilitati",
+    "report di disponibilità del servizio"
+   ],
+   "termini": "24 ore al giorno, ogni giorno di calendario",
+   "destinatari": "tutti i clienti",
+   "parole": "istantane|sct inst|instant",
+   "rischio": "sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 3 d.lgs. 135/2015)"
+  },
+  {
+   "fonte_id": "UE-32012R0260",
+   "num": "5-bis",
+   "comma": "3",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Bonifici istantanei: momento della ricezione",
+   "obbligo": "Il momento della ricezione di un ordine di bonifico istantaneo è quello in cui è ricevuto dal PSP del pagatore, a qualsiasi ora e giorno, o quello concordato; per ordini non elettronici è quando il PSP li inserisce nei sistemi (il prima possibile); per pacchetti è quando il PSP scorpora l'operazione (conversione subito e il prima possibile); per conti non in euro è quando l'importo è convertito in euro (subito dopo l'ordine).",
+   "adempimento": "Determinare correttamente il momento di ricezione degli ordini istantanei",
+   "azioni": [
+    "Registrare il timestamp di ricezione per ogni ordine",
+    "Definire procedure di inserimento immediato degli ordini cartacei in filiale",
+    "Scorporare subito i pacchetti e convertire subito le valute"
+   ],
+   "processi": [
+    "P102",
+    "P061",
+    "P120"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "log con timestamp di ricezione",
+    "procedura per ordini cartacei"
+   ],
+   "termini": "il prima possibile; nessun limite di orario o giorno",
+   "destinatari": "tutti i clienti",
+   "parole": "istantane|momento della ricezione|cut-off|ordine cartaceo",
+   "rischio": "sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 3 d.lgs. 135/2015)"
+  },
+  {
+   "fonte_id": "UE-32012R0260",
+   "num": "5-bis",
+   "comma": "4, lett. a",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Bonifici istantanei: canali",
+   "obbligo": "I PSP assicurano che i pagatori possano disporre bonifici istantanei attraverso tutti gli stessi canali con cui possono disporre altri bonifici (online, app, ATM, filiale).",
+   "adempimento": "Rendere disponibile il bonifico istantaneo su tutti i canali dei bonifici",
+   "azioni": [
+    "Censire i canali di disposizione dei bonifici",
+    "Abilitare l'istantaneo su internet banking, app, ATM e sportello",
+    "Verificare la parità di funzionalità tra canali"
+   ],
+   "processi": [
+    "P102",
+    "P063",
+    "P064",
+    "P062"
+   ],
+   "uffici": [
+    "IT",
+    "Sistemi di pagamento",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "mappa canali abilitati",
+    "test funzionali"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "istantane|canal|home banking|app",
+   "rischio": "sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 3 d.lgs. 135/2015)"
+  },
+  {
+   "fonte_id": "UE-32012R0260",
+   "num": "5-bis",
+   "comma": "4, lett. b-d",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Bonifici istantanei: esecuzione",
+   "obbligo": "Subito dopo la ricezione il PSP del pagatore verifica le condizioni e i fondi, riserva o addebita l'importo e invia subito l'operazione; entro 10 secondi dalla ricezione il PSP del beneficiario mette i fondi a disposizione sul conto e conferma il completamento; la data valuta dell'accredito coincide con la data di accredito.",
+   "adempimento": "Eseguire e accreditare i bonifici istantanei entro 10 secondi",
+   "azioni": [
+    "Automatizzare controlli, prenotazione fondi e invio immediato",
+    "Accreditare i fondi in entrata entro 10 secondi e inviare conferma",
+    "Allineare data valuta e data di accredito",
+    "Monitorare i tempi di esecuzione"
+   ],
+   "processi": [
+    "P102",
+    "P072",
+    "P142"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT"
+   ],
+   "evidenze": [
+    "report sui tempi di esecuzione",
+    "log di conferma"
+   ],
+   "termini": "entro 10 secondi dalla ricezione",
+   "destinatari": "tutti i clienti",
+   "parole": "istantane|10 secondi|data valuta|accredito",
+   "rischio": "sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 3 d.lgs. 135/2015)"
+  },
+  {
+   "fonte_id": "UE-32012R0260",
+   "num": "5-bis",
+   "comma": "4, lett. e - 5",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Bonifici istantanei: esito e storno",
+   "obbligo": "Ricevuta la conferma, o in mancanza entro 10 secondi, il PSP del pagatore informa gratuitamente il pagatore (e l'eventuale PISP) se i fondi sono stati accreditati; se non riceve conferma entro 10 secondi riporta immediatamente il conto del pagatore allo stato precedente.",
+   "adempimento": "Notificare l'esito al pagatore e stornare subito se manca conferma",
+   "azioni": [
+    "Inviare notifica gratuita di esito su tutti i canali, anche al PISP",
+    "Rilasciare automaticamente fondi riservati o riaccreditare dopo 10 secondi senza conferma",
+    "Controllo delle operazioni in stato incerto"
+   ],
+   "processi": [
+    "P102",
+    "P063",
+    "P064",
+    "P072"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT"
+   ],
+   "evidenze": [
+    "log notifiche di esito",
+    "report degli storni automatici"
+   ],
+   "termini": "immediatamente; 10 secondi",
+   "destinatari": "tutti i clienti",
+   "parole": "istantane|esito|notifica|storno|riaccredit",
+   "rischio": "sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 3 d.lgs. 135/2015)"
+  },
+  {
+   "fonte_id": "UE-32012R0260",
+   "num": "5-bis",
+   "comma": "6",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Bonifici istantanei: limite di importo",
+   "obbligo": "Su richiesta dell'USP il PSP consente di fissare un importo massimo per bonifici istantanei, giornaliero o per operazione, modificabile in qualsiasi momento; se l'ordine lo supera, il PSP non lo esegue e notifica l'USP indicando come modificare il limite.",
+   "adempimento": "Permettere ai clienti di fissare e modificare un limite agli istantanei",
+   "azioni": [
+    "Implementare il limite giornaliero e per operazione configurabile dal cliente",
+    "Rendere il limite modificabile in tempo reale sui canali",
+    "Bloccare gli ordini oltre limite con notifica e istruzioni"
+   ],
+   "processi": [
+    "P102",
+    "P063",
+    "P064"
+   ],
+   "uffici": [
+    "IT",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "funzionalità di limite attiva",
+    "log ordini rifiutati e notifiche"
+   ],
+   "termini": "modifica in qualsiasi momento",
+   "destinatari": "tutti i clienti",
+   "parole": "istantane|limite|massimale|plafond",
+   "rischio": "sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 3 d.lgs. 135/2015)"
+  },
+  {
+   "fonte_id": "UE-32012R0260",
+   "num": "5-bis",
+   "comma": "7",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Bonifici istantanei: pacchetti",
+   "obbligo": "Se offrono ordini multipli in pacchetto per gli altri bonifici, i PSP li offrono anche per gli istantanei, senza limiti al numero di ordini più bassi di quelli dei pacchetti di altri bonifici.",
+   "adempimento": "Consentire pacchetti di bonifici istantanei alle stesse condizioni degli altri",
+   "azioni": [
+    "Abilitare l'invio di flussi multipli istantanei nel corporate banking",
+    "Allineare i limiti di numerosità dei pacchetti"
+   ],
+   "processi": [
+    "P102",
+    "P079",
+    "P063"
+   ],
+   "uffici": [
+    "IT",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "specifiche dei flussi multipli"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti (soprattutto imprese)",
+   "parole": "istantane|pacchett|flusso|distinta",
+   "rischio": "sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 3 d.lgs. 135/2015)"
+  },
+  {
+   "fonte_id": "UE-32012R0260",
+   "num": "5-bis",
+   "comma": "8",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Bonifici istantanei: scadenze",
+   "obbligo": "I PSP di Stati dell'area euro offrono la ricezione di bonifici istantanei in euro entro il 9 gennaio 2025 e l'invio entro il 9 ottobre 2025 (istituti di pagamento e IMEL entro il 9 aprile 2027; Stati non euro 9 gennaio e 9 luglio 2027). Il par. 2 prevede deroghe per PSP di Stati non euro.",
+   "adempimento": "Rispettare le scadenze di attivazione di ricezione e invio istantanei",
+   "azioni": [
+    "Pianificare il progetto di adeguamento con milestone alle date previste",
+    "Verificare il rispetto delle scadenze e documentarlo"
+   ],
+   "processi": [
+    "P102",
+    "P015",
+    "P032"
+   ],
+   "uffici": [
+    "Organizzazione",
+    "Sistemi di pagamento",
+    "Compliance"
+   ],
+   "evidenze": [
+    "piano progettuale",
+    "verbale di attivazione"
+   ],
+   "termini": "ricezione entro 9 gennaio 2025; invio entro 9 ottobre 2025",
+   "destinatari": "tutti i clienti",
+   "parole": "istantane|scadenz",
+   "rischio": "sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 3 d.lgs. 135/2015)"
+  },
+  {
+   "fonte_id": "UE-REG-2024-886",
+   "num": "1",
+   "comma": "2 (art. 5 bis, par. 1)",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Bonifici istantanei: offerta",
+   "obbligo": "I PSP che offrono bonifici offrono a tutti i loro USP l'invio e la ricezione di bonifici istantanei e assicurano che tutti i conti raggiungibili per i bonifici lo siano anche per gli istantanei 24 ore su 24, ogni giorno di calendario.",
+   "adempimento": "Offrire a tutti i clienti invio e ricezione di bonifici istantanei 24/7",
+   "azioni": [
+    "Abilitare SCT Inst su tutti i conti di pagamento raggiungibili per bonifici",
+    "Garantire disponibilità dei sistemi 24/7/365",
+    "Aggiornare contratti e fogli informativi del conto"
+   ],
+   "processi": [
+    "P102",
+    "P072",
+    "P121"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "elenco conti abilitati",
+    "report di disponibilità del servizio"
+   ],
+   "termini": "24 ore al giorno, ogni giorno di calendario",
+   "destinatari": "tutti i clienti",
+   "parole": "istantane|sct inst|instant",
+   "rischio": "sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 3 d.lgs. 135/2015)"
+  },
+  {
+   "fonte_id": "UE-REG-2024-886",
+   "num": "1",
+   "comma": "2 (art. 5 bis, par. 3)",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Bonifici istantanei: momento della ricezione",
+   "obbligo": "Il momento della ricezione di un ordine di bonifico istantaneo è quello in cui è ricevuto dal PSP del pagatore, a qualsiasi ora e giorno, o quello concordato; per ordini non elettronici è quando il PSP li inserisce nei sistemi (il prima possibile); per pacchetti è quando il PSP scorpora l'operazione (conversione subito e il prima possibile); per conti non in euro è quando l'importo è convertito in euro (subito dopo l'ordine).",
+   "adempimento": "Determinare correttamente il momento di ricezione degli ordini istantanei",
+   "azioni": [
+    "Registrare il timestamp di ricezione per ogni ordine",
+    "Definire procedure di inserimento immediato degli ordini cartacei in filiale",
+    "Scorporare subito i pacchetti e convertire subito le valute"
+   ],
+   "processi": [
+    "P102",
+    "P061",
+    "P120"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "log con timestamp di ricezione",
+    "procedura per ordini cartacei"
+   ],
+   "termini": "il prima possibile; nessun limite di orario o giorno",
+   "destinatari": "tutti i clienti",
+   "parole": "istantane|momento della ricezione|cut-off|ordine cartaceo",
+   "rischio": "sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 3 d.lgs. 135/2015)"
+  },
+  {
+   "fonte_id": "UE-REG-2024-886",
+   "num": "1",
+   "comma": "2 (art. 5 bis, par. 4, lett. a)",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Bonifici istantanei: canali",
+   "obbligo": "I PSP assicurano che i pagatori possano disporre bonifici istantanei attraverso tutti gli stessi canali con cui possono disporre altri bonifici (online, app, ATM, filiale).",
+   "adempimento": "Rendere disponibile il bonifico istantaneo su tutti i canali dei bonifici",
+   "azioni": [
+    "Censire i canali di disposizione dei bonifici",
+    "Abilitare l'istantaneo su internet banking, app, ATM e sportello",
+    "Verificare la parità di funzionalità tra canali"
+   ],
+   "processi": [
+    "P102",
+    "P063",
+    "P064",
+    "P062"
+   ],
+   "uffici": [
+    "IT",
+    "Sistemi di pagamento",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "mappa canali abilitati",
+    "test funzionali"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "istantane|canal|home banking|app",
+   "rischio": "sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 3 d.lgs. 135/2015)"
+  },
+  {
+   "fonte_id": "UE-REG-2024-886",
+   "num": "1",
+   "comma": "2 (art. 5 bis, par. 4, lett. b-d)",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Bonifici istantanei: esecuzione",
+   "obbligo": "Subito dopo la ricezione il PSP del pagatore verifica le condizioni e i fondi, riserva o addebita l'importo e invia subito l'operazione; entro 10 secondi dalla ricezione il PSP del beneficiario mette i fondi a disposizione sul conto e conferma il completamento; la data valuta dell'accredito coincide con la data di accredito.",
+   "adempimento": "Eseguire e accreditare i bonifici istantanei entro 10 secondi",
+   "azioni": [
+    "Automatizzare controlli, prenotazione fondi e invio immediato",
+    "Accreditare i fondi in entrata entro 10 secondi e inviare conferma",
+    "Allineare data valuta e data di accredito",
+    "Monitorare i tempi di esecuzione"
+   ],
+   "processi": [
+    "P102",
+    "P072",
+    "P142"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT"
+   ],
+   "evidenze": [
+    "report sui tempi di esecuzione",
+    "log di conferma"
+   ],
+   "termini": "entro 10 secondi dalla ricezione",
+   "destinatari": "tutti i clienti",
+   "parole": "istantane|10 secondi|data valuta|accredito",
+   "rischio": "sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 3 d.lgs. 135/2015)"
+  },
+  {
+   "fonte_id": "UE-REG-2024-886",
+   "num": "1",
+   "comma": "2 (art. 5 bis, par. 4, lett. e - 5)",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Bonifici istantanei: esito e storno",
+   "obbligo": "Ricevuta la conferma, o in mancanza entro 10 secondi, il PSP del pagatore informa gratuitamente il pagatore (e l'eventuale PISP) se i fondi sono stati accreditati; se non riceve conferma entro 10 secondi riporta immediatamente il conto del pagatore allo stato precedente.",
+   "adempimento": "Notificare l'esito al pagatore e stornare subito se manca conferma",
+   "azioni": [
+    "Inviare notifica gratuita di esito su tutti i canali, anche al PISP",
+    "Rilasciare automaticamente fondi riservati o riaccreditare dopo 10 secondi senza conferma",
+    "Controllo delle operazioni in stato incerto"
+   ],
+   "processi": [
+    "P102",
+    "P063",
+    "P064",
+    "P072"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT"
+   ],
+   "evidenze": [
+    "log notifiche di esito",
+    "report degli storni automatici"
+   ],
+   "termini": "immediatamente; 10 secondi",
+   "destinatari": "tutti i clienti",
+   "parole": "istantane|esito|notifica|storno|riaccredit",
+   "rischio": "sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 3 d.lgs. 135/2015)"
+  },
+  {
+   "fonte_id": "UE-REG-2024-886",
+   "num": "1",
+   "comma": "2 (art. 5 bis, par. 6)",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Bonifici istantanei: limite di importo",
+   "obbligo": "Su richiesta dell'USP il PSP consente di fissare un importo massimo per bonifici istantanei, giornaliero o per operazione, modificabile in qualsiasi momento; se l'ordine lo supera, il PSP non lo esegue e notifica l'USP indicando come modificare il limite.",
+   "adempimento": "Permettere ai clienti di fissare e modificare un limite agli istantanei",
+   "azioni": [
+    "Implementare il limite giornaliero e per operazione configurabile dal cliente",
+    "Rendere il limite modificabile in tempo reale sui canali",
+    "Bloccare gli ordini oltre limite con notifica e istruzioni"
+   ],
+   "processi": [
+    "P102",
+    "P063",
+    "P064"
+   ],
+   "uffici": [
+    "IT",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "funzionalità di limite attiva",
+    "log ordini rifiutati e notifiche"
+   ],
+   "termini": "modifica in qualsiasi momento",
+   "destinatari": "tutti i clienti",
+   "parole": "istantane|limite|massimale|plafond",
+   "rischio": "sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 3 d.lgs. 135/2015)"
+  },
+  {
+   "fonte_id": "UE-REG-2024-886",
+   "num": "1",
+   "comma": "2 (art. 5 bis, par. 7)",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Bonifici istantanei: pacchetti",
+   "obbligo": "Se offrono ordini multipli in pacchetto per gli altri bonifici, i PSP li offrono anche per gli istantanei, senza limiti al numero di ordini più bassi di quelli dei pacchetti di altri bonifici.",
+   "adempimento": "Consentire pacchetti di bonifici istantanei alle stesse condizioni degli altri",
+   "azioni": [
+    "Abilitare l'invio di flussi multipli istantanei nel corporate banking",
+    "Allineare i limiti di numerosità dei pacchetti"
+   ],
+   "processi": [
+    "P102",
+    "P079",
+    "P063"
+   ],
+   "uffici": [
+    "IT",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "specifiche dei flussi multipli"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti (soprattutto imprese)",
+   "parole": "istantane|pacchett|flusso|distinta",
+   "rischio": "sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 3 d.lgs. 135/2015)"
+  },
+  {
+   "fonte_id": "UE-REG-2024-886",
+   "num": "1",
+   "comma": "2 (art. 5 bis, par. 8)",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Bonifici istantanei: scadenze",
+   "obbligo": "I PSP di Stati dell'area euro offrono la ricezione di bonifici istantanei in euro entro il 9 gennaio 2025 e l'invio entro il 9 ottobre 2025 (istituti di pagamento e IMEL entro il 9 aprile 2027; Stati non euro 9 gennaio e 9 luglio 2027). Il par. 2 prevede deroghe per PSP di Stati non euro.",
+   "adempimento": "Rispettare le scadenze di attivazione di ricezione e invio istantanei",
+   "azioni": [
+    "Pianificare il progetto di adeguamento con milestone alle date previste",
+    "Verificare il rispetto delle scadenze e documentarlo"
+   ],
+   "processi": [
+    "P102",
+    "P015",
+    "P032"
+   ],
+   "uffici": [
+    "Organizzazione",
+    "Sistemi di pagamento",
+    "Compliance"
+   ],
+   "evidenze": [
+    "piano progettuale",
+    "verbale di attivazione"
+   ],
+   "termini": "ricezione entro 9 gennaio 2025; invio entro 9 ottobre 2025",
+   "destinatari": "tutti i clienti",
+   "parole": "istantane|scadenz",
+   "rischio": "sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 3 d.lgs. 135/2015)"
+  },
+  {
+   "fonte_id": "UE-REG-2024-886",
+   "num": "1",
+   "comma": "3 (art. 11, par. 1 quater)",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Sanzioni e manutenzione programmata",
+   "obbligo": "L'art. 11 del reg. 260/2012 è integrato: gli Stati fissano entro il 9 aprile 2025 sanzioni per le violazioni degli artt. 5 bis-5 quinquies (per il 5 quinquies almeno il 10% del fatturato per le persone giuridiche e 5 milioni di euro per le persone fisiche); non sono sanzionabili le indisponibilità per manutenzione programmata breve e prevedibile o fermo dello schema se gli USP sono stati informati in anticipo.",
+   "adempimento": "Informare in anticipo i clienti dei fermi programmati dei bonifici istantanei",
+   "azioni": [
+    "Pianificare finestre di manutenzione brevi e prevedibili",
+    "Pubblicare preavvisi sui canali",
+    "Conservare evidenza dei preavvisi"
+   ],
+   "processi": [
+    "P102",
+    "P121",
+    "P063"
+   ],
+   "uffici": [
+    "IT",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "avvisi di manutenzione pubblicati"
+   ],
+   "termini": "preavviso prima della manutenzione",
+   "destinatari": "tutti i clienti",
+   "parole": "manutenzione|fermo|istantane",
+   "rischio": "sanzioni fino ad almeno il 10% del fatturato per violazioni dell'art. 5 quinquies"
+  },
+  {
+   "fonte_id": "UE-REG-2024-886",
+   "num": "1",
+   "comma": "4 (art. 15, par. 3)",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Segnalazioni alle autorità",
+   "obbligo": "L'art. 15 del reg. 260/2012 è sostituito: i PSP segnalano ogni 12 mesi alle autorità competenti il livello delle commissioni per bonifici, istantanei e conti di pagamento e la quota di rifiuti per misure restrittive finanziarie mirate (nazionali/transfrontalieri); prima relazione il 9 aprile 2025.",
+   "adempimento": "Segnalare annualmente commissioni e rifiuti per misure restrittive",
+   "azioni": [
+    "Estrarre i dati su commissioni e rifiuti",
+    "Predisporre e inviare la segnalazione sui modelli ABE",
+    "Controllo di qualità dei dati"
+   ],
+   "processi": [
+    "P137",
+    "P102"
+   ],
+   "uffici": [
+    "Segnalazioni",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "segnalazione inviata"
+   ],
+   "termini": "ogni 12 mesi; prima il 9 aprile 2025",
+   "destinatari": "PSP",
+   "parole": "segnalazion|commission|rifiut",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32012R0260",
+   "num": "5-ter",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Commissioni bonifici istantanei",
+   "obbligo": "Le commissioni applicate a pagatori e beneficiari per invio e ricezione di bonifici istantanei non possono superare quelle applicate per altri bonifici di tipo corrispondente. Adeguamento entro il 9 gennaio 2025 (area euro).",
+   "adempimento": "Allineare le commissioni degli istantanei a quelle dei bonifici ordinari",
+   "azioni": [
+    "Rivedere il listino e i fogli informativi",
+    "Applicare per ciascun canale commissioni non superiori al bonifico corrispondente",
+    "Controllo periodico delle commissioni addebitate"
+   ],
+   "processi": [
+    "P102",
+    "P072",
+    "P057"
+   ],
+   "uffici": [
+    "Marketing",
+    "Sistemi di pagamento",
+    "Compliance"
+   ],
+   "evidenze": [
+    "listino e fogli informativi aggiornati",
+    "report di controllo commissioni"
+   ],
+   "termini": "entro 9 gennaio 2025",
+   "destinatari": "tutti i clienti",
+   "parole": "commission|istantane|foglio informativo",
+   "rischio": "sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 3 d.lgs. 135/2015)"
+  },
+  {
+   "fonte_id": "UE-32012R0260",
+   "num": "5-ter",
+   "comma": "2-3",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Gratuità della verifica del beneficiario",
+   "obbligo": "Il servizio di verifica del beneficiario (art. 5 quater) è prestato gratuitamente a tutti gli USP; adeguamento entro il 9 gennaio 2025 (area euro) e 9 gennaio 2027 (Stati non euro).",
+   "adempimento": "Prestare gratuitamente la verifica del beneficiario",
+   "azioni": [
+    "Escludere commissioni sulla verifica dal listino",
+    "Verificare che nessun onere sia addebitato"
+   ],
+   "processi": [
+    "P102",
+    "P072"
+   ],
+   "uffici": [
+    "Marketing",
+    "Compliance"
+   ],
+   "evidenze": [
+    "listino senza commissioni sulla verifica"
+   ],
+   "termini": "entro 9 gennaio 2025",
+   "destinatari": "tutti i clienti",
+   "parole": "verifica del beneficiario|vop|gratuit",
+   "rischio": "sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 3 d.lgs. 135/2015)"
+  },
+  {
+   "fonte_id": "UE-32012R0260",
+   "num": "5-quater",
+   "comma": "1, lett. a-c",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Verifica del beneficiario (VoP)",
+   "obbligo": "Il PSP del pagatore offre un servizio di verifica del beneficiario, immediatamente dopo l'inserimento dei dati e prima dell'autorizzazione, su qualsiasi canale: verifica la corrispondenza tra IBAN e nome (o altro identificativo univoco come codice fiscale o LEI per persone giuridiche, o appartenenza a un conto con più beneficiari); in caso di mancata corrispondenza lo notifica; in caso di quasi-corrispondenza indica il nome associato all'IBAN. Il PSP del beneficiario, su richiesta, verifica la corrispondenza.",
+   "adempimento": "Attivare la verifica di corrispondenza IBAN-nome prima dell'autorizzazione del bonifico",
+   "azioni": [
+    "Integrare il servizio VoP (schema EPC) su tutti i canali",
+    "Rispondere alle richieste di verifica come PSP del beneficiario con dati anagrafici aggiornati",
+    "Mostrare esiti di corrispondenza, quasi-corrispondenza e mancata corrispondenza",
+    "Gestire identificativi alternativi (codice fiscale, LEI) e conti con più beneficiari"
+   ],
+   "processi": [
+    "P102",
+    "P063",
+    "P064",
+    "P069"
+   ],
+   "uffici": [
+    "IT",
+    "Sistemi di pagamento",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "log delle verifiche ed esiti",
+    "adesione allo schema VoP"
+   ],
+   "termini": "prima dell'autorizzazione; entro 9 ottobre 2025",
+   "destinatari": "tutti i clienti",
+   "parole": "verifica del beneficiario|vop|corrispondenza|nome del beneficiario",
+   "rischio": "sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 3 d.lgs. 135/2015); responsabilità e rimborso del bonifico (par. 8)"
+  },
+  {
+   "fonte_id": "UE-32012R0260",
+   "num": "5-quater",
+   "comma": "1, lett. d - 3",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Identificazione del beneficiario in altri canali",
+   "obbligo": "Se il canale non richiede sia IBAN sia nome (es. rubrica, proxy), il PSP assicura che il beneficiario sia correttamente identificato e informa il pagatore per consentirgli di convalidarlo prima dell'autorizzazione; i PSP mantengono solide procedure interne per la correttezza delle informazioni.",
+   "adempimento": "Assicurare la corretta identificazione del beneficiario nei canali senza nome e IBAN",
+   "azioni": [
+    "Mostrare al pagatore i dati del beneficiario da convalidare (es. rubrica, alias)",
+    "Definire procedure interne di controllo sulla correttezza dei dati",
+    "Testare periodicamente le procedure"
+   ],
+   "processi": [
+    "P102",
+    "P063",
+    "P064",
+    "P116"
+   ],
+   "uffici": [
+    "IT",
+    "Organizzazione",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "procedura interna formalizzata",
+    "evidenze dei test"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "beneficiario|rubrica|alias|convalid",
+   "rischio": "sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 3 d.lgs. 135/2015)"
+  },
+  {
+   "fonte_id": "UE-32012R0260",
+   "num": "5-quater",
+   "comma": "2-3",
+   "ambito": "Servizi di accesso ai conti (PISP/AISP)",
+   "macro": "Verifica del beneficiario e PISP",
+   "obbligo": "Se IBAN o nome del beneficiario sono forniti da un prestatore di servizi di disposizione di ordine di pagamento (PISP), è il PISP ad assicurare la correttezza delle informazioni e a mantenere solide procedure interne; se non lo fa e ne deriva un'esecuzione inesatta, risarcisce il PSP del pagatore.",
+   "adempimento": "Gestire la verifica del beneficiario nei bonifici disposti tramite PISP",
+   "azioni": [
+    "Distinguere nei sistemi gli ordini disposti tramite PISP",
+    "Se la banca opera come PISP, formalizzare procedure di controllo dei dati del beneficiario",
+    "Gestire le richieste di risarcimento tra PSP e PISP"
+   ],
+   "processi": [
+    "P102",
+    "P063",
+    "P120"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT",
+    "Legale"
+   ],
+   "evidenze": [
+    "procedura PISP",
+    "registro delle contestazioni"
+   ],
+   "termini": "",
+   "destinatari": "clienti che usano servizi di disposizione di ordine",
+   "parole": "pisp|disposizione di ordine|open banking|beneficiario",
+   "rischio": "risarcimento del danno al PSP del pagatore"
+  },
+  {
+   "fonte_id": "UE-32012R0260",
+   "num": "5-quater",
+   "comma": "4-5",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Ordini cartacei e libertà di autorizzazione",
+   "obbligo": "Per ordini su carta il PSP del pagatore presta la verifica al momento della ricezione, salvo che il pagatore non sia presente; la verifica non deve impedire al pagatore di autorizzare il bonifico.",
+   "adempimento": "Eseguire la verifica allo sportello e lasciare libero il cliente di autorizzare",
+   "azioni": [
+    "Integrare la verifica nel processo di sportello per ordini cartacei",
+    "Consentire comunque l'autorizzazione dopo l'esito negativo",
+    "Formare il personale di filiale"
+   ],
+   "processi": [
+    "P102",
+    "P061",
+    "P131"
+   ],
+   "uffici": [
+    "Rete commerciale",
+    "IT",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "procedura di sportello",
+    "materiale formativo"
+   ],
+   "termini": "al momento della ricezione",
+   "destinatari": "tutti i clienti",
+   "parole": "verifica|sportello|cartace",
+   "rischio": "sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 3 d.lgs. 135/2015)"
+  },
+  {
+   "fonte_id": "UE-32012R0260",
+   "num": "5-quater",
+   "comma": "6-7",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Rinuncia e informativa",
+   "obbligo": "I PSP consentono agli USP non consumatori di rinunciare alla verifica per pacchetti di ordini multipli, con diritto di revocare la rinuncia in ogni momento; a ogni notifica di mancata o quasi-corrispondenza (e alla rinuncia) informano che i fondi potrebbero andare a un conto non del beneficiario indicato e informano gli USP delle conseguenze di ignorare la notifica sulla responsabilità del PSP e sul diritto di rimborso.",
+   "adempimento": "Gestire rinuncia alla verifica per imprese e informativa sui rischi",
+   "azioni": [
+    "Predisporre modulo di rinuncia (opt-out) per flussi multipli delle imprese e di revoca",
+    "Inserire nei messaggi di esito l'avvertenza sul rischio",
+    "Aggiornare contratti e informativa sulle conseguenze per responsabilità e rimborso"
+   ],
+   "processi": [
+    "P102",
+    "P079",
+    "P063",
+    "P072"
+   ],
+   "uffici": [
+    "Legale",
+    "Compliance",
+    "IT",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "moduli di opt-out e revoca",
+    "testi delle avvertenze",
+    "contratti aggiornati"
+   ],
+   "termini": "revoca della rinuncia in qualunque momento",
+   "destinatari": "non consumatori (rinuncia); tutti i clienti (informativa)",
+   "parole": "rinuncia|opt-out|avvertenza|verifica del beneficiario",
+   "rischio": "sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 3 d.lgs. 135/2015)"
+  },
+  {
+   "fonte_id": "UE-32012R0260",
+   "num": "5-quater",
+   "comma": "8-9",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Responsabilità e rimborso",
+   "obbligo": "Il PSP che ha rispettato l'articolo non risponde dell'esecuzione verso un beneficiario non previsto per identificativo errato (art. 88 PSD2); se il PSP del pagatore non rispetta il par. 1 (o il PISP il par. 2) e ne deriva un'esecuzione inesatta, rimborsa subito l'importo e ripristina il conto; il PSP del beneficiario o il PISP inadempiente risarcisce il PSP del pagatore. Adeguamento entro il 9 ottobre 2025.",
+   "adempimento": "Rimborsare subito il pagatore in caso di mancata verifica del beneficiario",
+   "azioni": [
+    "Definire la procedura di rimborso immediato e ripristino del conto",
+    "Attivare la rivalsa verso il PSP del beneficiario o il PISP inadempiente",
+    "Gestire reclami collegati alla verifica"
+   ],
+   "processi": [
+    "P102",
+    "P071",
+    "P147"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Legale",
+    "Reclami"
+   ],
+   "evidenze": [
+    "registro dei rimborsi",
+    "pratiche di rivalsa"
+   ],
+   "termini": "rimborso immediato; adeguamento entro 9 ottobre 2025",
+   "destinatari": "tutti i clienti",
+   "parole": "rimborso|beneficiario non previsto|verifica|reclam",
+   "rischio": "rimborso dell'importo e risarcimento dei danni"
+  },
+  {
+   "fonte_id": "UE-32012R0260",
+   "num": "5-quinquies",
+   "comma": "1, 3",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Screening misure restrittive",
+   "obbligo": "I PSP che offrono bonifici istantanei verificano se i propri USP siano soggetti a misure restrittive finanziarie mirate (art. 215 TFUE), immediatamente dopo l'entrata in vigore di nuove misure o di loro modifiche e almeno una volta ogni giorno di calendario; adeguamento entro il 9 gennaio 2025.",
+   "adempimento": "Effettuare lo screening quotidiano della clientela sulle liste di sanzioni UE",
+   "azioni": [
+    "Configurare lo screening batch dell'intera anagrafica almeno giornaliero",
+    "Attivare lo screening immediato all'aggiornamento delle liste UE",
+    "Gestire i match con congelamento e segnalazioni",
+    "Conservare i log degli screening"
+   ],
+   "processi": [
+    "P040",
+    "P069",
+    "P102"
+   ],
+   "uffici": [
+    "Antiriciclaggio",
+    "Compliance",
+    "IT"
+   ],
+   "evidenze": [
+    "log giornalieri di screening",
+    "registro degli aggiornamenti delle liste"
+   ],
+   "termini": "almeno una volta al giorno e subito dopo nuove misure o modifiche",
+   "destinatari": "tutti i clienti",
+   "parole": "screening|misure restrittive|sanzioni|congelamento|liste",
+   "rischio": "per violazioni gravi, ripetute, sistematiche o plurime: sanzione da 30.000 euro a 5 milioni o fino al 10% del fatturato per il PSP e da 10.000 euro a 5 milioni per gli esponenti (art. 3, c. 1-bis e 1-ter, d.lgs. 135/2015)"
+  },
+  {
+   "fonte_id": "UE-32012R0260",
+   "num": "5-quinquies",
+   "comma": "2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Divieto di screening transazionale",
+   "obbligo": "Durante l'esecuzione di un bonifico istantaneo PSP del pagatore e del beneficiario non verificano, oltre alle verifiche del par. 1, se pagatore o beneficiario siano soggetti a misure restrittive finanziarie mirate; restano salve le azioni per altre misure restrittive non ex art. 215 TFUE e per l'antiriciclaggio.",
+   "adempimento": "Non applicare screening sanzioni UE transazionale sui bonifici istantanei",
+   "azioni": [
+    "Escludere dai controlli in linea sugli istantanei il filtro sulle liste UE art. 215",
+    "Mantenere i controlli su altre misure e antiriciclaggio",
+    "Documentare la configurazione dei filtri"
+   ],
+   "processi": [
+    "P040",
+    "P102",
+    "P120"
+   ],
+   "uffici": [
+    "Antiriciclaggio",
+    "IT",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "documentazione della configurazione dei filtri"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "screening|filtro|istantane|misure restrittive",
+   "rischio": "per violazioni gravi, ripetute, sistematiche o plurime: sanzione da 30.000 euro a 5 milioni o fino al 10% del fatturato per il PSP e da 10.000 euro a 5 milioni per gli esponenti (art. 3, c. 1-bis e 1-ter, d.lgs. 135/2015)"
+  },
+  {
+   "fonte_id": "UE-REG-2024-886",
+   "num": "5-ter",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Commissioni bonifici istantanei",
+   "obbligo": "Le commissioni applicate a pagatori e beneficiari per invio e ricezione di bonifici istantanei non possono superare quelle applicate per altri bonifici di tipo corrispondente. Adeguamento entro il 9 gennaio 2025 (area euro).",
+   "adempimento": "Allineare le commissioni degli istantanei a quelle dei bonifici ordinari",
+   "azioni": [
+    "Rivedere il listino e i fogli informativi",
+    "Applicare per ciascun canale commissioni non superiori al bonifico corrispondente",
+    "Controllo periodico delle commissioni addebitate"
+   ],
+   "processi": [
+    "P102",
+    "P072",
+    "P057"
+   ],
+   "uffici": [
+    "Marketing",
+    "Sistemi di pagamento",
+    "Compliance"
+   ],
+   "evidenze": [
+    "listino e fogli informativi aggiornati",
+    "report di controllo commissioni"
+   ],
+   "termini": "entro 9 gennaio 2025",
+   "destinatari": "tutti i clienti",
+   "parole": "commission|istantane|foglio informativo",
+   "rischio": "sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 3 d.lgs. 135/2015)"
+  },
+  {
+   "fonte_id": "UE-REG-2024-886",
+   "num": "5-ter",
+   "comma": "2-3",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Gratuità della verifica del beneficiario",
+   "obbligo": "Il servizio di verifica del beneficiario (art. 5 quater) è prestato gratuitamente a tutti gli USP; adeguamento entro il 9 gennaio 2025 (area euro) e 9 gennaio 2027 (Stati non euro).",
+   "adempimento": "Prestare gratuitamente la verifica del beneficiario",
+   "azioni": [
+    "Escludere commissioni sulla verifica dal listino",
+    "Verificare che nessun onere sia addebitato"
+   ],
+   "processi": [
+    "P102",
+    "P072"
+   ],
+   "uffici": [
+    "Marketing",
+    "Compliance"
+   ],
+   "evidenze": [
+    "listino senza commissioni sulla verifica"
+   ],
+   "termini": "entro 9 gennaio 2025",
+   "destinatari": "tutti i clienti",
+   "parole": "verifica del beneficiario|vop|gratuit",
+   "rischio": "sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 3 d.lgs. 135/2015)"
+  },
+  {
+   "fonte_id": "UE-REG-2024-886",
+   "num": "5-quater",
+   "comma": "1, lett. a-c",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Verifica del beneficiario (VoP)",
+   "obbligo": "Il PSP del pagatore offre un servizio di verifica del beneficiario, immediatamente dopo l'inserimento dei dati e prima dell'autorizzazione, su qualsiasi canale: verifica la corrispondenza tra IBAN e nome (o altro identificativo univoco come codice fiscale o LEI per persone giuridiche, o appartenenza a un conto con più beneficiari); in caso di mancata corrispondenza lo notifica; in caso di quasi-corrispondenza indica il nome associato all'IBAN. Il PSP del beneficiario, su richiesta, verifica la corrispondenza.",
+   "adempimento": "Attivare la verifica di corrispondenza IBAN-nome prima dell'autorizzazione del bonifico",
+   "azioni": [
+    "Integrare il servizio VoP (schema EPC) su tutti i canali",
+    "Rispondere alle richieste di verifica come PSP del beneficiario con dati anagrafici aggiornati",
+    "Mostrare esiti di corrispondenza, quasi-corrispondenza e mancata corrispondenza",
+    "Gestire identificativi alternativi (codice fiscale, LEI) e conti con più beneficiari"
+   ],
+   "processi": [
+    "P102",
+    "P063",
+    "P064",
+    "P069"
+   ],
+   "uffici": [
+    "IT",
+    "Sistemi di pagamento",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "log delle verifiche ed esiti",
+    "adesione allo schema VoP"
+   ],
+   "termini": "prima dell'autorizzazione; entro 9 ottobre 2025",
+   "destinatari": "tutti i clienti",
+   "parole": "verifica del beneficiario|vop|corrispondenza|nome del beneficiario",
+   "rischio": "sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 3 d.lgs. 135/2015); responsabilità e rimborso del bonifico (par. 8)"
+  },
+  {
+   "fonte_id": "UE-REG-2024-886",
+   "num": "5-quater",
+   "comma": "1, lett. d - 3",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Identificazione del beneficiario in altri canali",
+   "obbligo": "Se il canale non richiede sia IBAN sia nome (es. rubrica, proxy), il PSP assicura che il beneficiario sia correttamente identificato e informa il pagatore per consentirgli di convalidarlo prima dell'autorizzazione; i PSP mantengono solide procedure interne per la correttezza delle informazioni.",
+   "adempimento": "Assicurare la corretta identificazione del beneficiario nei canali senza nome e IBAN",
+   "azioni": [
+    "Mostrare al pagatore i dati del beneficiario da convalidare (es. rubrica, alias)",
+    "Definire procedure interne di controllo sulla correttezza dei dati",
+    "Testare periodicamente le procedure"
+   ],
+   "processi": [
+    "P102",
+    "P063",
+    "P064",
+    "P116"
+   ],
+   "uffici": [
+    "IT",
+    "Organizzazione",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "procedura interna formalizzata",
+    "evidenze dei test"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "beneficiario|rubrica|alias|convalid",
+   "rischio": "sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 3 d.lgs. 135/2015)"
+  },
+  {
+   "fonte_id": "UE-REG-2024-886",
+   "num": "5-quater",
+   "comma": "2-3",
+   "ambito": "Servizi di accesso ai conti (PISP/AISP)",
+   "macro": "Verifica del beneficiario e PISP",
+   "obbligo": "Se IBAN o nome del beneficiario sono forniti da un prestatore di servizi di disposizione di ordine di pagamento (PISP), è il PISP ad assicurare la correttezza delle informazioni e a mantenere solide procedure interne; se non lo fa e ne deriva un'esecuzione inesatta, risarcisce il PSP del pagatore.",
+   "adempimento": "Gestire la verifica del beneficiario nei bonifici disposti tramite PISP",
+   "azioni": [
+    "Distinguere nei sistemi gli ordini disposti tramite PISP",
+    "Se la banca opera come PISP, formalizzare procedure di controllo dei dati del beneficiario",
+    "Gestire le richieste di risarcimento tra PSP e PISP"
+   ],
+   "processi": [
+    "P102",
+    "P063",
+    "P120"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT",
+    "Legale"
+   ],
+   "evidenze": [
+    "procedura PISP",
+    "registro delle contestazioni"
+   ],
+   "termini": "",
+   "destinatari": "clienti che usano servizi di disposizione di ordine",
+   "parole": "pisp|disposizione di ordine|open banking|beneficiario",
+   "rischio": "risarcimento del danno al PSP del pagatore"
+  },
+  {
+   "fonte_id": "UE-REG-2024-886",
+   "num": "5-quater",
+   "comma": "4-5",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Ordini cartacei e libertà di autorizzazione",
+   "obbligo": "Per ordini su carta il PSP del pagatore presta la verifica al momento della ricezione, salvo che il pagatore non sia presente; la verifica non deve impedire al pagatore di autorizzare il bonifico.",
+   "adempimento": "Eseguire la verifica allo sportello e lasciare libero il cliente di autorizzare",
+   "azioni": [
+    "Integrare la verifica nel processo di sportello per ordini cartacei",
+    "Consentire comunque l'autorizzazione dopo l'esito negativo",
+    "Formare il personale di filiale"
+   ],
+   "processi": [
+    "P102",
+    "P061",
+    "P131"
+   ],
+   "uffici": [
+    "Rete commerciale",
+    "IT",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "procedura di sportello",
+    "materiale formativo"
+   ],
+   "termini": "al momento della ricezione",
+   "destinatari": "tutti i clienti",
+   "parole": "verifica|sportello|cartace",
+   "rischio": "sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 3 d.lgs. 135/2015)"
+  },
+  {
+   "fonte_id": "UE-REG-2024-886",
+   "num": "5-quater",
+   "comma": "6-7",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Rinuncia e informativa",
+   "obbligo": "I PSP consentono agli USP non consumatori di rinunciare alla verifica per pacchetti di ordini multipli, con diritto di revocare la rinuncia in ogni momento; a ogni notifica di mancata o quasi-corrispondenza (e alla rinuncia) informano che i fondi potrebbero andare a un conto non del beneficiario indicato e informano gli USP delle conseguenze di ignorare la notifica sulla responsabilità del PSP e sul diritto di rimborso.",
+   "adempimento": "Gestire rinuncia alla verifica per imprese e informativa sui rischi",
+   "azioni": [
+    "Predisporre modulo di rinuncia (opt-out) per flussi multipli delle imprese e di revoca",
+    "Inserire nei messaggi di esito l'avvertenza sul rischio",
+    "Aggiornare contratti e informativa sulle conseguenze per responsabilità e rimborso"
+   ],
+   "processi": [
+    "P102",
+    "P079",
+    "P063",
+    "P072"
+   ],
+   "uffici": [
+    "Legale",
+    "Compliance",
+    "IT",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "moduli di opt-out e revoca",
+    "testi delle avvertenze",
+    "contratti aggiornati"
+   ],
+   "termini": "revoca della rinuncia in qualunque momento",
+   "destinatari": "non consumatori (rinuncia); tutti i clienti (informativa)",
+   "parole": "rinuncia|opt-out|avvertenza|verifica del beneficiario",
+   "rischio": "sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 3 d.lgs. 135/2015)"
+  },
+  {
+   "fonte_id": "UE-REG-2024-886",
+   "num": "5-quater",
+   "comma": "8-9",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Responsabilità e rimborso",
+   "obbligo": "Il PSP che ha rispettato l'articolo non risponde dell'esecuzione verso un beneficiario non previsto per identificativo errato (art. 88 PSD2); se il PSP del pagatore non rispetta il par. 1 (o il PISP il par. 2) e ne deriva un'esecuzione inesatta, rimborsa subito l'importo e ripristina il conto; il PSP del beneficiario o il PISP inadempiente risarcisce il PSP del pagatore. Adeguamento entro il 9 ottobre 2025.",
+   "adempimento": "Rimborsare subito il pagatore in caso di mancata verifica del beneficiario",
+   "azioni": [
+    "Definire la procedura di rimborso immediato e ripristino del conto",
+    "Attivare la rivalsa verso il PSP del beneficiario o il PISP inadempiente",
+    "Gestire reclami collegati alla verifica"
+   ],
+   "processi": [
+    "P102",
+    "P071",
+    "P147"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Legale",
+    "Reclami"
+   ],
+   "evidenze": [
+    "registro dei rimborsi",
+    "pratiche di rivalsa"
+   ],
+   "termini": "rimborso immediato; adeguamento entro 9 ottobre 2025",
+   "destinatari": "tutti i clienti",
+   "parole": "rimborso|beneficiario non previsto|verifica|reclam",
+   "rischio": "rimborso dell'importo e risarcimento dei danni"
+  },
+  {
+   "fonte_id": "UE-REG-2024-886",
+   "num": "5-quinquies",
+   "comma": "1, 3",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Screening misure restrittive",
+   "obbligo": "I PSP che offrono bonifici istantanei verificano se i propri USP siano soggetti a misure restrittive finanziarie mirate (art. 215 TFUE), immediatamente dopo l'entrata in vigore di nuove misure o di loro modifiche e almeno una volta ogni giorno di calendario; adeguamento entro il 9 gennaio 2025.",
+   "adempimento": "Effettuare lo screening quotidiano della clientela sulle liste di sanzioni UE",
+   "azioni": [
+    "Configurare lo screening batch dell'intera anagrafica almeno giornaliero",
+    "Attivare lo screening immediato all'aggiornamento delle liste UE",
+    "Gestire i match con congelamento e segnalazioni",
+    "Conservare i log degli screening"
+   ],
+   "processi": [
+    "P040",
+    "P069",
+    "P102"
+   ],
+   "uffici": [
+    "Antiriciclaggio",
+    "Compliance",
+    "IT"
+   ],
+   "evidenze": [
+    "log giornalieri di screening",
+    "registro degli aggiornamenti delle liste"
+   ],
+   "termini": "almeno una volta al giorno e subito dopo nuove misure o modifiche",
+   "destinatari": "tutti i clienti",
+   "parole": "screening|misure restrittive|sanzioni|congelamento|liste",
+   "rischio": "per violazioni gravi, ripetute, sistematiche o plurime: sanzione da 30.000 euro a 5 milioni o fino al 10% del fatturato per il PSP e da 10.000 euro a 5 milioni per gli esponenti (art. 3, c. 1-bis e 1-ter, d.lgs. 135/2015)"
+  },
+  {
+   "fonte_id": "UE-REG-2024-886",
+   "num": "5-quinquies",
+   "comma": "2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Divieto di screening transazionale",
+   "obbligo": "Durante l'esecuzione di un bonifico istantaneo PSP del pagatore e del beneficiario non verificano, oltre alle verifiche del par. 1, se pagatore o beneficiario siano soggetti a misure restrittive finanziarie mirate; restano salve le azioni per altre misure restrittive non ex art. 215 TFUE e per l'antiriciclaggio.",
+   "adempimento": "Non applicare screening sanzioni UE transazionale sui bonifici istantanei",
+   "azioni": [
+    "Escludere dai controlli in linea sugli istantanei il filtro sulle liste UE art. 215",
+    "Mantenere i controlli su altre misure e antiriciclaggio",
+    "Documentare la configurazione dei filtri"
+   ],
+   "processi": [
+    "P040",
+    "P102",
+    "P120"
+   ],
+   "uffici": [
+    "Antiriciclaggio",
+    "IT",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "documentazione della configurazione dei filtri"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "screening|filtro|istantane|misure restrittive",
+   "rischio": "per violazioni gravi, ripetute, sistematiche o plurime: sanzione da 30.000 euro a 5 milioni o fino al 10% del fatturato per il PSP e da 10.000 euro a 5 milioni per gli esponenti (art. 3, c. 1-bis e 1-ter, d.lgs. 135/2015)"
+  },
+  {
+   "fonte_id": "UE-REG-2024-886",
+   "num": "2",
+   "comma": "2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Commissioni supplementari pagamenti transfrontalieri",
+   "obbligo": "Sostituisce l'art. 6, par. 2, del reg. 2021/1230: il PSP può applicare commissioni supplementari se l'utente chiede un pagamento transfrontaliero senza IBAN (e BIC se del caso), adeguate e corrispondenti ai costi, concordate e comunicate in tempo utile prima che l'utente sia vincolato. Il punto 1 riguarda PSP di Stati non euro.",
+   "adempimento": "Comunicare in anticipo eventuali commissioni per pagamenti senza IBAN",
+   "azioni": [
+    "Verificare il listino delle commissioni supplementari",
+    "Informare il cliente prima che sia vincolato",
+    "Commisurare le commissioni ai costi"
+   ],
+   "processi": [
+    "P102",
+    "P072"
+   ],
+   "uffici": [
+    "Marketing",
+    "Compliance",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "fogli informativi",
+    "evidenza dell'informativa precontrattuale"
+   ],
+   "termini": "prima che l'utente sia vincolato",
+   "destinatari": "tutti i clienti",
+   "parole": "commission|transfrontalier|iban",
+   "rischio": "sanzione art. 4 d.lgs. 135/2015"
+  },
+  {
+   "fonte_id": "UE-REG-2024-886",
+   "num": "3",
+   "comma": "2 (art. 35, par. 3)",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Accesso ai sistemi di pagamento",
+   "obbligo": "Modifica della PSD2: se un partecipante a un sistema designato (direttiva 98/26/CE) consente a un PSP non partecipante di trasmettere ordini tramite il sistema, deve offrire su richiesta la stessa opportunità, in modo obiettivo, proporzionato e non discriminatorio, ad altri PSP autorizzati, motivando in modo circostanziato eventuali rifiuti. Le altre modifiche (art. 10 tutela fondi, art. 35 bis) riguardano istituti di pagamento e IMEL.",
+   "adempimento": "Gestire in modo non discriminatorio le richieste di accesso indiretto ai sistemi",
+   "azioni": [
+    "Definire una policy di accesso indiretto ai sistemi designati",
+    "Valutare le richieste dei PSP con criteri obiettivi",
+    "Motivare per iscritto eventuali rifiuti"
+   ],
+   "processi": [
+    "P142",
+    "P145",
+    "P007"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Legale",
+    "Compliance"
+   ],
+   "evidenze": [
+    "policy di accesso",
+    "registro richieste e motivazioni dei rifiuti"
+   ],
+   "termini": "",
+   "destinatari": "PSP richiedenti",
+   "parole": "accesso indiretto|sistema designato|partecipante",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2015-08-18-135",
+   "num": "3",
+   "comma": "1, 1-bis, 1-quater, 4",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Sanzioni SEPA",
+   "obbligo": "Ai PSP si applica la sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni o fino al 10% del fatturato per violazioni degli artt. 3, 5 (par. 1, 2, 3, 6, 7, 8), 5 bis, 5 ter, 5 quater e 8 del reg. 260/2012, e per violazioni gravi, ripetute, sistematiche o plurime dell'art. 5 quinquies; le sanzioni si applicano alle infrazioni rilevanti secondo i criteri della Banca d'Italia; se il vantaggio ottenuto è superiore ai massimali, la sanzione arriva al doppio del vantaggio.",
+   "adempimento": "Presidiare la conformità al reg. 260/2012 per evitare sanzioni",
+   "azioni": [
+    "Inserire gli obblighi SEPA e bonifici istantanei nel piano di controlli di compliance",
+    "Monitorare indicatori di violazione (tempi istantanei, VoP, screening, commissioni)",
+    "Riportare agli organi aziendali gli esiti dei controlli"
+   ],
+   "processi": [
+    "P033",
+    "P035",
+    "P036"
+   ],
+   "uffici": [
+    "Compliance",
+    "Sistemi di pagamento",
+    "Internal audit"
+   ],
+   "evidenze": [
+    "piano dei controlli di compliance",
+    "relazioni agli organi"
+   ],
+   "termini": "",
+   "destinatari": "PSP",
+   "parole": "sanzion|sepa|istantane|conformit",
+   "rischio": "sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 3 d.lgs. 135/2015); fino al doppio del vantaggio ottenuto"
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2015-08-18-135",
+   "num": "3",
+   "comma": "1-ter",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Responsabilità degli esponenti",
+   "obbligo": "Per violazioni gravi, ripetute, sistematiche o plurime dell'art. 5 quinquies si applica una sanzione da 10.000 euro a 5 milioni ai soggetti con funzioni di amministrazione, direzione o controllo che, non assolvendo i propri compiti, hanno agevolato o reso possibili le violazioni.",
+   "adempimento": "Informare e responsabilizzare gli organi sul presidio dello screening sanzioni",
+   "azioni": [
+    "Portare all'organo amministrativo la policy di screening sulle misure restrittive",
+    "Prevedere reporting periodico agli organi sugli esiti dello screening",
+    "Formare gli esponenti sulle responsabilità personali"
+   ],
+   "processi": [
+    "P151",
+    "P036",
+    "P131"
+   ],
+   "uffici": [
+    "Compliance",
+    "Antiriciclaggio",
+    "Segreteria societaria"
+   ],
+   "evidenze": [
+    "delibere e verbali",
+    "report periodici agli organi"
+   ],
+   "termini": "",
+   "destinatari": "esponenti aziendali",
+   "parole": "esponent|organi|screening|misure restrittive",
+   "rischio": "sanzione da 10.000 euro a 5 milioni per gli esponenti"
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2015-08-18-135",
+   "num": "3",
+   "comma": "2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Agenti in servizi di pagamento",
+   "obbligo": "Il PSP mandante che rileva nel comportamento dell'agente violazioni degli artt. 3, 5 (par. 1, 2, 3, 6, 7, 8), 5 bis, 5 ter, 5 quater, 5 quinquies e 8 del reg. 260/2012 adotta immediatamente misure correttive e trasmette la documentazione all'Organismo (OAM) di cui all'art. 128-undecies TUB.",
+   "adempimento": "Controllare gli agenti e segnalare all'OAM le violazioni SEPA rilevate",
+   "azioni": [
+    "Inserire controlli sugli agenti in servizi di pagamento",
+    "Adottare subito misure correttive in caso di violazione",
+    "Trasmettere la documentazione all'OAM"
+   ],
+   "processi": [
+    "P029",
+    "P037",
+    "P149"
+   ],
+   "uffici": [
+    "Compliance",
+    "Rete commerciale",
+    "Legale"
+   ],
+   "evidenze": [
+    "report dei controlli sugli agenti",
+    "comunicazioni inviate all'OAM"
+   ],
+   "termini": "immediatamente",
+   "destinatari": "agenti in servizi di pagamento",
+   "parole": "agent|oam|misure correttive",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2015-08-18-135",
+   "num": "3",
+   "comma": "3",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Accessibilità del pagamento",
+   "obbligo": "La violazione dell'art. 9 del reg. 260/2012 (discriminazione dell'IBAN) da parte dei soggetti ivi indicati è sanzionata ai sensi dell'art. 27 del codice del consumo (competenza AGCM).",
+   "adempimento": "Non discriminare gli IBAN di altri Stati UE in incassi e pagamenti",
+   "azioni": [
+    "Verificare procedure e moduli della banca come creditore/pagatore",
+    "Rimuovere vincoli sul paese dell'IBAN"
+   ],
+   "processi": [
+    "P103",
+    "P102"
+   ],
+   "uffici": [
+    "Compliance",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "verifica dei moduli"
+   ],
+   "termini": "",
+   "destinatari": "pagatori e beneficiari",
+   "parole": "iban|discriminazione|accessibilit",
+   "rischio": "sanzioni AGCM ex art. 27 codice del consumo"
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2015-08-18-135",
+   "num": "4",
+   "comma": "1, 1-bis, 3",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Sanzioni pagamenti transfrontalieri",
+   "obbligo": "Ai PSP si applica la sanzione da 30.000 euro a 5 milioni o fino al 10% del fatturato per violazione degli artt. 3, 4 e 5 del reg. 2021/1230 (commissioni sui pagamenti transfrontalieri e conversione valutaria), per infrazioni rilevanti secondo i criteri Banca d'Italia; fino al doppio del vantaggio se superiore ai massimali; per i soggetti non PSP che offrono conversione valutaria presso ATM o POS si applica l'art. 27 del codice del consumo.",
+   "adempimento": "Presidiare commissioni transfrontaliere e trasparenza della conversione valutaria",
+   "azioni": [
+    "Verificare l'uguaglianza delle commissioni per pagamenti transfrontalieri e nazionali",
+    "Controllare le informazioni sulla conversione valutaria ad ATM e POS",
+    "Inserire i controlli nel piano di compliance"
+   ],
+   "processi": [
+    "P102",
+    "P062",
+    "P111",
+    "P035"
+   ],
+   "uffici": [
+    "Compliance",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "report di controllo",
+    "listini"
+   ],
+   "termini": "",
+   "destinatari": "PSP",
+   "parole": "transfrontalier|conversione valutaria|commission|atm|pos",
+   "rischio": "sanzione da 30.000 euro a 5 milioni o fino al 10% del fatturato"
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2015-08-18-135",
+   "num": "4",
+   "comma": "2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Agenti in servizi di pagamento",
+   "obbligo": "Il PSP mandante che rileva violazioni degli artt. 3, 4 e 5 del reg. 2021/1230 da parte dell'agente adotta immediatamente misure correttive e trasmette la documentazione all'OAM.",
+   "adempimento": "Correggere e comunicare all'OAM le violazioni degli agenti sul reg. 2021/1230",
+   "azioni": [
+    "Controlli periodici sugli agenti",
+    "Misure correttive immediate",
+    "Invio documentazione all'OAM"
+   ],
+   "processi": [
+    "P029",
+    "P037",
+    "P149"
+   ],
+   "uffici": [
+    "Compliance",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "comunicazioni all'OAM"
+   ],
+   "termini": "immediatamente",
+   "destinatari": "agenti in servizi di pagamento",
+   "parole": "agent|oam",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2015-08-18-135",
+   "num": "6",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Esposti",
+   "obbligo": "In caso di violazione del reg. 260/2012 o del reg. 2021/1230 da parte di un PSP si applica l'art. 39 del d.lgs. 11/2010 (esposti alla Banca d'Italia) (rinvio).",
+   "adempimento": "Gestire gli esposti dei clienti alla Banca d'Italia sulle violazioni SEPA",
+   "azioni": [
+    "Informare i clienti della possibilità di presentare esposti",
+    "Riscontrare tempestivamente le richieste della Banca d'Italia sugli esposti",
+    "Tracciare gli esposti ricevuti"
+   ],
+   "processi": [
+    "P071",
+    "P046"
+   ],
+   "uffici": [
+    "Reclami",
+    "Compliance"
+   ],
+   "evidenze": [
+    "registro esposti e riscontri"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "espost|banca d'italia|reclam",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2015-08-18-135",
+   "num": "7",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Ricorso stragiudiziale",
+   "obbligo": "Per le controversie sui diritti e obblighi derivanti dal reg. 260/2012 e dal reg. 2021/1230 si applica l'art. 40 del d.lgs. 11/2010 (ricorso all'Arbitro Bancario Finanziario) (rinvio).",
+   "adempimento": "Garantire l'accesso all'ABF per controversie su bonifici e addebiti SEPA",
+   "azioni": [
+    "Informare i clienti sul ricorso all'ABF nei contratti e nelle risposte ai reclami",
+    "Gestire i ricorsi ABF relativi a SEPA e istantanei"
+   ],
+   "processi": [
+    "P071",
+    "P147"
+   ],
+   "uffici": [
+    "Reclami",
+    "Legale"
+   ],
+   "evidenze": [
+    "informativa ABF",
+    "registro ricorsi"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "abf|arbitro|ricorso|reclam",
+   "rischio": ""
+  }
+ ],
+ "esclusi": [
+  {
+   "fonte_id": "UE-32012R0260",
+   "num": "1",
+   "motivo": "Oggetto e ambito di applicazione (perimetro ed esclusioni), nessun obbligo autonomo"
+  },
+  {
+   "fonte_id": "UE-32012R0260",
+   "num": "2",
+   "motivo": "Definizioni"
+  },
+  {
+   "fonte_id": "UE-32012R0260",
+   "num": "6",
+   "motivo": "Termini di migrazione SEPA (2012-2017) già decorsi; facoltà degli Stati membri"
+  },
+  {
+   "fonte_id": "UE-32012R0260",
+   "num": "10",
+   "motivo": "Designazione e poteri delle autorità competenti, rivolto agli Stati membri"
+  },
+  {
+   "fonte_id": "UE-32012R0260",
+   "num": "12",
+   "motivo": "Procedure di reclamo stragiudiziale istituite dagli Stati membri (attuate dall'art. 7 d.lgs. 135/2015)"
+  },
+  {
+   "fonte_id": "UE-32012R0260",
+   "num": "13",
+   "motivo": "Delega di potere alla Commissione"
+  },
+  {
+   "fonte_id": "UE-32012R0260",
+   "num": "14",
+   "motivo": "Esercizio della delega, rivolto alle istituzioni UE"
+  },
+  {
+   "fonte_id": "UE-32012R0260",
+   "num": "16",
+   "motivo": "Disposizioni transitorie scadute (2014-2016) o rivolte a PSP di Stati membri non euro"
+  },
+  {
+   "fonte_id": "UE-32012R0260",
+   "num": "18",
+   "motivo": "Entrata in vigore"
+  },
+  {
+   "fonte_id": "UE-REG-2024-886",
+   "num": "4",
+   "motivo": "Modifiche alle definizioni della direttiva 98/26/CE, senza obblighi diretti"
+  },
+  {
+   "fonte_id": "UE-REG-2024-886",
+   "num": "5",
+   "motivo": "Recepimento rivolto agli Stati membri"
+  },
+  {
+   "fonte_id": "UE-REG-2024-886",
+   "num": "6",
+   "motivo": "Entrata in vigore"
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2015-08-18-135",
+   "num": "1",
+   "motivo": "Premesse e finalità del decreto (ambito della disciplina sanzionatoria)"
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2015-08-18-135",
+   "num": "2",
+   "motivo": "Definizioni"
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2015-08-18-135",
+   "num": "5",
+   "motivo": "Individua le autorità competenti (Banca d'Italia, AGCM)"
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2015-08-18-135",
+   "num": "5-bis",
+   "motivo": "Criteri di determinazione e riscossione delle sanzioni, rivolto alle autorità"
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2015-08-18-135",
+   "num": "5-ter",
+   "motivo": "Poteri di controllo della Banca d'Italia, rivolto all'autorità"
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2015-08-18-135",
+   "num": "8",
+   "motivo": "Disposizioni transitorie, entrata in vigore e rinvio alla legge 689/1981 per le procedure sanzionatorie"
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2015-08-18-135",
+   "num": "9",
+   "motivo": "Clausola di invarianza finanziaria"
+  }
+ ]
+}

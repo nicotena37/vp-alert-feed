@@ -1,0 +1,1913 @@
+{
+ "fetta": "P2",
+ "voci": [
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "15",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Ricezione degli ordini",
+   "obbligo": "Il momento della ricezione dell'ordine è quello in cui l'ordine è ricevuto dal prestatore del pagatore; prima di tale momento il conto del pagatore non può essere addebitato. Se la ricezione non avviene in giornata operativa l'ordine si intende ricevuto la giornata operativa successiva; il prestatore può fissare un orario limite (cut-off) prossimo alla fine della giornata operativa, oltre il quale l'ordine si considera ricevuto il giorno operativo successivo.",
+   "adempimento": "Definire giornate operative e orari limite di ricezione degli ordini di pagamento",
+   "azioni": [
+    "Definire e pubblicare nel contratto quadro e nei fogli informativi i cut-off per canale (sportello, internet banking, file)",
+    "Parametrizzare in procedura la marcatura temporale di ricezione e lo slittamento alla giornata operativa successiva",
+    "Bloccare in procedura l'addebito del conto prima del momento di ricezione",
+    "Controlli a campione sulla coerenza tra orario di ricezione e data di esecuzione"
+   ],
+   "processi": [
+    "P102",
+    "P103",
+    "P063",
+    "P072"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Organizzazione",
+    "IT",
+    "Compliance"
+   ],
+   "evidenze": [
+    "tabella cut-off approvata e pubblicata",
+    "log di timestamp di ricezione degli ordini",
+    "esiti dei controlli a campione"
+   ],
+   "termini": "cut-off prossimo alla fine della giornata operativa",
+   "destinatari": "tutti i clienti",
+   "parole": "cut.off|orario limite|giornata operativa|ricezione ordin",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "15",
+   "comma": "2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Ricezione degli ordini",
+   "obbligo": "Se utente e prestatore concordano che l'esecuzione sia avviata in un giorno determinato, alla fine di un periodo o quando il pagatore mette a disposizione i fondi, il momento della ricezione coincide con il giorno convenuto; se non è giornata operativa, l'ordine si intende ricevuto la giornata operativa successiva.",
+   "adempimento": "Gestire gli ordini a data futura considerando ricevuti nel giorno convenuto",
+   "azioni": [
+    "Configurare la gestione degli ordini con data di esecuzione futura e ricorrenti (es. bonifici periodici)",
+    "Gestire lo slittamento automatico alla giornata operativa successiva se il giorno convenuto è festivo",
+    "Allineare la documentazione contrattuale"
+   ],
+   "processi": [
+    "P102",
+    "P103",
+    "P063"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT"
+   ],
+   "evidenze": [
+    "parametri procedurali degli ordini a data futura",
+    "contratto quadro aggiornato"
+   ],
+   "termini": "giorno convenuto o giornata operativa successiva",
+   "destinatari": "tutti i clienti",
+   "parole": "data futura|bonifico periodico|ordine permanente|giorno convenuto",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "16",
+   "comma": "2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Rifiuto degli ordini",
+   "obbligo": "Se il prestatore rifiuta di eseguire o disporre un ordine, comunica all'utente il rifiuto, ove possibile le motivazioni e la procedura per correggere eventuali errori materiali, salvo contrasto con obiettivi di ordine pubblico o pubblica sicurezza o giustificati motivi ostativi in materia di antiriciclaggio e finanziamento del terrorismo.",
+   "adempimento": "Comunicare all'utente il rifiuto dell'ordine con motivazioni e modalità di correzione",
+   "azioni": [
+    "Predisporre template di comunicazione del rifiuto con causale e istruzioni di correzione",
+    "Prevedere eccezioni di riservatezza per motivi AML/CFT e ordine pubblico con validazione della funzione antiriciclaggio",
+    "Tracciare in procedura ogni ordine rifiutato e la relativa comunicazione"
+   ],
+   "processi": [
+    "P102",
+    "P103",
+    "P063",
+    "P040"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT",
+    "Antiriciclaggio",
+    "Compliance"
+   ],
+   "evidenze": [
+    "registro ordini rifiutati",
+    "copie delle comunicazioni di rifiuto inviate"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "rifiut|scartat|respint",
+   "rischio": "Sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 32); per gravi inosservanze sanzioni a esponenti e dipendenti da 10.000 a 100.000 euro (art. 32, c. 2)"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "16",
+   "comma": "3",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Rifiuto degli ordini",
+   "obbligo": "La comunicazione del rifiuto è effettuata secondo le modalità concordate con l'utente, con la massima sollecitudine e al più tardi entro i termini di esecuzione previsti dall'art. 20.",
+   "adempimento": "Inviare la comunicazione di rifiuto entro i termini di esecuzione dell'art. 20",
+   "azioni": [
+    "Automatizzare l'invio della notifica di rifiuto sul canale concordato (internet banking, app, e-mail)",
+    "Monitorare con indicatori il rispetto del termine (entro giornata operativa successiva)",
+    "Inserire il canale di comunicazione nel contratto quadro"
+   ],
+   "processi": [
+    "P102",
+    "P063",
+    "P064"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT"
+   ],
+   "evidenze": [
+    "log di invio notifiche con data/ora",
+    "report di monitoraggio dei tempi"
+   ],
+   "termini": "entro la fine della giornata operativa successiva alla ricezione (art. 20)",
+   "destinatari": "tutti i clienti",
+   "parole": "rifiut|notifica|scartat",
+   "rischio": "Sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 32); per gravi inosservanze sanzioni a esponenti e dipendenti da 10.000 a 100.000 euro (art. 32, c. 2)"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "16",
+   "comma": "4",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Rifiuto degli ordini",
+   "obbligo": "Se il rifiuto è obiettivamente giustificato, il prestatore può addebitare spese ragionevoli per la comunicazione all'utente solo se concordato tra le parti. Un ordine rifiutato per motivi obiettivamente giustificati non si considera ricevuto ai fini degli artt. 20 e 25 (c. 5).",
+   "adempimento": "Addebitare spese di comunicazione del rifiuto solo se pattuite e ragionevoli",
+   "azioni": [
+    "Verificare che la spesa per comunicazione del rifiuto sia prevista nel contratto quadro e nel foglio informativo",
+    "Inibire in procedura l'addebito quando il rifiuto non è obiettivamente giustificato",
+    "Controllo periodico delle spese addebitate"
+   ],
+   "processi": [
+    "P102",
+    "P072"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Compliance",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "contratto quadro con voce di spesa",
+    "report spese addebitate per rifiuti"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "spese.*rifiut|commissione rifiuto",
+   "rischio": "Sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 32)"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "16",
+   "comma": "4-bis",
+   "ambito": "Servizi di accesso ai conti (PISP/AISP)",
+   "macro": "Rifiuto degli ordini",
+   "obbligo": "Quando tutte le condizioni del contratto quadro sono soddisfatte, il prestatore di radicamento del conto del pagatore non può rifiutare un ordine autorizzato, sia disposto dal pagatore (anche tramite un prestatore di servizi di disposizione di ordine di pagamento - PISP) sia dal beneficiario, salvo contrasto con il diritto UE o nazionale.",
+   "adempimento": "Non rifiutare ordini autorizzati, anche disposti tramite PISP, se le condizioni sono soddisfatte",
+   "azioni": [
+    "Garantire parità di trattamento in procedura tra ordini disposti direttamente e tramite PISP",
+    "Limitare i rifiuti ai soli casi previsti dal contratto o dalla legge con causale codificata",
+    "Monitorare tasso di rifiuto degli ordini via interfaccia PSD2 rispetto ai canali diretti"
+   ],
+   "processi": [
+    "P102",
+    "P063",
+    "P120",
+    "P072"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT",
+    "Compliance"
+   ],
+   "evidenze": [
+    "report comparativo rifiuti canale diretto/PISP",
+    "codifica causali di rifiuto"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "pisp|disposizione di ordine|terza parte|open banking|rifiut",
+   "rischio": "Sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 32)"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "17",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Irrevocabilità",
+   "obbligo": "Una volta ricevuto dal prestatore del pagatore, l'ordine di pagamento non può essere revocato dall'utente, fatte salve le eccezioni dell'articolo. La revoca ha effetto solo nel rapporto tra prestatore e utente senza pregiudicare la definitività nei sistemi di pagamento (c. 6).",
+   "adempimento": "Applicare l'irrevocabilità degli ordini dopo la ricezione",
+   "azioni": [
+    "Inibire in procedura la revoca dell'ordine dopo il momento di ricezione",
+    "Informare il cliente nel contratto quadro sui limiti alla revoca",
+    "Formare gli operatori di sportello sui limiti di revoca"
+   ],
+   "processi": [
+    "P102",
+    "P063",
+    "P131"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "contratto quadro",
+    "log delle richieste di revoca e relativi esiti"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "revoca|annullament",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "17",
+   "comma": "2",
+   "ambito": "Servizi di accesso ai conti (PISP/AISP)",
+   "macro": "Irrevocabilità",
+   "obbligo": "Fatto salvo l'art. 5, c. 4, se l'operazione è disposta tramite un prestatore di servizi di disposizione di ordine di pagamento (PISP) o su iniziativa del beneficiario, il pagatore non può revocare l'ordine dopo aver dato il consenso al PISP o al beneficiario.",
+   "adempimento": "Gestire l'irrevocabilità degli ordini disposti tramite PISP dopo il consenso",
+   "azioni": [
+    "Configurare l'interfaccia di accesso per marcare come irrevocabili gli ordini PISP dopo il consenso",
+    "Istruire il contact center su come rispondere a richieste di revoca di ordini PISP",
+    "Aggiornare l'informativa contrattuale"
+   ],
+   "processi": [
+    "P102",
+    "P063",
+    "P065"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "specifiche funzionali dell'interfaccia PSD2",
+    "script del contact center"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "pisp|disposizione di ordine|revoca",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "17",
+   "comma": "3",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Irrevocabilità",
+   "obbligo": "Per l'addebito diretto, fatti salvi i diritti di rimborso, il pagatore può revocare l'ordine non oltre la fine della giornata operativa precedente il giorno concordato per l'addebito; il prestatore del pagatore comunica tempestivamente la revoca al prestatore del beneficiario, se modalità e tempi lo consentono.",
+   "adempimento": "Accettare la revoca di addebiti diretti fino alla giornata operativa precedente l'addebito",
+   "azioni": [
+    "Consentire la revoca dell'addebito diretto su tutti i canali fino a fine giornata operativa precedente la scadenza",
+    "Trasmettere tempestivamente la revoca al prestatore del beneficiario (circuito SDD)",
+    "Controllo su revoche ricevute e addebiti comunque eseguiti"
+   ],
+   "processi": [
+    "P103",
+    "P063",
+    "P072"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT"
+   ],
+   "evidenze": [
+    "log revoche SDD",
+    "messaggi di revoca inviati al PSP del beneficiario"
+   ],
+   "termini": "entro la fine della giornata operativa precedente l'addebito",
+   "destinatari": "tutti i clienti",
+   "parole": "addebito diretto|sdd|rid|revoca",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "17",
+   "comma": "4",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Irrevocabilità",
+   "obbligo": "Negli ordini a data futura (art. 15, c. 2) l'utente può revocare l'ordine non oltre la fine della giornata operativa precedente il giorno concordato.",
+   "adempimento": "Consentire la revoca degli ordini a data futura fino al giorno operativo precedente",
+   "azioni": [
+    "Abilitare la revoca degli ordini a data futura su internet/mobile banking e sportello",
+    "Bloccare la revoca oltre il termine"
+   ],
+   "processi": [
+    "P102",
+    "P063",
+    "P064"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT"
+   ],
+   "evidenze": [
+    "log delle revoche"
+   ],
+   "termini": "entro la fine della giornata operativa precedente il giorno concordato",
+   "destinatari": "tutti i clienti",
+   "parole": "revoca|data futura|periodico",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "17",
+   "comma": "5",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Irrevocabilità",
+   "obbligo": "Decorsi i termini, l'ordine può essere revocato solo se concordato tra utente e prestatori interessati; per operazioni su iniziativa del beneficiario serve anche il consenso del beneficiario. Le spese di revoca possono essere addebitate solo se previste nel contratto quadro. Nel contratto quadro il consenso può essere revocato con la forma e procedura concordate (c. 8).",
+   "adempimento": "Disciplinare nel contratto quadro revoche tardive, spese e modalità di revoca del consenso",
+   "azioni": [
+    "Prevedere nel contratto quadro la procedura di revoca tardiva e di revoca del consenso",
+    "Addebitare spese di revoca solo se pattuite",
+    "Gestire la richiesta di consenso del beneficiario per revoche di incassi"
+   ],
+   "processi": [
+    "P102",
+    "P103",
+    "P072"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Legale",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "contratto quadro",
+    "foglio informativo con spese di revoca"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "revoca|richiamo|recall",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "18",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Importi trasferiti",
+   "obbligo": "I prestatori e i loro intermediari che partecipano al trasferimento trasferiscono la totalità dell'importo dell'operazione e non trattengono spese sull'importo trasferito.",
+   "adempimento": "Trasferire l'intero importo dell'operazione senza trattenere spese",
+   "azioni": [
+    "Verificare che le procedure non decurtino spese dall'importo trasferito (regola SHA/OUR)",
+    "Controllare gli accordi con banche corrispondenti e intermediari",
+    "Controlli periodici di quadratura importo ordinato/importo regolato"
+   ],
+   "processi": [
+    "P102",
+    "P142",
+    "P143"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT",
+    "Contabilità"
+   ],
+   "evidenze": [
+    "report di quadratura importi",
+    "accordi con corrispondenti"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "importo integrale|spese trattenute|sha|our",
+   "rischio": "Sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 32)"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "18",
+   "comma": "2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Importi trasferiti",
+   "obbligo": "In deroga, il beneficiario e il suo prestatore possono concordare che quest'ultimo trattenga le proprie spese prima dell'accredito; in tal caso nelle informazioni al beneficiario l'importo totale trasferito e le spese sono indicati separatamente.",
+   "adempimento": "Indicare separatamente importo e spese trattenute nelle informazioni al beneficiario",
+   "azioni": [
+    "Prevedere la trattenuta solo se pattuita nel contratto con il beneficiario",
+    "Esporre in contabile/estratto conto importo lordo e spese separatamente"
+   ],
+   "processi": [
+    "P102",
+    "P072",
+    "P103"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT"
+   ],
+   "evidenze": [
+    "contabili di accredito con spese separate"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "accredito|spese|contabile",
+   "rischio": "Sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 32)"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "18",
+   "comma": "3",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Importi trasferiti",
+   "obbligo": "Se dall'importo trasferito sono trattenute altre spese, il prestatore del pagatore garantisce che il beneficiario riceva l'intero importo; per operazioni su iniziativa del beneficiario lo garantisce il prestatore del beneficiario.",
+   "adempimento": "Garantire al beneficiario la ricezione dell'intero importo in caso di trattenute indebite",
+   "azioni": [
+    "Gestire il reintegro degli importi trattenuti da intermediari",
+    "Prevedere processo di reclamo e rimborso delle trattenute"
+   ],
+   "processi": [
+    "P102",
+    "P142"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Contabilità"
+   ],
+   "evidenze": [
+    "evidenze dei reintegri effettuati"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "trattenut|reintegr",
+   "rischio": "Sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 32)"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "19",
+   "comma": "2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Tempi di esecuzione",
+   "obbligo": "La sezione sui tempi si applica anche ad operazioni diverse da quelle in euro salvo diverso accordo; l'art. 23 (data valuta e disponibilità) non è derogabile. Per operazioni nell'UE, se le parti concordano un termine di esecuzione più lungo di quello dell'art. 20, non può superare 4 giornate operative dalla ricezione.",
+   "adempimento": "Rispettare il termine massimo di 4 giornate operative per pagamenti UE non in euro",
+   "azioni": [
+    "Mappare le operazioni in valuta UE e i termini contrattuali di esecuzione",
+    "Fissare nel contratto termini non superiori a 4 giornate operative",
+    "Non prevedere deroghe contrattuali all'art. 23"
+   ],
+   "processi": [
+    "P102",
+    "P113",
+    "P142"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Legale",
+    "Compliance"
+   ],
+   "evidenze": [
+    "contratti e fogli informativi con termini di esecuzione",
+    "mappatura operazioni in valuta"
+   ],
+   "termini": "max 4 giornate operative",
+   "destinatari": "tutti i clienti",
+   "parole": "valuta estera|divisa|giornate operative|tempi di esecuzione",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "20",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Tempi di esecuzione",
+   "obbligo": "Il prestatore del pagatore assicura che, dalla ricezione dell'ordine, l'importo sia accreditato sul conto del prestatore del beneficiario entro la fine della giornata operativa successiva; per ordini su supporto cartaceo il termine può essere prorogato di una ulteriore giornata operativa se convenuto.",
+   "adempimento": "Accreditare l'importo al PSP del beneficiario entro la giornata operativa successiva",
+   "azioni": [
+    "Configurare i flussi di regolamento per rispettare il termine D+1 (D+2 per ordini cartacei se pattuito)",
+    "Monitorare con KPI i tempi di esecuzione",
+    "Gestire le eccezioni e i ritardi con escalation"
+   ],
+   "processi": [
+    "P102",
+    "P142",
+    "P061"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "report KPI tempi di esecuzione",
+    "log di regolamento"
+   ],
+   "termini": "entro fine giornata operativa successiva (+1 giorno per cartaceo)",
+   "destinatari": "tutti i clienti",
+   "parole": "bonifico|tempi di esecuzione|d\\+1|regolamento",
+   "rischio": "Sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 32); per gravi inosservanze sanzioni a esponenti e dipendenti da 10.000 a 100.000 euro (art. 32, c. 2)"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "20",
+   "comma": "2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Valuta e disponibilità",
+   "obbligo": "Il prestatore del beneficiario applica la data valuta e rende disponibile l'importo sul conto del beneficiario conformemente all'art. 23.",
+   "adempimento": "Applicare valuta e disponibilità degli accrediti secondo l'art. 23",
+   "azioni": [
+    "Parametrizzare valuta e disponibilità degli accrediti in entrata",
+    "Controlli periodici su valute applicate"
+   ],
+   "processi": [
+    "P102",
+    "P072"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT"
+   ],
+   "evidenze": [
+    "report controlli valute"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "valuta|disponibilit|accredit",
+   "rischio": "Sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 32); per gravi inosservanze sanzioni a esponenti e dipendenti da 10.000 a 100.000 euro (art. 32, c. 2)"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "20",
+   "comma": "3",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Tempi di esecuzione",
+   "obbligo": "Per ordini su iniziativa del beneficiario, il prestatore del beneficiario trasmette l'ordine al prestatore del pagatore entro i limiti di tempo convenuti con il beneficiario; per gli addebiti diretti entro limiti che consentano il regolamento alla data di scadenza convenuta.",
+   "adempimento": "Trasmettere gli incassi del beneficiario in tempo per il regolamento alla scadenza",
+   "azioni": [
+    "Definire nel contratto con il creditore i tempi di presentazione delle disposizioni di incasso",
+    "Configurare l'invio delle disposizioni SDD/incassi con anticipo sulla scadenza",
+    "Monitorare scarti per presentazione tardiva"
+   ],
+   "processi": [
+    "P103",
+    "P104",
+    "P142"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT"
+   ],
+   "evidenze": [
+    "contratti di incasso con creditori",
+    "log di trasmissione flussi"
+   ],
+   "termini": "entro i tempi convenuti; per SDD in tempo per la scadenza",
+   "destinatari": "tutti i clienti",
+   "parole": "addebito diretto|sdd|incass|riba|mav",
+   "rischio": "Sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 32); per gravi inosservanze sanzioni a esponenti e dipendenti da 10.000 a 100.000 euro (art. 32, c. 2)"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "21",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Valuta e disponibilità",
+   "obbligo": "Se il beneficiario non ha un conto di pagamento presso il prestatore che riceve i fondi, questo mette i fondi a disposizione del beneficiario entro il termine dell'art. 23, comma 2.",
+   "adempimento": "Mettere a disposizione i fondi a beneficiari senza conto entro il termine dell'art. 23",
+   "azioni": [
+    "Disciplinare la gestione dei pagamenti a favore di non correntisti (es. pagamenti per cassa)",
+    "Rendere disponibili i fondi appena accreditati sul conto della banca"
+   ],
+   "processi": [
+    "P102",
+    "P112",
+    "P100"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "procedura operativa pagamenti a non correntisti"
+   ],
+   "termini": "non appena accreditati sul conto del prestatore",
+   "destinatari": "tutti i clienti",
+   "parole": "non correntist|pagamento per cassa|senza conto",
+   "rischio": "Sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 32); per gravi inosservanze sanzioni a esponenti e dipendenti da 10.000 a 100.000 euro (art. 32, c. 2)"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "22",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Valuta e disponibilità",
+   "obbligo": "Quando un consumatore versa contanti su un conto di pagamento nella valuta del conto, il prestatore applica la data di ricezione come data valuta e rende disponibili i fondi immediatamente; se l'utente non è consumatore, disponibilità e valuta al più tardi la giornata operativa successiva.",
+   "adempimento": "Applicare valuta e disponibilità immediate ai versamenti di contanti dei consumatori",
+   "azioni": [
+    "Parametrizzare valuta e disponibilità dei versamenti contanti per tipologia cliente (consumatore/non consumatore)",
+    "Gestire i versamenti tramite ATM evoluti e cassa continua con la stessa regola",
+    "Controlli a campione sulle valute dei versamenti"
+   ],
+   "processi": [
+    "P100",
+    "P072",
+    "P062"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Rete commerciale",
+    "IT"
+   ],
+   "evidenze": [
+    "parametri di valuta per versamenti",
+    "report controlli a campione"
+   ],
+   "termini": "immediata per consumatori; entro la giornata operativa successiva per gli altri",
+   "destinatari": "consumatori",
+   "parole": "versament|contant|cassa continua",
+   "rischio": "Sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 32); per gravi inosservanze sanzioni a esponenti e dipendenti da 10.000 a 100.000 euro (art. 32, c. 2)"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "23",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Valuta e disponibilità",
+   "obbligo": "La data valuta dell'accredito sul conto del beneficiario non può essere successiva alla giornata operativa in cui l'importo è accreditato sul conto del prestatore del beneficiario.",
+   "adempimento": "Riconoscere valuta di accredito non successiva all'accredito alla banca",
+   "azioni": [
+    "Parametrizzare la valuta degli accrediti pari alla giornata di ricezione dei fondi",
+    "Controlli periodici sulle valute di accredito"
+   ],
+   "processi": [
+    "P102",
+    "P103",
+    "P072"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT"
+   ],
+   "evidenze": [
+    "report valute di accredito"
+   ],
+   "termini": "stessa giornata operativa di accredito al prestatore",
+   "destinatari": "tutti i clienti",
+   "parole": "valuta|accredit",
+   "rischio": "Sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 32)"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "23",
+   "comma": "2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Valuta e disponibilità",
+   "obbligo": "Senza conversione valutaria o con conversione tra valute di Stati membri, il prestatore del beneficiario assicura che l'importo sia a disposizione del beneficiario non appena accreditato sul proprio conto, ovvero nella stessa giornata di ricezione dell'ordine per i pagamenti interni allo stesso prestatore.",
+   "adempimento": "Rendere disponibili i fondi appena accreditati e in giornata per i giroconti interni",
+   "azioni": [
+    "Configurare la disponibilità immediata degli accrediti",
+    "Assicurare l'esecuzione in giornata dei giroconti tra clienti della banca",
+    "Monitorare eventuali ritardi"
+   ],
+   "processi": [
+    "P102",
+    "P072"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT"
+   ],
+   "evidenze": [
+    "log disponibilità fondi",
+    "report giroconti interni"
+   ],
+   "termini": "immediata; in giornata per pagamenti interni",
+   "destinatari": "tutti i clienti",
+   "parole": "disponibilit|giroconto|accredit",
+   "rischio": "Sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 32)"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "23",
+   "comma": "3",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Valuta e disponibilità",
+   "obbligo": "La data valuta dell'addebito sul conto del pagatore non può precedere la giornata operativa in cui l'importo è addebitato sul conto.",
+   "adempimento": "Non applicare valute di addebito antecedenti la data di addebito",
+   "azioni": [
+    "Parametrizzare valuta di addebito pari al giorno di addebito",
+    "Controlli periodici su valute di addebito di bonifici, carte e SDD"
+   ],
+   "processi": [
+    "P102",
+    "P103",
+    "P110",
+    "P072"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT"
+   ],
+   "evidenze": [
+    "report controlli valute di addebito"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "valuta|addebit",
+   "rischio": "Sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 32)"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "24",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Identificativo unico",
+   "obbligo": "L'ordine eseguito conformemente all'identificativo unico si considera eseguito correttamente; il prestatore è responsabile solo dell'esecuzione conforme all'identificativo unico anche se l'utente ha fornito informazioni ulteriori (c. 3). Se l'identificativo fornito è inesatto il prestatore non risponde ai sensi dell'art. 25.",
+   "adempimento": "Eseguire gli ordini in base all'identificativo unico (IBAN) fornito dall'utente",
+   "azioni": [
+    "Basare l'esecuzione sull'IBAN e informarne il cliente nel contratto quadro",
+    "Attivare controlli formali di validità dell'IBAN",
+    "Conservare l'ordine originario a prova dell'identificativo fornito"
+   ],
+   "processi": [
+    "P102",
+    "P103",
+    "P063"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT",
+    "Legale"
+   ],
+   "evidenze": [
+    "ordini originali archiviati",
+    "contratto quadro"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "iban|identificativo unico|coordinate",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "24",
+   "comma": "2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Identificativo unico",
+   "obbligo": "Con identificativo inesatto il prestatore del pagatore compie sforzi ragionevoli per recuperare i fondi; il prestatore del beneficiario collabora fornendo ogni informazione utile; se il recupero non è possibile, su richiesta scritta del pagatore gli fornisce ogni informazione disponibile utile per un'azione di tutela. Le spese di recupero si addebitano solo se previste nel contratto quadro.",
+   "adempimento": "Attivare il recupero dei fondi inviati a IBAN errato e fornire informazioni al pagatore",
+   "azioni": [
+    "Definire procedura di richiamo (recall) dei fondi per IBAN errato",
+    "Gestire le richieste di collaborazione di altri PSP quando la banca è PSP del beneficiario",
+    "Fornire per iscritto al pagatore le informazioni disponibili se il recupero fallisce",
+    "Addebitare spese di recupero solo se pattuite"
+   ],
+   "processi": [
+    "P102",
+    "P071",
+    "P142"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Rete commerciale",
+    "Legale"
+   ],
+   "evidenze": [
+    "pratiche di recall con esiti",
+    "risposte scritte ai pagatori"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "recall|richiamo|iban errato|recupero fondi",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "25",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Responsabilità per mancata esecuzione",
+   "obbligo": "Fatti salvi gli artt. 9, 24 e 28, il prestatore del pagatore è responsabile verso il pagatore della corretta esecuzione dell'ordine, salvo provare che il prestatore del beneficiario ha ricevuto l'importo nei termini dell'art. 20, c. 1. Se responsabile, rimborsa senza indugio l'importo e ripristina il conto come se l'operazione non fosse avvenuta, con valuta non successiva a quella di addebito (c. 2).",
+   "adempimento": "Rimborsare senza indugio le operazioni non eseguite o eseguite in modo inesatto",
+   "azioni": [
+    "Definire procedura di gestione delle contestazioni di mancata/inesatta esecuzione",
+    "Ripristinare il conto con valuta pari alla data di addebito originaria",
+    "Conservare le prove di ricezione dei fondi da parte del PSP del beneficiario"
+   ],
+   "processi": [
+    "P102",
+    "P072",
+    "P071",
+    "P147"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Reclami",
+    "Legale"
+   ],
+   "evidenze": [
+    "pratiche di rimborso con valute",
+    "prove di regolamento interbancario"
+   ],
+   "termini": "senza indugio",
+   "destinatari": "tutti i clienti",
+   "parole": "rimborso|mancata esecuzione|inesatta esecuzione|storno",
+   "rischio": "Sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 32)"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "25",
+   "comma": "4",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Responsabilità per mancata esecuzione",
+   "obbligo": "Se responsabile il prestatore del beneficiario, mette senza indugio l'importo a disposizione del beneficiario o lo accredita immediatamente, con valuta non successiva a quella che sarebbe spettata in caso di esecuzione corretta.",
+   "adempimento": "Accreditare subito al beneficiario con valuta corretta in caso di responsabilità",
+   "azioni": [
+    "Procedura di accredito correttivo con valuta retroattiva",
+    "Controllo delle valute applicate negli accrediti correttivi"
+   ],
+   "processi": [
+    "P102",
+    "P072"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT"
+   ],
+   "evidenze": [
+    "registrazioni degli accrediti correttivi"
+   ],
+   "termini": "senza indugio",
+   "destinatari": "tutti i clienti",
+   "parole": "accredito|valuta|rettific",
+   "rischio": "Sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 32)"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "25",
+   "comma": "5",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Responsabilità per mancata esecuzione",
+   "obbligo": "Per operazioni su iniziativa del beneficiario, il prestatore del beneficiario risponde della corretta trasmissione dell'ordine al prestatore del pagatore ai sensi dell'art. 20, c. 3 e lo trasmette senza indugio; in caso di trasmissione tardiva la valuta al beneficiario non può essere successiva a quella dell'esecuzione corretta. Il prestatore del beneficiario risponde inoltre del rispetto dell'art. 23 e mette a disposizione l'importo appena accreditato (c. 5-bis).",
+   "adempimento": "Trasmettere senza indugio gli incassi e riconoscere valuta corretta in caso di ritardo",
+   "azioni": [
+    "Monitorare la trasmissione dei flussi di incasso (SDD, carte)",
+    "Correggere le valute in caso di trasmissione tardiva",
+    "Verificare il rispetto della disponibilità immediata degli accrediti"
+   ],
+   "processi": [
+    "P103",
+    "P111",
+    "P072"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT"
+   ],
+   "evidenze": [
+    "log trasmissione flussi",
+    "rettifiche di valuta"
+   ],
+   "termini": "senza indugio",
+   "destinatari": "tutti i clienti",
+   "parole": "incass|sdd|trasmission|valuta",
+   "rischio": "Sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 32)"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "25",
+   "comma": "6",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Responsabilità per mancata esecuzione",
+   "obbligo": "Se il prestatore del beneficiario non è responsabile, il prestatore del pagatore risponde verso il pagatore e rimborsa senza indugio, ripristinando il conto con valuta non successiva alla data di addebito; l'obbligo non si applica se dimostra che il prestatore del beneficiario ha ricevuto l'importo anche con lieve ritardo, nel qual caso questo accredita con valuta corretta (c. 6-bis).",
+   "adempimento": "Gestire il rimborso al pagatore o la prova di ricezione da parte del PSP beneficiario",
+   "azioni": [
+    "Procedura di analisi della responsabilità tra PSP",
+    "Raccogliere prova del regolamento interbancario",
+    "Rimborsare o accreditare con valuta corretta secondo l'esito"
+   ],
+   "processi": [
+    "P102",
+    "P103",
+    "P142"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Legale"
+   ],
+   "evidenze": [
+    "istruttorie di responsabilità",
+    "prove di regolamento"
+   ],
+   "termini": "senza indugio",
+   "destinatari": "tutti i clienti",
+   "parole": "rimborso|ritardo|valuta",
+   "rischio": "Sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 32)"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "25",
+   "comma": "7",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Responsabilità per mancata esecuzione",
+   "obbligo": "Indipendentemente dalla responsabilità, quando un'operazione non è eseguita o è eseguita in modo inesatto, i prestatori si adoperano senza indugio e senza spese, su richiesta dell'utente, per rintracciare l'operazione e lo informano del risultato.",
+   "adempimento": "Rintracciare gratuitamente le operazioni non eseguite e informare l'utente",
+   "azioni": [
+    "Procedura di indagine (investigation) sulle operazioni su richiesta del cliente",
+    "Gratuità del servizio di rintraccio in procedura e nei fogli informativi",
+    "Comunicazione scritta dell'esito al cliente"
+   ],
+   "processi": [
+    "P102",
+    "P071",
+    "P142"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "pratiche di indagine con esito comunicato",
+    "fogli informativi senza spese di rintraccio"
+   ],
+   "termini": "senza indugio",
+   "destinatari": "tutti i clienti",
+   "parole": "rintracci|indagine|investigation",
+   "rischio": "Sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 32)"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "25",
+   "comma": "8",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Responsabilità per mancata esecuzione",
+   "obbligo": "I prestatori sono responsabili verso i rispettivi utenti di tutte le spese e interessi imputati a seguito della mancata, inesatta o tardiva esecuzione. Ulteriori risarcimenti possono essere determinati secondo la disciplina del contratto (art. 26).",
+   "adempimento": "Rimborsare spese e interessi derivanti da mancata, inesatta o tardiva esecuzione",
+   "azioni": [
+    "Includere nel rimborso spese e interessi addebitati",
+    "Gestire le richieste di risarcimento ulteriore secondo il contratto"
+   ],
+   "processi": [
+    "P102",
+    "P072",
+    "P147"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Legale",
+    "Reclami"
+   ],
+   "evidenze": [
+    "calcoli di rimborso di spese e interessi"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "rimborso spese|interessi|risarciment",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "25-bis",
+   "comma": "1",
+   "ambito": "Servizi di accesso ai conti (PISP/AISP)",
+   "macro": "Responsabilità PISP",
+   "obbligo": "Se l'ordine è disposto tramite un prestatore di servizi di disposizione di ordine di pagamento (PISP), il prestatore di radicamento del conto rimborsa al pagatore l'importo dell'operazione non eseguita o non correttamente eseguita e, se del caso, riporta il conto nello stato precedente, fatti salvi gli artt. 9, 24 e 28.",
+   "adempimento": "Rimborsare al pagatore le operazioni PISP non eseguite o eseguite in modo inesatto",
+   "azioni": [
+    "Procedura di gestione contestazioni per operazioni disposte tramite PISP",
+    "Ripristino del conto con valuta corretta",
+    "Tracciare l'identità del PISP coinvolto per l'azione di rivalsa"
+   ],
+   "processi": [
+    "P102",
+    "P063",
+    "P072"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT",
+    "Reclami"
+   ],
+   "evidenze": [
+    "pratiche di rimborso operazioni PISP",
+    "log dell'interfaccia di accesso"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "pisp|disposizione di ordine|rimborso",
+   "rischio": "Sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 32)"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "25-bis",
+   "comma": "2",
+   "ambito": "Servizi di accesso ai conti (PISP/AISP)",
+   "macro": "Responsabilità PISP",
+   "obbligo": "Il PISP rimborsa immediatamente al prestatore di radicamento del conto, su richiesta, gli importi rimborsati al pagatore e, se responsabile, lo risarcisce anche delle perdite; il PISP può dimostrare che l'ordine è stato ricevuto conformemente all'art. 15 e correttamente autenticato e registrato, con diritto alla restituzione.",
+   "adempimento": "Richiedere al PISP il rimborso degli importi restituiti al pagatore",
+   "azioni": [
+    "Definire procedura di rivalsa verso i PISP con richiesta formale",
+    "Conservare le evidenze di ricezione e autenticazione dell'ordine",
+    "Gestire le eventuali contestazioni del PISP"
+   ],
+   "processi": [
+    "P102",
+    "P142",
+    "P147"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Legale",
+    "Contabilità"
+   ],
+   "evidenze": [
+    "richieste di rimborso inviate ai PISP",
+    "incassi delle rivalse"
+   ],
+   "termini": "immediatamente, senza costituzione in mora",
+   "destinatari": "altri prestatori di servizi di pagamento",
+   "parole": "pisp|rivalsa|regresso",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "26",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Responsabilità per mancata esecuzione",
+   "obbligo": "Qualsiasi risarcimento ulteriore rispetto a quelli previsti dalla sezione può essere determinato in conformità alla disciplina applicabile al contratto tra utente e prestatore.",
+   "adempimento": "Disciplinare nel contratto quadro i risarcimenti ulteriori",
+   "azioni": [
+    "Verificare le clausole contrattuali sui risarcimenti ulteriori",
+    "Gestire le richieste di risarcimento secondo il contratto"
+   ],
+   "processi": [
+    "P147",
+    "P148",
+    "P072"
+   ],
+   "uffici": [
+    "Legale",
+    "Reclami"
+   ],
+   "evidenze": [
+    "contratto quadro",
+    "pratiche di risarcimento"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "risarciment|danni",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "27",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Diritto di regresso",
+   "obbligo": "Se la responsabilità di un prestatore ai sensi degli artt. 11, 25 e 25-bis è attribuibile ad altro prestatore o soggetto interposto, quest'ultimo lo risarcisce delle perdite o degli importi versati; è prevista compensazione se i prestatori non si avvalgono dell'autenticazione forte del cliente. Ulteriori compensazioni possono derivare dagli accordi tra prestatori (c. 2).",
+   "adempimento": "Esercitare il regresso verso altri PSP responsabili, anche per mancata autenticazione forte",
+   "azioni": [
+    "Procedura di rivalsa interbancaria con documentazione della responsabilità",
+    "Verificare negli accordi interbancari e di circuito le regole di compensazione",
+    "Tracciare i casi di operazioni senza autenticazione forte del cliente"
+   ],
+   "processi": [
+    "P142",
+    "P145",
+    "P147"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Legale",
+    "Contabilità"
+   ],
+   "evidenze": [
+    "pratiche di regresso",
+    "accordi interbancari"
+   ],
+   "termini": "",
+   "destinatari": "altri prestatori di servizi di pagamento",
+   "parole": "regresso|rivalsa|autenticazione forte|sca",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "28",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Responsabilità per mancata esecuzione",
+   "obbligo": "Le responsabilità degli artt. da 5 a 27 non si applicano in caso di caso fortuito o forza maggiore o quando il prestatore ha agito in conformità a vincoli derivanti da altri obblighi di legge.",
+   "adempimento": "Documentare i casi di forza maggiore o di vincoli di legge che escludono la responsabilità",
+   "azioni": [
+    "Registrare e documentare gli eventi di forza maggiore (incidenti, blocchi)",
+    "Documentare i vincoli di legge (es. AML, sequestri) che hanno impedito l'esecuzione"
+   ],
+   "processi": [
+    "P126",
+    "P147",
+    "P102"
+   ],
+   "uffici": [
+    "Legale",
+    "Sistemi di pagamento",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "registro eventi straordinari",
+    "documentazione dei vincoli di legge"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "forza maggiore|caso fortuito|blocco",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "29",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Protezione dei dati",
+   "obbligo": "I prestatori e i gestori di sistemi possono trattare dati personali se necessario per prevenire, individuare e indagare frodi nei pagamenti; l'informativa alle persone fisiche avviene ai sensi del d.lgs. 196/2003.",
+   "adempimento": "Trattare dati per prevenzione frodi nei pagamenti con informativa privacy",
+   "azioni": [
+    "Inserire la finalità antifrode nell'informativa privacy",
+    "Definire il perimetro dei dati trattati dai sistemi antifrode",
+    "Registrare il trattamento nel registro dei trattamenti"
+   ],
+   "processi": [
+    "P128",
+    "P070",
+    "P124"
+   ],
+   "uffici": [
+    "DPO",
+    "Sicurezza",
+    "Compliance"
+   ],
+   "evidenze": [
+    "informativa privacy",
+    "registro dei trattamenti"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "frode|antifrode|privacy",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "29",
+   "comma": "1-bis",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Protezione dei dati",
+   "obbligo": "I prestatori accedono, trattano e conservano i dati personali necessari alla prestazione dei servizi solo previo consenso esplicito dell'utente.",
+   "adempimento": "Acquisire il consenso esplicito dell'utente per i dati necessari ai servizi di pagamento",
+   "azioni": [
+    "Prevedere nel contratto quadro il consenso esplicito al trattamento dei dati per i servizi di pagamento",
+    "Conservare traccia del consenso",
+    "Verificare la coerenza con il GDPR"
+   ],
+   "processi": [
+    "P072",
+    "P079",
+    "P069"
+   ],
+   "uffici": [
+    "DPO",
+    "Legale",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "moduli di consenso firmati",
+    "log dei consensi"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "consenso esplicito|dati personali",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "30",
+   "comma": "3-bis",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Accesso ai sistemi di pagamento",
+   "obbligo": "Se il partecipante a un sistema designato consente a un prestatore non partecipante di trasmettere ordini tramite il sistema, fornisce su richiesta la stessa opportunità in modo obiettivo, proporzionato e non discriminatorio ad altri prestatori autorizzati o registrati; in caso di rifiuto fornisce motivazioni circostanziate.",
+   "adempimento": "Concedere accesso indiretto ai sistemi designati in modo non discriminatorio",
+   "azioni": [
+    "Definire una policy di accesso indiretto ai sistemi di pagamento con criteri oggettivi",
+    "Valutare le richieste di accesso di altri PSP con istruttoria documentata",
+    "Motivare per iscritto gli eventuali rifiuti"
+   ],
+   "processi": [
+    "P142",
+    "P145",
+    "P146"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Compliance",
+    "Legale"
+   ],
+   "evidenze": [
+    "policy di accesso indiretto",
+    "istruttorie e lettere di rifiuto motivate"
+   ],
+   "termini": "",
+   "destinatari": "altri prestatori di servizi di pagamento",
+   "parole": "accesso indiretto|sistema di pagamento|partecipante",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "32",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Sanzioni",
+   "obbligo": "Ai prestatori e ai soggetti cui sono esternalizzate funzioni essenziali o importanti si applica la sanzione da 30.000 euro a 5 milioni o fino al 10% del fatturato per l'inosservanza di numerose norme (tra cui artt. 3, 5-bis, 8, 9, 10-bis, 11, 12-bis, 16, 18, 20-23, 25, 25-bis, 30-bis e norme tecniche/atti ABE), se le violazioni sono rilevanti secondo i criteri della Banca d'Italia (c. 1-ter); la sanzione può essere elevata fino al doppio del vantaggio ottenuto (c. 1-quater).",
+   "adempimento": "Presidiare il rischio sanzionatorio sulle norme dei servizi di pagamento",
+   "azioni": [
+    "Mappare nel risk assessment di compliance le norme richiamate dall'art. 32",
+    "Pianificare controlli di secondo livello sulle aree sanzionate",
+    "Estendere i presidi ai fornitori di funzioni esternalizzate essenziali"
+   ],
+   "processi": [
+    "P033",
+    "P034",
+    "P035"
+   ],
+   "uffici": [
+    "Compliance",
+    "Internal audit",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "risk assessment di compliance",
+    "piano dei controlli"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "sanzion|psd2",
+   "rischio": "Sanzione amministrativa pecuniaria da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 32)"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "32",
+   "comma": "1-bis",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Sanzioni",
+   "obbligo": "Se il prestatore mandante rileva nel comportamento dell'agente in servizi di pagamento violazioni delle norme indicate, adotta immediatamente misure correttive e trasmette la documentazione all'Organismo di cui all'art. 128-undecies TUB.",
+   "adempimento": "Adottare misure correttive sugli agenti e segnalare le violazioni all'OAM",
+   "azioni": [
+    "Definire controlli sull'operatività degli agenti in servizi di pagamento",
+    "Adottare misure correttive immediate in caso di violazioni",
+    "Trasmettere la documentazione all'Organismo Agenti e Mediatori"
+   ],
+   "processi": [
+    "P035",
+    "P037",
+    "P046"
+   ],
+   "uffici": [
+    "Compliance",
+    "Rete commerciale",
+    "Legale"
+   ],
+   "evidenze": [
+    "verbali dei controlli sugli agenti",
+    "comunicazioni inviate all'OAM"
+   ],
+   "termini": "immediatamente",
+   "destinatari": "agenti in servizi di pagamento",
+   "parole": "agent|oam",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "32",
+   "comma": "2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Sanzioni",
+   "obbligo": "Per la grave inosservanza degli artt. 8, 16, 20, 21 e 22 si applica agli esponenti con funzioni di amministrazione o direzione e ai dipendenti la sanzione da 10.000 a 100.000 euro; le sanzioni sono irrogate dalla Banca d'Italia (c. 6).",
+   "adempimento": "Formare esponenti e dipendenti sugli obblighi sanzionati personalmente",
+   "azioni": [
+    "Formazione mirata su rifiuto ordini, tempi di esecuzione, valute e versamenti",
+    "Informare gli organi aziendali del rischio sanzionatorio personale"
+   ],
+   "processi": [
+    "P131",
+    "P036",
+    "P151"
+   ],
+   "uffici": [
+    "Compliance",
+    "Risorse umane"
+   ],
+   "evidenze": [
+    "registri della formazione",
+    "report agli organi"
+   ],
+   "termini": "",
+   "destinatari": "esponenti e dipendenti",
+   "parole": "sanzion|formazione",
+   "rischio": "Sanzione da 10.000 a 100.000 euro per esponenti e dipendenti"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "32-bis",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Sanzioni",
+   "obbligo": "Per l'inosservanza delle norme dell'art. 32, c. 1, si applica la sanzione da 5.000 a 5 milioni di euro a chi svolge funzioni di amministrazione, direzione o controllo e al personale, se l'inosservanza deriva dalla violazione di doveri propri o dell'organo e ha inciso in modo rilevante sull'organizzazione o sui profili di rischio; la Banca d'Italia può applicare l'interdizione da 6 mesi a 3 anni (c. 2).",
+   "adempimento": "Informare organi e personale delle sanzioni personali e dell'interdizione",
+   "azioni": [
+    "Riportare agli organi il rischio sanzionatorio personale",
+    "Definire responsabilità e deleghe chiare sui servizi di pagamento",
+    "Formazione al personale"
+   ],
+   "processi": [
+    "P036",
+    "P151",
+    "P131"
+   ],
+   "uffici": [
+    "Compliance",
+    "Segreteria organi",
+    "Risorse umane"
+   ],
+   "evidenze": [
+    "delibere e report agli organi",
+    "organigramma e deleghe"
+   ],
+   "termini": "",
+   "destinatari": "esponenti e personale",
+   "parole": "sanzion|interdizione",
+   "rischio": "Sanzione da 5.000 a 5 milioni di euro e interdizione da 6 mesi a 3 anni"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "34",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Trasparenza",
+   "obbligo": "Art. 126-bis TUB: il capo II-bis si applica ai contratti quadro e alle operazioni di pagamento offerti in Italia (inclusa la moneta elettronica); se l'utente non è consumatore né microimpresa le parti possono derogarvi; spetta al prestatore l'onere della prova di aver correttamente adempiuto agli obblighi.",
+   "adempimento": "Conservare la prova dell'adempimento degli obblighi di trasparenza sui servizi di pagamento",
+   "azioni": [
+    "Archiviare in modo probatorio contratti, informative e comunicazioni",
+    "Valutare e documentare le deroghe per clienti non consumatori e non microimprese",
+    "Verificare la classificazione dei clienti come consumatori/microimprese"
+   ],
+   "processi": [
+    "P072",
+    "P156",
+    "P069"
+   ],
+   "uffici": [
+    "Compliance",
+    "Organizzazione",
+    "Legale"
+   ],
+   "evidenze": [
+    "archivio documentale",
+    "clausole di deroga per clienti non consumatori"
+   ],
+   "termini": "",
+   "destinatari": "consumatori e microimprese",
+   "parole": "trasparenza|contratto quadro|microimpres",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "34",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Trasparenza",
+   "obbligo": "Art. 126-ter TUB: il prestatore non può addebitare spese per l'informativa dovuta per legge; può concordare spese per informazioni supplementari, più frequenti o trasmesse con strumenti diversi, proporzionate ai costi effettivi.",
+   "adempimento": "Non addebitare spese per l'informativa obbligatoria sui servizi di pagamento",
+   "azioni": [
+    "Verificare i fogli informativi e le procedure di addebito spese per comunicazioni",
+    "Prevedere spese proporzionate solo per informazioni supplementari richieste"
+   ],
+   "processi": [
+    "P072",
+    "P102",
+    "P058"
+   ],
+   "uffici": [
+    "Compliance",
+    "Organizzazione",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "fogli informativi",
+    "analisi dei costi delle comunicazioni supplementari"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "spese di comunicazione|informativa|estratto conto",
+   "rischio": "Sanzioni art. 144, c. 3, TUB a esponenti e dipendenti (da 5.164 a 64.557 euro, testo citato in nota)"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "34",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Trasparenza",
+   "obbligo": "Art. 126-quater TUB: le informazioni e condizioni sono rese secondo le disposizioni della Banca d'Italia, in termini chiari e leggibili, indicando tutte le spese e la loro suddivisione; prima di disporre l'operazione l'utente è informato dal prestatore o da un terzo di eventuali spese per l'uso di uno strumento di pagamento.",
+   "adempimento": "Fornire informazioni chiare su tutte le spese prima dell'operazione di pagamento",
+   "azioni": [
+    "Applicare le disposizioni di trasparenza della Banca d'Italia sui servizi di pagamento",
+    "Mostrare le spese prima della conferma dell'operazione su tutti i canali",
+    "Inviare le comunicazioni periodiche previste"
+   ],
+   "processi": [
+    "P072",
+    "P063",
+    "P064",
+    "P102"
+   ],
+   "uffici": [
+    "Compliance",
+    "Organizzazione",
+    "IT",
+    "Marketing"
+   ],
+   "evidenze": [
+    "schermate di riepilogo pre-conferma",
+    "fogli informativi",
+    "comunicazioni periodiche"
+   ],
+   "termini": "prima di disporre l'operazione",
+   "destinatari": "tutti i clienti",
+   "parole": "foglio informativo|spese|riepilogo|trasparenza",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "34",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Trasparenza",
+   "obbligo": "Art. 126-quinquies TUB: ai contratti quadro si applica l'art. 117 TUB (forma scritta, copia al cliente); l'utente può chiedere in qualsiasi momento le condizioni contrattuali e le informazioni su supporto cartaceo o altro supporto durevole.",
+   "adempimento": "Consegnare in ogni momento copia delle condizioni del contratto quadro su supporto durevole",
+   "azioni": [
+    "Garantire forma scritta e consegna di copia del contratto quadro",
+    "Gestire le richieste di copia delle condizioni su carta o supporto durevole",
+    "Archiviare le richieste evase"
+   ],
+   "processi": [
+    "P072",
+    "P079",
+    "P071"
+   ],
+   "uffici": [
+    "Organizzazione",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "contratti firmati e copie consegnate",
+    "log richieste di documentazione"
+   ],
+   "termini": "in qualsiasi momento",
+   "destinatari": "tutti i clienti",
+   "parole": "contratto quadro|copia|supporto durevole",
+   "rischio": "Nullità del contratto per difetto di forma (art. 117 TUB richiamato)"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "34",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Trasparenza",
+   "obbligo": "Art. 126-sexies TUB: ogni modifica del contratto quadro è proposta con almeno due mesi di anticipo; può valere il silenzio-assenso se previsto, indicando il diritto di recedere senza spese prima dell'applicazione; le modifiche sfavorevoli di tassi di interesse o cambio con effetto immediato richiedono previsione contrattuale e variazione dei tassi di riferimento, applicate in forma neutra.",
+   "adempimento": "Proporre le modifiche del contratto quadro con almeno due mesi di preavviso",
+   "azioni": [
+    "Predisporre la proposta di modifica con indicazione del diritto di recesso senza spese",
+    "Inviare con almeno 2 mesi di anticipo e tracciare la data di invio",
+    "Applicare variazioni di tassi solo se legate a parametri di riferimento contrattuali"
+   ],
+   "processi": [
+    "P072",
+    "P058",
+    "P070"
+   ],
+   "uffici": [
+    "Compliance",
+    "Organizzazione",
+    "Legale",
+    "Marketing"
+   ],
+   "evidenze": [
+    "comunicazioni di modifica con data di invio",
+    "log di invio"
+   ],
+   "termini": "preavviso di almeno 2 mesi",
+   "destinatari": "tutti i clienti",
+   "parole": "modifica unilaterale|proposta di modifica|preavviso",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "34",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Trasparenza",
+   "obbligo": "Art. 126-septies TUB: l'utente può sempre recedere dal contratto quadro senza penalità né spese di chiusura; il prestatore può recedere da un contratto a tempo indeterminato se previsto e con preavviso di almeno due mesi; le spese periodiche sono dovute solo pro rata e, se anticipate, rimborsate proporzionalmente.",
+   "adempimento": "Consentire il recesso senza spese e rimborsare pro rata le spese anticipate",
+   "azioni": [
+    "Eliminare penali e spese di chiusura dal contratto quadro",
+    "Dare preavviso di almeno 2 mesi per il recesso della banca",
+    "Calcolare automaticamente il rimborso pro rata dei canoni anticipati"
+   ],
+   "processi": [
+    "P072",
+    "P110",
+    "P109"
+   ],
+   "uffici": [
+    "Organizzazione",
+    "Rete commerciale",
+    "IT"
+   ],
+   "evidenze": [
+    "pratiche di estinzione senza spese",
+    "calcoli di rimborso pro rata"
+   ],
+   "termini": "preavviso banca almeno 2 mesi",
+   "destinatari": "tutti i clienti",
+   "parole": "recesso|estinzione|chiusura conto",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "34",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Trasparenza",
+   "obbligo": "Art. 126-octies TUB: i pagamenti sono effettuati nella valuta concordata; se al pagatore è offerto un servizio di conversione valutaria prima dell'operazione, chi lo propone comunica tutte le spese e il tasso di cambio.",
+   "adempimento": "Comunicare spese e tasso di cambio prima della conversione valutaria",
+   "azioni": [
+    "Mostrare tasso di cambio e spese prima della conferma dei pagamenti in valuta",
+    "Verificare l'informativa sulle carte usate all'estero e sui POS con conversione dinamica"
+   ],
+   "processi": [
+    "P109",
+    "P110",
+    "P111",
+    "P102"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Compliance",
+    "IT"
+   ],
+   "evidenze": [
+    "schermate informative sul cambio",
+    "contratti di convenzionamento POS"
+   ],
+   "termini": "prima dell'operazione",
+   "destinatari": "tutti i clienti",
+   "parole": "cambio|conversione valutaria|dcc",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "34-bis",
+   "comma": "3",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Commissioni interbancarie",
+   "obbligo": "Per le operazioni nazionali con carta di debito dei consumatori i prestatori possono applicare una commissione interbancaria non superiore a 0,05 euro per operazione, eventualmente combinata con una percentuale non superiore allo 0,2% purché il totale annuo dello schema non superi lo 0,2% del valore delle operazioni. Il limite si applica anche alle carte prepagate (c. 5). Il regime della media ponderata dello 0,2% (c. 1) valeva fino al 9 dicembre 2020.",
+   "adempimento": "Rispettare i limiti alle commissioni interbancarie sulle carte di debito e prepagate",
+   "azioni": [
+    "Verificare con gli schemi di carte le commissioni interbancarie applicate",
+    "Controllare periodicamente il rispetto dei limiti 0,05 euro / 0,2%",
+    "Includere le carte prepagate nel perimetro"
+   ],
+   "processi": [
+    "P110",
+    "P111",
+    "P145"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Compliance",
+    "Contabilità"
+   ],
+   "evidenze": [
+    "report commissioni interbancarie per schema",
+    "accordi di circuito"
+   ],
+   "termini": "",
+   "destinatari": "consumatori",
+   "parole": "commissione interbancaria|interchange|carta di debito|prepagat",
+   "rischio": "Sanzione da 30.000 euro a 5 milioni o fino al 10% del fatturato (art. 34-quinquies)"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "34-bis",
+   "comma": "4",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Commissioni interbancarie",
+   "obbligo": "Per le operazioni nazionali con carta di debito dei consumatori di importo inferiore a 5 euro i prestatori applicano una commissione interbancaria ridotta rispetto alle operazioni di importo pari o superiore a 5 euro (anche per le prepagate, c. 5).",
+   "adempimento": "Applicare commissioni interbancarie ridotte ai micropagamenti sotto 5 euro con carta di debito",
+   "azioni": [
+    "Verificare la parametrizzazione delle interchange differenziate sotto 5 euro",
+    "Controlli periodici sui dati forniti dagli schemi"
+   ],
+   "processi": [
+    "P110",
+    "P111"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Compliance"
+   ],
+   "evidenze": [
+    "tabelle interchange per fasce di importo"
+   ],
+   "termini": "",
+   "destinatari": "consumatori",
+   "parole": "micropagament|interchange|5 euro",
+   "rischio": "Sanzione da 30.000 euro a 5 milioni o fino al 10% del fatturato (art. 34-quinquies)"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "34-ter",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Commissioni interbancarie",
+   "obbligo": "Per le operazioni nazionali con carta di credito dei consumatori di importo inferiore a 5 euro i prestatori applicano una commissione interbancaria ridotta rispetto a quelle per operazioni pari o superiori a 5 euro. Gli schemi inviano alla Banca d'Italia informazioni certificate da revisore (c. 2).",
+   "adempimento": "Applicare commissioni interbancarie ridotte ai pagamenti sotto 5 euro con carta di credito",
+   "azioni": [
+    "Verificare con gli schemi la riduzione delle interchange sotto 5 euro",
+    "Controlli periodici di conformità"
+   ],
+   "processi": [
+    "P109",
+    "P111"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Compliance"
+   ],
+   "evidenze": [
+    "tabelle interchange carte di credito"
+   ],
+   "termini": "",
+   "destinatari": "consumatori",
+   "parole": "carta di credito|interchange|micropagament",
+   "rischio": "Sanzione da 30.000 euro a 5 milioni o fino al 10% del fatturato (art. 34-quinquies)"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "34-quinquies",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Sanzioni",
+   "obbligo": "Ai prestatori si applica la sanzione da 30.000 euro a 5 milioni o fino al 10% del fatturato per l'inosservanza degli artt. 3, par. 1, e 4 del reg. (UE) 751/2015 e degli artt. 34-bis, commi 1, 3, 4 e 5, e 34-ter, c. 1, se le infrazioni sono rilevanti; la sanzione può arrivare al doppio del vantaggio ottenuto.",
+   "adempimento": "Presidiare il rischio sanzionatorio sui limiti alle commissioni interbancarie",
+   "azioni": [
+    "Inserire i limiti del reg. 751/2015 nel risk assessment di compliance",
+    "Controlli di secondo livello sulle interchange"
+   ],
+   "processi": [
+    "P033",
+    "P035",
+    "P110"
+   ],
+   "uffici": [
+    "Compliance",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "risk assessment",
+    "esiti dei controlli"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "interchange|751/2015|sanzion",
+   "rischio": "Sanzione da 30.000 euro a 5 milioni o fino al 10% del fatturato"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "34-sexies",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Sanzioni",
+   "obbligo": "Ai prestatori e ai soggetti cui sono esternalizzate funzioni essenziali si applica la sanzione da 30.000 euro a 5 milioni o fino al 10% del fatturato per l'inosservanza degli artt. 8, par. 6, 9, par. 1, 10, par. 1 e 5, 11, par. 1 e 2 del reg. (UE) 751/2015 (tra cui co-badging, separazione schema/trattamento, trasparenza verso esercenti, regole di onore).",
+   "adempimento": "Rispettare gli obblighi del reg. 751/2015 su carte, esercenti e co-badging",
+   "azioni": [
+    "Verificare il rispetto delle norme su scelta del marchio (co-badging) e informativa agli esercenti",
+    "Inserire le norme nel piano dei controlli di compliance",
+    "Aggiornare i contratti di convenzionamento POS"
+   ],
+   "processi": [
+    "P111",
+    "P110",
+    "P109",
+    "P035"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Compliance",
+    "Legale"
+   ],
+   "evidenze": [
+    "contratti di convenzionamento",
+    "esiti dei controlli"
+   ],
+   "termini": "",
+   "destinatari": "esercenti convenzionati",
+   "parole": "co.badging|esercent|pos|751/2015",
+   "rischio": "Sanzione da 30.000 euro a 5 milioni o fino al 10% del fatturato"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "34-sexies",
+   "comma": "2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Sanzioni",
+   "obbligo": "Se il prestatore mandante rileva violazioni del reg. (UE) 751/2015 da parte dell'agente in servizi di pagamento adotta immediatamente misure correttive e trasmette la documentazione all'Organismo di cui all'art. 128-undecies TUB.",
+   "adempimento": "Correggere e segnalare all'OAM le violazioni del reg. 751/2015 degli agenti",
+   "azioni": [
+    "Controlli sugli agenti per il convenzionamento esercenti",
+    "Misure correttive immediate e invio documentazione all'OAM"
+   ],
+   "processi": [
+    "P035",
+    "P037",
+    "P111"
+   ],
+   "uffici": [
+    "Compliance",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "verbali controlli agenti",
+    "comunicazioni all'OAM"
+   ],
+   "termini": "immediatamente",
+   "destinatari": "agenti in servizi di pagamento",
+   "parole": "agent|oam",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "34-septies",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Sanzioni",
+   "obbligo": "Per l'inosservanza delle norme degli artt. 34-quinquies e 34-sexies si applica a esponenti e personale la sanzione da 5.000 a 5 milioni di euro se derivante da violazione di doveri propri e con incidenza rilevante; possibile interdizione da 6 mesi a 3 anni.",
+   "adempimento": "Informare esponenti e personale sulle sanzioni personali per commissioni interbancarie",
+   "azioni": [
+    "Report agli organi sul rischio sanzionatorio",
+    "Formazione al personale delle carte e del convenzionamento"
+   ],
+   "processi": [
+    "P036",
+    "P131"
+   ],
+   "uffici": [
+    "Compliance",
+    "Risorse umane"
+   ],
+   "evidenze": [
+    "report agli organi",
+    "registri formazione"
+   ],
+   "termini": "",
+   "destinatari": "esponenti e personale",
+   "parole": "sanzion|interdizione",
+   "rischio": "Sanzione da 5.000 a 5 milioni di euro e interdizione da 6 mesi a 3 anni"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "35",
+   "comma": "18",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Sorveglianza",
+   "obbligo": "Art. 146 TUB (sostituito): la Banca d'Italia, nella sorveglianza sul sistema dei pagamenti, può richiedere a chi presta servizi di pagamento o gestisce strumenti di pagamento dati e documenti anche periodici, emanare disposizioni su rischi, accesso, funzionamento e assetti organizzativi, disporre ispezioni e adottare provvedimenti fino alla sospensione dell'attività.",
+   "adempimento": "Inviare alla Banca d'Italia i dati di sorveglianza sul sistema dei pagamenti",
+   "azioni": [
+    "Censire le segnalazioni di sorveglianza richieste dalla Banca d'Italia",
+    "Definire responsabilità e calendario degli invii",
+    "Applicare le disposizioni di sorveglianza su assetti organizzativi e di controllo"
+   ],
+   "processi": [
+    "P137",
+    "P046",
+    "P142"
+   ],
+   "uffici": [
+    "Segnalazioni",
+    "Sistemi di pagamento",
+    "Compliance"
+   ],
+   "evidenze": [
+    "ricevute di invio segnalazioni",
+    "calendario segnalazioni"
+   ],
+   "termini": "secondo modalità e termini della Banca d'Italia",
+   "destinatari": "Banca d'Italia",
+   "parole": "sorveglianza|segnalazion|banca d'italia",
+   "rischio": "Sanzioni art. 144 TUB per inosservanza dell'art. 146, c. 2"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "40",
+   "comma": "2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Risoluzione delle controversie",
+   "obbligo": "I prestatori aderiscono a sistemi stragiudiziali di risoluzione delle controversie; le banche aderiscono ai sistemi dell'art. 128-bis TUB (Arbitro Bancario Finanziario); per le controversie transfrontaliere i sistemi collaborano con quelli degli altri Stati membri (c. 3). Resta fermo il diritto di adire l'autorità giudiziaria (c. 1).",
+   "adempimento": "Aderire all'Arbitro Bancario Finanziario e informarne i clienti",
+   "azioni": [
+    "Mantenere l'adesione all'ABF",
+    "Indicare nella documentazione contrattuale e nelle risposte ai reclami la possibilità di ricorso all'ABF",
+    "Gestire i ricorsi e le decisioni ABF"
+   ],
+   "processi": [
+    "P147",
+    "P071",
+    "P072"
+   ],
+   "uffici": [
+    "Reclami",
+    "Legale",
+    "Compliance"
+   ],
+   "evidenze": [
+    "attestazione di adesione ABF",
+    "risposte ai reclami con riferimento all'ABF"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "abf|arbitro bancario|reclam|ricorso",
+   "rischio": ""
+  }
+ ],
+ "esclusi": [
+  {
+   "num": "30-bis",
+   "motivo": "Requisiti rivolti a istituti di pagamento e IMEL per partecipare a sistemi designati"
+  },
+  {
+   "num": "31",
+   "motivo": "Articolo abrogato"
+  },
+  {
+   "num": "32-ter",
+   "motivo": "Rinvio a criteri e procedura sanzionatoria TUB"
+  },
+  {
+   "num": "32-quater",
+   "motivo": "Rivolto agli operatori ATM indipendenti (art. 2, c. 2, lett. q) e controlli AGCM"
+  },
+  {
+   "num": "32-quinquies",
+   "motivo": "Procedura di riscossione delle sanzioni"
+  },
+  {
+   "num": "33",
+   "motivo": "Disciplina TUB degli istituti di pagamento (autorizzazione, albo, vigilanza): rivolta a IP e Banca d'Italia"
+  },
+  {
+   "num": "34-quater",
+   "motivo": "Designazione delle autorità competenti (Banca d'Italia, AGCM)"
+  },
+  {
+   "num": "34-octies",
+   "motivo": "Criteri per la determinazione delle sanzioni (rinvio art. 144-quater TUB)"
+  },
+  {
+   "num": "34-novies",
+   "motivo": "Procedura sanzionatoria e riscossione: norma per le autorità"
+  },
+  {
+   "num": "34-decies",
+   "motivo": "Facoltà degli utenti di presentare esposti alla Banca d'Italia"
+  },
+  {
+   "num": "36",
+   "motivo": "Articolo abrogato"
+  },
+  {
+   "num": "37",
+   "motivo": "Disposizioni transitorie interamente abrogate"
+  },
+  {
+   "num": "38",
+   "motivo": "Articolo abrogato"
+  },
+  {
+   "num": "39",
+   "motivo": "Facoltà degli utenti di presentare esposti alla Banca d'Italia"
+  },
+  {
+   "num": "41",
+   "motivo": "Clausola di invarianza finanziaria"
+  },
+  {
+   "num": "42",
+   "motivo": "Entrata in vigore"
+  }
+ ]
+}

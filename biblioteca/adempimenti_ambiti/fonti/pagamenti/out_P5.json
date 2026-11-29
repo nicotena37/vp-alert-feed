@@ -1,0 +1,1597 @@
+{
+ "fetta": "P5",
+ "voci": [
+  {
+   "fonte_id": "IT-legge-1990-12-15-386",
+   "num": "6",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Rilascio moduli di assegno",
+   "obbligo": "All'atto del rilascio di moduli di assegno bancario o postale il dipendente responsabile fa sottoscrivere al richiedente una dichiarazione da cui risulta che non è interdetto dall'emissione di assegni e non ha riportato, nel semestre precedente, condanna (anche non definitiva o decreto penale non esecutivo) per emissione di assegno senza autorizzazione o senza provvista.",
+   "adempimento": "Far sottoscrivere la dichiarazione di non interdizione prima di consegnare i moduli di assegno",
+   "azioni": [
+    "Predisporre il modulo standard di dichiarazione ex art. 124 R.D. 1736/1933",
+    "Bloccare a sistema la consegna del carnet senza dichiarazione acquisita",
+    "Archiviare la dichiarazione firmata nel fascicolo del cliente",
+    "Formare il personale di filiale sulla procedura di rilascio carnet"
+   ],
+   "processi": [
+    "P101",
+    "P072",
+    "P131"
+   ],
+   "uffici": [
+    "Rete commerciale",
+    "Organizzazione",
+    "Sistemi di pagamento",
+    "Compliance"
+   ],
+   "evidenze": [
+    "dichiarazioni firmate archiviate",
+    "log di rilascio dei moduli di assegno"
+   ],
+   "termini": "a ogni rilascio di moduli",
+   "destinatari": "traenti di assegni (clienti con convenzione di assegno)",
+   "parole": "carnet|moduli di assegno|rilascio assegni|dichiarazione",
+   "rischio": "il dipendente che consegna moduli senza dichiarazione è punito con arresto da due a sei mesi o ammenda (art. 125 R.D. 1736/1933); il richiedente che dichiara il falso con la reclusione da sei mesi a due anni"
+  },
+  {
+   "fonte_id": "IT-legge-1990-12-15-386",
+   "num": "6",
+   "comma": "2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Rilascio moduli di assegno",
+   "obbligo": "È punito con la reclusione da sei mesi a due anni il dipendente che consegna moduli di assegno a chi abbia dichiarato di essere interdetto dall'emissione di assegni o di aver riportato nel semestre precedente condanna per emissione di assegno senza autorizzazione o senza provvista.",
+   "adempimento": "Non consegnare moduli di assegno a chi dichiara interdizione o condanne recenti",
+   "azioni": [
+    "Inserire nella procedura il blocco del rilascio in caso di dichiarazione positiva",
+    "Prevedere la verifica di secondo livello del responsabile di filiale",
+    "Formare i dipendenti sulle conseguenze penali"
+   ],
+   "processi": [
+    "P101",
+    "P131"
+   ],
+   "uffici": [
+    "Rete commerciale",
+    "Organizzazione",
+    "Legale"
+   ],
+   "evidenze": [
+    "procedura interna di rilascio carnet",
+    "registro dei rifiuti di rilascio"
+   ],
+   "termini": "",
+   "destinatari": "traenti di assegni (clienti con convenzione di assegno)",
+   "parole": "carnet|moduli di assegno|interdett",
+   "rischio": "reclusione da sei mesi a due anni per il dipendente"
+  },
+  {
+   "fonte_id": "IT-legge-1990-12-15-386",
+   "num": "8",
+   "comma": "2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Pagamento tardivo dell'assegno",
+   "obbligo": "Entro sessanta giorni dalla scadenza del termine di presentazione il traente può pagare assegno, interessi, penale (10%) e spese di protesto evitando le sanzioni; il pagamento può essere effettuato anche presso lo stabilimento trattario mediante deposito vincolato al portatore del titolo.",
+   "adempimento": "Gestire il deposito vincolato al portatore per il pagamento tardivo dell'assegno",
+   "azioni": [
+    "Prevedere un rapporto/conto di deposito vincolato a favore del portatore",
+    "Calcolare importo dovuto: assegno, interessi, penale del 10% e spese di protesto",
+    "Tracciare data e importo del deposito ai fini del termine di 60 giorni"
+   ],
+   "processi": [
+    "P101",
+    "P072"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Rete commerciale",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "contabili dei depositi vincolati",
+    "calcolo delle somme dovute archiviato"
+   ],
+   "termini": "entro 60 giorni dalla scadenza del termine di presentazione",
+   "destinatari": "traenti di assegni (clienti con convenzione di assegno)",
+   "parole": "deposito vincolato|pagamento tardivo|penale|assegno impagato",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-legge-1990-12-15-386",
+   "num": "8",
+   "comma": "3",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Pagamento tardivo dell'assegno",
+   "obbligo": "La prova dell'avvenuto pagamento è fornita dal traente allo stabilimento trattario (o al pubblico ufficiale in caso di protesto) mediante quietanza del portatore con firma autenticata ovvero, in caso di deposito vincolato, mediante attestazione della banca comprovante il versamento dell'importo dovuto.",
+   "adempimento": "Ricevere la prova di pagamento e rilasciare l'attestazione di avvenuto deposito vincolato",
+   "azioni": [
+    "Definire la verifica della quietanza con firma autenticata",
+    "Predisporre il modello di attestazione bancaria del deposito vincolato",
+    "Registrare a sistema la prova ricevuta per sospendere l'iscrizione in CAI"
+   ],
+   "processi": [
+    "P101"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "quietanze ricevute archiviate",
+    "attestazioni rilasciate con data"
+   ],
+   "termini": "entro 60 giorni dalla scadenza del termine di presentazione",
+   "destinatari": "traenti di assegni (clienti con convenzione di assegno)",
+   "parole": "quietanza|attestazione|prova del pagamento",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-legge-1990-12-15-386",
+   "num": "8-bis",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Comunicazioni al prefetto",
+   "obbligo": "Per gli assegni emessi senza autorizzazione, se non si leva il protesto o non si effettua la constatazione equivalente, il prefetto è informato direttamente dal trattario.",
+   "adempimento": "Informare il prefetto degli assegni senza autorizzazione non protestati",
+   "azioni": [
+    "Individuare in procedura i casi senza protesto né constatazione equivalente",
+    "Predisporre il modello di informativa al prefetto competente",
+    "Tracciare data di invio e destinatario"
+   ],
+   "processi": [
+    "P101",
+    "P137"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Legale"
+   ],
+   "evidenze": [
+    "informative inviate al prefetto con ricevuta"
+   ],
+   "termini": "",
+   "destinatari": "traenti di assegni (clienti con convenzione di assegno)",
+   "parole": "prefetto|mancanza di autorizzazione|informativa",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-legge-1990-12-15-386",
+   "num": "8-bis",
+   "comma": "2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Comunicazioni al prefetto",
+   "obbligo": "Per gli assegni senza provvista il trattario comunica il mancato pagamento al pubblico ufficiale che deve levare il protesto o effettuare la constatazione equivalente; se non si leva il protesto, decorso inutilmente il termine dell'art. 8, il trattario informa direttamente il prefetto territorialmente competente.",
+   "adempimento": "Comunicare il mancato pagamento al pubblico ufficiale e, se serve, al prefetto",
+   "azioni": [
+    "Automatizzare la comunicazione di mancato pagamento al pubblico ufficiale",
+    "Monitorare la scadenza dei 60 giorni dell'art. 8",
+    "Inviare l'informativa al prefetto in assenza di protesto e di prova di pagamento"
+   ],
+   "processi": [
+    "P101",
+    "P137"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Legale"
+   ],
+   "evidenze": [
+    "log delle comunicazioni al pubblico ufficiale",
+    "informative al prefetto archiviate"
+   ],
+   "termini": "decorso il termine di 60 giorni dell'art. 8",
+   "destinatari": "traenti di assegni (clienti con convenzione di assegno)",
+   "parole": "protesto|constatazione equivalente|prefetto|difetto di provvista",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-legge-1990-12-15-386",
+   "num": "9",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Revoca di sistema e iscrizione CAI",
+   "obbligo": "In caso di mancato pagamento, in tutto o in parte, di un assegno per mancanza di autorizzazione o di provvista, il trattario iscrive il nominativo del traente nell'archivio (CAI) previsto dall'art. 10-bis.",
+   "adempimento": "Iscrivere in CAI il traente di assegni impagati per mancanza di autorizzazione o provvista",
+   "azioni": [
+    "Predisporre il flusso di segnalazione all'archivio CAI",
+    "Collegare l'impagato alla procedura di iscrizione",
+    "Effettuare controlli periodici di completezza delle iscrizioni"
+   ],
+   "processi": [
+    "P101",
+    "P137"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT",
+    "Compliance"
+   ],
+   "evidenze": [
+    "flussi inviati alla CAI",
+    "report di riconciliazione impagati/iscrizioni"
+   ],
+   "termini": "",
+   "destinatari": "traenti di assegni (clienti con convenzione di assegno)",
+   "parole": "cai|centrale d'allarme|iscrizione|revoca",
+   "rischio": "responsabilità solidale del trattario per omessa o ritardata iscrizione (art. 10)"
+  },
+  {
+   "fonte_id": "IT-legge-1990-12-15-386",
+   "num": "9",
+   "comma": "2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Revoca di sistema e iscrizione CAI",
+   "obbligo": "L'iscrizione è effettuata: a) per mancanza di autorizzazione, entro il ventesimo giorno dalla presentazione al pagamento; b) per difetto di provvista, quando è decorso il termine dell'art. 8 (60 giorni) senza prova del pagamento, e comunque non prima di 10 giorni dal ricevimento del preavviso (art. 9-bis, comma 3).",
+   "adempimento": "Rispettare i termini di iscrizione in CAI per assenza di autorizzazione e provvista",
+   "azioni": [
+    "Parametrizzare in procedura i termini di 20 giorni e di 60 giorni",
+    "Verificare il ricevimento del preavviso da almeno 10 giorni",
+    "Produrre scadenzario giornaliero delle iscrizioni da effettuare"
+   ],
+   "processi": [
+    "P101",
+    "P137"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT"
+   ],
+   "evidenze": [
+    "scadenzario delle iscrizioni",
+    "log con data presentazione e data iscrizione"
+   ],
+   "termini": "entro il 20° giorno (mancanza di autorizzazione); dopo 60 giorni senza prova di pagamento (difetto di provvista)",
+   "destinatari": "traenti di assegni (clienti con convenzione di assegno)",
+   "parole": "cai|iscrizione|ventesimo giorno|termine",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-legge-1990-12-15-386",
+   "num": "9",
+   "comma": "3",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Revoca di sistema e iscrizione CAI",
+   "obbligo": "L'iscrizione nell'archivio determina la revoca di ogni autorizzazione ad emettere assegni; una nuova autorizzazione non può essere data prima di sei mesi dall'iscrizione.",
+   "adempimento": "Revocare ogni autorizzazione ad emettere assegni e non riconcederla prima di sei mesi",
+   "azioni": [
+    "Revocare a sistema la convenzione di assegno del traente iscritto",
+    "Bloccare nuove autorizzazioni per sei mesi",
+    "Chiedere la restituzione dei moduli in possesso del cliente"
+   ],
+   "processi": [
+    "P101",
+    "P072"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "evidenza delle revoche registrate",
+    "blocchi anagrafici attivi"
+   ],
+   "termini": "6 mesi dall'iscrizione",
+   "destinatari": "traenti di assegni (clienti con convenzione di assegno)",
+   "parole": "revoca|convenzione di assegno|autorizzazione",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-legge-1990-12-15-386",
+   "num": "9",
+   "comma": "4",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Revoca di sistema e iscrizione CAI",
+   "obbligo": "La revoca comporta il divieto, per sei mesi, per qualunque banca e ufficio postale di stipulare nuove convenzioni di assegno con il traente e di pagare gli assegni da lui tratti dopo l'iscrizione, anche se emessi nei limiti della provvista.",
+   "adempimento": "Non stipulare convenzioni di assegno né pagare assegni di soggetti iscritti in CAI",
+   "azioni": [
+    "Consultare la CAI prima di stipulare convenzioni di assegno",
+    "Bloccare il pagamento degli assegni tratti dopo l'iscrizione",
+    "Formare la rete sul divieto semestrale"
+   ],
+   "processi": [
+    "P101",
+    "P072",
+    "P069"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Rete commerciale",
+    "IT"
+   ],
+   "evidenze": [
+    "esiti di consultazione CAI archiviati",
+    "log dei rifiuti di pagamento"
+   ],
+   "termini": "6 mesi dall'iscrizione",
+   "destinatari": "tutti i clienti",
+   "parole": "cai|revoca|convenzione di assegno|pagamento assegni",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-legge-1990-12-15-386",
+   "num": "9-bis",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Preavviso di revoca",
+   "obbligo": "In caso di mancato pagamento per difetto di provvista il trattario comunica al traente che, scaduto il termine dell'art. 8 senza prova del pagamento, il suo nominativo sarà iscritto in CAI e gli sarà revocata ogni autorizzazione ad emettere assegni, invitandolo a restituire, alla scadenza e se non paga, tutti i moduli di assegno in suo possesso.",
+   "adempimento": "Inviare al traente il preavviso di revoca con invito a restituire i moduli",
+   "azioni": [
+    "Predisporre il testo standard del preavviso di revoca",
+    "Generare automaticamente il preavviso all'impagato",
+    "Indicare la data di iscrizione e l'invito alla restituzione dei moduli"
+   ],
+   "processi": [
+    "P101",
+    "P072"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Legale",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "copia dei preavvisi inviati",
+    "template approvato dal Legale"
+   ],
+   "termini": "",
+   "destinatari": "traenti di assegni (clienti con convenzione di assegno)",
+   "parole": "preavviso di revoca|difetto di provvista|restituzione moduli",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-legge-1990-12-15-386",
+   "num": "9-bis",
+   "comma": "2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Preavviso di revoca",
+   "obbligo": "Il preavviso è inviato al domicilio eletto dal traente entro il decimo giorno dalla presentazione al pagamento, mediante telegramma, raccomandata A/R o altro mezzo concordato con data certa di spedizione e ricevimento; si ha per effettuato se consta l'impossibilità di eseguirlo presso il domicilio eletto (comma 4).",
+   "adempimento": "Inviare il preavviso entro dieci giorni al domicilio eletto con mezzo a data certa",
+   "azioni": [
+    "Usare raccomandata A/R, telegramma o PEC concordata",
+    "Monitorare il termine di 10 giorni dalla presentazione",
+    "Conservare ricevute di spedizione e di ricevimento o di mancato recapito"
+   ],
+   "processi": [
+    "P101",
+    "P156"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "ricevute di spedizione e consegna",
+    "report dei preavvisi oltre termine"
+   ],
+   "termini": "entro il 10° giorno dalla presentazione al pagamento",
+   "destinatari": "traenti di assegni (clienti con convenzione di assegno)",
+   "parole": "preavviso|raccomandata|domicilio eletto|telegramma",
+   "rischio": "se il preavviso non è inviato nel termine il trattario paga gli assegni emessi fino al giorno successivo alla comunicazione (comma 5)"
+  },
+  {
+   "fonte_id": "IT-legge-1990-12-15-386",
+   "num": "9-bis",
+   "comma": "3",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Preavviso di revoca",
+   "obbligo": "L'iscrizione del traente nell'archivio non può avere luogo se non sono decorsi almeno dieci giorni dalla data di ricevimento della comunicazione di preavviso, anche in deroga all'art. 9, comma 2, lett. b).",
+   "adempimento": "Non iscrivere in CAI prima di dieci giorni dal ricevimento del preavviso",
+   "azioni": [
+    "Registrare a sistema la data di ricevimento del preavviso",
+    "Impedire l'iscrizione prima di 10 giorni dal ricevimento",
+    "Controllare a campione le date di iscrizione"
+   ],
+   "processi": [
+    "P101",
+    "P137"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT",
+    "Compliance"
+   ],
+   "evidenze": [
+    "log date ricevimento/iscrizione",
+    "esiti dei controlli a campione"
+   ],
+   "termini": "almeno 10 giorni dal ricevimento del preavviso",
+   "destinatari": "traenti di assegni (clienti con convenzione di assegno)",
+   "parole": "preavviso|iscrizione|dieci giorni",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-legge-1990-12-15-386",
+   "num": "9-bis",
+   "comma": "5",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Preavviso di revoca",
+   "obbligo": "Se il preavviso non è effettuato entro il termine del comma 2, il trattario è obbligato a pagare gli assegni emessi dal traente dopo tale data e fino al giorno successivo alla comunicazione, anche se manca o è insufficiente la provvista, nel limite di lire venti milioni (circa 10.329 euro) per ogni assegno.",
+   "adempimento": "Pagare gli assegni emessi fino al giorno dopo il preavviso tardivo",
+   "azioni": [
+    "Individuare gli assegni emessi nel periodo scoperto dal preavviso tardivo",
+    "Pagare nei limiti previsti per ciascun assegno",
+    "Rilevare le perdite operative e le cause del ritardo"
+   ],
+   "processi": [
+    "P101",
+    "P021"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Risk management"
+   ],
+   "evidenze": [
+    "registro degli assegni pagati per preavviso tardivo",
+    "analisi delle cause"
+   ],
+   "termini": "fino al giorno successivo alla comunicazione",
+   "destinatari": "traenti di assegni (clienti con convenzione di assegno)",
+   "parole": "preavviso tardivo|pagamento assegni|scoperto",
+   "rischio": "obbligo di pagamento a carico della banca anche senza provvista, entro il limite per assegno"
+  },
+  {
+   "fonte_id": "IT-legge-1990-12-15-386",
+   "num": "9-ter",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Domicilio eletto",
+   "obbligo": "All'atto della conclusione di convenzioni di assegno il cliente elegge domicilio ai fini delle comunicazioni di preavviso di revoca previste dall'art. 9-bis.",
+   "adempimento": "Acquisire l'elezione di domicilio del cliente alla stipula della convenzione di assegno",
+   "azioni": [
+    "Inserire la clausola di elezione di domicilio nel contratto di convenzione di assegno",
+    "Registrare il domicilio eletto in anagrafe",
+    "Rendere il campo obbligatorio a sistema"
+   ],
+   "processi": [
+    "P101",
+    "P072",
+    "P069"
+   ],
+   "uffici": [
+    "Rete commerciale",
+    "Organizzazione",
+    "Legale"
+   ],
+   "evidenze": [
+    "contratti con domicilio eletto",
+    "campo anagrafico valorizzato"
+   ],
+   "termini": "alla stipula della convenzione",
+   "destinatari": "traenti di assegni (clienti con convenzione di assegno)",
+   "parole": "domicilio eletto|convenzione di assegno",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-legge-1990-12-15-386",
+   "num": "9-ter",
+   "comma": "2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Domicilio eletto",
+   "obbligo": "Le variazioni del domicilio eletto devono essere comunicate con dichiarazione presentata direttamente alla banca, o con telegramma, raccomandata A/R o altro mezzo concordato di cui sia certa la data di ricevimento.",
+   "adempimento": "Registrare tempestivamente le variazioni del domicilio eletto con data certa",
+   "azioni": [
+    "Predisporre il modulo di variazione del domicilio eletto",
+    "Registrare data certa di ricevimento",
+    "Aggiornare l'anagrafe usata dalla procedura di preavviso"
+   ],
+   "processi": [
+    "P069",
+    "P101"
+   ],
+   "uffici": [
+    "Rete commerciale",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "moduli di variazione con data di ricezione",
+    "storico anagrafico"
+   ],
+   "termini": "",
+   "destinatari": "traenti di assegni (clienti con convenzione di assegno)",
+   "parole": "domicilio eletto|variazione",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-legge-1990-12-15-386",
+   "num": "10",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Revoca di sistema e iscrizione CAI",
+   "obbligo": "Il trattario che omette o ritarda l'iscrizione nell'archivio, ovvero autorizza il rilascio di moduli di assegni a persona iscritta, è obbligato in solido con il traente a pagare gli assegni emessi nel periodo in cui avrebbe dovuto operare la revoca, anche senza provvista, nel limite di lire venti milioni per assegno.",
+   "adempimento": "Prevenire omesse o ritardate iscrizioni e rilasci di moduli a soggetti iscritti",
+   "azioni": [
+    "Consultare la CAI prima di ogni rilascio di moduli di assegno",
+    "Monitorare con controlli di linea le iscrizioni scadute non effettuate",
+    "Inserire il rischio nella mappa dei rischi operativi"
+   ],
+   "processi": [
+    "P101",
+    "P035",
+    "P021"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Compliance",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "esiti consultazione CAI prima del rilascio",
+    "report iscrizioni tardive"
+   ],
+   "termini": "",
+   "destinatari": "traenti di assegni (clienti con convenzione di assegno)",
+   "parole": "cai|rilascio moduli|responsabilità solidale",
+   "rischio": "responsabilità solidale con il traente per il pagamento degli assegni, nel limite per assegno"
+  },
+  {
+   "fonte_id": "IT-legge-1990-12-15-386",
+   "num": "10-bis",
+   "comma": "4",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Consultazione archivio CAI",
+   "obbligo": "L'archivio informatizzato presso la Banca d'Italia contiene traenti e assegni irregolari, sanzioni, revoche di carte, assegni e carte rubati o smarriti; le banche possono accedere alle informazioni per le finalità della legge e per verificare la corretta utilizzazione di assegni e carte.",
+   "adempimento": "Consultare la CAI per verificare il corretto utilizzo di assegni e carte",
+   "azioni": [
+    "Abilitare utenze autorizzate alla consultazione della sezione remota",
+    "Usare la CAI solo per le finalità di legge",
+    "Tracciare le interrogazioni"
+   ],
+   "processi": [
+    "P101",
+    "P109",
+    "P110",
+    "P127"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT",
+    "Sicurezza"
+   ],
+   "evidenze": [
+    "log delle interrogazioni CAI",
+    "profili di accesso approvati"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "cai|archivio|consultazione|carte di pagamento",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-legge-1990-12-15-386",
+   "num": "10-ter",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Revoca carte di pagamento",
+   "obbligo": "Prima della revoca dell'autorizzazione all'utilizzo di carte di pagamento, l'emittente comunica al titolare che: a) dalla data indicata sarà revocata l'autorizzazione con iscrizione in archivio; b) l'iscrizione può essere evitata pagando entro tale data tutte le ragioni di debito; c) il pagamento successivo all'iscrizione sarà annotato nell'archivio.",
+   "adempimento": "Inviare il preavviso di revoca della carta di pagamento al titolare",
+   "azioni": [
+    "Predisporre il testo del preavviso con i contenuti a), b), c)",
+    "Indicare la data di revoca e il debito da pagare",
+    "Collegare l'invio alla procedura di revoca carte"
+   ],
+   "processi": [
+    "P109",
+    "P110"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Legale"
+   ],
+   "evidenze": [
+    "copie dei preavvisi inviati",
+    "template approvato"
+   ],
+   "termini": "prima della revoca",
+   "destinatari": "titolari di carte di pagamento",
+   "parole": "carte|revoca|preavviso",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-legge-1990-12-15-386",
+   "num": "10-ter",
+   "comma": "2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Revoca carte di pagamento",
+   "obbligo": "Se il pagamento di tutte le ragioni di debito avviene dopo l'iscrizione nell'archivio, l'emittente annota tale circostanza nell'archivio stesso, dal momento in cui è operativo l'adeguamento tecnico comunicato dalla Banca d'Italia.",
+   "adempimento": "Annotare in CAI il pagamento del debito dopo l'iscrizione della carta",
+   "azioni": [
+    "Intercettare i saldi del debito di titolari iscritti",
+    "Inviare il flusso di annotazione all'archivio",
+    "Verificare l'esito dell'annotazione"
+   ],
+   "processi": [
+    "P109",
+    "P110",
+    "P137"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT"
+   ],
+   "evidenze": [
+    "flussi di annotazione inviati",
+    "esiti dell'archivio"
+   ],
+   "termini": "dopo il pagamento",
+   "destinatari": "titolari di carte di pagamento",
+   "parole": "annotazione|carte|pagamento del debito",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-legge-1990-12-15-386",
+   "num": "10-ter",
+   "comma": "3",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Revoca carte di pagamento",
+   "obbligo": "Il preavviso di revoca della carta è effettuato all'indirizzo indicato dal titolare, secondo quanto concordato, con mezzi di cui sia certa la data di spedizione e di ricevimento, anche insieme ad altre comunicazioni.",
+   "adempimento": "Inviare il preavviso revoca carta con mezzo a data certa all'indirizzo concordato",
+   "azioni": [
+    "Prevedere nel contratto carta l'indirizzo e il mezzo di comunicazione",
+    "Usare canali con data certa di spedizione e ricevimento",
+    "Conservare le ricevute"
+   ],
+   "processi": [
+    "P109",
+    "P110",
+    "P156"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "ricevute di spedizione e consegna"
+   ],
+   "termini": "",
+   "destinatari": "titolari di carte di pagamento",
+   "parole": "preavviso|carte|raccomandata|data certa",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto-2001-11-07-458",
+   "num": "1",
+   "comma": "3",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Archivio CAI - sezioni remote",
+   "obbligo": "L'archivio è costituito dalla sezione centrale presso la Banca d'Italia e da sezioni remote presso banche, uffici postali, intermediari emittenti carte e prefetture; tali soggetti adottano tutte le misure necessarie ad assicurare l'efficiente interazione delle sezioni remote con la sezione centrale.",
+   "adempimento": "Garantire l'efficiente collegamento della sezione remota CAI con la sezione centrale",
+   "azioni": [
+    "Mantenere l'infrastruttura tecnica della sezione remota",
+    "Monitorare la disponibilità e gli errori di colloquio",
+    "Prevedere la continuità operativa del servizio"
+   ],
+   "processi": [
+    "P121",
+    "P101",
+    "P126"
+   ],
+   "uffici": [
+    "IT",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "log di colloquio con la sezione centrale",
+    "test di continuità operativa"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "sezione remota|cai|archivio",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto-2001-11-07-458",
+   "num": "2",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Segnalazioni all'archivio",
+   "obbligo": "Nell'archivio sono iscritti: estremi del segnalante e data di trasmissione; per persone fisiche cognome, nome, luogo e data di nascita, sesso, codice fiscale e domicilio eletto; per gli enti denominazione, sede, codice fiscale, iscrizione CCIAA; coordinate, divisa e importo degli assegni; coordinate dei moduli rubati/smarriti o non restituiti; emittente, numero e scadenza delle carte revocate (e pagamento successivo) o rubate/smarrite.",
+   "adempimento": "Segnalare all'archivio tutti i dati previsti per traenti, assegni e carte",
+   "azioni": [
+    "Mappare i campi richiesti nel tracciato di segnalazione",
+    "Verificare la presenza dei dati anagrafici obbligatori",
+    "Effettuare controlli di qualità prima dell'invio"
+   ],
+   "processi": [
+    "P137",
+    "P101",
+    "P109",
+    "P160"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "tracciati di segnalazione",
+    "report controlli qualità dati"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "segnalazione|cai|codice fiscale|coordinate",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto-2001-11-07-458",
+   "num": "3",
+   "comma": "2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Segnalazioni all'archivio",
+   "obbligo": "Banche, uffici postali, intermediari emittenti carte, prefetti e autorità giudiziaria trasmettono i dati alla sezione centrale; i segnalanti assicurano esattezza e completezza dei dati e provvedono tempestivamente alle cancellazioni e alle rettifiche dei dati errati.",
+   "adempimento": "Assicurare esattezza dei dati segnalati e rettificare tempestivamente gli errori",
+   "azioni": [
+    "Istituire controlli di esattezza sui dati segnalati",
+    "Gestire una procedura di cancellazione/rettifica tempestiva",
+    "Registrare reclami e richieste di correzione"
+   ],
+   "processi": [
+    "P137",
+    "P160",
+    "P101"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Compliance",
+    "IT"
+   ],
+   "evidenze": [
+    "registro delle rettifiche",
+    "tempi medi di correzione"
+   ],
+   "termini": "tempestivamente",
+   "destinatari": "tutti i clienti",
+   "parole": "rettifica|cancellazione|cai|segnalazione",
+   "rischio": "possibili danni al cliente per iscrizione errata"
+  },
+  {
+   "fonte_id": "IT-decreto-2001-11-07-458",
+   "num": "3",
+   "comma": "3",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Segnalazioni all'archivio",
+   "obbligo": "La trasmissione dei dati avviene con procedure telematiche compatibili con l'archivio; per la trasmissione e per le comunicazioni ai soggetti interessati si tiene conto dei giorni lavorativi bancari.",
+   "adempimento": "Trasmettere i dati in via telematica calcolando i termini in giorni lavorativi bancari",
+   "azioni": [
+    "Usare le procedure telematiche certificate per l'archivio",
+    "Configurare il calendario dei giorni lavorativi bancari",
+    "Verificare i termini nei controlli di linea"
+   ],
+   "processi": [
+    "P137",
+    "P120",
+    "P101"
+   ],
+   "uffici": [
+    "IT",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "calendario parametrizzato",
+    "log di trasmissione"
+   ],
+   "termini": "giorni lavorativi bancari",
+   "destinatari": "tutti i clienti",
+   "parole": "trasmissione|telematic|giorni lavorativi",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto-2001-11-07-458",
+   "num": "5",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Segnalazioni all'archivio",
+   "obbligo": "Nei casi di revoca (art. 9 L. 386/1990) il trattario trasmette: le generalità di tutti i sottoscrittori in caso di firma congiunta; le generalità del delegante in caso di delega di traenza; la denominazione dell'ente se l'assegno è emesso in suo nome e per conto.",
+   "adempimento": "Segnalare cointestatari a firma congiunta, delegante ed ente per conto del quale si emette",
+   "azioni": [
+    "Gestire in anagrafe firma congiunta, deleghe e rapporti di enti",
+    "Includere tutti i soggetti nel flusso di revoca",
+    "Controllare a campione i casi complessi"
+   ],
+   "processi": [
+    "P137",
+    "P101",
+    "P069"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "flussi con soggetti multipli",
+    "esiti dei controlli a campione"
+   ],
+   "termini": "",
+   "destinatari": "traenti di assegni (clienti con convenzione di assegno)",
+   "parole": "firma congiunta|delega|cointestat|revoca",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto-2001-11-07-458",
+   "num": "5",
+   "comma": "2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Segnalazioni all'archivio",
+   "obbligo": "Quando il traente non è identificabile il trattario non effettua alcuna trasmissione di dati all'archivio.",
+   "adempimento": "Non segnalare in CAI quando il traente non è identificabile",
+   "azioni": [
+    "Prevedere un controllo di identificabilità del traente",
+    "Documentare i casi di mancata segnalazione"
+   ],
+   "processi": [
+    "P137",
+    "P101"
+   ],
+   "uffici": [
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "registro dei casi non segnalati con motivazione"
+   ],
+   "termini": "",
+   "destinatari": "traenti di assegni (clienti con convenzione di assegno)",
+   "parole": "traente non identificabile",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto-2001-11-07-458",
+   "num": "6",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Segnalazioni all'archivio",
+   "obbligo": "I dati relativi ai moduli di assegno non restituiti sono trasmessi dal trattario alla sezione centrale dopo la revoca dell'autorizzazione o dopo l'applicazione delle sanzioni e dei divieti.",
+   "adempimento": "Segnalare i moduli di assegno non restituiti dopo la revoca",
+   "azioni": [
+    "Censire i moduli consegnati e quelli restituiti",
+    "Segnalare le coordinate dei moduli non restituiti",
+    "Sollecitare la restituzione al cliente"
+   ],
+   "processi": [
+    "P101",
+    "P137"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "registro moduli consegnati/restituiti",
+    "flussi inviati"
+   ],
+   "termini": "dopo la revoca",
+   "destinatari": "traenti di assegni (clienti con convenzione di assegno)",
+   "parole": "moduli non restituiti|carnet",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto-2001-11-07-458",
+   "num": "7",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Segnalazioni all'archivio",
+   "obbligo": "I dati relativi alle carte di pagamento e alle generalità del responsabile dell'utilizzo sono trasmessi quando è revocata l'autorizzazione all'utilizzo per mancato pagamento o mancata costituzione dei fondi; sono trasmessi anche i dati del pagamento di tutte le ragioni di debito effettuato dopo l'iscrizione.",
+   "adempimento": "Segnalare in CAI le carte revocate e i successivi pagamenti del debito",
+   "azioni": [
+    "Collegare la revoca della carta al flusso CAI",
+    "Individuare il responsabile dell'utilizzo secondo contratto",
+    "Segnalare il pagamento successivo all'iscrizione"
+   ],
+   "processi": [
+    "P109",
+    "P110",
+    "P137"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT"
+   ],
+   "evidenze": [
+    "flussi carte revocate",
+    "flussi di annotazione pagamento"
+   ],
+   "termini": "alla revoca",
+   "destinatari": "titolari di carte di pagamento",
+   "parole": "carte revocate|cai|segnalazione",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto-2001-11-07-458",
+   "num": "8",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Segnalazioni all'archivio",
+   "obbligo": "I dati relativi ad assegni e carte di pagamento rubati o smarriti sono trasmessi dal trattario o dall'emittente che riceve dal cliente la comunicazione della denuncia di furto o smarrimento.",
+   "adempimento": "Segnalare in CAI assegni e carte rubati o smarriti denunciati dal cliente",
+   "azioni": [
+    "Acquisire copia della denuncia dal cliente",
+    "Inviare tempestivamente le coordinate di assegni/carte all'archivio",
+    "Bloccare i titoli e le carte a sistema"
+   ],
+   "processi": [
+    "P101",
+    "P109",
+    "P110",
+    "P137"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "denunce acquisite",
+    "flussi furto/smarrimento"
+   ],
+   "termini": "alla ricezione della denuncia",
+   "destinatari": "tutti i clienti",
+   "parole": "furto|smarrimento|denuncia",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto-2001-11-07-458",
+   "num": "9",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Segnalazioni all'archivio",
+   "obbligo": "Se la Banca d'Italia (o l'ente gestore) rileva dati incompleti li rinvia al segnalante, che effettua i controlli necessari e li ritrasmette con rettifiche e integrazioni.",
+   "adempimento": "Correggere e ritrasmettere i dati rinviati come incompleti dall'archivio",
+   "azioni": [
+    "Gestire la coda degli scarti dell'archivio",
+    "Assegnare responsabili e tempi di lavorazione",
+    "Ritrasmettere i dati integrati"
+   ],
+   "processi": [
+    "P137",
+    "P160"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT"
+   ],
+   "evidenze": [
+    "registro scarti e ritrasmissioni"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "scarti|rettifica|ritrasmissione",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto-2001-11-07-458",
+   "num": "9",
+   "comma": "3",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Consultazione archivio CAI",
+   "obbligo": "La Banca d'Italia trasmette giornalmente per via telematica i dati alle banche; gli effetti dell'iscrizione si producono dal momento in cui i dati sono consultabili presso le sezioni remote.",
+   "adempimento": "Acquisire giornalmente gli aggiornamenti CAI e applicarli subito all'operatività",
+   "azioni": [
+    "Caricare quotidianamente i flussi dalla sezione centrale",
+    "Rendere immediatamente operativi i blocchi",
+    "Monitorare i mancati caricamenti"
+   ],
+   "processi": [
+    "P121",
+    "P101",
+    "P109"
+   ],
+   "uffici": [
+    "IT",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "log dei caricamenti giornalieri",
+    "alert di mancato caricamento"
+   ],
+   "termini": "giornaliero",
+   "destinatari": "tutti i clienti",
+   "parole": "aggiornamento giornaliero|sezione remota|cai",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto-2001-11-07-458",
+   "num": "11",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Diritti dell'interessato",
+   "obbligo": "L'accesso ai dati personali e gli altri diritti dell'interessato sono esercitati anche presso le sezioni remote secondo il capo III del Regolamento (UE) 2016/679 e l'art. 2-undecies del Codice privacy; aggiornamenti, rettifiche e cancellazioni sono disposti su comunicazione del segnalante o d'intesa con esso.",
+   "adempimento": "Gestire le richieste dell'interessato sui dati CAI presso gli sportelli",
+   "azioni": [
+    "Predisporre la procedura di risposta alle richieste di accesso CAI",
+    "Coordinarsi con il DPO",
+    "Disporre rettifiche o cancellazioni per i dati segnalati dalla banca"
+   ],
+   "processi": [
+    "P071",
+    "P137",
+    "P148"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Legale",
+    "Compliance"
+   ],
+   "evidenze": [
+    "registro delle richieste e risposte",
+    "tempi di riscontro"
+   ],
+   "termini": "termini del GDPR",
+   "destinatari": "tutti i clienti",
+   "parole": "accesso ai dati|interessato|privacy|cai",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto-2001-11-07-458",
+   "num": "12",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Consultazione archivio CAI",
+   "obbligo": "Chiunque, per finalità connesse alla disciplina di assegni e carte, può accedere ai dati non nominativi dell'archivio per il tramite delle banche, degli uffici postali, degli emittenti carte o della Banca d'Italia.",
+   "adempimento": "Consentire al pubblico l'accesso ai dati CAI non nominativi tramite gli sportelli",
+   "azioni": [
+    "Definire la procedura di interrogazione per i privati",
+    "Fornire solo dati non nominativi",
+    "Formare gli operatori di sportello"
+   ],
+   "processi": [
+    "P071",
+    "P101",
+    "P131"
+   ],
+   "uffici": [
+    "Rete commerciale",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "registro delle interrogazioni dei privati"
+   ],
+   "termini": "",
+   "destinatari": "chiunque (pubblico)",
+   "parole": "dati non nominativi|verifica assegno|interrogazione",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto-2001-11-07-458",
+   "num": "13",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Consultazione archivio CAI",
+   "obbligo": "Le banche consultano i dati dell'archivio attraverso le rispettive sezioni remote; i dati presenti nelle sezioni remote non sono modificabili.",
+   "adempimento": "Consultare la CAI solo tramite sezione remota senza modificarne i dati",
+   "azioni": [
+    "Configurare la sezione remota in sola lettura",
+    "Profilare gli accessi",
+    "Verificare periodicamente l'integrità dei dati"
+   ],
+   "processi": [
+    "P127",
+    "P121"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza"
+   ],
+   "evidenze": [
+    "profili di accesso in sola lettura",
+    "verifiche di integrità"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "sezione remota|consultazione",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto-2001-11-07-458",
+   "num": "14",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Identificazione dei soggetti",
+   "obbligo": "Per assicurare l'identificazione dei soggetti da iscrivere in archivio, le banche devono acquisire il codice fiscale dei soggetti, anche non residenti, ai quali rilasciano moduli di assegno o carte di pagamento.",
+   "adempimento": "Acquisire il codice fiscale di chi riceve moduli di assegno o carte",
+   "azioni": [
+    "Rendere obbligatorio il codice fiscale in anagrafe per carnet e carte",
+    "Bloccare il rilascio in mancanza del codice fiscale",
+    "Gestire l'attribuzione del codice ai non residenti"
+   ],
+   "processi": [
+    "P069",
+    "P101",
+    "P109",
+    "P110"
+   ],
+   "uffici": [
+    "Rete commerciale",
+    "Organizzazione",
+    "IT"
+   ],
+   "evidenze": [
+    "campo codice fiscale valorizzato",
+    "report anagrafiche incomplete"
+   ],
+   "termini": "al rilascio",
+   "destinatari": "tutti i clienti (anche non residenti)",
+   "parole": "codice fiscale|rilascio moduli|carte",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto-2001-11-07-458",
+   "num": "15",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Preavviso di revoca",
+   "obbligo": "Il termine per l'invio del preavviso di revoca decorre dalla presentazione, anche in via telematica, dell'assegno al pagamento.",
+   "adempimento": "Calcolare il termine del preavviso dalla presentazione anche telematica",
+   "azioni": [
+    "Usare la data di presentazione telematica come data di decorrenza",
+    "Allineare lo scadenzario dei preavvisi"
+   ],
+   "processi": [
+    "P101"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT"
+   ],
+   "evidenze": [
+    "scadenzario con data di presentazione"
+   ],
+   "termini": "10 giorni dalla presentazione",
+   "destinatari": "traenti di assegni (clienti con convenzione di assegno)",
+   "parole": "preavviso|presentazione telematica",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto-2001-11-07-458",
+   "num": "15",
+   "comma": "2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Pagamento tardivo dell'assegno",
+   "obbligo": "La prova del pagamento tardivo dell'assegno nel sessantesimo giorno deve essere fornita dall'interessato durante l'orario di apertura dello stabilimento trattario.",
+   "adempimento": "Ricevere la prova di pagamento del sessantesimo giorno entro l'orario di sportello",
+   "azioni": [
+    "Informare il cliente nel preavviso sull'orario utile",
+    "Registrare l'ora di ricezione della prova"
+   ],
+   "processi": [
+    "P101",
+    "P061"
+   ],
+   "uffici": [
+    "Rete commerciale",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "registrazione data/ora delle prove ricevute"
+   ],
+   "termini": "entro l'orario di apertura del 60° giorno",
+   "destinatari": "traenti di assegni (clienti con convenzione di assegno)",
+   "parole": "prova del pagamento|sessantesimo giorno",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto-2014-10-03-205",
+   "num": "2",
+   "comma": "2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Presentazione elettronica degli assegni",
+   "obbligo": "Il negoziatore può presentare l'assegno al pagamento in forma elettronica secondo il regolamento della Banca d'Italia; la presentazione elettronica si ha quando il trattario o l'emittente ricevono l'immagine dell'assegno con le informazioni previste, ovvero, nei casi stabiliti, le sole informazioni.",
+   "adempimento": "Presentare gli assegni in forma elettronica secondo le regole della Banca d'Italia",
+   "azioni": [
+    "Adeguare le procedure di check truncation (immagine e dati)",
+    "Recepire il regolamento tecnico della Banca d'Italia",
+    "Testare lo scambio con trattari ed emittenti"
+   ],
+   "processi": [
+    "P101",
+    "P120",
+    "P142"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT"
+   ],
+   "evidenze": [
+    "documentazione di adeguamento procedure",
+    "esiti test"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "immagine dell'assegno|check truncation|presentazione elettronica",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto-2014-10-03-205",
+   "num": "2",
+   "comma": "4",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Presentazione elettronica degli assegni",
+   "obbligo": "Gli assegni girati per l'incasso l'ultimo giorno utile (art. 32 legge assegni) possono essere presentati dal negoziatore solo con trasmissione dell'immagine dell'assegno.",
+   "adempimento": "Presentare con immagine gli assegni girati all'incasso l'ultimo giorno utile",
+   "azioni": [
+    "Individuare a sistema gli assegni versati nell'ultimo giorno utile",
+    "Forzare l'invio dell'immagine per tali assegni"
+   ],
+   "processi": [
+    "P101"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT"
+   ],
+   "evidenze": [
+    "log di presentazione con immagine"
+   ],
+   "termini": "ultimo giorno utile di presentazione",
+   "destinatari": "tutti i clienti",
+   "parole": "ultimo giorno utile|immagine",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto-2014-10-03-205",
+   "num": "3",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Presentazione elettronica degli assegni",
+   "obbligo": "Il negoziatore presenta l'assegno al pagamento al trattario o all'emittente non oltre il giorno lavorativo successivo a quello in cui l'assegno gli è stato girato per l'incasso.",
+   "adempimento": "Presentare l'assegno al pagamento entro il giorno lavorativo successivo al versamento",
+   "azioni": [
+    "Monitorare i tempi tra versamento e presentazione",
+    "Gestire eccezioni e ritardi"
+   ],
+   "processi": [
+    "P101",
+    "P072"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "report dei tempi di presentazione"
+   ],
+   "termini": "entro il giorno lavorativo successivo",
+   "destinatari": "tutti i clienti",
+   "parole": "versamento assegni|presentazione|incasso",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto-2014-10-03-205",
+   "num": "3",
+   "comma": "2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Presentazione elettronica degli assegni",
+   "obbligo": "Se la presentazione avviene con le sole informazioni, il negoziatore trasmette al trattario o all'emittente, su richiesta, l'immagine dell'assegno non oltre il giorno lavorativo successivo a quello di presentazione.",
+   "adempimento": "Trasmettere su richiesta l'immagine dell'assegno entro il giorno lavorativo successivo",
+   "azioni": [
+    "Conservare le immagini pronte per l'invio",
+    "Gestire le richieste di immagine con SLA giornaliero"
+   ],
+   "processi": [
+    "P101",
+    "P120"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT"
+   ],
+   "evidenze": [
+    "registro richieste e invii di immagini"
+   ],
+   "termini": "entro il giorno lavorativo successivo alla presentazione",
+   "destinatari": "tutti i clienti",
+   "parole": "immagine dell'assegno|richiesta",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto-2014-10-03-205",
+   "num": "3",
+   "comma": "3",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Disponibilità e valute assegni",
+   "obbligo": "Resta fermo l'art. 120 TUB: disponibilità economica delle somme degli assegni versati entro quattro giorni lavorativi; valuta dal giorno del versamento per assegni della stessa banca, dal giorno lavorativo successivo per circolari di altre banche italiane e dal terzo giorno lavorativo per bancari tratti su banche italiane.",
+   "adempimento": "Rispettare disponibilità e valute degli assegni versati previste dall'art. 120 TUB",
+   "azioni": [
+    "Parametrizzare valute e disponibilità in procedura",
+    "Controllare periodicamente le valute applicate",
+    "Riportare le condizioni nei fogli informativi"
+   ],
+   "processi": [
+    "P072",
+    "P101"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Organizzazione",
+    "Compliance"
+   ],
+   "evidenze": [
+    "parametri di procedura",
+    "controlli a campione sulle valute"
+   ],
+   "termini": "4 giorni lavorativi (disponibilità)",
+   "destinatari": "tutti i clienti",
+   "parole": "valuta|disponibilità|versamento assegni",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto-2014-10-03-205",
+   "num": "4",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Protesto e constatazione",
+   "obbligo": "In caso di mancato pagamento di un assegno presentato in forma elettronica, il protesto o la constatazione equivalente possono essere richiesti esclusivamente in via telematica secondo il regolamento della Banca d'Italia.",
+   "adempimento": "Richiedere protesto o constatazione equivalente solo in via telematica",
+   "azioni": [
+    "Adeguare la procedura di richiesta del protesto telematico",
+    "Gestire le eccezioni per forza maggiore previste dalla Banca d'Italia"
+   ],
+   "processi": [
+    "P101",
+    "P147"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Legale"
+   ],
+   "evidenze": [
+    "richieste telematiche archiviate"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "protesto|constatazione equivalente|telematic",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto-2014-10-03-205",
+   "num": "4",
+   "comma": "3",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Protesto e constatazione",
+   "obbligo": "Il portatore riceve, secondo le regole della Banca d'Italia, copia degli assegni presentati in forma elettronica e degli eventuali documenti elettronici che ne attestano il mancato pagamento.",
+   "adempimento": "Consegnare al portatore copia dell'assegno elettronico e dell'attestazione di impagato",
+   "azioni": [
+    "Rendere disponibile al cliente copia dell'immagine e dei documenti di protesto",
+    "Definire il canale di consegna (sportello, internet banking)"
+   ],
+   "processi": [
+    "P101",
+    "P063"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "evidenza di consegna al cliente"
+   ],
+   "termini": "",
+   "destinatari": "portatori di assegni",
+   "parole": "copia assegno|impagato|protesto",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto-2014-10-03-205",
+   "num": "5",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Sicurezza",
+   "obbligo": "Le banche adottano presidi in grado di garantire sicurezza e correttezza della presentazione in forma elettronica dell'assegno secondo il regolamento della Banca d'Italia, che può fissare requisiti uniformi dei moduli cartacei.",
+   "adempimento": "Adottare presidi di sicurezza per la presentazione elettronica degli assegni",
+   "azioni": [
+    "Valutare i rischi del processo di acquisizione immagini",
+    "Implementare controlli di integrità e autenticità",
+    "Adeguare i moduli di assegno ai requisiti uniformi"
+   ],
+   "processi": [
+    "P124",
+    "P101",
+    "P120"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "analisi dei rischi",
+    "evidenze dei controlli di sicurezza"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "sicurezza|immagine dell'assegno|moduli",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto-2014-10-03-205",
+   "num": "6",
+   "comma": "2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Dematerializzazione e conservazione",
+   "obbligo": "Il negoziatore, sotto la propria esclusiva responsabilità, può incaricare terzi della trasformazione elettronica degli assegni cartacei e garantisce che dispongano di competenza, capacità, autorizzazioni e requisiti richiesti, operando secondo standard nazionali e internazionali e il CAD.",
+   "adempimento": "Selezionare e controllare i terzi incaricati della dematerializzazione degli assegni",
+   "azioni": [
+    "Svolgere due diligence sul fornitore",
+    "Inserire nel contratto requisiti e standard CAD",
+    "Monitorare periodicamente il servizio esternalizzato"
+   ],
+   "processi": [
+    "P155",
+    "P101",
+    "P035"
+   ],
+   "uffici": [
+    "Organizzazione",
+    "Sistemi di pagamento",
+    "Compliance"
+   ],
+   "evidenze": [
+    "contratto di outsourcing",
+    "report di monitoraggio del fornitore"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "dematerializzazione|outsourcing|fornitore",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto-2014-10-03-205",
+   "num": "6",
+   "comma": "4",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Dematerializzazione e conservazione",
+   "obbligo": "L'immagine degli assegni e le informazioni trasmesse sono conservate in conformità al CAD e alle relative regole tecniche.",
+   "adempimento": "Conservare immagini e dati degli assegni secondo il CAD",
+   "azioni": [
+    "Inviare le immagini al sistema di conservazione digitale a norma",
+    "Verificare la conformità del conservatore"
+   ],
+   "processi": [
+    "P156",
+    "P101"
+   ],
+   "uffici": [
+    "IT",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "pacchetti di versamento in conservazione",
+    "manuale di conservazione"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "conservazione|immagine|cad",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto-2014-10-03-205",
+   "num": "6",
+   "comma": "5",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Dematerializzazione e conservazione",
+   "obbligo": "Salvo i casi stabiliti dalla Banca d'Italia, gli assegni cartacei sono conservati per sei mesi dallo spirare del termine di presentazione.",
+   "adempimento": "Conservare gli assegni cartacei per sei mesi dal termine di presentazione",
+   "azioni": [
+    "Definire la custodia fisica degli originali",
+    "Programmare la distruzione dopo sei mesi documentandola"
+   ],
+   "processi": [
+    "P156",
+    "P101"
+   ],
+   "uffici": [
+    "Organizzazione",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "registro di custodia e distruzione"
+   ],
+   "termini": "6 mesi dallo spirare del termine di presentazione",
+   "destinatari": "tutti i clienti",
+   "parole": "assegni cartacei|conservazione|distruzione",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto-2014-10-03-205",
+   "num": "7",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Presentazione elettronica degli assegni",
+   "obbligo": "Il regolamento della Banca d'Italia detta le regole tecniche per l'attuazione del regolamento (rinvio).",
+   "adempimento": "Applicare le regole tecniche del regolamento Banca d'Italia sugli assegni elettronici",
+   "azioni": [
+    "Monitorare il regolamento tecnico della Banca d'Italia",
+    "Adeguare procedure e contratti alle regole tecniche"
+   ],
+   "processi": [
+    "P032",
+    "P101"
+   ],
+   "uffici": [
+    "Compliance",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "gap analysis sul regolamento tecnico"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "regolamento banca d'italia|regole tecniche",
+   "rischio": ""
+  }
+ ],
+ "esclusi": [
+  {
+   "num": "1",
+   "motivo": "sanzione amministrativa a carico di chi emette assegni senza autorizzazione: non obbliga la banca",
+   "fonte_id": "IT-legge-1990-12-15-386"
+  },
+  {
+   "num": "2",
+   "motivo": "sanzione a carico dell'emittente senza provvista: non obbliga la banca",
+   "fonte_id": "IT-legge-1990-12-15-386"
+  },
+  {
+   "num": "3",
+   "motivo": "penale tra emittente e prenditore: rapporto privato, non obbliga la banca",
+   "fonte_id": "IT-legge-1990-12-15-386"
+  },
+  {
+   "num": "4",
+   "motivo": "competenza del prefetto",
+   "fonte_id": "IT-legge-1990-12-15-386"
+  },
+  {
+   "num": "5",
+   "motivo": "sanzioni accessorie applicate dal prefetto al traente",
+   "fonte_id": "IT-legge-1990-12-15-386"
+  },
+  {
+   "num": "5-bis",
+   "motivo": "effetti e durata delle sanzioni accessorie, rivolto al prefetto e al traente",
+   "fonte_id": "IT-legge-1990-12-15-386"
+  },
+  {
+   "num": "7",
+   "motivo": "reato del traente che viola i divieti: non obbliga la banca",
+   "fonte_id": "IT-legge-1990-12-15-386"
+  },
+  {
+   "num": "11",
+   "motivo": "disposizioni transitorie esaurite",
+   "fonte_id": "IT-legge-1990-12-15-386"
+  },
+  {
+   "num": "12",
+   "motivo": "abrogazioni",
+   "fonte_id": "IT-legge-1990-12-15-386"
+  },
+  {
+   "num": "4",
+   "motivo": "trasmissione dati da parte di prefetto e autorità giudiziaria",
+   "fonte_id": "IT-decreto-2001-11-07-458"
+  },
+  {
+   "num": "10",
+   "motivo": "durata delle iscrizioni gestita dall'archivio della Banca d'Italia",
+   "fonte_id": "IT-decreto-2001-11-07-458"
+  },
+  {
+   "num": "16",
+   "motivo": "controlli della Banca d'Italia",
+   "fonte_id": "IT-decreto-2001-11-07-458"
+  },
+  {
+   "num": "17",
+   "motivo": "entrata in vigore e norma transitoria",
+   "fonte_id": "IT-decreto-2001-11-07-458"
+  },
+  {
+   "num": "1",
+   "motivo": "premesse e definizioni",
+   "fonte_id": "IT-decreto-2014-10-03-205"
+  },
+  {
+   "num": "8",
+   "motivo": "entrata in vigore",
+   "fonte_id": "IT-decreto-2014-10-03-205"
+  }
+ ]
+}

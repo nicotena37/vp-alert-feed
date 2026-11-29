@@ -1,0 +1,314 @@
+{
+ "fetta": "P6",
+ "voci": [
+  {
+   "fonte_id": "IT-L-1984-720",
+   "num": "1",
+   "comma": "1",
+   "ambito": "Gestione Tesoreria Enti",
+   "macro": "Tesoreria unica",
+   "obbligo": "Le banche tesorieri o cassieri degli enti e organismi pubblici della tabella A effettuano, quali organi di esecuzione degli enti, le operazioni di incasso e di pagamento a valere sulle contabilità speciali aperte presso le sezioni di tesoreria provinciale dello Stato (sistema in vigore dal 1° giugno 1986).",
+   "adempimento": "Eseguire incassi e pagamenti degli enti sulle contabilità speciali di tesoreria unica",
+   "azioni": [
+    "Configurare i rapporti di tesoreria collegati alle contabilità speciali",
+    "Riconciliare giornalmente i movimenti con la tesoreria provinciale dello Stato",
+    "Formalizzare le procedure nella convenzione di tesoreria"
+   ],
+   "processi": [
+    "P105",
+    "P142"
+   ],
+   "uffici": [
+    "Tesoreria enti",
+    "Sistemi di pagamento",
+    "IT"
+   ],
+   "evidenze": [
+    "riconciliazioni giornaliere",
+    "convenzioni di tesoreria"
+   ],
+   "termini": "",
+   "destinatari": "enti e organismi pubblici della tabella A (banca tesoriere o cassiere)",
+   "parole": "tesoreria unica|contabilità speciale|tesoriere|cassiere",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-L-1984-720",
+   "num": "1",
+   "comma": "1",
+   "ambito": "Gestione Tesoreria Enti",
+   "macro": "Tesoreria unica",
+   "obbligo": "Le entrate proprie degli enti (introiti tributari ed extratributari, vendita di beni e servizi, canoni, sovracanoni, indennizzi, altri introiti dal settore privato) vanno versate nella contabilità speciale fruttifera; le altre entrate, compresi mutui, assegnazioni e contributi dal bilancio dello Stato, affluiscono nella contabilità speciale infruttifera.",
+   "adempimento": "Classificare e versare le entrate degli enti in contabilità fruttifera o infruttifera",
+   "azioni": [
+    "Codificare a sistema la natura delle entrate",
+    "Instradare i versamenti sulla contabilità corretta",
+    "Controllare a campione le classificazioni"
+   ],
+   "processi": [
+    "P105",
+    "P135"
+   ],
+   "uffici": [
+    "Tesoreria enti",
+    "Amministrazione"
+   ],
+   "evidenze": [
+    "report di classificazione delle entrate",
+    "esiti dei controlli a campione"
+   ],
+   "termini": "",
+   "destinatari": "enti e organismi pubblici della tabella A (banca tesoriere o cassiere)",
+   "parole": "fruttifera|infruttifera|entrate proprie|riversamento",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-L-1984-720",
+   "num": "1",
+   "comma": "1",
+   "ambito": "Gestione Tesoreria Enti",
+   "macro": "Tesoreria unica",
+   "obbligo": "Le operazioni di pagamento sono addebitate in primo luogo alla contabilità speciale fruttifera, fino all'esaurimento dei relativi fondi.",
+   "adempimento": "Addebitare i pagamenti prima sulla contabilità fruttifera fino a esaurimento",
+   "azioni": [
+    "Parametrizzare l'ordine di addebito dei mandati",
+    "Verificare periodicamente il rispetto dell'ordine"
+   ],
+   "processi": [
+    "P105"
+   ],
+   "uffici": [
+    "Tesoreria enti",
+    "IT"
+   ],
+   "evidenze": [
+    "log di addebito dei mandati"
+   ],
+   "termini": "",
+   "destinatari": "enti e organismi pubblici della tabella A (banca tesoriere o cassiere)",
+   "parole": "mandati|pagamento|addebito|fruttifera",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-L-1984-720",
+   "num": "1",
+   "comma": "2",
+   "ambito": "Gestione Tesoreria Enti",
+   "macro": "Tesoreria unica",
+   "obbligo": "Con decreti del Ministro del tesoro sono disciplinati condizioni, criteri e modalità delle operazioni e del regolamento dei rapporti di debito e credito tra tesorieri o cassieri e sezioni di tesoreria provinciale, garantendo agli enti la piena e immediata disponibilità delle somme (rinvio).",
+   "adempimento": "Applicare le modalità operative fissate dai decreti ministeriali sulla tesoreria unica",
+   "azioni": [
+    "Recepire i decreti ministeriali attuativi nelle procedure",
+    "Assicurare agli enti la disponibilità immediata delle somme"
+   ],
+   "processi": [
+    "P105",
+    "P032"
+   ],
+   "uffici": [
+    "Tesoreria enti",
+    "Compliance"
+   ],
+   "evidenze": [
+    "procedure aggiornate ai decreti"
+   ],
+   "termini": "",
+   "destinatari": "enti e organismi pubblici della tabella A (banca tesoriere o cassiere)",
+   "parole": "decreto ministeriale|tesoreria unica|regolamento dei rapporti",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-L-1984-720",
+   "num": "1-bis",
+   "comma": "1",
+   "ambito": "Gestione Tesoreria Enti",
+   "macro": "Pignoramenti presso il tesoriere",
+   "obbligo": "I pignoramenti e i sequestri delle somme affluite nelle contabilità speciali degli enti si eseguono con atto notificato alla banca cassiere o tesoriere dell'ente e all'ente debitore, secondo il procedimento di espropriazione presso terzi.",
+   "adempimento": "Ricevere e gestire gli atti di pignoramento sulle somme degli enti",
+   "azioni": [
+    "Protocollare gli atti notificati",
+    "Attivare la procedura di gestione dei pignoramenti",
+    "Informare l'ente interessato"
+   ],
+   "processi": [
+    "P105",
+    "P150"
+   ],
+   "uffici": [
+    "Tesoreria enti",
+    "Legale"
+   ],
+   "evidenze": [
+    "registro degli atti notificati"
+   ],
+   "termini": "alla notifica",
+   "destinatari": "enti e organismi pubblici della tabella A (banca tesoriere o cassiere)",
+   "parole": "pignoramento|sequestro|atto notificato",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-L-1984-720",
+   "num": "1-bis",
+   "comma": "2",
+   "ambito": "Gestione Tesoreria Enti",
+   "macro": "Pignoramenti presso il tesoriere",
+   "obbligo": "Il cassiere o tesoriere assume la veste di terzo ai fini della dichiarazione di cui all'art. 547 c.p.c. e di ogni altro obbligo e responsabilità ed è tenuto a vincolare l'importo per cui si procede nelle contabilità speciali con annotazione nelle proprie scritture contabili.",
+   "adempimento": "Rendere la dichiarazione del terzo e vincolare l'importo pignorato nelle scritture",
+   "azioni": [
+    "Predisporre la dichiarazione ex art. 547 c.p.c. nei termini",
+    "Annotare il vincolo nelle scritture contabili",
+    "Monitorare l'esito della procedura e lo svincolo"
+   ],
+   "processi": [
+    "P105",
+    "P150",
+    "P147"
+   ],
+   "uffici": [
+    "Tesoreria enti",
+    "Legale",
+    "Amministrazione"
+   ],
+   "evidenze": [
+    "dichiarazioni del terzo rese",
+    "annotazioni contabili del vincolo"
+   ],
+   "termini": "",
+   "destinatari": "enti e organismi pubblici della tabella A (banca tesoriere o cassiere)",
+   "parole": "dichiarazione del terzo|547|vincolo",
+   "rischio": "responsabilità del tesoriere quale terzo pignorato"
+  },
+  {
+   "fonte_id": "IT-L-1984-720",
+   "num": "1-bis",
+   "comma": "3",
+   "ambito": "Gestione Tesoreria Enti",
+   "macro": "Pignoramenti presso il tesoriere",
+   "obbligo": "In caso di pignoramenti o sequestri di entrate proprie eseguiti prima del loro versamento in contabilità speciale, il cassiere o tesoriere effettua comunque il dovuto versamento nella contabilità speciale con annotazione del relativo vincolo.",
+   "adempimento": "Versare comunque in contabilità speciale le entrate pignorate annotando il vincolo",
+   "azioni": [
+    "Prevedere in procedura il versamento con vincolo",
+    "Mantenere evidenza del vincolo trasferito"
+   ],
+   "processi": [
+    "P105"
+   ],
+   "uffici": [
+    "Tesoreria enti",
+    "Legale"
+   ],
+   "evidenze": [
+    "annotazioni del vincolo sul versamento"
+   ],
+   "termini": "",
+   "destinatari": "enti e organismi pubblici della tabella A (banca tesoriere o cassiere)",
+   "parole": "pignoramento|versamento|vincolo",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-L-1984-720",
+   "num": "1-bis",
+   "comma": "4",
+   "ambito": "Gestione Tesoreria Enti",
+   "macro": "Pignoramenti presso il tesoriere",
+   "obbligo": "Restano ferme le cause di impignorabilità, insequestrabilità e incedibilità previste dalla normativa vigente e i vincoli di destinazione imposti o derivanti dalla legge.",
+   "adempimento": "Verificare impignorabilità e vincoli di destinazione prima di vincolare le somme",
+   "azioni": [
+    "Censire le somme impignorabili e a destinazione vincolata",
+    "Valutare con il Legale ogni atto ricevuto"
+   ],
+   "processi": [
+    "P105",
+    "P150"
+   ],
+   "uffici": [
+    "Legale",
+    "Tesoreria enti"
+   ],
+   "evidenze": [
+    "pareri legali sugli atti",
+    "elenco delle somme impignorabili"
+   ],
+   "termini": "",
+   "destinatari": "enti e organismi pubblici della tabella A (banca tesoriere o cassiere)",
+   "parole": "impignorabil|vincolo di destinazione",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-L-1984-720",
+   "num": "2",
+   "comma": "1",
+   "ambito": "Gestione Tesoreria Enti",
+   "macro": "Tesoreria unica",
+   "obbligo": "Agli enti e organismi pubblici della tabella B si applicano le disposizioni dell'art. 40 della L. 119/1981, come modificato dall'art. 3 (limite delle disponibilità detenibili presso le banche tesoriere) (rinvio).",
+   "adempimento": "Applicare agli enti di tabella B il limite di giacenza dell'art. 40 L. 119/1981",
+   "azioni": [
+    "Identificare gli enti di tabella B serviti",
+    "Applicare il regime di giacenza previsto",
+    "Monitorare le disponibilità"
+   ],
+   "processi": [
+    "P105"
+   ],
+   "uffici": [
+    "Tesoreria enti",
+    "Compliance"
+   ],
+   "evidenze": [
+    "elenco enti per tabella",
+    "report giacenze"
+   ],
+   "termini": "",
+   "destinatari": "enti e organismi pubblici della tabella B",
+   "parole": "tabella b|giacenza|art. 40",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-L-1984-720",
+   "num": "3",
+   "comma": "1",
+   "ambito": "Gestione Tesoreria Enti",
+   "macro": "Limite delle disponibilità",
+   "obbligo": "Le disponibilità degli enti presso le banche tesoriere o cassiere non possono superare il quattro per cento dell'ammontare previsto; se le disponibilità superano tale limite, comunicato dagli enti, è posto a carico delle banche un interesse sulle eccedenze pari al tasso ufficiale di sconto aumentato di quattro punti, da versare al bilancio dello Stato.",
+   "adempimento": "Monitorare il limite del 4% delle giacenze degli enti presso la banca",
+   "azioni": [
+    "Acquisire dagli enti il limite comunicato",
+    "Monitorare giornalmente le giacenze e riversare le eccedenze",
+    "Segnalare all'ente gli sforamenti"
+   ],
+   "processi": [
+    "P105",
+    "P140"
+   ],
+   "uffici": [
+    "Tesoreria enti",
+    "Risk management"
+   ],
+   "evidenze": [
+    "report giacenze vs limite",
+    "evidenze dei riversamenti"
+   ],
+   "termini": "monitoraggio continuo",
+   "destinatari": "enti e organismi pubblici (tabella B)",
+   "parole": "limite del quattro per cento|giacenza|eccedenz",
+   "rischio": "interesse a carico della banca pari al TUS + 4 punti sulle disponibilità eccedenti"
+  }
+ ],
+ "esclusi": [
+  {
+   "num": "1",
+   "motivo": "articolo di approvazione delle norme allegate sull'assegno: il testo delle norme non è riportato",
+   "fonte_id": "IT-regio.decreto-1933-12-21-1736"
+  },
+  {
+   "num": "2",
+   "motivo": "entrata in vigore",
+   "fonte_id": "IT-regio.decreto-1933-12-21-1736"
+  },
+  {
+   "num": "4",
+   "motivo": "entrata in vigore",
+   "fonte_id": "IT-L-1984-720"
+  }
+ ]
+}

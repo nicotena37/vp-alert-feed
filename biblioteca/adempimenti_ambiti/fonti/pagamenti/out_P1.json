@@ -1,0 +1,1354 @@
+{
+ "fetta": "P1",
+ "voci": [
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "2",
+   "comma": "4",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Ambito e deroghe contrattuali",
+   "obbligo": "Se l'utente non è consumatore, le parti possono convenire di non applicare in tutto o in parte gli artt. 3 c.1, 5 c.4, 10 c.1-2, 12, 12-bis, 13, 14, 17 e 25 e un termine diverso per la notifica ex art. 9. Le microimprese sono equiparate ai consumatori, ma per esse si possono derogare solo gli artt. 13, 14 e 17 c.3.",
+   "adempimento": "Disciplinare nei contratti non consumer le deroghe ammesse, trattando le microimprese come consumatori",
+   "azioni": [
+    "Censire in anagrafe la qualifica consumatore/microimpresa/altro al momento del contratto",
+    "Predisporre modelli contrattuali distinti con le sole deroghe ammesse",
+    "Verificare che ai contratti con microimprese non siano applicate deroghe oltre artt. 13, 14 e 17 c.3",
+    "Controllo legale dei testi contrattuali prima dell'adozione"
+   ],
+   "processi": [
+    "P072",
+    "P069",
+    "P102",
+    "P116"
+   ],
+   "uffici": [
+    "Legale",
+    "Compliance",
+    "Organizzazione",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "modelli contrattuali per clientela non consumer approvati",
+    "verifiche sulla classificazione microimpresa in anagrafe"
+   ],
+   "termini": "",
+   "destinatari": "clienti non consumatori e microimprese",
+   "parole": "microimpresa|non consumator|contratto quadro|deroga",
+   "rischio": "clausole derogatorie inefficaci se non ammesse"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "3",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Spese applicabili",
+   "obbligo": "La banca non può addebitare all'utente le spese per adempiere ai propri obblighi di informazione o per misure correttive e preventive del Titolo II, salvo artt. 16 c.4, 17 c.5 e 24 c.2; quando applicabili, le spese sono concordate e adeguate e coerenti con i costi effettivamente sostenuti.",
+   "adempimento": "Non addebitare spese per obblighi informativi e misure correttive o preventive",
+   "azioni": [
+    "Mappare le voci di spesa dei servizi di pagamento ed eliminare quelle per informativa/correzioni",
+    "Documentare la coerenza ai costi effettivi delle spese ammesse (rifiuto ordine, revoca, recupero fondi)",
+    "Configurare i sistemi di pricing per bloccare addebiti non consentiti",
+    "Controllo periodico di compliance sugli addebiti"
+   ],
+   "processi": [
+    "P072",
+    "P102",
+    "P103",
+    "P058"
+   ],
+   "uffici": [
+    "Compliance",
+    "Organizzazione",
+    "IT",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "analisi costi a supporto delle spese ammesse",
+    "tabelle condizioni economiche verificate"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "spese|commission|addebito spese|pricing",
+   "rischio": "sanzioni amministrative ex art. 32 d.lgs. 11/2010 e art. 144 TUB (rinvio)"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "3",
+   "comma": "2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Spese applicabili",
+   "obbligo": "Se i prestatori del pagatore e del beneficiario (o l'unico prestatore) sono nell'UE, pagatore e beneficiario sostengono ciascuno le spese del proprio prestatore (regola SHARE); restano possibili esenzioni di spese per accrediti, compresi emolumenti a pensionati e dipendenti.",
+   "adempimento": "Applicare la regola di ripartizione delle spese SHARE nei pagamenti intra-UE",
+   "azioni": [
+    "Impostare l'opzione spese SHA come unica ammessa per operazioni intra-UE",
+    "Bloccare le opzioni OUR/BEN in procedura per tali operazioni",
+    "Verificare le esenzioni previste per accrediti di pensioni e stipendi",
+    "Controlli a campione sugli addebiti al beneficiario"
+   ],
+   "processi": [
+    "P102",
+    "P107",
+    "P142"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "parametri di procedura bonifici",
+    "esiti dei controlli a campione"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "share|sha|spese bonifico|our|ben",
+   "rischio": "sanzioni amministrative ex art. 32 d.lgs. 11/2010 e art. 144 TUB (rinvio)"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "3",
+   "comma": "4",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Spese applicabili",
+   "obbligo": "Il beneficiario non può applicare al pagatore spese per l'utilizzo di strumenti di pagamento (divieto di surcharge); l'AGCM vigila e sanziona.",
+   "adempimento": "Non applicare sovrapprezzi ai pagatori per l'uso di strumenti di pagamento",
+   "azioni": [
+    "Verificare che la banca, quando beneficiaria, non applichi sovrapprezzi per l'uso di carte o altri strumenti",
+    "Inserire nei contratti di convenzionamento POS il richiamo al divieto di surcharge per gli esercenti",
+    "Informare la rete commerciale sul divieto"
+   ],
+   "processi": [
+    "P111",
+    "P112"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Legale",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "contratti di convenzionamento con clausola sul divieto",
+    "listini della banca beneficiaria senza sovrapprezzi"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "surcharg|sovrapprezz|convenzionamento|pos",
+   "rischio": "sanzioni AGCM ai sensi del Codice del consumo"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "4",
+   "comma": "1-2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Strumenti di basso valore",
+   "obbligo": "Per strumenti che consentono solo operazioni fino a 30 euro, con limite di spesa di 150 euro o avvalorati fino a 150 euro (importi raddoppiati se entrambi i prestatori sono in Italia; 500 euro per i prepagati), il contratto quadro può derogare ad alcuni obblighi (artt. 7 c.1 b, 8 c.1 c-d, 10, 11, 12, 16 c.2, 17, 20-21) se lo strumento non è bloccabile, è anonimo o non permette la prova dell'autorizzazione.",
+   "adempimento": "Regolare nel contratto quadro le deroghe per strumenti di pagamento di basso valore",
+   "azioni": [
+    "Censire gli strumenti di basso valore e verificare i limiti di importo applicabili",
+    "Inserire nel contratto quadro solo le deroghe ammesse in relazione alle caratteristiche dello strumento",
+    "Configurare i limiti di importo e avvaloramento nei sistemi",
+    "Verifica legale delle clausole"
+   ],
+   "processi": [
+    "P110",
+    "P057",
+    "P116"
+   ],
+   "uffici": [
+    "Legale",
+    "Sistemi di pagamento",
+    "Organizzazione",
+    "Compliance"
+   ],
+   "evidenze": [
+    "schede prodotto con limiti di importo",
+    "contratti quadro con clausole di deroga"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "basso valore|prepagat|borsellino|contactless|30 euro|150 euro",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "4",
+   "comma": "3",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Strumenti di basso valore",
+   "obbligo": "Gli artt. 11 e 12 non si applicano alla moneta elettronica quando il circuito non consente di congelare il conto o bloccare lo strumento e il limite di avvaloramento non supera 500 euro.",
+   "adempimento": "Verificare i requisiti tecnici per applicare l'esenzione alla moneta elettronica",
+   "azioni": [
+    "Accertare con documentazione tecnica che il circuito non consenta blocco o congelamento",
+    "Verificare che il limite di avvaloramento non superi 500 euro",
+    "Riflettere l'esenzione nel contratto e nella gestione reclami"
+   ],
+   "processi": [
+    "P110",
+    "P120"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT",
+    "Legale"
+   ],
+   "evidenze": [
+    "documentazione tecnica del circuito",
+    "parametri di avvaloramento"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "moneta elettronica|prepagat|avvaloramento",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "5",
+   "comma": "1-3",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Consenso e autorizzazione",
+   "obbligo": "Senza il consenso del pagatore un'operazione non è autorizzata. Il consenso è dato nella forma e con la procedura concordate nel contratto quadro o nel contratto per singola operazione, anche tramite il beneficiario o un prestatore di servizi di disposizione di ordine di pagamento; può essere dato prima o, se concordato, dopo l'esecuzione.",
+   "adempimento": "Definire nel contratto quadro forma e procedura del consenso alle operazioni",
+   "azioni": [
+    "Descrivere nei contratti le modalità di prestazione del consenso per ogni canale",
+    "Eseguire solo operazioni con consenso acquisito e tracciato",
+    "Gestire il consenso trasmesso tramite beneficiario o PISP",
+    "Conservare evidenza del consenso per ogni operazione"
+   ],
+   "processi": [
+    "P102",
+    "P103",
+    "P109",
+    "P063"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Legale",
+    "IT",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "log di autorizzazione delle operazioni",
+    "clausole contrattuali sul consenso"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "consenso|autorizzazion|ordine di pagamento|mandato",
+   "rischio": "operazione considerata non autorizzata, con obbligo di rimborso ex art. 11"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "5",
+   "comma": "4",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Consenso e autorizzazione",
+   "obbligo": "Il consenso può essere revocato in qualsiasi momento nella forma e procedura concordate, purché prima che l'ordine diventi irrevocabile ai sensi dell'art. 17; le operazioni eseguite dopo la revoca non sono autorizzate.",
+   "adempimento": "Gestire tempestivamente la revoca del consenso prima dell'irrevocabilità dell'ordine",
+   "azioni": [
+    "Prevedere in contratto le modalità di revoca",
+    "Implementare nei sistemi il blocco delle operazioni (incluse serie e addebiti diretti) dopo la revoca",
+    "Registrare data e ora della revoca",
+    "Formare la rete sulla gestione delle revoche"
+   ],
+   "processi": [
+    "P102",
+    "P103",
+    "P072"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "registro delle revoche con marca temporale",
+    "test di blocco post revoca"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "revoca|revocare|irrevocabil",
+   "rischio": "operazioni eseguite dopo la revoca non autorizzate e da rimborsare"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "5-bis",
+   "comma": "1",
+   "ambito": "Servizi di accesso ai conti (PISP/AISP)",
+   "macro": "Conferma disponibilità fondi",
+   "obbligo": "Su richiesta del prestatore emittente strumenti basati su carta, la banca di radicamento del conto conferma senza indugio se sul conto del pagatore è disponibile l'importo richiesto, purché il conto sia accessibile on-line e il pagatore abbia dato consenso esplicito, anteriore alla prima richiesta, a rispondere a quello specifico prestatore.",
+   "adempimento": "Rispondere senza indugio alle richieste di conferma fondi dei CISP autorizzati",
+   "azioni": [
+    "Implementare nell'interfaccia di accesso (API) il servizio di conferma fondi",
+    "Gestire e registrare il consenso esplicito del cliente per ciascun CISP",
+    "Rifiutare le richieste in assenza di consenso preventivo",
+    "Monitorare i tempi di risposta"
+   ],
+   "processi": [
+    "P120",
+    "P063",
+    "P064",
+    "P072"
+   ],
+   "uffici": [
+    "IT",
+    "Sistemi di pagamento",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "registro dei consensi CISP",
+    "log delle richieste e risposte di conferma fondi"
+   ],
+   "termini": "senza indugio",
+   "destinatari": "clienti titolari di conti accessibili online",
+   "parole": "conferma.*fondi|cisp|disponibilit.*fondi|api|psd2",
+   "rischio": "sanzioni ex art. 2, comma 36, lett. a), d.lgs. 218/2017 per l'inosservanza delle misure di sicurezza (rinvio)"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "5-bis",
+   "comma": "2",
+   "ambito": "Servizi di accesso ai conti (PISP/AISP)",
+   "macro": "Conferma disponibilità fondi",
+   "obbligo": "La banca che emette strumenti basati su carta può chiedere la conferma di disponibilità fondi solo se il pagatore le ha dato consenso esplicito, ha disposto l'operazione con la carta da essa emessa e se, prima di ogni richiesta, si autentica presso il prestatore di radicamento e comunica in modo sicuro (art. 98 PSD2 e RTS).",
+   "adempimento": "Chiedere la conferma fondi solo con consenso esplicito e comunicazione sicura",
+   "azioni": [
+    "Acquisire il consenso esplicito del cliente alla richiesta di conferma",
+    "Autenticarsi con certificati qualificati presso la banca di radicamento",
+    "Limitare le richieste alle operazioni con carta emessa dalla banca"
+   ],
+   "processi": [
+    "P109",
+    "P110",
+    "P120"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT"
+   ],
+   "evidenze": [
+    "consensi acquisiti",
+    "log delle richieste di conferma"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "conferma.*fondi|cisp|carta",
+   "rischio": "sanzioni ex art. 2, comma 36, lett. a), d.lgs. 218/2017 per l'inosservanza delle misure di sicurezza (rinvio)"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "5-bis",
+   "comma": "3-4",
+   "ambito": "Servizi di accesso ai conti (PISP/AISP)",
+   "macro": "Conferma disponibilità fondi",
+   "obbligo": "La conferma è solo una risposta sì/no, non può essere memorizzata né usata per altri scopi, non può consistere nel saldo e non consente di bloccare i fondi. Il pagatore può chiedere alla banca di radicamento di comunicargli l'identità del prestatore richiedente e la risposta data. Non si applica alle carte su cui è caricata moneta elettronica.",
+   "adempimento": "Limitare la conferma fondi a risposta sì/no e informare il pagatore su richiesta",
+   "azioni": [
+    "Configurare la risposta come solo esito positivo/negativo senza saldo",
+    "Impedire blocchi di fondi collegati alla conferma",
+    "Conservare i dati del prestatore richiedente e la risposta per comunicarli al cliente su richiesta"
+   ],
+   "processi": [
+    "P120",
+    "P071",
+    "P072"
+   ],
+   "uffici": [
+    "IT",
+    "Sistemi di pagamento",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "specifiche tecniche API",
+    "risposte ai clienti sulle richieste di conferma"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "conferma.*fondi|saldo|cisp",
+   "rischio": "sanzioni ex art. 2, comma 36, lett. a), d.lgs. 218/2017 per l'inosservanza delle misure di sicurezza (rinvio)"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "5-ter",
+   "comma": "1, 3",
+   "ambito": "Servizi di accesso ai conti (PISP/AISP)",
+   "macro": "Accesso dei prestatori PISP",
+   "obbligo": "Se il conto è accessibile on-line il pagatore può avvalersi di un PISP senza che serva un contratto tra PISP e banca. La banca di radicamento deve comunicare in modo sicuro con i PISP (art. 98 PSD2 e RTS), fornire subito dopo la ricezione dell'ordine tutte le informazioni disponibili su ordine ed esecuzione e trattare gli ordini dei PISP come quelli diretti del pagatore, salvo ragioni obiettive.",
+   "adempimento": "Garantire ai PISP accesso sicuro e non discriminatorio ai conti online",
+   "azioni": [
+    "Mettere a disposizione un'interfaccia dedicata o adattata conforme agli RTS",
+    "Non subordinare l'accesso a contratti con il PISP",
+    "Restituire immediatamente al PISP le informazioni sull'ordine e sull'esecuzione",
+    "Verificare la parità di tempi, priorità e spese tra ordini via PISP e diretti"
+   ],
+   "processi": [
+    "P120",
+    "P063",
+    "P102",
+    "P121"
+   ],
+   "uffici": [
+    "IT",
+    "Sistemi di pagamento",
+    "Compliance"
+   ],
+   "evidenze": [
+    "documentazione interfaccia di accesso",
+    "statistiche di disponibilità e performance dell'interfaccia",
+    "log delle comunicazioni con i PISP"
+   ],
+   "termini": "immediatamente dopo la ricezione dell'ordine",
+   "destinatari": "clienti titolari di conti accessibili online",
+   "parole": "pisp|disposizione di ordine|open banking|api|psd2",
+   "rischio": "sanzioni ex art. 2, comma 36, lett. a), d.lgs. 218/2017 per l'inosservanza delle misure di sicurezza (rinvio)"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "5-ter",
+   "comma": "2",
+   "ambito": "Servizi di accesso ai conti (PISP/AISP)",
+   "macro": "Accesso dei prestatori PISP",
+   "obbligo": "Il prestatore di servizi di disposizione di ordine di pagamento non detiene mai i fondi, protegge e trasmette su canali sicuri le credenziali, fornisce le informazioni sul pagatore solo al beneficiario con consenso esplicito, si identifica ad ogni ordine, non chiede né usa dati oltre il necessario e non conserva dati sensibili, non modifica i dati dell'operazione e fornisce il riferimento dell'operazione.",
+   "adempimento": "Se la banca presta servizi PISP, rispettarne i limiti operativi e di sicurezza",
+   "azioni": [
+    "Verificare l'eventuale prestazione di servizi PISP da parte della banca",
+    "Adottare policy di minimizzazione e non conservazione dei dati sensibili",
+    "Identificarsi ad ogni ordine con comunicazione sicura",
+    "Controlli che impediscano la modifica di importo e beneficiario"
+   ],
+   "processi": [
+    "P112",
+    "P120",
+    "P124"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT",
+    "Compliance"
+   ],
+   "evidenze": [
+    "policy dati PISP",
+    "log di identificazione"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "pisp|disposizione di ordine",
+   "rischio": "sanzioni ex art. 2, comma 36, lett. a), d.lgs. 218/2017 per l'inosservanza delle misure di sicurezza (rinvio)"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "5-quater",
+   "comma": "1, 3",
+   "ambito": "Servizi di accesso ai conti (PISP/AISP)",
+   "macro": "Accesso dei prestatori AISP",
+   "obbligo": "Se il conto è accessibile online l'utente può avvalersi di un AISP senza contratto tra AISP e banca. La banca di radicamento comunica in modo sicuro con gli AISP (art. 98 PSD2 e RTS) e tratta le loro richieste di dati come quelle dirette dell'utente, salvo ragioni obiettive.",
+   "adempimento": "Consentire agli AISP accesso sicuro e paritario alle informazioni sui conti",
+   "azioni": [
+    "Esporre i dati dei conti tramite interfaccia conforme agli RTS",
+    "Non subordinare l'accesso a contratti con l'AISP",
+    "Monitorare la parità di trattamento rispetto ai canali diretti",
+    "Gestire i limiti di accesso senza presenza del cliente secondo gli RTS"
+   ],
+   "processi": [
+    "P120",
+    "P063",
+    "P064",
+    "P072"
+   ],
+   "uffici": [
+    "IT",
+    "Sistemi di pagamento",
+    "Compliance"
+   ],
+   "evidenze": [
+    "documentazione interfaccia AISP",
+    "log delle sessioni AISP"
+   ],
+   "termini": "",
+   "destinatari": "clienti titolari di conti accessibili online",
+   "parole": "aisp|informazione sui conti|open banking|api",
+   "rischio": "sanzioni ex art. 2, comma 36, lett. a), d.lgs. 218/2017 per l'inosservanza delle misure di sicurezza (rinvio)"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "5-quater",
+   "comma": "2",
+   "ambito": "Servizi di accesso ai conti (PISP/AISP)",
+   "macro": "Accesso dei prestatori AISP",
+   "obbligo": "L'AISP presta il servizio solo con consenso esplicito dell'utente, protegge le credenziali, si identifica ad ogni sessione con comunicazione sicura, accede solo ai conti designati senza chiedere dati sensibili e non usa né conserva dati per altri fini.",
+   "adempimento": "Se la banca presta servizi AISP, operare solo con consenso esplicito e minimizzazione",
+   "azioni": [
+    "Acquisire e tracciare il consenso esplicito",
+    "Limitare l'accesso ai conti designati",
+    "Adottare regole di uso e conservazione dei dati conformi alla privacy"
+   ],
+   "processi": [
+    "P112",
+    "P120",
+    "P124"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT",
+    "Compliance"
+   ],
+   "evidenze": [
+    "registro dei consensi AISP",
+    "policy di trattamento dati"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "aisp|informazione sui conti",
+   "rischio": "sanzioni ex art. 2, comma 36, lett. a), d.lgs. 218/2017 per l'inosservanza delle misure di sicurezza (rinvio)"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "6",
+   "comma": "1-2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Limiti e blocco strumenti",
+   "obbligo": "Pagatore e banca possono concordare limiti di spesa per lo strumento; il contratto quadro può prevedere il diritto della banca di bloccare lo strumento per giustificati motivi legati alla sicurezza, al sospetto di uso fraudolento o non autorizzato o, per strumenti con linea di credito, a un significativo aumento del rischio di insolvenza.",
+   "adempimento": "Prevedere nel contratto limiti di spesa e casi di blocco dello strumento",
+   "azioni": [
+    "Inserire nei contratti i limiti di spesa e i motivi di blocco ammessi",
+    "Definire regole e soglie di blocco nei sistemi antifrode",
+    "Documentare la motivazione di ogni blocco"
+   ],
+   "processi": [
+    "P109",
+    "P110",
+    "P128",
+    "P063"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Legale",
+    "IT",
+    "Crediti"
+   ],
+   "evidenze": [
+    "contratti con clausola di blocco",
+    "registro dei blocchi motivati"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "blocco|limite di spesa|massimale|antifrode",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "6",
+   "comma": "3-4",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Limiti e blocco strumenti",
+   "obbligo": "In caso di blocco la banca informa il pagatore, con le modalità concordate, del blocco e dei motivi, se possibile prima o al più tardi subito dopo, salvo motivi di ordine pubblico, sicurezza o antiriciclaggio; venute meno le ragioni, riattiva lo strumento o ne emette uno nuovo.",
+   "adempimento": "Comunicare motivatamente il blocco e riattivare lo strumento cessate le cause",
+   "azioni": [
+    "Predisporre comunicazioni automatiche di blocco con motivazione",
+    "Gestire le eccezioni antiriciclaggio e di ordine pubblico",
+    "Monitorare i blocchi aperti e riattivare o sostituire lo strumento",
+    "Tracciare data della comunicazione e della riattivazione"
+   ],
+   "processi": [
+    "P109",
+    "P110",
+    "P071",
+    "P040"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Rete commerciale",
+    "IT",
+    "Antiriciclaggio"
+   ],
+   "evidenze": [
+    "log delle comunicazioni di blocco",
+    "registro delle riattivazioni"
+   ],
+   "termini": "prima del blocco o al più tardi immediatamente dopo",
+   "destinatari": "tutti i clienti",
+   "parole": "blocco|sblocco|riattivazion",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "6-bis",
+   "comma": "1-2",
+   "ambito": "Servizi di accesso ai conti (PISP/AISP)",
+   "macro": "Rifiuto accesso TPP",
+   "obbligo": "La banca di radicamento può rifiutare l'accesso a un AISP o PISP solo per giustificate e comprovate ragioni di accesso fraudolento o non autorizzato; informa l'utente del rifiuto e dei motivi, se possibile prima o al più tardi subito dopo (salvo motivi di ordine pubblico o antiriciclaggio), consente di nuovo l'accesso cessate le ragioni e comunica immediatamente il rifiuto alla Banca d'Italia con le motivazioni.",
+   "adempimento": "Motivare i rifiuti di accesso ai TPP e comunicarli subito alla Banca d'Italia",
+   "azioni": [
+    "Definire una procedura di rifiuto con criteri comprovati di frode",
+    "Informare il cliente del rifiuto e dei motivi",
+    "Inviare immediatamente la comunicazione alla Banca d'Italia",
+    "Ripristinare l'accesso al venir meno delle ragioni"
+   ],
+   "processi": [
+    "P120",
+    "P128",
+    "P046",
+    "P137"
+   ],
+   "uffici": [
+    "IT",
+    "Sistemi di pagamento",
+    "Compliance",
+    "Antiriciclaggio"
+   ],
+   "evidenze": [
+    "registro dei rifiuti di accesso con motivazioni",
+    "comunicazioni inviate alla Banca d'Italia"
+   ],
+   "termini": "immediatamente",
+   "destinatari": "clienti titolari di conti accessibili online",
+   "parole": "rifiuto.*accesso|tpp|aisp|pisp",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "6-bis",
+   "comma": "3",
+   "ambito": "Servizi di accesso ai conti (PISP/AISP)",
+   "macro": "Rifiuto accesso TPP",
+   "obbligo": "La banca deve rifiutare senza indugio l'accesso ad AISP o PISP se il cliente revoca il consenso a tali servizi e informa immediatamente della revoca il PISP e l'AISP.",
+   "adempimento": "Bloccare l'accesso del TPP alla revoca del consenso del cliente",
+   "azioni": [
+    "Consentire al cliente di revocare il consenso sui canali online e in filiale",
+    "Bloccare automaticamente l'accesso del TPP interessato",
+    "Notificare immediatamente la revoca al TPP"
+   ],
+   "processi": [
+    "P063",
+    "P064",
+    "P120",
+    "P072"
+   ],
+   "uffici": [
+    "IT",
+    "Sistemi di pagamento",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "log delle revoche e dei blocchi",
+    "notifiche inviate ai TPP"
+   ],
+   "termini": "senza indugio; informazione immediata",
+   "destinatari": "clienti titolari di conti accessibili online",
+   "parole": "revoca.*consenso|tpp|aisp|pisp",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "6-ter",
+   "comma": "1-2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Segnalazioni frodi",
+   "obbligo": "La banca trasmette alla Banca d'Italia dati statistici sulle frodi connesse agli strumenti e ai servizi di pagamento, secondo modalità e termini definiti dalla Banca d'Italia anche tenendo conto degli orientamenti ABE.",
+   "adempimento": "Inviare alla Banca d'Italia le segnalazioni statistiche sulle frodi nei pagamenti",
+   "azioni": [
+    "Raccogliere i dati di frode per strumento e canale secondo gli schemi segnaletici",
+    "Verificare qualità e completezza dei dati",
+    "Inviare la segnalazione nei termini previsti dalla Banca d'Italia"
+   ],
+   "processi": [
+    "P137",
+    "P128",
+    "P160"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Amministrazione",
+    "IT"
+   ],
+   "evidenze": [
+    "segnalazioni inviate con ricevuta",
+    "controlli di quadratura dei dati di frode"
+   ],
+   "termini": "secondo i termini fissati dalla Banca d'Italia (rinvio)",
+   "destinatari": "",
+   "parole": "frod|segnalazion.*frod|statistic",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "7",
+   "comma": "1-2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Obblighi dell'utente",
+   "obbligo": "L'utente deve usare lo strumento secondo i termini del contratto quadro, che devono essere obiettivi, non discriminatori e proporzionati, comunicare senza indugio smarrimento, furto, appropriazione indebita o uso non autorizzato secondo le modalità contrattuali e adottare ogni ragionevole misura per proteggere le credenziali.",
+   "adempimento": "Definire nel contratto termini d'uso proporzionati e modalità di denuncia",
+   "azioni": [
+    "Rivedere i termini d'uso degli strumenti verificandone obiettività e proporzionalità",
+    "Indicare nel contratto canali e modalità di comunicazione di furto o smarrimento",
+    "Fornire al cliente indicazioni di sicurezza sulla custodia delle credenziali"
+   ],
+   "processi": [
+    "P109",
+    "P110",
+    "P079",
+    "P116"
+   ],
+   "uffici": [
+    "Legale",
+    "Sistemi di pagamento",
+    "Compliance"
+   ],
+   "evidenze": [
+    "contratti quadro aggiornati",
+    "materiale informativo sulla sicurezza"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "smarriment|furto|credenzial|termini d.uso",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "8",
+   "comma": "1 lett. a-b",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Obblighi dell'emittente",
+   "obbligo": "La banca che emette uno strumento deve assicurare che le credenziali di sicurezza personalizzate non siano accessibili a soggetti diversi dall'utente e non inviare strumenti non richiesti, salvo la sostituzione di strumenti già consegnati.",
+   "adempimento": "Proteggere le credenziali e non inviare strumenti di pagamento non richiesti",
+   "azioni": [
+    "Separare la consegna dello strumento e delle credenziali (PIN, OTP)",
+    "Limitare gli accessi interni alle credenziali",
+    "Inviare strumenti solo su richiesta o per sostituzione"
+   ],
+   "processi": [
+    "P109",
+    "P110",
+    "P124",
+    "P127"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "procedure di emissione e consegna",
+    "richieste dei clienti archiviate"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "emissione carta|pin|credenzial|invio carta",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "8",
+   "comma": "1 lett. c-d",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Obblighi dell'emittente",
+   "obbligo": "La banca assicura strumenti sempre disponibili per la comunicazione di smarrimento/furto e per chiedere lo sblocco o un nuovo strumento; su richiesta fornisce entro i 18 mesi successivi i mezzi per provare la comunicazione; la comunicazione è gratuita (salvo costi di sostituzione); deve impedire ogni uso dello strumento dopo la comunicazione.",
+   "adempimento": "Garantire un servizio di blocco gratuito sempre attivo e impedire usi successivi",
+   "azioni": [
+    "Mantenere un numero verde o canale di blocco attivo 24 ore su 24",
+    "Rilasciare al cliente un numero di blocco o ricevuta e conservarla almeno 18 mesi",
+    "Non applicare spese alla denuncia, salvo costi di sostituzione",
+    "Bloccare in tempo reale lo strumento dopo la comunicazione"
+   ],
+   "processi": [
+    "P109",
+    "P110",
+    "P065",
+    "P071"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "registro delle denunce con numero di blocco",
+    "log del blocco in tempo reale"
+   ],
+   "termini": "disponibilità continua; prova fornita entro 18 mesi",
+   "destinatari": "tutti i clienti",
+   "parole": "blocco carta|denuncia|smarriment|furto|numero verde",
+   "rischio": "il cliente non risponde delle perdite se il servizio non è disponibile (art. 12 c.2)"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "8",
+   "comma": "2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Obblighi dell'emittente",
+   "obbligo": "I rischi della spedizione dello strumento o delle credenziali sono a carico della banca.",
+   "adempimento": "Assumere il rischio della spedizione di strumenti e credenziali",
+   "azioni": [
+    "Utilizzare modalità di spedizione sicure e separate",
+    "Rimborsare le perdite per uso fraudolento di strumenti intercettati in spedizione",
+    "Non inserire in contratto clausole che trasferiscano il rischio al cliente"
+   ],
+   "processi": [
+    "P109",
+    "P110",
+    "P155"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Legale"
+   ],
+   "evidenze": [
+    "contratti con corrieri",
+    "registro delle spedizioni"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "spedizion|invio carta|corriere",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "9",
+   "comma": "1-2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Operazioni non autorizzate",
+   "obbligo": "L'utente che si accorge di un'operazione non autorizzata o non correttamente eseguita ha diritto alla rettifica se lo comunica senza indugio secondo il contratto, e comunque entro 13 mesi dall'addebito (pagatore) o accredito (beneficiario); il termine non opera se la banca non ha fornito le informazioni sull'operazione previste dal titolo VI TUB.",
+   "adempimento": "Gestire le contestazioni entro 13 mesi e rettificare le operazioni",
+   "azioni": [
+    "Predisporre un processo di ricezione e tracciatura delle contestazioni",
+    "Verificare il rispetto del termine di 13 mesi considerando l'invio delle informazioni sull'operazione",
+    "Eseguire la rettifica delle operazioni contestate fondate",
+    "Indicare nel contratto termini e modalità di comunicazione"
+   ],
+   "processi": [
+    "P071",
+    "P102",
+    "P109",
+    "P147"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Rete commerciale",
+    "Legale",
+    "Reclami"
+   ],
+   "evidenze": [
+    "registro delle contestazioni con data",
+    "evidenza dell'invio delle informazioni sulle operazioni"
+   ],
+   "termini": "senza indugio e comunque entro 13 mesi",
+   "destinatari": "tutti i clienti",
+   "parole": "disconosciment|contestazion|non autorizzat|rettific",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "9",
+   "comma": "2-bis",
+   "ambito": "Servizi di accesso ai conti (PISP/AISP)",
+   "macro": "Operazioni non autorizzate",
+   "obbligo": "Se è coinvolto un PISP, l'utente ottiene la rettifica dalla banca di radicamento del conto, fatti salvi gli artt. 11 c.2-bis e 25-bis c.1.",
+   "adempimento": "Rettificare le operazioni contestate anche se disposte tramite PISP",
+   "azioni": [
+    "Gestire le contestazioni di operazioni via PISP con la stessa procedura",
+    "Attivare la rivalsa verso il PISP ove responsabile"
+   ],
+   "processi": [
+    "P102",
+    "P071",
+    "P147"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Legale"
+   ],
+   "evidenze": [
+    "pratiche di rettifica con indicazione del PISP"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "pisp|disposizione di ordine|rettific",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "10",
+   "comma": "1-2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Onere della prova",
+   "obbligo": "Se l'utente nega di aver autorizzato un'operazione o ne contesta l'esecuzione, la banca deve provare che è stata autenticata, correttamente registrata e contabilizzata e non ha subito malfunzionamenti; l'uso registrato dello strumento non basta di per sé a provare l'autorizzazione né la frode, il dolo o la colpa grave dell'utente, che la banca deve provare.",
+   "adempimento": "Conservare evidenze di autenticazione, registrazione e contabilizzazione delle operazioni",
+   "azioni": [
+    "Conservare log completi di autenticazione e di esecuzione delle operazioni",
+    "Istruire le pratiche di disconoscimento con prove della frode o colpa grave del cliente",
+    "Verificare l'assenza di malfunzionamenti dei sistemi nel periodo",
+    "Aggiornare le linee guida di gestione reclami e contenzioso"
+   ],
+   "processi": [
+    "P147",
+    "P071",
+    "P121",
+    "P156"
+   ],
+   "uffici": [
+    "Legale",
+    "Sistemi di pagamento",
+    "IT",
+    "Reclami"
+   ],
+   "evidenze": [
+    "log di autenticazione conservati",
+    "fascicoli di istruttoria dei disconoscimenti"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "disconosciment|onere della prova|colpa grave|autenticazion",
+   "rischio": "obbligo di rimborso in mancanza di prova"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "10",
+   "comma": "1-bis",
+   "ambito": "Servizi di accesso ai conti (PISP/AISP)",
+   "macro": "Onere della prova",
+   "obbligo": "Se l'operazione è disposta tramite un PISP, questi deve provare che, per quanto di sua competenza, l'operazione è stata autenticata, correttamente registrata e non ha subito malfunzionamenti del suo servizio.",
+   "adempimento": "Se la banca opera come PISP, conservare le prove di corretta esecuzione",
+   "azioni": [
+    "Conservare log delle operazioni disposte come PISP",
+    "Fornire su richiesta le prove alla banca di radicamento"
+   ],
+   "processi": [
+    "P112",
+    "P121"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT"
+   ],
+   "evidenze": [
+    "log delle operazioni disposte"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "pisp|disposizione di ordine|onere della prova",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "10-bis",
+   "comma": "1-2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Autenticazione forte",
+   "obbligo": "La banca applica l'autenticazione forte del cliente quando l'utente accede al conto online, dispone un pagamento elettronico o compie azioni a distanza che possono comportare rischio di frode; per i pagamenti elettronici a distanza la SCA include elementi che collegano dinamicamente l'operazione a importo e beneficiario specifici (art. 98 PSD2 e RTS).",
+   "adempimento": "Applicare la SCA con collegamento dinamico per pagamenti a distanza",
+   "azioni": [
+    "Implementare la SCA su internet e mobile banking e sulle carte (e-commerce)",
+    "Implementare il dynamic linking importo-beneficiario",
+    "Gestire e documentare le esenzioni previste dagli RTS",
+    "Monitorare i tassi di frode per le esenzioni TRA"
+   ],
+   "processi": [
+    "P063",
+    "P064",
+    "P109",
+    "P124"
+   ],
+   "uffici": [
+    "IT",
+    "Sistemi di pagamento",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "documentazione delle soluzioni di SCA",
+    "report sulle esenzioni applicate",
+    "test di sicurezza"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "autenticazione forte|sca|dynamic linking|otp|3d secure",
+   "rischio": "sanzioni ex art. 2, comma 36, lett. a), d.lgs. 218/2017 per l'inosservanza delle misure di sicurezza (rinvio)"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "10-bis",
+   "comma": "3-4",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Autenticazione forte",
+   "obbligo": "La banca predispone misure di sicurezza adeguate per tutelare riservatezza e integrità delle credenziali di sicurezza personalizzate; i commi 2 e 3 valgono anche per pagamenti via PISP, i commi 1 e 3 anche per informazioni richieste tramite AISP.",
+   "adempimento": "Proteggere riservatezza e integrità delle credenziali anche per accessi via TPP",
+   "azioni": [
+    "Adottare cifratura e misure di protezione delle credenziali",
+    "Estendere SCA e misure di sicurezza alle operazioni via PISP e AISP",
+    "Verificare periodicamente le misure con test di sicurezza"
+   ],
+   "processi": [
+    "P124",
+    "P125",
+    "P127",
+    "P120"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "policy di sicurezza delle credenziali",
+    "esiti dei penetration test"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "credenzial|sicurezza|cifratur",
+   "rischio": "sanzioni ex art. 2, comma 36, lett. a), d.lgs. 218/2017 per l'inosservanza delle misure di sicurezza (rinvio)"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "10-bis",
+   "comma": "5",
+   "ambito": "Servizi di accesso ai conti (PISP/AISP)",
+   "macro": "Autenticazione forte",
+   "obbligo": "La banca di radicamento consente a PISP e AISP di utilizzare le procedure di autenticazione che essa fornisce all'utente.",
+   "adempimento": "Consentire ai TPP di utilizzare le procedure di autenticazione della banca",
+   "azioni": [
+    "Supportare nell'interfaccia di accesso i modelli di autenticazione (redirect, decoupled, embedded)",
+    "Evitare ostacoli all'uso della SCA della banca da parte dei TPP",
+    "Testare i flussi di autenticazione con i TPP"
+   ],
+   "processi": [
+    "P120",
+    "P063",
+    "P064"
+   ],
+   "uffici": [
+    "IT",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "documentazione dell'interfaccia",
+    "esiti dei test con i TPP"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "tpp|redirect|autenticazion|api",
+   "rischio": "sanzioni ex art. 2, comma 36, lett. a), d.lgs. 218/2017 per l'inosservanza delle misure di sicurezza (rinvio)"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "11",
+   "comma": "1, 3",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Rimborso operazioni non autorizzate",
+   "obbligo": "Fatto salvo l'art. 9, la banca rimborsa al pagatore l'importo dell'operazione non autorizzata immediatamente e comunque entro la fine della giornata operativa successiva a quella in cui ne prende atto o riceve la comunicazione, riportando il conto nello stato precedente con data valuta non successiva all'addebito; può poi dimostrare che l'operazione era autorizzata e chiedere la restituzione all'utente.",
+   "adempimento": "Rimborsare le operazioni non autorizzate entro la giornata operativa successiva",
+   "azioni": [
+    "Prevedere un flusso di riaccredito immediato con valuta pari all'addebito",
+    "Monitorare il rispetto del termine della giornata operativa successiva",
+    "Gestire l'eventuale recupero se l'operazione risulta poi autorizzata",
+    "Reporting periodico sui rimborsi e sui tempi"
+   ],
+   "processi": [
+    "P102",
+    "P109",
+    "P110",
+    "P071"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Rete commerciale",
+    "Legale"
+   ],
+   "evidenze": [
+    "log dei riaccrediti con data e valuta",
+    "report sui tempi di rimborso"
+   ],
+   "termini": "entro la fine della giornata operativa successiva",
+   "destinatari": "tutti i clienti",
+   "parole": "rimbors|disconosciment|non autorizzat|riaccredit",
+   "rischio": "sanzioni amministrative ex art. 32 d.lgs. 11/2010 e art. 144 TUB (rinvio)"
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "11",
+   "comma": "2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Rimborso operazioni non autorizzate",
+   "obbligo": "In caso di motivato sospetto di frode la banca può sospendere il rimborso dandone immediata comunicazione per iscritto alla Banca d'Italia.",
+   "adempimento": "Comunicare per iscritto alla Banca d'Italia la sospensione del rimborso per frode",
+   "azioni": [
+    "Definire criteri documentati di motivato sospetto di frode",
+    "Inviare immediatamente comunicazione scritta alla Banca d'Italia",
+    "Valutare l'eventuale segnalazione di operazione sospetta"
+   ],
+   "processi": [
+    "P046",
+    "P147",
+    "P044"
+   ],
+   "uffici": [
+    "Legale",
+    "Sistemi di pagamento",
+    "Compliance",
+    "Antiriciclaggio"
+   ],
+   "evidenze": [
+    "comunicazioni scritte alla Banca d'Italia",
+    "istruttorie sul sospetto di frode"
+   ],
+   "termini": "immediata",
+   "destinatari": "tutti i clienti",
+   "parole": "sospensione.*rimbors|sospetto di frode|frode",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "11",
+   "comma": "2-bis",
+   "ambito": "Servizi di accesso ai conti (PISP/AISP)",
+   "macro": "Rimborso operazioni non autorizzate",
+   "obbligo": "Per operazioni non autorizzate disposte tramite PISP la banca di radicamento rimborsa il pagatore immediatamente e comunque entro la giornata operativa successiva; il PISP rimborsa alla banca, su richiesta, gli importi e, se responsabile, anche le perdite, salvo prova di corretta esecuzione ex art. 10 c.1-bis.",
+   "adempimento": "Rimborsare il cliente anche per operazioni via PISP ed esercitare la rivalsa",
+   "azioni": [
+    "Applicare il rimborso entro D+1 anche alle operazioni via PISP",
+    "Richiedere al PISP il rimborso degli importi e il risarcimento delle perdite",
+    "Tracciare le pratiche di rivalsa"
+   ],
+   "processi": [
+    "P102",
+    "P147",
+    "P135"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Legale",
+    "Amministrazione"
+   ],
+   "evidenze": [
+    "pratiche di rivalsa verso i PISP",
+    "log dei rimborsi"
+   ],
+   "termini": "entro la fine della giornata operativa successiva",
+   "destinatari": "tutti i clienti",
+   "parole": "pisp|rivalsa|rimbors",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "11",
+   "comma": "4",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Rimborso operazioni non autorizzate",
+   "obbligo": "Il risarcimento di danni ulteriori può essere previsto secondo la disciplina applicabile al contratto tra utente e prestatore, compreso il PISP.",
+   "adempimento": "Valutare le richieste di risarcimento di danni ulteriori secondo il contratto",
+   "azioni": [
+    "Definire nel contratto la disciplina del risarcimento di danni ulteriori",
+    "Gestire le richieste con la funzione legale"
+   ],
+   "processi": [
+    "P147",
+    "P148"
+   ],
+   "uffici": [
+    "Legale"
+   ],
+   "evidenze": [
+    "pratiche di risarcimento"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "risarciment|danni",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "12",
+   "comma": "1-2-ter",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Responsabilità del pagatore",
+   "obbligo": "Salvo frode, l'utente non sopporta perdite per usi successivi alla comunicazione di smarrimento/furto, se la banca non ha garantito gli strumenti di comunicazione, se la banca non esige la SCA, se lo smarrimento o furto non poteva essere notato prima del pagamento o se la perdita è causata da dipendenti, agenti, succursali o outsourcer della banca; beneficiario o suo prestatore che non accettano la SCA rimborsano il danno al prestatore del pagatore.",
+   "adempimento": "Tenere indenne il cliente nei casi di esonero e rivalersi senza SCA",
+   "azioni": [
+    "Inserire i casi di esonero nelle procedure di gestione dei disconoscimenti",
+    "Verificare per ogni pratica l'esistenza di SCA e la data della denuncia",
+    "Esercitare la rivalsa verso beneficiari o prestatori che non accettano la SCA",
+    "Presidiare con controlli il rischio di frodi interne e degli outsourcer"
+   ],
+   "processi": [
+    "P109",
+    "P110",
+    "P147",
+    "P071"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Legale",
+    "IT",
+    "Reclami"
+   ],
+   "evidenze": [
+    "pratiche di disconoscimento motivate",
+    "richieste di rivalsa"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "disconosciment|sca|franchigia|responsabilit",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "12",
+   "comma": "3-4",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Responsabilità del pagatore",
+   "obbligo": "Negli altri casi, salvo frode, dolo o colpa grave, il pagatore sopporta al massimo 50 euro di perdite per uso indebito di uno strumento rubato, smarrito o sottratto; in caso di frode, dolo o colpa grave sopporta tutte le perdite e il limite non si applica.",
+   "adempimento": "Applicare al cliente una franchigia massima di 50 euro salvo frode o colpa grave",
+   "azioni": [
+    "Configurare la franchigia massima di 50 euro nei processi di rimborso",
+    "Documentare la prova di dolo o colpa grave prima di addebitare l'intera perdita",
+    "Allineare il contratto alla franchigia di legge"
+   ],
+   "processi": [
+    "P109",
+    "P110",
+    "P147"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Legale"
+   ],
+   "evidenze": [
+    "pratiche con calcolo della franchigia",
+    "clausole contrattuali"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "franchigia|50 euro|colpa grave",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "12-bis",
+   "comma": "1-2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Importo non noto in anticipo",
+   "obbligo": "Per operazioni con carta disposte dal beneficiario senza importo noto al momento del consenso, la banca del pagatore può bloccare fondi solo se il pagatore ha acconsentito al blocco di un importo predeterminato, e li sblocca senza indugio alla ricezione dell'importo esatto e al più tardi dopo la ricezione dell'ordine.",
+   "adempimento": "Bloccare fondi su carta solo con consenso a importo predeterminato e sbloccarli subito",
+   "azioni": [
+    "Verificare che la pre-autorizzazione indichi un importo predeterminato accettato dal cliente",
+    "Sbloccare automaticamente i fondi alla ricezione dell'importo esatto o dell'ordine",
+    "Monitorare le pre-autorizzazioni scadute o non rilasciate"
+   ],
+   "processi": [
+    "P109",
+    "P110",
+    "P111",
+    "P072"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT"
+   ],
+   "evidenze": [
+    "log delle pre-autorizzazioni e degli sblocchi"
+   ],
+   "termini": "sblocco senza indugio",
+   "destinatari": "tutti i clienti",
+   "parole": "pre-autorizzazion|preautorizzazion|blocco fondi|importo non noto",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "13",
+   "comma": "1-3",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Rimborso operazioni autorizzate",
+   "obbligo": "Per operazioni autorizzate disposte dal beneficiario (es. addebiti diretti) il pagatore ha diritto al rimborso se l'autorizzazione non specificava l'importo e l'importo supera quanto ragionevolmente atteso; su richiesta fornisce documenti; il rimborso è dell'intero importo con valuta non successiva all'addebito; per gli addebiti diretti il contratto può prevedere il rimborso senza condizioni; le ragioni di cambio non rilevano se è applicato il tasso di riferimento concordato, il cui metodo va indicato nel contratto quadro.",
+   "adempimento": "Rimborsare integralmente le operazioni disposte dal beneficiario con importo inatteso",
+   "azioni": [
+    "Definire i criteri di valutazione dell'importo ragionevolmente atteso",
+    "Richiedere documentazione al cliente ove necessario",
+    "Riaccreditare l'intero importo con valuta pari all'addebito",
+    "Indicare nel contratto quadro il metodo di calcolo del tasso di cambio di riferimento"
+   ],
+   "processi": [
+    "P103",
+    "P109",
+    "P072"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Legale",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "pratiche di rimborso con istruttoria",
+    "clausole contrattuali sul tasso di cambio"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "rimbors|addebito diretto|sdd|rid|tasso di cambio",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "13",
+   "comma": "3-bis, 4",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Rimborso operazioni autorizzate",
+   "obbligo": "Per gli addebiti diretti SEPA (Reg. UE 260/2012) il pagatore ha un diritto incondizionato al rimborso nei termini dell'art. 14; il contratto può escludere il diritto al rimborso solo se il pagatore ha autorizzato direttamente la banca e, ove possibile, ha ricevuto le informazioni sull'operazione futura almeno quattro settimane prima.",
+   "adempimento": "Garantire il rimborso incondizionato degli addebiti diretti SEPA",
+   "azioni": [
+    "Configurare il rimborso SDD core senza istruttoria nelle 8 settimane",
+    "Verificare che le clausole di esclusione rispettino entrambe le condizioni",
+    "Tracciare l'invio delle informazioni preventive con 4 settimane di anticipo"
+   ],
+   "processi": [
+    "P103",
+    "P072"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Legale"
+   ],
+   "evidenze": [
+    "parametri di procedura SDD",
+    "contratti con clausole di esclusione"
+   ],
+   "termini": "informazione almeno 4 settimane prima",
+   "destinatari": "tutti i clienti",
+   "parole": "sdd|addebito diretto|rimborso incondizionato|mandato",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-DLGS-2010-11",
+   "num": "14",
+   "comma": "1-3",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Rimborso operazioni autorizzate",
+   "obbligo": "Il pagatore può chiedere il rimborso ex art. 13 entro otto settimane dall'addebito; la banca rimborsa l'intero importo o motiva il rifiuto entro dieci giornate operative dalla richiesta, indicando in caso di rifiuto il diritto di presentare esposto alla Banca d'Italia o ricorrere all'ABF (art. 128-bis TUB); il rifiuto non è ammesso per gli addebiti diretti SEPA (art. 13 c.3-bis).",
+   "adempimento": "Evadere le richieste di rimborso entro dieci giornate operative",
+   "azioni": [
+    "Registrare data di ricezione delle richieste di rimborso",
+    "Monitorare il termine di dieci giornate operative",
+    "Predisporre lettera di rifiuto motivato con indicazione di esposto alla Banca d'Italia e ABF",
+    "Impedire il rifiuto per gli SDD core"
+   ],
+   "processi": [
+    "P103",
+    "P071",
+    "P147"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Reclami",
+    "Legale"
+   ],
+   "evidenze": [
+    "registro delle richieste con date",
+    "lettere di rifiuto con informativa ABF"
+   ],
+   "termini": "richiesta entro 8 settimane; risposta entro 10 giornate operative",
+   "destinatari": "tutti i clienti",
+   "parole": "rimbors|otto settimane|abf|esposto|addebito diretto",
+   "rischio": ""
+  }
+ ],
+ "esclusi": [
+  {
+   "num": "1",
+   "motivo": "preambolo e definizioni, senza obblighi"
+  }
+ ]
+}

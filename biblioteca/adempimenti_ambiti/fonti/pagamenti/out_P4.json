@@ -1,0 +1,2135 @@
+{
+ "fetta": "P4",
+ "voci": [
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "2",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Monitoraggio delle frodi",
+   "obbligo": "La banca deve disporre di meccanismi di monitoraggio delle operazioni che rilevino le operazioni di pagamento non autorizzate o fraudolente, basati sull'analisi delle operazioni e sugli elementi tipici dell'utente in condizioni di normale utilizzo delle credenziali.",
+   "adempimento": "Attivare un sistema di monitoraggio antifrode delle operazioni di pagamento",
+   "azioni": [
+    "Adottare un motore antifrode che analizzi le operazioni rispetto al profilo abituale del cliente",
+    "Definire regole e soglie di allerta e la procedura di gestione degli allarmi",
+    "Integrare il monitoraggio con i canali internet e mobile banking e con le carte",
+    "Documentare la logica del sistema in normativa interna"
+   ],
+   "processi": [
+    "P124",
+    "P128",
+    "P102",
+    "P110"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT",
+    "Sicurezza",
+    "Risk management"
+   ],
+   "evidenze": [
+    "documentazione del sistema antifrode",
+    "log degli allarmi e delle lavorazioni"
+   ],
+   "termini": "",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "antifrode|frod|monitoraggio operazioni",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "2",
+   "comma": "2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Monitoraggio delle frodi",
+   "obbligo": "Il monitoraggio deve considerare almeno: elenchi di elementi di autenticazione compromessi o rubati; importo di ogni operazione; scenari di frode noti; segnali di malware nelle sessioni di autenticazione; se il dispositivo/software è fornito dalla banca, registro del suo utilizzo e utilizzo anomalo.",
+   "adempimento": "Includere nel monitoraggio antifrode i fattori di rischio minimi previsti",
+   "azioni": [
+    "Alimentare il sistema con liste di credenziali e carte compromesse",
+    "Configurare regole su importo e scenari di frode noti, aggiornandole periodicamente",
+    "Integrare la rilevazione di malware nelle sessioni di autenticazione",
+    "Registrare l'uso dei dispositivi/app forniti al cliente e rilevarne gli usi anomali"
+   ],
+   "processi": [
+    "P124",
+    "P128",
+    "P063",
+    "P064"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "matrice fattori di rischio-regole antifrode",
+    "verbali di aggiornamento degli scenari di frode"
+   ],
+   "termini": "",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "malware|credenziali compromess|scenari di frode",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "3",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Riesame delle misure di sicurezza",
+   "obbligo": "Le misure di sicurezza (SCA, esenzioni, protezione credenziali, comunicazione) devono essere documentate, provate periodicamente, valutate e controllate da revisori con competenze di sicurezza informatica e pagamenti, operativamente indipendenti.",
+   "adempimento": "Documentare e far sottoporre a revisione indipendente periodica le misure di sicurezza PSD2",
+   "azioni": [
+    "Redigere la documentazione delle misure di sicurezza SCA e di comunicazione",
+    "Pianificare test periodici delle misure",
+    "Affidare il controllo a revisori indipendenti con competenze di sicurezza informatica e pagamenti",
+    "Tracciare i rilievi e le azioni correttive"
+   ],
+   "processi": [
+    "P029",
+    "P030",
+    "P124"
+   ],
+   "uffici": [
+    "Internal audit",
+    "Sicurezza",
+    "IT",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "documentazione delle misure di sicurezza",
+    "piano e rapporti dei test",
+    "relazione del revisore"
+   ],
+   "termini": "periodica",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "audit|revision|test di sicurezza",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "3",
+   "comma": "2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Riesame delle misure di sicurezza",
+   "obbligo": "La periodicità del controllo segue il quadro di contabilità e revisione legale. Se la banca usa l'esenzione per analisi del rischio (art. 18), metodologia, modello e tassi di frode sono controllati almeno ogni anno; nel primo anno di applicazione e poi almeno ogni tre anni (o più spesso su richiesta dell'autorità) il controllo è svolto da un revisore esterno indipendente e qualificato.",
+   "adempimento": "Far verificare annualmente metodologia e tassi di frode se si usa l'esenzione TRA",
+   "azioni": [
+    "Pianificare un audit annuale su metodologia, modello e tassi di frode TRA",
+    "Incaricare un revisore esterno qualificato nel primo anno e almeno ogni tre anni",
+    "Verificare indipendenza e competenze del revisore",
+    "Archiviare le relazioni di audit"
+   ],
+   "processi": [
+    "P029",
+    "P030",
+    "P124"
+   ],
+   "uffici": [
+    "Internal audit",
+    "Risk management",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "relazioni annuali di audit TRA",
+    "incarico al revisore esterno"
+   ],
+   "termini": "almeno annuale; revisore esterno il primo anno e almeno ogni 3 anni",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "tassi di frode|revisore esterno|analisi del rischio",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "3",
+   "comma": "3",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Riesame delle misure di sicurezza",
+   "obbligo": "Il controllo valuta la conformità delle misure di sicurezza ai requisiti del regolamento e ne riferisce; l'intera relazione è resa disponibile alle autorità competenti su richiesta.",
+   "adempimento": "Conservare la relazione di controllo e renderla disponibile all'autorità su richiesta",
+   "azioni": [
+    "Richiedere al revisore una relazione di conformità completa",
+    "Archiviare la relazione e i documenti di supporto",
+    "Definire la procedura di trasmissione alla Banca d'Italia su richiesta"
+   ],
+   "processi": [
+    "P046",
+    "P156",
+    "P030"
+   ],
+   "uffici": [
+    "Internal audit",
+    "Compliance"
+   ],
+   "evidenze": [
+    "relazione di conformità archiviata",
+    "registro delle richieste dell'autorità"
+   ],
+   "termini": "su richiesta",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "relazione|autorità competent",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "4",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Autenticazione forte",
+   "obbligo": "Quando applica la SCA (art. 97 par. 1 PSD2), l'autenticazione si basa su due o più elementi delle categorie conoscenza, possesso e inerenza e genera un codice di autenticazione, accettato una sola volta per accesso al conto online, disposizione di pagamenti elettronici o azioni a distanza a rischio di frode.",
+   "adempimento": "Applicare la SCA con almeno due fattori e codice di autenticazione monouso",
+   "azioni": [
+    "Configurare l'autenticazione a due o più fattori di categorie diverse sui canali remoti",
+    "Garantire che il codice di autenticazione sia accettato una sola volta",
+    "Censire le azioni a distanza che comportano rischio di frode e sottoporle a SCA"
+   ],
+   "processi": [
+    "P063",
+    "P064",
+    "P124",
+    "P079"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "specifiche tecniche della soluzione SCA",
+    "test di non riutilizzabilità del codice"
+   ],
+   "termini": "",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "autenticazione forte|sca|otp|codice di autenticazione",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "4",
+   "comma": "2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Autenticazione forte",
+   "obbligo": "La banca deve garantire che dalla comunicazione del codice di autenticazione non si ricavino informazioni sugli elementi, che non si possa generare un nuovo codice conoscendo un codice precedente e che il codice non sia contraffattibile.",
+   "adempimento": "Garantire la robustezza crittografica del codice di autenticazione",
+   "azioni": [
+    "Adottare algoritmi di generazione del codice non prevedibili e non contraffattibili",
+    "Verificare con test di sicurezza l'assenza di fuga di informazioni sugli elementi",
+    "Documentare le scelte crittografiche"
+   ],
+   "processi": [
+    "P120",
+    "P124"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza"
+   ],
+   "evidenze": [
+    "documento di design crittografico",
+    "esiti dei penetration test"
+   ],
+   "termini": "",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "codice di autenticazione|crittograf",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "4",
+   "comma": "3",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Autenticazione forte",
+   "obbligo": "In caso di autenticazione non riuscita non deve essere possibile capire quale elemento è errato; i tentativi falliti consecutivi prima del blocco non sono più di cinque in un intervallo di tempo; le sessioni sono protette da acquisizione e manipolazione dei dati (capo V); l'inattività massima dopo l'autenticazione per l'accesso al conto online non supera cinque minuti.",
+   "adempimento": "Bloccare dopo massimo cinque tentativi e chiudere la sessione dopo cinque minuti di inattività",
+   "azioni": [
+    "Impostare messaggi di errore generici che non indichino l'elemento errato",
+    "Configurare il blocco dopo al massimo 5 tentativi falliti",
+    "Impostare il timeout di sessione a non oltre 5 minuti di inattività",
+    "Proteggere le sessioni con cifratura e misure anti-manipolazione"
+   ],
+   "processi": [
+    "P063",
+    "P064",
+    "P127"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza"
+   ],
+   "evidenze": [
+    "parametri di configurazione dei canali",
+    "log dei blocchi e dei timeout"
+   ],
+   "termini": "blocco dopo max 5 tentativi; inattività max 5 minuti",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "tentativi|blocco|timeout|inattivit",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "4",
+   "comma": "4",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Autenticazione forte",
+   "obbligo": "Se il blocco è temporaneo, durata e numero di nuovi tentativi sono stabiliti in base al servizio e ai rischi (almeno fattori dell'art. 2 par. 2); il pagatore è avvisato prima che il blocco diventi permanente; per il blocco permanente va definita una procedura protetta di ripristino degli strumenti.",
+   "adempimento": "Avvisare il cliente prima del blocco permanente e prevedere un ripristino protetto",
+   "azioni": [
+    "Definire durata del blocco temporaneo e nuovi tentativi in base al rischio",
+    "Inviare un avviso al cliente prima di rendere permanente il blocco",
+    "Definire una procedura sicura di sblocco/ripristino delle credenziali",
+    "Formare il contact center sulla procedura di ripristino"
+   ],
+   "processi": [
+    "P063",
+    "P064",
+    "P065",
+    "P071"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza",
+    "Contact center",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "procedura di ripristino approvata",
+    "log degli avvisi di pre-blocco"
+   ],
+   "termini": "avviso prima del blocco permanente",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "blocco permanente|sblocco|ripristino credenziali",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "5",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Collegamento dinamico",
+   "obbligo": "Per i pagamenti elettronici a distanza (art. 97 par. 2 PSD2) il pagatore è informato di importo e beneficiario; il codice è specifico per importo e beneficiario concordati, corrisponde a quelli originari approvati e qualsiasi modifica di importo o beneficiario lo invalida.",
+   "adempimento": "Applicare il collegamento dinamico tra codice, importo e beneficiario",
+   "azioni": [
+    "Mostrare al cliente importo e beneficiario durante l'autenticazione",
+    "Generare il codice legato a importo e beneficiario",
+    "Verificare la corrispondenza in fase di accettazione",
+    "Invalidare il codice in caso di modifica di importo o beneficiario"
+   ],
+   "processi": [
+    "P102",
+    "P063",
+    "P064",
+    "P109"
+   ],
+   "uffici": [
+    "IT",
+    "Sistemi di pagamento",
+    "Sicurezza"
+   ],
+   "evidenze": [
+    "specifiche del dynamic linking",
+    "test di invalidazione del codice"
+   ],
+   "termini": "",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "collegamento dinamico|dynamic linking|beneficiario",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "5",
+   "comma": "2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Collegamento dinamico",
+   "obbligo": "La banca assicura riservatezza, autenticità e integrità di importo e beneficiario e delle informazioni mostrate al pagatore in tutte le fasi dell'autenticazione, inclusi generazione, trasmissione e utilizzo del codice.",
+   "adempimento": "Proteggere importo, beneficiario e informazioni mostrate durante l'autenticazione",
+   "azioni": [
+    "Cifrare e firmare i dati di importo e beneficiario lungo il flusso di autenticazione",
+    "Adottare misure contro la manipolazione di quanto visualizzato (es. what-you-see-is-what-you-sign)",
+    "Testare il flusso con penetration test"
+   ],
+   "processi": [
+    "P120",
+    "P124"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza"
+   ],
+   "evidenze": [
+    "documentazione tecnica del flusso",
+    "esiti dei test di sicurezza"
+   ],
+   "termini": "",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "integrit|riservatezza|autenticit",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "5",
+   "comma": "3",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Collegamento dinamico",
+   "obbligo": "Per pagamenti con carta con blocco di fondi (art. 75 PSD2) il codice è specifico per l'importo approvato da bloccare; per serie di pagamenti a distanza a favore di uno o più beneficiari il codice è specifico per l'importo totale della serie e per i beneficiari.",
+   "adempimento": "Legare il codice all'importo bloccato o al totale delle serie di pagamenti",
+   "azioni": [
+    "Gestire nel processo carte il codice riferito all'importo autorizzato al blocco",
+    "Per i pagamenti multipli generare il codice sull'importo totale e sui beneficiari",
+    "Verificare i casi d'uso in collaudo"
+   ],
+   "processi": [
+    "P109",
+    "P110",
+    "P102"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT"
+   ],
+   "evidenze": [
+    "casi di test collaudati",
+    "specifiche funzionali"
+   ],
+   "termini": "",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "blocco fondi|preautorizzazion|pagamenti multipl",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "6",
+   "comma": "1-2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Elementi di autenticazione",
+   "obbligo": "La banca adotta misure per attenuare il rischio che gli elementi di conoscenza (es. PIN, password) siano acquisiti o divulgati a soggetti non autorizzati; il loro uso da parte del pagatore è soggetto a misure di attenuazione per impedirne la divulgazione.",
+   "adempimento": "Proteggere PIN e password dalla divulgazione",
+   "azioni": [
+    "Mascherare l'inserimento e adottare tastiere sicure",
+    "Definire regole di complessità e di gestione di PIN/password",
+    "Informare i clienti sulle regole di custodia delle credenziali"
+   ],
+   "processi": [
+    "P124",
+    "P063",
+    "P064"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza",
+    "Marketing"
+   ],
+   "evidenze": [
+    "policy credenziali",
+    "informative di sicurezza ai clienti"
+   ],
+   "termini": "",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "pin|password|conoscenza",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "7",
+   "comma": "1-2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Elementi di autenticazione",
+   "obbligo": "La banca adotta misure per attenuare il rischio che gli elementi di possesso siano utilizzati da soggetti non autorizzati; il loro uso è soggetto a misure che ne impediscano la duplicazione.",
+   "adempimento": "Impedire l'uso non autorizzato e la duplicazione degli elementi di possesso",
+   "azioni": [
+    "Legare app/token al dispositivo del cliente (device binding)",
+    "Adottare misure anti-clonazione per token, SIM e carte",
+    "Prevedere la revoca rapida in caso di furto o smarrimento"
+   ],
+   "processi": [
+    "P124",
+    "P064",
+    "P110"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza"
+   ],
+   "evidenze": [
+    "documentazione device binding",
+    "test anti-duplicazione"
+   ],
+   "termini": "",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "token|possesso|device binding|clonazion",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "8",
+   "comma": "1-2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Elementi di autenticazione",
+   "obbligo": "Per gli elementi di inerenza (biometria) letti da dispositivi e software forniti al pagatore la banca riduce il rischio di acquisizione da parte di terzi e garantisce una probabilità molto bassa che terzi si autentichino a nome del pagatore; dispositivi e software devono resistere all'uso non autorizzato.",
+   "adempimento": "Garantire affidabilità e resistenza delle soluzioni biometriche",
+   "azioni": [
+    "Valutare i tassi di falsa accettazione delle soluzioni biometriche",
+    "Adottare controlli di liveness e anti-spoofing",
+    "Proteggere i template biometrici sul dispositivo"
+   ],
+   "processi": [
+    "P124",
+    "P064"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza"
+   ],
+   "evidenze": [
+    "valutazione tecnica della biometria",
+    "certificazioni dei fornitori"
+   ],
+   "termini": "",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "biometri|impronta|riconoscimento facciale|inerenza",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "9",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Elementi di autenticazione",
+   "obbligo": "L'uso degli elementi di autenticazione deve essere soggetto a misure tali che, per tecnologia, algoritmi e parametri, la violazione di un elemento non comprometta l'affidabilità degli altri.",
+   "adempimento": "Assicurare l'indipendenza tra i fattori di autenticazione",
+   "azioni": [
+    "Analizzare le dipendenze tecniche tra i fattori",
+    "Evitare che un fattore sia ricavabile o sostituibile tramite un altro",
+    "Documentare la valutazione di indipendenza"
+   ],
+   "processi": [
+    "P120",
+    "P124"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza"
+   ],
+   "evidenze": [
+    "analisi di indipendenza dei fattori"
+   ],
+   "termini": "",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "indipendenza|fattori",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "9",
+   "comma": "2-3",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Elementi di autenticazione",
+   "obbligo": "Se elementi o codice sono usati tramite dispositivo multifunzione (es. smartphone) la banca attenua il rischio di compromissione con: ambienti di esecuzione protetti separati; meccanismi che verificano che software o dispositivo non siano stati alterati; meccanismi per attenuare le conseguenze di eventuali alterazioni.",
+   "adempimento": "Proteggere l'autenticazione su smartphone con ambienti separati e controlli d'integrità",
+   "azioni": [
+    "Usare ambienti di esecuzione sicuri (secure enclave/TEE) o separazione app",
+    "Implementare controlli anti-root/jailbreak e di integrità dell'app",
+    "Definire reazioni in caso di dispositivo alterato (blocco, step-up)"
+   ],
+   "processi": [
+    "P064",
+    "P124",
+    "P120"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza"
+   ],
+   "evidenze": [
+    "report di sicurezza dell'app mobile",
+    "configurazione controlli di integrità"
+   ],
+   "termini": "",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "mobile|smartphone|root|jailbreak|app",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "10",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Esenzioni SCA",
+   "obbligo": "La banca può non applicare la SCA, rispettando l'art. 2, quando l'utente accede direttamente al conto online limitandosi a consultare il saldo o le operazioni degli ultimi 90 giorni, senza divulgazione di dati sensibili relativi ai pagamenti.",
+   "adempimento": "Disciplinare l'esenzione SCA per consultazione di saldo e movimenti a 90 giorni",
+   "azioni": [
+    "Decidere formalmente se applicare l'esenzione",
+    "Limitare la consultazione esente a saldo e movimenti degli ultimi 90 giorni",
+    "Mascherare i dati sensibili relativi ai pagamenti"
+   ],
+   "processi": [
+    "P063",
+    "P064",
+    "P072"
+   ],
+   "uffici": [
+    "IT",
+    "Sistemi di pagamento",
+    "Compliance"
+   ],
+   "evidenze": [
+    "delibera/policy sulle esenzioni",
+    "configurazione delle funzioni esenti"
+   ],
+   "termini": "movimenti degli ultimi 90 giorni",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "saldo|movimenti|consultazione",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "10",
+   "comma": "2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Esenzioni SCA",
+   "obbligo": "L'esenzione non si applica, e va applicata la SCA, al primo accesso online alle informazioni o se sono trascorsi più di 180 giorni dall'ultimo accesso con SCA.",
+   "adempimento": "Richiedere la SCA al primo accesso e dopo 180 giorni",
+   "azioni": [
+    "Registrare la data dell'ultima SCA per ciascun utente",
+    "Forzare la SCA al primo accesso e oltre i 180 giorni",
+    "Testare la regola nei canali"
+   ],
+   "processi": [
+    "P063",
+    "P064"
+   ],
+   "uffici": [
+    "IT"
+   ],
+   "evidenze": [
+    "log delle date di ultima SCA",
+    "test della regola dei 180 giorni"
+   ],
+   "termini": "SCA ogni 180 giorni",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "180 giorni|primo accesso",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "10-bis",
+   "comma": "1-2",
+   "ambito": "Servizi di accesso ai conti (PISP/AISP)",
+   "macro": "Esenzioni SCA",
+   "obbligo": "La banca non applica la SCA quando l'utente accede al conto tramite un AISP limitatamente a saldo e operazioni degli ultimi 90 giorni senza dati sensibili; applica la SCA al primo accesso tramite l'AISP e se sono trascorsi più di 180 giorni dall'ultimo accesso tramite l'AISP con SCA.",
+   "adempimento": "Non richiedere la SCA agli accessi AISP salvo primo accesso e ogni 180 giorni",
+   "azioni": [
+    "Configurare l'interfaccia di accesso per esentare le richieste AISP su saldo e movimenti a 90 giorni",
+    "Tracciare per ciascun AISP e utente la data dell'ultima SCA",
+    "Forzare la SCA al primo accesso e dopo 180 giorni"
+   ],
+   "processi": [
+    "P063",
+    "P120",
+    "P072"
+   ],
+   "uffici": [
+    "IT",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "log delle SCA per AISP",
+    "specifiche dell'interfaccia"
+   ],
+   "termini": "SCA al primo accesso e ogni 180 giorni",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "aisp|informazione sui conti|180 giorni",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "10-bis",
+   "comma": "3",
+   "ambito": "Servizi di accesso ai conti (PISP/AISP)",
+   "macro": "Esenzioni SCA",
+   "obbligo": "La banca può applicare la SCA agli accessi tramite AISP se ha motivi obiettivamente giustificati e comprovati connessi ad accesso non autorizzato o fraudolento; in tal caso documenta e giustifica i motivi all'autorità competente su richiesta.",
+   "adempimento": "Documentare i motivi della SCA imposta agli accessi AISP per sospetta frode",
+   "azioni": [
+    "Definire i criteri oggettivi di sospetto che giustificano la SCA",
+    "Registrare ogni caso con le evidenze",
+    "Predisporre la giustificazione per la Banca d'Italia su richiesta"
+   ],
+   "processi": [
+    "P128",
+    "P046",
+    "P063"
+   ],
+   "uffici": [
+    "Sicurezza",
+    "Sistemi di pagamento",
+    "Compliance"
+   ],
+   "evidenze": [
+    "registro dei casi con motivazione"
+   ],
+   "termini": "su richiesta",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "aisp|accesso fraudolento",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "10-bis",
+   "comma": "4",
+   "ambito": "Servizi di accesso ai conti (PISP/AISP)",
+   "macro": "Meccanismo di emergenza",
+   "obbligo": "La banca con interfaccia dedicata non è tenuta ad attuare l'esenzione del par. 1 nel meccanismo di emergenza (art. 33 par. 4) se non applica l'esenzione dell'art. 10 nell'interfaccia diretta con i propri clienti.",
+   "adempimento": "Allineare l'esenzione AISP nel fallback all'uso dell'esenzione art. 10",
+   "azioni": [
+    "Verificare se l'esenzione art. 10 è applicata nell'internet banking",
+    "Configurare di conseguenza il meccanismo di emergenza",
+    "Documentare la scelta"
+   ],
+   "processi": [
+    "P063",
+    "P120"
+   ],
+   "uffici": [
+    "IT",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "nota tecnica sulla configurazione del fallback"
+   ],
+   "termini": "",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "fallback|emergenza|interfaccia dedicata",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "11",
+   "comma": "",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Esenzioni SCA",
+   "obbligo": "La banca può non applicare la SCA, rispettando l'art. 2, per pagamenti contactless al POS se l'importo singolo non supera 50 EUR e l'importo cumulativo dall'ultima SCA non supera 150 EUR, oppure le operazioni consecutive dall'ultima SCA non sono più di cinque.",
+   "adempimento": "Applicare l'esenzione contactless entro 50 EUR e limiti cumulativi",
+   "azioni": [
+    "Configurare sulle carte contactless i limiti di 50 EUR singoli e 150 EUR o 5 operazioni cumulative",
+    "Richiedere la SCA al superamento dei limiti",
+    "Monitorare l'uso dell'esenzione"
+   ],
+   "processi": [
+    "P110",
+    "P109",
+    "P111",
+    "P062"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT"
+   ],
+   "evidenze": [
+    "parametri delle carte",
+    "report sull'uso dell'esenzione"
+   ],
+   "termini": "max 50 EUR singola; 150 EUR cumulativi o 5 operazioni",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "contactless|senza contatto|pos",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "12",
+   "comma": "",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Esenzioni SCA",
+   "obbligo": "La banca può non applicare la SCA, rispettando l'art. 2, per pagamenti elettronici presso terminali incustoditi per tariffe di trasporto o di parcheggio.",
+   "adempimento": "Disciplinare l'esenzione per terminali incustoditi di trasporto e parcheggio",
+   "azioni": [
+    "Decidere l'applicazione dell'esenzione",
+    "Identificare i terminali incustoditi (codici MCC) ammessi",
+    "Mantenere il monitoraggio antifrode"
+   ],
+   "processi": [
+    "P109",
+    "P110",
+    "P111"
+   ],
+   "uffici": [
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "policy esenzioni",
+    "configurazione MCC"
+   ],
+   "termini": "",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "parcheggio|trasporto|terminale incustodito",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "13",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Esenzioni SCA",
+   "obbligo": "La banca applica la SCA quando il pagatore crea o modifica l'elenco dei beneficiari di fiducia presso la banca di radicamento.",
+   "adempimento": "Richiedere la SCA per creare o modificare beneficiari di fiducia",
+   "azioni": [
+    "Sottoporre a SCA ogni inserimento o modifica in rubrica beneficiari di fiducia",
+    "Tracciare le modifiche"
+   ],
+   "processi": [
+    "P102",
+    "P063",
+    "P064"
+   ],
+   "uffici": [
+    "IT",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "log delle modifiche con SCA"
+   ],
+   "termini": "",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "beneficiari di fiducia|whitelist|rubrica",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "13",
+   "comma": "2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Esenzioni SCA",
+   "obbligo": "La banca può non applicare la SCA, rispettando gli obblighi generali di autenticazione, per pagamenti verso beneficiari inclusi nell'elenco di fiducia creato dal pagatore.",
+   "adempimento": "Disciplinare l'esenzione per pagamenti verso beneficiari di fiducia",
+   "azioni": [
+    "Decidere l'applicazione dell'esenzione",
+    "Configurare l'esenzione verso beneficiari in elenco",
+    "Mantenere il monitoraggio antifrode"
+   ],
+   "processi": [
+    "P102",
+    "P063"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT"
+   ],
+   "evidenze": [
+    "policy esenzioni"
+   ],
+   "termini": "",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "beneficiari di fiducia",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "14",
+   "comma": "1-2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Esenzioni SCA",
+   "obbligo": "La banca applica la SCA quando il pagatore crea, modifica o dispone per la prima volta una serie di operazioni ricorrenti dello stesso importo verso lo stesso beneficiario; può non applicarla per le operazioni successive della serie, rispettando gli obblighi generali.",
+   "adempimento": "Applicare la SCA all'impostazione dei pagamenti ricorrenti",
+   "azioni": [
+    "Richiedere SCA alla creazione/modifica di bonifici periodici e ricorrenti",
+    "Esentare le disposizioni successive della serie",
+    "Tracciare la serie collegata alla SCA iniziale"
+   ],
+   "processi": [
+    "P102",
+    "P103",
+    "P109"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT"
+   ],
+   "evidenze": [
+    "log delle SCA su ordini permanenti"
+   ],
+   "termini": "",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "ricorrent|periodic|ordine permanente",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "15",
+   "comma": "",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Esenzioni SCA",
+   "obbligo": "La banca può non applicare la SCA, rispettando l'art. 2, per bonifici tra conti della stessa persona fisica o giuridica detenuti entrambi presso la stessa banca.",
+   "adempimento": "Disciplinare l'esenzione per giroconti tra conti dello stesso titolare",
+   "azioni": [
+    "Decidere l'applicazione dell'esenzione",
+    "Verificare automaticamente l'identità di titolare tra i due conti",
+    "Mantenere il monitoraggio antifrode"
+   ],
+   "processi": [
+    "P102",
+    "P072"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT"
+   ],
+   "evidenze": [
+    "policy esenzioni"
+   ],
+   "termini": "",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "giroconto|stesso titolare",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "16",
+   "comma": "",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Esenzioni SCA",
+   "obbligo": "La banca può non applicare la SCA per pagamenti elettronici a distanza non superiori a 30 EUR se l'importo cumulativo dall'ultima SCA non supera 100 EUR oppure le operazioni precedenti dall'ultima SCA non sono più di cinque consecutive.",
+   "adempimento": "Applicare l'esenzione per pagamenti a distanza di modesta entità entro i limiti",
+   "azioni": [
+    "Configurare i limiti di 30 EUR singoli e 100 EUR o 5 operazioni cumulative",
+    "Richiedere la SCA al superamento",
+    "Monitorare l'uso dell'esenzione"
+   ],
+   "processi": [
+    "P109",
+    "P110",
+    "P102"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT"
+   ],
+   "evidenze": [
+    "parametri configurati",
+    "report sull'esenzione"
+   ],
+   "termini": "max 30 EUR; 100 EUR cumulativi o 5 operazioni",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "modesta entit|low value|e-commerce",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "17",
+   "comma": "",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Esenzioni SCA",
+   "obbligo": "La banca può non applicare la SCA a persone giuridiche che usano processi o protocolli di pagamento dedicati riservati ai non consumatori, se le autorità competenti hanno accertato che garantiscono sicurezza almeno equivalente alla PSD2.",
+   "adempimento": "Ottenere l'accertamento dell'autorità per l'esenzione dei protocolli corporate",
+   "azioni": [
+    "Censire i canali corporate dedicati (es. host-to-host, CBI)",
+    "Sottoporre i protocolli alla valutazione dell'autorità",
+    "Applicare l'esenzione solo dopo l'accertamento"
+   ],
+   "processi": [
+    "P112",
+    "P102",
+    "P046"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Compliance",
+    "IT"
+   ],
+   "evidenze": [
+    "provvedimento/accertamento dell'autorità"
+   ],
+   "termini": "",
+   "destinatari": "clienti non consumatori (persone giuridiche)",
+   "parole": "corporate|host to host|cbi|protocoll",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "18",
+   "comma": "1-2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Esenzioni SCA",
+   "obbligo": "La banca può non applicare la SCA ai pagamenti a distanza a basso rischio secondo il monitoraggio: tasso di frode pari o inferiore ai tassi di riferimento dell'allegato; importo entro la soglia di esenzione; nessun elemento anomalo rilevato da analisi in tempo reale (spesa o comportamento anomalo, uso insolito del dispositivo, malware, scenario di frode noto, localizzazione anomala del pagatore, localizzazione ad alto rischio del beneficiario).",
+   "adempimento": "Esentare per analisi del rischio solo operazioni che soddisfano tutte le condizioni",
+   "azioni": [
+    "Verificare in tempo reale le sei condizioni di rischio per ogni operazione",
+    "Confrontare il tasso di frode con le soglie dell'allegato",
+    "Limitare l'esenzione alla soglia di importo applicabile"
+   ],
+   "processi": [
+    "P102",
+    "P109",
+    "P124",
+    "P128"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "Risk management",
+    "IT"
+   ],
+   "evidenze": [
+    "regole TRA configurate",
+    "report sui tassi di frode"
+   ],
+   "termini": "analisi in tempo reale",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "analisi del rischio|tra|basso rischio",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "18",
+   "comma": "3",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Esenzioni SCA",
+   "obbligo": "Per esentare le operazioni a basso rischio la banca considera almeno: precedenti schemi di spesa dell'utente; cronologia delle operazioni; localizzazione di pagatore e beneficiario se il dispositivo è fornito dalla banca; rilevamento di schemi di pagamento anormali; i fattori sono combinati in un punteggio di rischio per ogni operazione.",
+   "adempimento": "Calcolare un punteggio di rischio per ogni operazione combinando i fattori minimi",
+   "azioni": [
+    "Sviluppare il modello di scoring con i fattori obbligatori",
+    "Validare il modello e documentarlo",
+    "Rivedere periodicamente la performance del modello"
+   ],
+   "processi": [
+    "P124",
+    "P020",
+    "P120"
+   ],
+   "uffici": [
+    "Risk management",
+    "IT",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "documentazione del modello di scoring",
+    "verbali di validazione"
+   ],
+   "termini": "",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "scoring|profilo di spesa|geolocalizz",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "19",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Tassi di frode",
+   "obbligo": "Per ogni tipo di operazione dell'allegato, i tassi di frode complessivi (operazioni con SCA ed esenti artt. 13-18) devono essere pari o inferiori al tasso di riferimento; il tasso è il valore delle operazioni a distanza non autorizzate o fraudolente (anche se recuperate) diviso il valore totale delle operazioni a distanza dello stesso tipo, su un periodo continuativo di 90 giorni.",
+   "adempimento": "Calcolare il tasso di frode su 90 giorni e mantenerlo sotto i riferimenti",
+   "azioni": [
+    "Implementare il calcolo del tasso di frode per carte e bonifici a distanza",
+    "Includere le frodi anche se i fondi sono recuperati",
+    "Confrontare periodicamente con i tassi dell'allegato"
+   ],
+   "processi": [
+    "P128",
+    "P021",
+    "P137"
+   ],
+   "uffici": [
+    "Risk management",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "report trimestrali sul tasso di frode"
+   ],
+   "termini": "periodo continuativo di 90 giorni",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "tasso di frode",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "19",
+   "comma": "2-3",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Tassi di frode",
+   "obbligo": "Il calcolo dei tassi di frode e i dati sono verificati nel controllo dell'art. 3 par. 2 per esattezza e completezza; metodologia, eventuale modello e tassi sono documentati e resi disponibili alle autorità competenti e all'ABE su richiesta.",
+   "adempimento": "Documentare la metodologia dei tassi di frode e sottoporla a verifica",
+   "azioni": [
+    "Redigere il documento metodologico",
+    "Includere il calcolo nel perimetro dell'audit annuale",
+    "Predisporre la consegna dei dati all'autorità/ABE su richiesta"
+   ],
+   "processi": [
+    "P029",
+    "P046",
+    "P156"
+   ],
+   "uffici": [
+    "Risk management",
+    "Internal audit",
+    "Compliance"
+   ],
+   "evidenze": [
+    "documento metodologico",
+    "relazione di audit"
+   ],
+   "termini": "su richiesta",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "metodologia|tasso di frode",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "20",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Tassi di frode",
+   "obbligo": "Se un tasso di frode monitorato supera il riferimento, la banca che usa l'esenzione art. 18 lo segnala immediatamente alle autorità competenti, descrivendo le misure per ripristinare la conformità.",
+   "adempimento": "Segnalare subito all'autorità il superamento del tasso di frode di riferimento",
+   "azioni": [
+    "Impostare allerte automatiche di superamento",
+    "Predisporre la segnalazione con piano di rientro",
+    "Inviarla alla Banca d'Italia immediatamente"
+   ],
+   "processi": [
+    "P137",
+    "P046",
+    "P128"
+   ],
+   "uffici": [
+    "Risk management",
+    "Compliance",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "segnalazioni inviate",
+    "piano di rientro"
+   ],
+   "termini": "immediatamente",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "superamento|segnalazione",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "20",
+   "comma": "2-4",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Tassi di frode",
+   "obbligo": "Se il tasso supera il riferimento per due trimestri consecutivi la banca cessa immediatamente l'esenzione art. 18 per quel tipo e fascia; può riutilizzarla solo dopo un trimestre con tasso pari o inferiore al riferimento, notificandolo alle autorità entro un tempo ragionevole e dimostrando il ripristino della conformità.",
+   "adempimento": "Sospendere l'esenzione TRA dopo due trimestri oltre soglia e notificarne la ripresa",
+   "azioni": [
+    "Prevedere la disattivazione automatica dell'esenzione per tipo e fascia",
+    "Monitorare il trimestre di rientro",
+    "Notificare all'autorità la ripresa con evidenze del rientro"
+   ],
+   "processi": [
+    "P128",
+    "P046",
+    "P102",
+    "P109"
+   ],
+   "uffici": [
+    "Risk management",
+    "Sistemi di pagamento",
+    "Compliance"
+   ],
+   "evidenze": [
+    "log di disattivazione/riattivazione",
+    "notifiche all'autorità"
+   ],
+   "termini": "cessazione dopo 2 trimestri consecutivi; ripresa dopo 1 trimestre conforme",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "cessazione|esenzione|trimestr",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "21",
+   "comma": "1",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Monitoraggio delle frodi",
+   "obbligo": "Per usare le esenzioni artt. 10-18 la banca registra e monitora almeno ogni trimestre, per tipo di operazione e distinguendo operazioni a distanza e non: valore delle operazioni non autorizzate o fraudolente, valore totale e tasso di frode (distinti per SCA e per esenzione); valore medio; numero di operazioni per esenzione e percentuale sul totale.",
+   "adempimento": "Registrare e monitorare trimestralmente i dati su frodi ed esenzioni",
+   "azioni": [
+    "Costruire il datamart delle operazioni per SCA ed esenzione",
+    "Produrre il report trimestrale con i dati richiesti",
+    "Sottoporre il report alle funzioni di controllo"
+   ],
+   "processi": [
+    "P128",
+    "P159",
+    "P137"
+   ],
+   "uffici": [
+    "Risk management",
+    "Sistemi di pagamento",
+    "IT"
+   ],
+   "evidenze": [
+    "report trimestrali archiviati"
+   ],
+   "termini": "almeno trimestrale",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "monitoraggio|esenzion|frod",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "21",
+   "comma": "2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Monitoraggio delle frodi",
+   "obbligo": "I risultati del monitoraggio sono resi disponibili alle autorità competenti e all'ABE su richiesta.",
+   "adempimento": "Mettere a disposizione dell'autorità i dati di monitoraggio delle esenzioni",
+   "azioni": [
+    "Conservare i report trimestrali",
+    "Definire la procedura di trasmissione su richiesta"
+   ],
+   "processi": [
+    "P046",
+    "P156"
+   ],
+   "uffici": [
+    "Compliance",
+    "Risk management"
+   ],
+   "evidenze": [
+    "registro delle trasmissioni"
+   ],
+   "termini": "su richiesta",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "autorità|abe",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "22",
+   "comma": "1-2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Sicurezza delle credenziali",
+   "obbligo": "La banca assicura riservatezza e integrità delle credenziali di sicurezza personalizzate e dei codici in tutte le fasi: credenziali mascherate e non leggibili per intero all'inserimento; credenziali e materiale crittografico non conservati in chiaro; materiale crittografico segreto protetto.",
+   "adempimento": "Mascherare le credenziali e non conservarle in chiaro",
+   "azioni": [
+    "Mascherare i campi delle credenziali",
+    "Cifrare credenziali e chiavi a riposo",
+    "Proteggere le chiavi in HSM o sistemi equivalenti",
+    "Verificare con test di sicurezza"
+   ],
+   "processi": [
+    "P124",
+    "P127",
+    "P120"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza"
+   ],
+   "evidenze": [
+    "configurazione cifratura",
+    "esiti dei test"
+   ],
+   "termini": "",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "credenziali|cifratur|hsm",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "22",
+   "comma": "3-4",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Sicurezza delle credenziali",
+   "obbligo": "La banca documenta in modo esauriente la gestione del materiale crittografico usato per le credenziali e assicura che trattamento e instradamento di credenziali e codici avvengano in ambienti protetti secondo standard settoriali rigorosi e riconosciuti.",
+   "adempimento": "Documentare la gestione delle chiavi e usare ambienti conformi agli standard",
+   "azioni": [
+    "Redigere la procedura di key management",
+    "Allineare gli ambienti a standard riconosciuti (es. PCI)",
+    "Verificare periodicamente la conformità"
+   ],
+   "processi": [
+    "P125",
+    "P124",
+    "P121"
+   ],
+   "uffici": [
+    "Sicurezza",
+    "IT"
+   ],
+   "evidenze": [
+    "procedura di key management",
+    "attestazioni di conformità agli standard"
+   ],
+   "termini": "",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "key management|chiavi crittografiche",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "23",
+   "comma": "",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Sicurezza delle credenziali",
+   "obbligo": "La creazione delle credenziali avviene in un ambiente protetto e la banca attenua i rischi di uso non autorizzato di credenziali, dispositivi e software per perdita, furto o copia prima della consegna al pagatore.",
+   "adempimento": "Generare le credenziali in ambiente protetto e proteggerle fino alla consegna",
+   "azioni": [
+    "Generare PIN e credenziali in ambiente sicuro",
+    "Controllare la catena di custodia fino alla consegna",
+    "Gestire i fornitori (es. stampa PIN) con requisiti di sicurezza"
+   ],
+   "processi": [
+    "P124",
+    "P110",
+    "P155"
+   ],
+   "uffici": [
+    "Sicurezza",
+    "IT",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "procedura di generazione credenziali",
+    "contratti fornitori"
+   ],
+   "termini": "",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "generazione pin|credenziali",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "24",
+   "comma": "1-2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Sicurezza delle credenziali",
+   "obbligo": "Solo l'utente deve essere associato in modo sicuro a credenziali, dispositivi e software: l'associazione avviene in ambienti protetti (locali della banca, internet banking, siti protetti, ATM) considerando i rischi dei dispositivi non sotto controllo della banca; l'associazione a distanza avviene con SCA.",
+   "adempimento": "Associare credenziali e dispositivi al cliente in ambienti protetti con SCA a distanza",
+   "azioni": [
+    "Definire la procedura di enrolment in filiale e online",
+    "Richiedere la SCA per l'attivazione da remoto di app o dispositivi",
+    "Verificare l'identità del cliente prima dell'associazione"
+   ],
+   "processi": [
+    "P079",
+    "P063",
+    "P064",
+    "P061"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "procedura di enrolment",
+    "log delle associazioni"
+   ],
+   "termini": "",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "enrolment|attivazione app|associazione",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "25",
+   "comma": "1-2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Sicurezza delle credenziali",
+   "obbligo": "Credenziali, dispositivi e software sono consegnati in modo sicuro al legittimo utente; la banca verifica l'autenticità del software fornito via internet; per consegne fuori dai locali o a distanza nessun terzo deve ottenere più di un elemento sullo stesso canale e gli elementi vanno attivati prima dell'uso; l'attivazione avviene in ambiente protetto secondo l'art. 24.",
+   "adempimento": "Consegnare credenziali e dispositivi in modo sicuro e su canali separati",
+   "azioni": [
+    "Separare i canali di invio di carta e PIN o di più elementi",
+    "Richiedere l'attivazione prima del primo utilizzo",
+    "Verificare l'autenticità dell'app distribuita (firma, store ufficiali)"
+   ],
+   "processi": [
+    "P110",
+    "P109",
+    "P079",
+    "P064"
+   ],
+   "uffici": [
+    "Sistemi di pagamento",
+    "IT",
+    "Sicurezza"
+   ],
+   "evidenze": [
+    "procedure di consegna",
+    "log di attivazione"
+   ],
+   "termini": "attivazione prima del primo uso",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "consegna|spedizione pin|attivazione",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "26",
+   "comma": "",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Sicurezza delle credenziali",
+   "obbligo": "Il rinnovo o la riattivazione delle credenziali segue le procedure di creazione, associazione e consegna degli artt. 23, 24 e 25.",
+   "adempimento": "Applicare al rinnovo delle credenziali le stesse procedure sicure",
+   "azioni": [
+    "Estendere le procedure di creazione, associazione e consegna al rinnovo",
+    "Verificare in controllo di secondo livello"
+   ],
+   "processi": [
+    "P110",
+    "P079",
+    "P124"
+   ],
+   "uffici": [
+    "Sicurezza",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "procedura di rinnovo"
+   ],
+   "termini": "",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "rinnovo|riattivazione",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "27",
+   "comma": "",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Sicurezza delle credenziali",
+   "obbligo": "La banca predispone procedure efficaci per distruzione, disattivazione o revoca sicura di credenziali, dispositivi e software; per il riutilizzo sicuro di dispositivi riutilizzabili prima della consegna ad altro utente; per disattivare o revocare le informazioni sulle credenziali nei sistemi, nelle banche dati e, se del caso, negli archivi pubblici.",
+   "adempimento": "Definire procedure di revoca, distruzione e riutilizzo sicuro delle credenziali",
+   "azioni": [
+    "Disciplinare revoca e distruzione di token, carte e credenziali",
+    "Definire il ripristino sicuro dei dispositivi riutilizzabili",
+    "Disattivare le credenziali in tutti i sistemi e archivi"
+   ],
+   "processi": [
+    "P127",
+    "P110",
+    "P124"
+   ],
+   "uffici": [
+    "Sicurezza",
+    "IT",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "procedura di revoca",
+    "log delle revoche"
+   ],
+   "termini": "",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "revoca|disattivazion|distruzion",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "28",
+   "comma": "1-2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Comunicazione sicura",
+   "obbligo": "La banca garantisce l'identificazione protetta nella comunicazione tra dispositivo del pagatore e dispositivi di accettazione del beneficiario (es. terminali) e attenua efficacemente il rischio che la comunicazione sia deviata verso soggetti non autorizzati in app mobili e altre interfacce.",
+   "adempimento": "Proteggere l'identificazione con i terminali e contrastare la deviazione delle comunicazioni",
+   "azioni": [
+    "Usare protocolli di mutua autenticazione con i POS",
+    "Adottare certificate pinning e anti-phishing nelle app",
+    "Monitorare app e siti fraudolenti"
+   ],
+   "processi": [
+    "P062",
+    "P111",
+    "P064",
+    "P124"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "specifiche dei protocolli",
+    "report anti-phishing"
+   ],
+   "termini": "",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "pos|terminal|phishing|pinning",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "29",
+   "comma": "1-2",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Tracciabilità",
+   "obbligo": "La banca predispone procedure che rendano tracciabili tutte le operazioni e interazioni con utenti, altri prestatori e commercianti; ogni sessione si basa su identificatore univoco, registrazione dettagliata (numero operazione, marcature orarie, dati pertinenti) e marcature orarie su riferimento unificato sincronizzato con segnale orario ufficiale.",
+   "adempimento": "Registrare ogni sessione con identificativo univoco e marcature orarie sincronizzate",
+   "azioni": [
+    "Assegnare un ID univoco a ogni sessione",
+    "Registrare in log sicuri numero operazione, orari e dati",
+    "Sincronizzare i sistemi con un segnale orario ufficiale (NTP)",
+    "Conservare i log"
+   ],
+   "processi": [
+    "P121",
+    "P124",
+    "P156"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza"
+   ],
+   "evidenze": [
+    "log di sessione",
+    "configurazione NTP"
+   ],
+   "termini": "",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "log|tracciabilit|marcatura oraria",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "30",
+   "comma": "1-2",
+   "ambito": "Servizi di accesso ai conti (PISP/AISP)",
+   "macro": "Interfacce di accesso",
+   "obbligo": "La banca che offre conti accessibili online dispone di almeno un'interfaccia che consenta ad AISP, PISP ed emittenti di carte di identificarsi e comunicare in sicurezza (informazioni sui conti, disposizione di pagamenti e relative informazioni), che permetta ai terzi di usare tutte le procedure di autenticazione offerte al cliente, di avviare l'autenticazione su consenso dell'utente, di mantenere le sessioni per tutta l'autenticazione e che tuteli integrità e riservatezza di credenziali e codici.",
+   "adempimento": "Predisporre un'interfaccia di accesso sicura per AISP, PISP ed emittenti di carte",
+   "azioni": [
+    "Realizzare l'interfaccia (API PSD2) con identificazione dei terzi",
+    "Supportare tutte le procedure di autenticazione offerte ai clienti",
+    "Gestire sessioni persistenti durante l'autenticazione",
+    "Proteggere credenziali e codici in transito"
+   ],
+   "processi": [
+    "P063",
+    "P120",
+    "P072"
+   ],
+   "uffici": [
+    "IT",
+    "Sistemi di pagamento",
+    "Sicurezza"
+   ],
+   "evidenze": [
+    "documentazione API",
+    "test di conformità"
+   ],
+   "termini": "",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "api|open banking|interfaccia di accesso|tpp",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "30",
+   "comma": "3",
+   "ambito": "Servizi di accesso ai conti (PISP/AISP)",
+   "macro": "Interfacce di accesso",
+   "obbligo": "Le interfacce sono conformi agli standard di comunicazione internazionali o europei; le specifiche tecniche (routine, protocolli, strumenti) sono documentate e la documentazione è resa disponibile gratuitamente su richiesta ai prestatori autorizzati o in via di autorizzazione almeno sei mesi prima del lancio, con pubblicazione di una sintesi sul sito web.",
+   "adempimento": "Documentare le specifiche API e pubblicarne la sintesi sul sito",
+   "azioni": [
+    "Adottare uno standard riconosciuto (es. Berlin Group)",
+    "Redigere la documentazione tecnica",
+    "Fornirla gratuitamente ai TPP su richiesta",
+    "Pubblicare la sintesi sul sito almeno sei mesi prima del lancio"
+   ],
+   "processi": [
+    "P120",
+    "P063",
+    "P048"
+   ],
+   "uffici": [
+    "IT",
+    "Sistemi di pagamento",
+    "Marketing"
+   ],
+   "evidenze": [
+    "documentazione tecnica",
+    "pagina del sito con la sintesi"
+   ],
+   "termini": "almeno 6 mesi prima del lancio",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "specifiche tecniche|documentazione api",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "30",
+   "comma": "4",
+   "ambito": "Servizi di accesso ai conti (PISP/AISP)",
+   "macro": "Interfacce di accesso",
+   "obbligo": "Salvo emergenze, le modifiche alle specifiche tecniche sono rese disponibili ai prestatori il prima possibile e almeno tre mesi prima dell'attuazione; le situazioni di emergenza con modifiche sono documentate e la documentazione resa disponibile alle autorità su richiesta.",
+   "adempimento": "Comunicare ai TPP le modifiche API almeno tre mesi prima",
+   "azioni": [
+    "Gestire un calendario dei rilasci API",
+    "Notificare le modifiche ai TPP con almeno 3 mesi di anticipo",
+    "Documentare le modifiche urgenti"
+   ],
+   "processi": [
+    "P120",
+    "P122"
+   ],
+   "uffici": [
+    "IT",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "comunicazioni di change ai TPP",
+    "registro delle modifiche d'emergenza"
+   ],
+   "termini": "preavviso minimo 3 mesi",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "modifiche|change|preavviso",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "30",
+   "comma": "4 bis",
+   "ambito": "Servizi di accesso ai conti (PISP/AISP)",
+   "macro": "Interfacce di accesso",
+   "obbligo": "Le modifiche alle specifiche tecniche necessarie per conformarsi all'art. 10-bis sono rese disponibili ai prestatori almeno 2 mesi prima dell'attuazione.",
+   "adempimento": "Comunicare le modifiche per l'art. 10-bis almeno due mesi prima",
+   "azioni": [
+    "Pianificare le modifiche per l'esenzione AISP",
+    "Notificarle ai TPP con almeno 2 mesi di anticipo"
+   ],
+   "processi": [
+    "P120"
+   ],
+   "uffici": [
+    "IT"
+   ],
+   "evidenze": [
+    "comunicazioni ai TPP"
+   ],
+   "termini": "preavviso minimo 2 mesi",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "10 bis|modifiche",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "30",
+   "comma": "5",
+   "ambito": "Servizi di accesso ai conti (PISP/AISP)",
+   "macro": "Interfacce di accesso",
+   "obbligo": "La banca rende disponibile un ambiente di prova (sandbox), con assistenza, per testare connessione e funzionamento del software dei prestatori autorizzati o in via di autorizzazione, al più tardi sei mesi prima del lancio; nel dispositivo di prova non sono condivise informazioni riservate.",
+   "adempimento": "Mettere a disposizione dei TPP una sandbox con assistenza",
+   "azioni": [
+    "Attivare l'ambiente di test con dati fittizi",
+    "Fornire assistenza tecnica ai TPP",
+    "Rendere disponibile la sandbox almeno 6 mesi prima del lancio"
+   ],
+   "processi": [
+    "P120",
+    "P122"
+   ],
+   "uffici": [
+    "IT"
+   ],
+   "evidenze": [
+    "sandbox attiva",
+    "ticket di assistenza"
+   ],
+   "termini": "almeno 6 mesi prima del lancio",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "sandbox|ambiente di test",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "31",
+   "comma": "",
+   "ambito": "Servizi di accesso ai conti (PISP/AISP)",
+   "macro": "Interfacce di accesso",
+   "obbligo": "La banca predispone l'interfaccia di accesso tramite un'interfaccia dedicata oppure consentendo ai terzi di usare le interfacce utilizzate per i propri clienti.",
+   "adempimento": "Scegliere e formalizzare il modello di interfaccia di accesso",
+   "azioni": [
+    "Deliberare la scelta tra interfaccia dedicata e interfaccia cliente adattata",
+    "Documentare le implicazioni (fallback, esenzioni)"
+   ],
+   "processi": [
+    "P008",
+    "P120"
+   ],
+   "uffici": [
+    "IT",
+    "Organizzazione",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "delibera di scelta del modello"
+   ],
+   "termini": "",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "interfaccia dedicata",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "32",
+   "comma": "1-2",
+   "ambito": "Servizi di accesso ai conti (PISP/AISP)",
+   "macro": "Interfacce di accesso",
+   "obbligo": "L'interfaccia dedicata offre in ogni momento lo stesso livello di disponibilità e prestazioni, anche di assistenza, dell'interfaccia clienti; la banca definisce KPI e obiettivi di livello del servizio trasparenti e almeno altrettanto rigorosi (disponibilità e dati forniti), monitorati dalle autorità e sottoposti a stress test.",
+   "adempimento": "Garantire all'API dedicata prestazioni pari all'internet banking con KPI definiti",
+   "azioni": [
+    "Definire SLA e KPI di disponibilità e prestazione",
+    "Dimensionare l'infrastruttura in modo equivalente al canale clienti",
+    "Eseguire stress test periodici"
+   ],
+   "processi": [
+    "P121",
+    "P120",
+    "P126"
+   ],
+   "uffici": [
+    "IT",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "SLA e KPI documentati",
+    "esiti degli stress test"
+   ],
+   "termini": "",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "disponibilit|kpi|sla|prestazion",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "32",
+   "comma": "3",
+   "ambito": "Servizi di accesso ai conti (PISP/AISP)",
+   "macro": "Interfacce di accesso",
+   "obbligo": "L'interfaccia dedicata non deve ostacolare i servizi PISP e AISP, ad esempio impedendo l'uso delle credenziali rilasciate ai clienti, imponendo reindirizzamenti, richiedendo autorizzazioni o registrazioni aggiuntive oltre agli artt. 11, 14 e 15 PSD2 o ulteriori verifiche del consenso.",
+   "adempimento": "Eliminare ostacoli all'accesso dei TPP nell'interfaccia dedicata",
+   "azioni": [
+    "Verificare il flusso di accesso rispetto alla lista degli ostacoli",
+    "Rimuovere registrazioni o verifiche del consenso aggiuntive",
+    "Valutare con Compliance la conformità del customer journey"
+   ],
+   "processi": [
+    "P120",
+    "P037"
+   ],
+   "uffici": [
+    "IT",
+    "Compliance",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "valutazione di assenza di ostacoli"
+   ],
+   "termini": "",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "ostacol|reindirizzament|consenso",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "32",
+   "comma": "4",
+   "ambito": "Servizi di accesso ai conti (PISP/AISP)",
+   "macro": "Interfacce di accesso",
+   "obbligo": "La banca monitora disponibilità e prestazioni dell'interfaccia dedicata e pubblica sul sito statistiche trimestrali sulla disponibilità e sulle prestazioni dell'interfaccia dedicata e di quella usata dai clienti.",
+   "adempimento": "Pubblicare trimestralmente le statistiche di disponibilità delle interfacce",
+   "azioni": [
+    "Raccogliere le metriche di disponibilità e prestazione",
+    "Pubblicare il report trimestrale sul sito",
+    "Analizzare gli scostamenti"
+   ],
+   "processi": [
+    "P121",
+    "P048",
+    "P161"
+   ],
+   "uffici": [
+    "IT",
+    "Marketing"
+   ],
+   "evidenze": [
+    "statistiche pubblicate sul sito"
+   ],
+   "termini": "trimestrale",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "statistiche|disponibilit",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "33",
+   "comma": "1-2",
+   "ambito": "Servizi di accesso ai conti (PISP/AISP)",
+   "macro": "Meccanismo di emergenza",
+   "obbligo": "Nella progettazione dell'interfaccia dedicata la banca include strategia e piani di emergenza per prestazioni non conformi, indisponibilità non programmata e guasti (presunti se cinque richieste consecutive non ricevono risposta entro 30 secondi), con piani di comunicazione ai TPP sul ripristino e sulle opzioni alternative disponibili.",
+   "adempimento": "Predisporre piani di emergenza e comunicazione per l'interfaccia dedicata",
+   "azioni": [
+    "Definire il piano di contingency per l'API",
+    "Monitorare la regola delle 5 richieste senza risposta in 30 secondi",
+    "Predisporre i messaggi ai TPP con le alternative"
+   ],
+   "processi": [
+    "P126",
+    "P121",
+    "P120"
+   ],
+   "uffici": [
+    "IT",
+    "Sistemi di pagamento",
+    "Business continuity"
+   ],
+   "evidenze": [
+    "piano di emergenza approvato",
+    "modelli di comunicazione"
+   ],
+   "termini": "5 richieste consecutive senza risposta entro 30 secondi",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "emergenza|indisponibilit|contingency",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "33",
+   "comma": "3",
+   "ambito": "Servizi di accesso ai conti (PISP/AISP)",
+   "macro": "Meccanismo di emergenza",
+   "obbligo": "La banca e i prestatori terzi segnalano senza indugio alle autorità nazionali competenti i problemi con le interfacce dedicate.",
+   "adempimento": "Segnalare senza indugio alla Banca d'Italia i problemi dell'interfaccia dedicata",
+   "azioni": [
+    "Definire la procedura di segnalazione dei problemi API",
+    "Mantenere un registro dei problemi",
+    "Inviare la segnalazione senza indugio"
+   ],
+   "processi": [
+    "P137",
+    "P046"
+   ],
+   "uffici": [
+    "IT",
+    "Compliance",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "segnalazioni inviate",
+    "registro dei problemi"
+   ],
+   "termini": "senza indugio",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "segnalazione|problemi interfaccia",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "33",
+   "comma": "4-5",
+   "ambito": "Servizi di accesso ai conti (PISP/AISP)",
+   "macro": "Meccanismo di emergenza",
+   "obbligo": "In emergenza i terzi possono usare l'interfaccia dei clienti finché l'interfaccia dedicata non torna ai livelli dell'art. 32; la banca assicura che i terzi possano essere identificati e usare le procedure di autenticazione dei clienti. Se la banca opera come PISP/AISP e usa tale interfaccia: non tratta dati per altri fini, rispetta artt. 66 par. 3 e 67 par. 2 PSD2, registra i dati accessibili e fornisce i log all'autorità su richiesta, giustifica l'uso e ne informa la banca di radicamento.",
+   "adempimento": "Garantire il meccanismo di fallback con identificazione dei terzi",
+   "azioni": [
+    "Abilitare l'identificazione dei TPP sull'interfaccia clienti (fallback)",
+    "Consentire ai TPP le procedure di autenticazione dei clienti",
+    "Se la banca opera come PISP/AISP, registrare i dati e conservare i log del fallback"
+   ],
+   "processi": [
+    "P063",
+    "P126",
+    "P120"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "configurazione del fallback",
+    "log di utilizzo"
+   ],
+   "termini": "",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "fallback|emergenza|eidas",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "33",
+   "comma": "7",
+   "ambito": "Servizi di accesso ai conti (PISP/AISP)",
+   "macro": "Meccanismo di emergenza",
+   "obbligo": "Se l'autorità revoca l'esenzione dal meccanismo di emergenza (condizioni non rispettate per più di due settimane consecutive), la banca deve predisporre il meccanismo di emergenza nel più breve tempo e al più tardi entro due mesi.",
+   "adempimento": "Attivare il fallback entro due mesi dalla revoca dell'esenzione",
+   "azioni": [
+    "Monitorare il rispetto delle condizioni dell'esenzione",
+    "Tenere pronto un piano di attivazione del fallback",
+    "Attivarlo entro due mesi dalla revoca"
+   ],
+   "processi": [
+    "P126",
+    "P120",
+    "P046"
+   ],
+   "uffici": [
+    "IT",
+    "Compliance"
+   ],
+   "evidenze": [
+    "piano di attivazione",
+    "comunicazioni con l'autorità"
+   ],
+   "termini": "entro 2 mesi dalla revoca",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "esenzione fallback|revoca",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "34",
+   "comma": "1-3",
+   "ambito": "Servizi di accesso ai conti (PISP/AISP)",
+   "macro": "Identificazione",
+   "obbligo": "Per l'identificazione presso l'interfaccia i prestatori usano certificati qualificati di sigillo elettronico o di autenticazione di sito web (reg. UE 910/2014, eIDAS), contenenti il numero di autorizzazione, il ruolo del prestatore (radicamento, disposizione, informazione, emissione carte) e l'autorità competente.",
+   "adempimento": "Usare e verificare i certificati qualificati eIDAS per l'identificazione",
+   "azioni": [
+    "Accettare in API solo certificati QWAC/QSealC qualificati",
+    "Verificare ruolo, numero di autorizzazione e autorità nel certificato",
+    "Ottenere i certificati per l'eventuale operatività della banca come PISP/AISP"
+   ],
+   "processi": [
+    "P120",
+    "P127"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza"
+   ],
+   "evidenze": [
+    "configurazione validazione certificati",
+    "certificati della banca"
+   ],
+   "termini": "",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "certificat|eidas|qwac|qseal",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "35",
+   "comma": "1",
+   "ambito": "Servizi di accesso ai conti (PISP/AISP)",
+   "macro": "Comunicazione sicura",
+   "obbligo": "Durante lo scambio di dati via internet si applica una crittografia sicura tra le parti per l'intera sessione, con tecniche avanzate e ampiamente riconosciute, per preservare riservatezza e integrità.",
+   "adempimento": "Cifrare le sessioni di comunicazione con i TPP",
+   "azioni": [
+    "Usare TLS aggiornato con mutua autenticazione",
+    "Verificare periodicamente le cipher suite"
+   ],
+   "processi": [
+    "P120",
+    "P124"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza"
+   ],
+   "evidenze": [
+    "configurazione TLS",
+    "report di vulnerabilità"
+   ],
+   "termini": "",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "tls|crittograf",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "35",
+   "comma": "2-4",
+   "ambito": "Servizi di accesso ai conti (PISP/AISP)",
+   "macro": "Comunicazione sicura",
+   "obbligo": "Se la banca agisce come AISP, PISP o emittente di carte: rende le sessioni d'accesso il più brevi possibile e le chiude subito dopo l'azione; connette in modo sicuro le sessioni parallele a quelle con l'utente; fornisce riferimenti espliciti all'utente e alla sessione, all'operazione disposta identificata univocamente e alla richiesta di conferma fondi.",
+   "adempimento": "Gestire sessioni brevi e riferimenti univoci quando la banca opera come terzo",
+   "azioni": [
+    "Chiudere le sessioni subito dopo l'azione",
+    "Collegare sessioni parallele a quella dell'utente",
+    "Includere identificativi univoci di utente, sessione, operazione e richiesta fondi"
+   ],
+   "processi": [
+    "P120",
+    "P112"
+   ],
+   "uffici": [
+    "IT",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "specifiche dei messaggi",
+    "log delle sessioni"
+   ],
+   "termini": "",
+   "destinatari": "banca che opera come PISP, AISP o emittente di carte",
+   "parole": "sessione|identificativo univoco",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "35",
+   "comma": "5",
+   "ambito": "Servizi di accesso ai conti (PISP/AISP)",
+   "macro": "Sicurezza delle credenziali",
+   "obbligo": "Credenziali e codici comunicati non devono essere mai leggibili, direttamente o indirettamente, dal personale; in caso di compromissione della riservatezza delle credenziali la banca informa senza indebiti ritardi l'utente e l'emittente delle credenziali.",
+   "adempimento": "Impedire al personale la lettura delle credenziali e avvisare in caso di compromissione",
+   "azioni": [
+    "Mascherare/cifrare le credenziali in log e sistemi",
+    "Limitare gli accessi privilegiati",
+    "Definire la procedura di avviso a cliente ed emittente in caso di compromissione"
+   ],
+   "processi": [
+    "P127",
+    "P124",
+    "P128"
+   ],
+   "uffici": [
+    "Sicurezza",
+    "IT"
+   ],
+   "evidenze": [
+    "verifiche sui log",
+    "registro delle compromissioni e avvisi"
+   ],
+   "termini": "senza indebiti ritardi",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "credenziali compromess|personale",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "36",
+   "comma": "1",
+   "ambito": "Servizi di accesso ai conti (PISP/AISP)",
+   "macro": "Scambio di dati",
+   "obbligo": "La banca di radicamento fornisce agli AISP le stesse informazioni su conti e operazioni rese disponibili all'utente (esclusi dati sensibili), ai PISP subito dopo l'ordine le stesse informazioni su avvio ed esecuzione, e su richiesta conferma immediatamente con «sì» o «no» la disponibilità dei fondi.",
+   "adempimento": "Fornire ai TPP le stesse informazioni del cliente e la conferma fondi sì/no",
+   "azioni": [
+    "Allineare i dati esposti in API a quelli dell'internet banking",
+    "Inviare ai PISP lo stato dell'operazione subito dopo l'ordine",
+    "Implementare il servizio di conferma disponibilità fondi sì/no"
+   ],
+   "processi": [
+    "P063",
+    "P102",
+    "P072",
+    "P120"
+   ],
+   "uffici": [
+    "IT",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "confronto dati API/canale cliente",
+    "log delle conferme fondi"
+   ],
+   "termini": "immediato",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "conferma fondi|disponibilità fondi|pisp|aisp",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "36",
+   "comma": "2",
+   "ambito": "Servizi di accesso ai conti (PISP/AISP)",
+   "macro": "Scambio di dati",
+   "obbligo": "In caso di evento imprevisto o errore in identificazione, autenticazione o scambio dati la banca invia ai TPP un messaggio di notifica con la causa; con interfaccia dedicata, l'interfaccia prevede messaggi di errore trasmessi dal prestatore che rileva l'errore agli altri partecipanti.",
+   "adempimento": "Inviare ai TPP messaggi di errore che ne spieghino la causa",
+   "azioni": [
+    "Definire il catalogo dei codici di errore",
+    "Implementare i messaggi di notifica in API",
+    "Testare la gestione degli errori"
+   ],
+   "processi": [
+    "P120",
+    "P122"
+   ],
+   "uffici": [
+    "IT"
+   ],
+   "evidenze": [
+    "catalogo codici di errore"
+   ],
+   "termini": "",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "errore|notifica",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "36",
+   "comma": "3-5",
+   "ambito": "Servizi di accesso ai conti (PISP/AISP)",
+   "macro": "Scambio di dati",
+   "obbligo": "Se la banca opera come AISP impedisce l'accesso a informazioni diverse da quelle dei conti designati secondo il consenso esplicito, e accede alle informazioni quando l'utente le richiede o al massimo quattro volte in 24 ore (salvo frequenza maggiore concordata con il consenso dell'utente); se opera come PISP fornisce alla banca di radicamento le stesse informazioni richieste all'utente nella disposizione diretta. Come banca di radicamento deve consentire tali accessi.",
+   "adempimento": "Rispettare i limiti di accesso AISP e gestire le richieste secondo il consenso",
+   "azioni": [
+    "Limitare gli accessi non richiesti dall'utente a 4 ogni 24 ore",
+    "Rispettare il perimetro del consenso esplicito",
+    "Fornire, come PISP, le informazioni previste alla banca di radicamento"
+   ],
+   "processi": [
+    "P120",
+    "P112",
+    "P063"
+   ],
+   "uffici": [
+    "IT",
+    "Sistemi di pagamento",
+    "Compliance"
+   ],
+   "evidenze": [
+    "log degli accessi AISP",
+    "registro dei consensi"
+   ],
+   "termini": "max 4 accessi in 24 ore senza richiesta dell'utente",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "4 volte|24 ore|consenso esplicito",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32018R0389",
+   "num": "Allegato",
+   "comma": "",
+   "ambito": "Sistemi e mezzi di pagamento",
+   "macro": "Tassi di frode",
+   "obbligo": "L'allegato fissa i tassi di frode di riferimento per l'esenzione art. 18: soglia 500 EUR: carte 0,01%, bonifici 0,005%; soglia 250 EUR: carte 0,06%, bonifici 0,01%; soglia 100 EUR: carte 0,13%, bonifici 0,015%.",
+   "adempimento": "Applicare le soglie di esenzione TRA in base ai tassi di frode dell'allegato",
+   "azioni": [
+    "Parametrizzare le soglie 100/250/500 EUR per carte e bonifici",
+    "Collegare la soglia applicabile al tasso di frode corrente",
+    "Rivedere i parametri a ogni aggiornamento del tasso"
+   ],
+   "processi": [
+    "P128",
+    "P102",
+    "P109"
+   ],
+   "uffici": [
+    "Risk management",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "tabella parametri TRA"
+   ],
+   "termini": "",
+   "destinatari": "utenti dei servizi di pagamento",
+   "parole": "soglia di esenzione|tasso di frode di riferimento",
+   "rischio": ""
+  }
+ ],
+ "esclusi": [
+  {
+   "num": "1",
+   "motivo": "oggetto del regolamento, senza obblighi autonomi"
+  },
+  {
+   "num": "37",
+   "motivo": "riesame affidato all'ABE"
+  },
+  {
+   "num": "38",
+   "motivo": "entrata in vigore e date di applicazione"
+  }
+ ]
+}
