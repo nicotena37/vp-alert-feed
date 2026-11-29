@@ -1,0 +1,1653 @@
+{
+ "fetta": "Q1",
+ "voci": [
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "5",
+   "comma": "1",
+   "ambito": "Disposizioni generali per il trattamento dei dati",
+   "macro": "Principi del trattamento",
+   "obbligo": "I dati personali devono essere trattati in modo lecito, corretto e trasparente e raccolti per finalità determinate, esplicite e legittime; il trattamento successivo non deve essere incompatibile con tali finalità (fini di archiviazione nel pubblico interesse, ricerca o statistica non sono considerati incompatibili, art. 89).",
+   "adempimento": "Definire e documentare le finalità di ogni trattamento prima della raccolta",
+   "azioni": [
+    "Censire i trattamenti con finalità esplicite nel registro dei trattamenti",
+    "Verificare in fase di nuovo prodotto/processo la compatibilità delle finalità",
+    "Inserire il principio di limitazione della finalità nella policy privacy",
+    "Formare il personale sui principi di liceità, correttezza e trasparenza"
+   ],
+   "processi": [
+    "P007",
+    "P057",
+    "P115"
+   ],
+   "uffici": [
+    "DPO",
+    "Compliance",
+    "Organizzazione",
+    "Legale"
+   ],
+   "evidenze": [
+    "policy privacy approvata",
+    "registro dei trattamenti con finalità",
+    "verbali di valutazione privacy dei nuovi prodotti"
+   ],
+   "termini": "",
+   "destinatari": "interessati (clienti, dipendenti e altre persone fisiche)",
+   "parole": "finalit|trattamento dati|privacy|registro dei trattamenti",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "5",
+   "comma": "1",
+   "ambito": "Disposizioni generali per il trattamento dei dati",
+   "macro": "Principi del trattamento",
+   "obbligo": "I dati personali devono essere adeguati, pertinenti e limitati a quanto necessario rispetto alle finalità («minimizzazione dei dati»).",
+   "adempimento": "Raccogliere solo i dati strettamente necessari alle finalità dichiarate",
+   "azioni": [
+    "Rivedere moduli, questionari e campi anagrafici eliminando i dati non necessari",
+    "Applicare la minimizzazione in fase di progettazione dei sistemi (privacy by design)",
+    "Controllare periodicamente i set di dati estratti e distribuiti"
+   ],
+   "processi": [
+    "P069",
+    "P120",
+    "P159",
+    "P161"
+   ],
+   "uffici": [
+    "DPO",
+    "Organizzazione",
+    "IT",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "mappa dei campi raccolti per finalità",
+    "checklist privacy by design dei progetti ICT"
+   ],
+   "termini": "",
+   "destinatari": "interessati (clienti, dipendenti e altre persone fisiche)",
+   "parole": "modul|anagraf|raccolta dati|questionari",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "5",
+   "comma": "1",
+   "ambito": "Disposizioni generali per il trattamento dei dati",
+   "macro": "Principi del trattamento",
+   "obbligo": "I dati devono essere esatti e, se necessario, aggiornati; vanno adottate tutte le misure ragionevoli per cancellare o rettificare tempestivamente i dati inesatti («esattezza»).",
+   "adempimento": "Mantenere esatti e aggiornati i dati personali e correggere tempestivamente quelli inesatti",
+   "azioni": [
+    "Prevedere controlli di qualità sui dati anagrafici",
+    "Definire procedura di aggiornamento periodico dei dati clienti",
+    "Gestire tempestivamente le segnalazioni di dati errati"
+   ],
+   "processi": [
+    "P069",
+    "P160"
+   ],
+   "uffici": [
+    "Organizzazione",
+    "IT",
+    "Rete commerciale",
+    "Data governance"
+   ],
+   "evidenze": [
+    "report dei controlli di qualità dei dati",
+    "log delle rettifiche anagrafiche"
+   ],
+   "termini": "tempestivamente",
+   "destinatari": "interessati (clienti, dipendenti e altre persone fisiche)",
+   "parole": "anagraf|aggiornamento dati|qualit.*dati|rettific",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "5",
+   "comma": "1",
+   "ambito": "Disposizioni generali per il trattamento dei dati",
+   "macro": "Conservazione",
+   "obbligo": "I dati devono essere conservati in forma che consenta l'identificazione degli interessati per un tempo non superiore al conseguimento delle finalità; periodi più lunghi solo per archiviazione nel pubblico interesse, ricerca o statistica con misure adeguate (art. 89).",
+   "adempimento": "Definire tempi di conservazione per ciascun trattamento e cancellare i dati alla scadenza",
+   "azioni": [
+    "Adottare una data retention policy con tempi per categoria di dati",
+    "Implementare procedure automatiche di cancellazione o anonimizzazione",
+    "Verificare periodicamente gli archivi cartacei e informatici",
+    "Documentare le eccezioni dovute a obblighi di legge (es. antiriciclaggio, contabilità)"
+   ],
+   "processi": [
+    "P007",
+    "P156",
+    "P121"
+   ],
+   "uffici": [
+    "DPO",
+    "IT",
+    "Organizzazione",
+    "Legale"
+   ],
+   "evidenze": [
+    "data retention policy",
+    "log delle cancellazioni periodiche",
+    "verbali di scarto degli archivi"
+   ],
+   "termini": "per il tempo necessario alle finalità",
+   "destinatari": "interessati (clienti, dipendenti e altre persone fisiche)",
+   "parole": "conservazion|archivi|cancellazion|retention|scarto",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "5",
+   "comma": "1",
+   "ambito": "Sicurezza dati e sistemi",
+   "macro": "Sicurezza del trattamento",
+   "obbligo": "I dati devono essere trattati in modo da garantirne un'adeguata sicurezza, compresa la protezione, con misure tecniche e organizzative adeguate, da trattamenti non autorizzati o illeciti e da perdita, distruzione o danno accidentali («integrità e riservatezza»).",
+   "adempimento": "Adottare misure tecniche e organizzative che garantiscano integrità e riservatezza dei dati",
+   "azioni": [
+    "Definire la policy di sicurezza delle informazioni",
+    "Gestire profili di accesso ai dati secondo il principio del need to know",
+    "Prevedere backup, cifratura e protezione da perdita dei dati",
+    "Effettuare test periodici sulle misure di sicurezza"
+   ],
+   "processi": [
+    "P124",
+    "P125",
+    "P127",
+    "P128"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza informatica",
+    "DPO",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "policy di sicurezza approvata",
+    "matrice dei profili di accesso",
+    "report dei test di sicurezza"
+   ],
+   "termini": "",
+   "destinatari": "interessati (clienti, dipendenti e altre persone fisiche)",
+   "parole": "sicurezza|accessi|cifratur|backup|riservatezza",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "5",
+   "comma": "2",
+   "ambito": "Disposizioni generali per il trattamento dei dati",
+   "macro": "Responsabilizzazione",
+   "obbligo": "Il titolare del trattamento è competente per il rispetto dei principi del paragrafo 1 e deve essere in grado di comprovarlo («responsabilizzazione»).",
+   "adempimento": "Documentare e poter dimostrare il rispetto dei principi del trattamento",
+   "azioni": [
+    "Mantenere aggiornato il modello organizzativo privacy con ruoli e responsabilità",
+    "Conservare la documentazione a prova della conformità (registro, valutazioni, informative)",
+    "Pianificare controlli periodici di compliance privacy",
+    "Riferire periodicamente agli organi aziendali sullo stato di conformità"
+   ],
+   "processi": [
+    "P007",
+    "P035",
+    "P036",
+    "P116"
+   ],
+   "uffici": [
+    "DPO",
+    "Compliance",
+    "Organizzazione",
+    "Internal audit"
+   ],
+   "evidenze": [
+    "modello organizzativo privacy",
+    "report periodici del DPO",
+    "esiti dei controlli di conformità"
+   ],
+   "termini": "",
+   "destinatari": "interessati (clienti, dipendenti e altre persone fisiche)",
+   "parole": "accountability|responsabilizzazion|privacy|conformit",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "6",
+   "comma": "1",
+   "ambito": "Disposizioni generali per il trattamento dei dati",
+   "macro": "Basi giuridiche",
+   "obbligo": "Il trattamento è lecito solo se ricorre almeno una condizione: consenso per finalità specifiche; esecuzione di un contratto o misure precontrattuali; obbligo legale; interessi vitali; compito di interesse pubblico; legittimo interesse del titolare o di terzi, purché non prevalgano interessi e diritti dell'interessato, in particolare se minore.",
+   "adempimento": "Individuare e documentare la base giuridica di ogni trattamento",
+   "azioni": [
+    "Associare a ogni trattamento del registro la base giuridica",
+    "Svolgere e documentare il bilanciamento (LIA) per i trattamenti basati sul legittimo interesse",
+    "Non avviare trattamenti privi di base giuridica idonea",
+    "Verificare la base giuridica nei nuovi prodotti e campagne"
+   ],
+   "processi": [
+    "P007",
+    "P057",
+    "P068",
+    "P069"
+   ],
+   "uffici": [
+    "DPO",
+    "Legale",
+    "Compliance",
+    "Marketing"
+   ],
+   "evidenze": [
+    "registro dei trattamenti con basi giuridiche",
+    "valutazioni del legittimo interesse"
+   ],
+   "termini": "",
+   "destinatari": "interessati (clienti, dipendenti e altre persone fisiche)",
+   "parole": "base giuridica|legittimo interesse|consenso|trattamento dati",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "6",
+   "comma": "4",
+   "ambito": "Disposizioni generali per il trattamento dei dati",
+   "macro": "Basi giuridiche",
+   "obbligo": "Per un trattamento per finalità diversa da quella della raccolta, non basato su consenso o su norma di legge, il titolare verifica la compatibilità considerando: nesso tra finalità, contesto della raccolta e relazione con l'interessato, natura dei dati (art. 9 e 10), possibili conseguenze, esistenza di garanzie come cifratura o pseudonimizzazione.",
+   "adempimento": "Valutare la compatibilità prima di riutilizzare i dati per nuove finalità",
+   "azioni": [
+    "Prevedere un test di compatibilità documentato per ogni ulteriore finalità",
+    "Applicare pseudonimizzazione o cifratura quando si riutilizzano dati",
+    "Coinvolgere il DPO nell'approvazione degli usi secondari dei dati"
+   ],
+   "processi": [
+    "P159",
+    "P161",
+    "P057"
+   ],
+   "uffici": [
+    "DPO",
+    "Data governance",
+    "Marketing",
+    "IT"
+   ],
+   "evidenze": [
+    "schede del test di compatibilità",
+    "pareri del DPO"
+   ],
+   "termini": "prima dell'ulteriore trattamento",
+   "destinatari": "interessati (clienti, dipendenti e altre persone fisiche)",
+   "parole": "ulteriore trattamento|finalit.*divers|riutilizz|pseudonimizz",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "7",
+   "comma": "1",
+   "ambito": "Disposizioni generali per il trattamento dei dati",
+   "macro": "Consenso",
+   "obbligo": "Se il trattamento si basa sul consenso, il titolare deve essere in grado di dimostrare che l'interessato lo ha prestato.",
+   "adempimento": "Registrare e conservare la prova dei consensi raccolti",
+   "azioni": [
+    "Tracciare nei sistemi data, ora, canale e testo del consenso",
+    "Conservare i moduli firmati o i log digitali dei consensi",
+    "Rendere disponibile la storia dei consensi per cliente"
+   ],
+   "processi": [
+    "P069",
+    "P063",
+    "P064",
+    "P156"
+   ],
+   "uffici": [
+    "IT",
+    "Rete commerciale",
+    "DPO"
+   ],
+   "evidenze": [
+    "log dei consensi",
+    "moduli di consenso archiviati"
+   ],
+   "termini": "",
+   "destinatari": "interessati (clienti, dipendenti e altre persone fisiche)",
+   "parole": "consens",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "7",
+   "comma": "2",
+   "ambito": "Disposizioni generali per il trattamento dei dati",
+   "macro": "Consenso",
+   "obbligo": "Se il consenso è prestato in una dichiarazione scritta che riguarda anche altre questioni, la richiesta va presentata in modo chiaramente distinguibile, in forma comprensibile e accessibile, con linguaggio semplice e chiaro. Le parti della dichiarazione in violazione del regolamento non sono vincolanti.",
+   "adempimento": "Separare le richieste di consenso dalle altre clausole contrattuali con linguaggio chiaro",
+   "azioni": [
+    "Rivedere la modulistica separando le caselle di consenso per finalità",
+    "Verificare chiarezza e leggibilità dei testi di consenso",
+    "Validare i moduli con DPO e Legale prima dell'uso"
+   ],
+   "processi": [
+    "P069",
+    "P063",
+    "P064",
+    "P116"
+   ],
+   "uffici": [
+    "Legale",
+    "DPO",
+    "Organizzazione",
+    "Marketing"
+   ],
+   "evidenze": [
+    "modulistica approvata",
+    "pareri di validazione dei testi"
+   ],
+   "termini": "",
+   "destinatari": "interessati (clienti, dipendenti e altre persone fisiche)",
+   "parole": "consens|modulistic",
+   "rischio": "parti della dichiarazione non vincolanti"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "7",
+   "comma": "3",
+   "ambito": "Disposizioni generali per il trattamento dei dati",
+   "macro": "Consenso",
+   "obbligo": "L'interessato può revocare il consenso in qualsiasi momento; la revoca non pregiudica la liceità del trattamento precedente. L'interessato ne è informato prima di prestare il consenso e la revoca deve essere facile quanto il conferimento.",
+   "adempimento": "Consentire la revoca del consenso con la stessa facilità con cui è prestato",
+   "azioni": [
+    "Prevedere canali di revoca equivalenti a quelli di raccolta (filiale, home banking, app)",
+    "Informare della revocabilità prima della raccolta del consenso",
+    "Aggiornare tempestivamente i sistemi a seguito della revoca e bloccare i trattamenti relativi"
+   ],
+   "processi": [
+    "P063",
+    "P064",
+    "P069",
+    "P071"
+   ],
+   "uffici": [
+    "IT",
+    "Rete commerciale",
+    "DPO",
+    "Marketing"
+   ],
+   "evidenze": [
+    "log delle revoche",
+    "testi informativi sulla revoca"
+   ],
+   "termini": "in qualsiasi momento",
+   "destinatari": "interessati (clienti, dipendenti e altre persone fisiche)",
+   "parole": "revoca.*consens|consens",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "7",
+   "comma": "4",
+   "ambito": "Disposizioni generali per il trattamento dei dati",
+   "macro": "Consenso",
+   "obbligo": "Per valutare se il consenso è libero si considera in particolare se l'esecuzione di un contratto, compresa la prestazione di un servizio, è condizionata al consenso a trattamenti non necessari al contratto.",
+   "adempimento": "Non subordinare la conclusione dei contratti a consensi non necessari",
+   "azioni": [
+    "Verificare che i consensi facoltativi (es. marketing) non condizionino l'apertura dei rapporti",
+    "Istruire la rete commerciale sul carattere facoltativo dei consensi",
+    "Controllare a campione le pratiche di raccolta"
+   ],
+   "processi": [
+    "P067",
+    "P069",
+    "P072",
+    "P081"
+   ],
+   "uffici": [
+    "Rete commerciale",
+    "Compliance",
+    "DPO"
+   ],
+   "evidenze": [
+    "esiti dei controlli a campione",
+    "istruzioni operative alla rete"
+   ],
+   "termini": "",
+   "destinatari": "interessati (clienti, dipendenti e altre persone fisiche)",
+   "parole": "consens|apertura rapporto|contratt",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "8",
+   "comma": "1",
+   "ambito": "Disposizioni generali per il trattamento dei dati",
+   "macro": "Minori",
+   "obbligo": "Nell'offerta diretta di servizi della società dell'informazione ai minori, il trattamento basato sul consenso è lecito se il minore ha almeno 16 anni; sotto tale età serve il consenso o l'autorizzazione del titolare della responsabilità genitoriale. Gli Stati membri possono fissare un'età inferiore, non sotto i 13 anni.",
+   "adempimento": "Raccogliere il consenso del genitore per servizi online a minori sotto soglia",
+   "azioni": [
+    "Rilevare l'età dell'utente nei servizi digitali offerti ai minori",
+    "Prevedere il flusso di consenso/autorizzazione del genitore",
+    "Verificare la soglia di età fissata dalla legge nazionale"
+   ],
+   "processi": [
+    "P063",
+    "P064",
+    "P069"
+   ],
+   "uffici": [
+    "IT",
+    "DPO",
+    "Legale",
+    "Marketing"
+   ],
+   "evidenze": [
+    "flussi di onboarding digitale con verifica età",
+    "consensi genitoriali registrati"
+   ],
+   "termini": "",
+   "destinatari": "minori clienti di servizi online",
+   "parole": "minor|genitor|et[aà]",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "8",
+   "comma": "2",
+   "ambito": "Disposizioni generali per il trattamento dei dati",
+   "macro": "Minori",
+   "obbligo": "Il titolare si adopera in ogni modo ragionevole per verificare, tenuto conto delle tecnologie disponibili, che il consenso sia prestato o autorizzato dal titolare della responsabilità genitoriale.",
+   "adempimento": "Verificare con mezzi ragionevoli il consenso del genitore del minore",
+   "azioni": [
+    "Adottare meccanismi di verifica dell'identità del genitore",
+    "Documentare la verifica effettuata",
+    "Rivedere periodicamente le tecnologie di verifica"
+   ],
+   "processi": [
+    "P063",
+    "P064",
+    "P069"
+   ],
+   "uffici": [
+    "IT",
+    "DPO",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "evidenze della verifica dell'identità del genitore"
+   ],
+   "termini": "",
+   "destinatari": "minori clienti di servizi online",
+   "parole": "minor|genitor|verifica identit",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "9",
+   "comma": "1-2",
+   "ambito": "Disposizioni generali per il trattamento dei dati",
+   "macro": "Categorie particolari di dati",
+   "obbligo": "È vietato trattare dati che rivelino origine razziale o etnica, opinioni politiche, convinzioni religiose o filosofiche, appartenenza sindacale, dati genetici, biometrici per identificare univocamente, dati sulla salute, vita od orientamento sessuale, salvo i casi del par. 2 (tra cui consenso esplicito, obblighi in materia di lavoro e sicurezza sociale, interessi vitali, dati resi manifestamente pubblici, difesa di un diritto in giudizio, interesse pubblico rilevante previsto dalla legge).",
+   "adempimento": "Trattare categorie particolari di dati solo in presenza di una deroga del par. 2",
+   "azioni": [
+    "Censire i trattamenti di dati particolari (es. salute nelle polizze e nei finanziamenti, biometria, iscrizioni sindacali dei dipendenti)",
+    "Raccogliere il consenso esplicito quando è la deroga applicabile",
+    "Limitare l'accesso a tali dati con profili dedicati",
+    "Documentare la deroga applicata per ciascun trattamento"
+   ],
+   "processi": [
+    "P077",
+    "P081",
+    "P133",
+    "P127"
+   ],
+   "uffici": [
+    "DPO",
+    "Risorse umane",
+    "Legale",
+    "IT"
+   ],
+   "evidenze": [
+    "registro dei trattamenti con indicazione delle deroghe",
+    "consensi espliciti archiviati"
+   ],
+   "termini": "",
+   "destinatari": "interessati (clienti, dipendenti e altre persone fisiche)",
+   "parole": "salute|biometric|sindacal|dati particolari|sensibil",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "9",
+   "comma": "3",
+   "ambito": "Disposizioni generali per il trattamento dei dati",
+   "macro": "Categorie particolari di dati",
+   "obbligo": "I dati particolari possono essere trattati per medicina preventiva o del lavoro, valutazione della capacità lavorativa, diagnosi e assistenza (par. 2, lett. h) solo se trattati da o sotto la responsabilità di un professionista soggetto al segreto professionale o da altra persona soggetta all'obbligo di segretezza.",
+   "adempimento": "Affidare i dati sanitari dei dipendenti solo a professionisti vincolati al segreto",
+   "azioni": [
+    "Affidare la sorveglianza sanitaria al medico competente con nomina formale",
+    "Separare la documentazione sanitaria dai fascicoli del personale"
+   ],
+   "processi": [
+    "P133",
+    "P155"
+   ],
+   "uffici": [
+    "Risorse umane",
+    "DPO",
+    "Legale"
+   ],
+   "evidenze": [
+    "incarico al medico competente",
+    "archivio sanitario separato"
+   ],
+   "termini": "",
+   "destinatari": "dipendenti",
+   "parole": "medico competente|sorveglianza sanitaria|idoneit",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "10",
+   "comma": "",
+   "ambito": "Disposizioni generali per il trattamento dei dati",
+   "macro": "Dati giudiziari",
+   "obbligo": "Il trattamento dei dati relativi a condanne penali, reati o misure di sicurezza deve avvenire soltanto sotto il controllo dell'autorità pubblica o se autorizzato dal diritto dell'Unione o degli Stati membri con garanzie appropriate; un registro completo delle condanne penali può essere tenuto solo sotto controllo pubblico.",
+   "adempimento": "Trattare dati giudiziari solo se autorizzato da norma di legge con garanzie",
+   "azioni": [
+    "Individuare i trattamenti di dati giudiziari (es. requisiti degli esponenti, assunzioni, antiriciclaggio) e la norma che li autorizza",
+    "Limitare gli accessi e la conservazione di tali dati",
+    "Non tenere archivi completi di condanne penali"
+   ],
+   "processi": [
+    "P129",
+    "P039",
+    "P151"
+   ],
+   "uffici": [
+    "Risorse umane",
+    "Antiriciclaggio",
+    "Legale",
+    "DPO"
+   ],
+   "evidenze": [
+    "elenco dei trattamenti di dati giudiziari con base normativa",
+    "profili di accesso dedicati"
+   ],
+   "termini": "",
+   "destinatari": "interessati (clienti, dipendenti e altre persone fisiche)",
+   "parole": "casellario|condann|carichi pendenti|reati|onorabilit",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "11",
+   "comma": "2",
+   "ambito": "Diritti dell'interessato",
+   "macro": "Esercizio dei diritti",
+   "obbligo": "Se le finalità non richiedono l'identificazione dell'interessato e il titolare dimostra di non poterlo identificare, ne informa l'interessato se possibile; gli artt. da 15 a 20 non si applicano salvo che l'interessato fornisca ulteriori informazioni che ne consentano l'identificazione.",
+   "adempimento": "Informare l'interessato quando non è possibile identificarlo per gestire la richiesta",
+   "azioni": [
+    "Prevedere nella procedura sui diritti il caso di dati non identificativi",
+    "Richiedere all'interessato informazioni utili all'identificazione",
+    "Documentare l'impossibilità di identificazione"
+   ],
+   "processi": [
+    "P071",
+    "P037"
+   ],
+   "uffici": [
+    "DPO",
+    "Customer service"
+   ],
+   "evidenze": [
+    "risposte motivate agli interessati",
+    "registro delle richieste"
+   ],
+   "termini": "",
+   "destinatari": "interessati (clienti, dipendenti e altre persone fisiche)",
+   "parole": "esercizio dei diritti|identificazion|richiesta interessato",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "12",
+   "comma": "1",
+   "ambito": "Diritti dell'interessato",
+   "macro": "Informativa e trasparenza",
+   "obbligo": "Il titolare fornisce le informazioni degli artt. 13 e 14 e le comunicazioni degli artt. da 15 a 22 e 34 in forma concisa, trasparente, intelligibile e facilmente accessibile, con linguaggio semplice e chiaro, specie verso i minori; per iscritto o con altri mezzi, anche elettronici, oralmente solo se richiesto e comprovata l'identità.",
+   "adempimento": "Redigere informative e comunicazioni privacy concise, chiare e facilmente accessibili",
+   "azioni": [
+    "Revisionare le informative con criteri di leggibilità",
+    "Pubblicare l'informativa sul sito e nelle app in posizione facilmente accessibile",
+    "Verificare l'identità prima di fornire informazioni oralmente"
+   ],
+   "processi": [
+    "P063",
+    "P064",
+    "P069",
+    "P070"
+   ],
+   "uffici": [
+    "DPO",
+    "Legale",
+    "Marketing",
+    "Comunicazione"
+   ],
+   "evidenze": [
+    "informative pubblicate e datate",
+    "verifiche di leggibilità"
+   ],
+   "termini": "",
+   "destinatari": "interessati (clienti, dipendenti e altre persone fisiche)",
+   "parole": "informativa|privacy|trasparen",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "12",
+   "comma": "2",
+   "ambito": "Diritti dell'interessato",
+   "macro": "Esercizio dei diritti",
+   "obbligo": "Il titolare agevola l'esercizio dei diritti degli artt. da 15 a 22 e, nei casi dell'art. 11, par. 2, non può rifiutare di soddisfare la richiesta salvo dimostri di non poter identificare l'interessato.",
+   "adempimento": "Predisporre canali e procedura semplici per l'esercizio dei diritti",
+   "azioni": [
+    "Adottare una procedura interna di gestione delle richieste degli interessati",
+    "Mettere a disposizione canali dedicati (email DPO, modulo online, filiale)",
+    "Formare il personale di front office sull'inoltro delle richieste"
+   ],
+   "processi": [
+    "P071",
+    "P070",
+    "P116",
+    "P131"
+   ],
+   "uffici": [
+    "DPO",
+    "Customer service",
+    "Rete commerciale",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "procedura sui diritti approvata",
+    "registro delle richieste"
+   ],
+   "termini": "",
+   "destinatari": "interessati (clienti, dipendenti e altre persone fisiche)",
+   "parole": "esercizio dei diritti|richiesta.*interessat|diritti privacy",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "12",
+   "comma": "3",
+   "ambito": "Diritti dell'interessato",
+   "macro": "Esercizio dei diritti",
+   "obbligo": "Il titolare comunica le azioni intraprese su una richiesta senza ingiustificato ritardo e al più tardi entro un mese dal ricevimento, prorogabile di due mesi per complessità o numero di richieste, informando l'interessato della proroga e dei motivi entro un mese. Se la richiesta è elettronica, la risposta è elettronica salvo diversa indicazione.",
+   "adempimento": "Rispondere alle richieste degli interessati entro un mese dal ricevimento",
+   "azioni": [
+    "Registrare data di ricevimento e scadenza di ogni richiesta",
+    "Attivare alert sulle scadenze a un mese",
+    "Comunicare entro un mese l'eventuale proroga motivata",
+    "Rispondere con mezzi elettronici alle richieste elettroniche"
+   ],
+   "processi": [
+    "P071",
+    "P036"
+   ],
+   "uffici": [
+    "DPO",
+    "Customer service",
+    "IT"
+   ],
+   "evidenze": [
+    "registro delle richieste con date",
+    "copia delle risposte e delle comunicazioni di proroga"
+   ],
+   "termini": "entro 1 mese, prorogabile di 2 mesi",
+   "destinatari": "interessati (clienti, dipendenti e altre persone fisiche)",
+   "parole": "richiesta.*interessat|riscontro|esercizio dei diritti",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "12",
+   "comma": "4",
+   "ambito": "Diritti dell'interessato",
+   "macro": "Esercizio dei diritti",
+   "obbligo": "Se non ottempera alla richiesta, il titolare informa l'interessato senza ritardo e al più tardi entro un mese dei motivi e della possibilità di proporre reclamo all'autorità di controllo e ricorso giurisdizionale.",
+   "adempimento": "Motivare per iscritto entro un mese il diniego indicando reclamo e ricorso",
+   "azioni": [
+    "Predisporre un modello di risposta di diniego con indicazione di reclamo al Garante e ricorso",
+    "Far validare i dinieghi da DPO o Legale",
+    "Archiviare le motivazioni"
+   ],
+   "processi": [
+    "P071",
+    "P148"
+   ],
+   "uffici": [
+    "DPO",
+    "Legale",
+    "Customer service"
+   ],
+   "evidenze": [
+    "lettere di diniego archiviate"
+   ],
+   "termini": "entro 1 mese",
+   "destinatari": "interessati (clienti, dipendenti e altre persone fisiche)",
+   "parole": "diniego|rigetto|reclamo|garante",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "12",
+   "comma": "5",
+   "ambito": "Diritti dell'interessato",
+   "macro": "Esercizio dei diritti",
+   "obbligo": "Informazioni e comunicazioni ai sensi degli artt. 13, 14, 15-22 e 34 sono gratuite; per richieste manifestamente infondate o eccessive, anche ripetitive, il titolare può addebitare un contributo spese ragionevole o rifiutare, con onere di dimostrarne il carattere.",
+   "adempimento": "Gestire gratuitamente le richieste salvo casi manifestamente infondati o eccessivi documentati",
+   "azioni": [
+    "Escludere commissioni per l'esercizio dei diritti privacy",
+    "Definire criteri per qualificare le richieste eccessive e per il contributo spese",
+    "Documentare le valutazioni di eccessività"
+   ],
+   "processi": [
+    "P071",
+    "P058"
+   ],
+   "uffici": [
+    "DPO",
+    "Customer service",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "registro richieste con esito",
+    "schede di valutazione delle richieste eccessive"
+   ],
+   "termini": "",
+   "destinatari": "interessati (clienti, dipendenti e altre persone fisiche)",
+   "parole": "gratuit|contributo spese|richiesta.*interessat",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "12",
+   "comma": "6",
+   "ambito": "Diritti dell'interessato",
+   "macro": "Esercizio dei diritti",
+   "obbligo": "In caso di ragionevoli dubbi sull'identità di chi presenta la richiesta (artt. 15-21), il titolare può chiedere ulteriori informazioni necessarie per confermarla.",
+   "adempimento": "Verificare l'identità del richiedente prima di dare seguito alle richieste",
+   "azioni": [
+    "Definire le modalità di identificazione del richiedente per canale",
+    "Chiedere documenti aggiuntivi solo se necessari"
+   ],
+   "processi": [
+    "P071",
+    "P069"
+   ],
+   "uffici": [
+    "Customer service",
+    "DPO",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "evidenze di identificazione del richiedente"
+   ],
+   "termini": "",
+   "destinatari": "interessati (clienti, dipendenti e altre persone fisiche)",
+   "parole": "identit|riconoscimento|richiesta.*interessat",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "13",
+   "comma": "1",
+   "ambito": "Diritti dell'interessato",
+   "macro": "Informativa",
+   "obbligo": "Al momento della raccolta presso l'interessato, il titolare fornisce: identità e contatti del titolare (e rappresentante), contatti del DPO, finalità e base giuridica, legittimi interessi se art. 6.1.f, destinatari o categorie, eventuale trasferimento verso paesi terzi con indicazione dell'adeguatezza o delle garanzie e modo per ottenerne copia.",
+   "adempimento": "Consegnare l'informativa completa al momento della raccolta dei dati",
+   "azioni": [
+    "Aggiornare il testo dell'informativa con tutti gli elementi del par. 1",
+    "Integrare la consegna dell'informativa nei processi di apertura rapporto e onboarding digitale",
+    "Tracciare la consegna dell'informativa"
+   ],
+   "processi": [
+    "P069",
+    "P063",
+    "P064",
+    "P129"
+   ],
+   "uffici": [
+    "DPO",
+    "Legale",
+    "Rete commerciale",
+    "IT"
+   ],
+   "evidenze": [
+    "informativa versionata",
+    "log di consegna/presa visione"
+   ],
+   "termini": "al momento della raccolta",
+   "destinatari": "interessati (clienti, dipendenti e altre persone fisiche)",
+   "parole": "informativa|apertura rapporto|onboarding",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "13",
+   "comma": "2",
+   "ambito": "Diritti dell'interessato",
+   "macro": "Informativa",
+   "obbligo": "Nel momento della raccolta il titolare fornisce anche: periodo di conservazione o criteri, diritti di accesso, rettifica, cancellazione, limitazione, opposizione e portabilità, diritto di revoca del consenso, diritto di reclamo all'autorità, obbligatorietà o meno del conferimento e conseguenze del rifiuto, esistenza di decisioni automatizzate con logica, importanza e conseguenze.",
+   "adempimento": "Includere nell'informativa conservazione, diritti, revoca, reclamo e decisioni automatizzate",
+   "azioni": [
+    "Inserire nell'informativa i tempi di conservazione coerenti con la retention policy",
+    "Indicare i diritti e i canali per esercitarli",
+    "Descrivere la logica di eventuali scoring o decisioni automatizzate"
+   ],
+   "processi": [
+    "P069",
+    "P081",
+    "P063"
+   ],
+   "uffici": [
+    "DPO",
+    "Legale",
+    "Crediti",
+    "IT"
+   ],
+   "evidenze": [
+    "informativa versionata",
+    "verifica di coerenza con registro e retention policy"
+   ],
+   "termini": "al momento della raccolta",
+   "destinatari": "interessati (clienti, dipendenti e altre persone fisiche)",
+   "parole": "informativa|scoring|conservazion",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "13",
+   "comma": "3",
+   "ambito": "Diritti dell'interessato",
+   "macro": "Informativa",
+   "obbligo": "Se il titolare intende trattare i dati per una finalità diversa da quella della raccolta, prima di tale trattamento informa l'interessato della nuova finalità e di ogni informazione pertinente del par. 2.",
+   "adempimento": "Informare l'interessato prima di usare i dati per una finalità nuova",
+   "azioni": [
+    "Prevedere nel processo di nuovo trattamento la verifica dell'informativa",
+    "Inviare informativa integrativa prima dell'avvio"
+   ],
+   "processi": [
+    "P057",
+    "P068",
+    "P161"
+   ],
+   "uffici": [
+    "DPO",
+    "Marketing",
+    "Legale"
+   ],
+   "evidenze": [
+    "informative integrative inviate",
+    "log di invio"
+   ],
+   "termini": "prima dell'ulteriore trattamento",
+   "destinatari": "interessati (clienti, dipendenti e altre persone fisiche)",
+   "parole": "informativa integrativa|nuova finalit",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "14",
+   "comma": "1-2",
+   "ambito": "Diritti dell'interessato",
+   "macro": "Informativa",
+   "obbligo": "Se i dati non sono ottenuti presso l'interessato, il titolare fornisce le informazioni dell'art. 13 e inoltre le categorie di dati trattati e la fonte da cui provengono, indicando se si tratta di fonti accessibili al pubblico.",
+   "adempimento": "Fornire l'informativa anche per i dati ricevuti da terzi, indicando categorie e fonte",
+   "azioni": [
+    "Predisporre informative per i soggetti terzi (garanti, cointestatari, titolari effettivi, beneficiari, referenti di imprese)",
+    "Indicare categorie di dati e fonte (es. sistemi di informazioni creditizie, banche dati pubbliche)",
+    "Inserire la consegna nei processi di acquisizione dati da terzi"
+   ],
+   "processi": [
+    "P069",
+    "P081",
+    "P039"
+   ],
+   "uffici": [
+    "DPO",
+    "Legale",
+    "Crediti",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "informative per terzi versionate",
+    "evidenze di invio"
+   ],
+   "termini": "",
+   "destinatari": "interessati (clienti, dipendenti e altre persone fisiche)",
+   "parole": "informativa|garant|titolare effettivo|fonte dei dati|centrale rischi",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "14",
+   "comma": "3",
+   "ambito": "Diritti dell'interessato",
+   "macro": "Informativa",
+   "obbligo": "Le informazioni sono fornite entro un termine ragionevole e al più tardi entro un mese dall'ottenimento dei dati; se i dati servono a comunicare con l'interessato, al più tardi alla prima comunicazione; se è prevista la comunicazione ad altro destinatario, non oltre la prima comunicazione dei dati.",
+   "adempimento": "Rendere l'informativa sui dati raccolti da terzi entro un mese",
+   "azioni": [
+    "Fissare nei processi il momento di invio dell'informativa per i dati da terzi",
+    "Monitorare il rispetto del termine di un mese"
+   ],
+   "processi": [
+    "P069",
+    "P071"
+   ],
+   "uffici": [
+    "DPO",
+    "Organizzazione",
+    "IT"
+   ],
+   "evidenze": [
+    "log di invio con data"
+   ],
+   "termini": "entro 1 mese o alla prima comunicazione",
+   "destinatari": "interessati (clienti, dipendenti e altre persone fisiche)",
+   "parole": "informativa",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "14",
+   "comma": "4",
+   "ambito": "Diritti dell'interessato",
+   "macro": "Informativa",
+   "obbligo": "Se il titolare intende trattare i dati per una finalità diversa da quella per cui sono stati ottenuti, prima del trattamento informa l'interessato della nuova finalità e di ogni informazione pertinente del par. 2.",
+   "adempimento": "Informare prima di trattare per nuove finalità i dati ottenuti da terzi",
+   "azioni": [
+    "Verificare l'informativa nel processo di approvazione dei nuovi trattamenti",
+    "Inviare informativa integrativa prima dell'avvio"
+   ],
+   "processi": [
+    "P057",
+    "P161"
+   ],
+   "uffici": [
+    "DPO",
+    "Legale"
+   ],
+   "evidenze": [
+    "informative integrative"
+   ],
+   "termini": "prima dell'ulteriore trattamento",
+   "destinatari": "interessati (clienti, dipendenti e altre persone fisiche)",
+   "parole": "informativa integrativa|nuova finalit",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "14",
+   "comma": "5",
+   "ambito": "Diritti dell'interessato",
+   "macro": "Informativa",
+   "obbligo": "L'obbligo non si applica se l'interessato ha già le informazioni, se è impossibile o richiede sforzo sproporzionato (in tal caso il titolare adotta misure appropriate, anche rendendo pubbliche le informazioni), se l'ottenimento è previsto dalla legge con misure appropriate, o se i dati sono soggetti a segreto professionale.",
+   "adempimento": "Documentare l'applicazione delle esenzioni dall'informativa e le misure alternative",
+   "azioni": [
+    "Motivare per iscritto il ricorso a esenzioni (sforzo sproporzionato, obbligo di legge)",
+    "Pubblicare l'informativa sul sito quando non è possibile l'invio individuale"
+   ],
+   "processi": [
+    "P037",
+    "P063"
+   ],
+   "uffici": [
+    "DPO",
+    "Legale"
+   ],
+   "evidenze": [
+    "pareri sulle esenzioni",
+    "informativa pubblicata sul sito"
+   ],
+   "termini": "",
+   "destinatari": "interessati (clienti, dipendenti e altre persone fisiche)",
+   "parole": "informativa|sforzo sproporzionato",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "15",
+   "comma": "1",
+   "ambito": "Diritti dell'interessato",
+   "macro": "Diritto di accesso",
+   "obbligo": "L'interessato ha diritto di ottenere conferma che sia in corso un trattamento dei suoi dati e l'accesso ai dati e alle informazioni su finalità, categorie, destinatari (specie di paesi terzi), conservazione, diritti, reclamo, origine dei dati e decisioni automatizzate con la logica utilizzata.",
+   "adempimento": "Fornire conferma del trattamento e accesso ai dati con le informazioni previste",
+   "azioni": [
+    "Predisporre procedura e strumenti di estrazione dei dati di un cliente da tutti i sistemi",
+    "Predisporre un modello di risposta con tutte le informazioni del par. 1",
+    "Coordinare le funzioni che detengono i dati"
+   ],
+   "processi": [
+    "P071",
+    "P161",
+    "P121"
+   ],
+   "uffici": [
+    "DPO",
+    "Customer service",
+    "IT"
+   ],
+   "evidenze": [
+    "registro delle richieste di accesso",
+    "copie delle risposte"
+   ],
+   "termini": "entro 1 mese (art. 12)",
+   "destinatari": "interessati (clienti, dipendenti e altre persone fisiche)",
+   "parole": "accesso ai dati|diritto di accesso|richiesta.*interessat",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "15",
+   "comma": "2",
+   "ambito": "Diritti dell'interessato",
+   "macro": "Diritto di accesso",
+   "obbligo": "Se i dati sono trasferiti a un paese terzo o a un'organizzazione internazionale, l'interessato ha diritto di essere informato delle garanzie adeguate dell'art. 46.",
+   "adempimento": "Indicare all'interessato le garanzie dei trasferimenti verso paesi terzi",
+   "azioni": [
+    "Mantenere l'elenco dei trasferimenti extra UE e delle garanzie applicate",
+    "Inserire tali informazioni nelle risposte di accesso"
+   ],
+   "processi": [
+    "P071",
+    "P155"
+   ],
+   "uffici": [
+    "DPO",
+    "Acquisti",
+    "Legale"
+   ],
+   "evidenze": [
+    "registro dei trasferimenti extra UE"
+   ],
+   "termini": "",
+   "destinatari": "interessati (clienti, dipendenti e altre persone fisiche)",
+   "parole": "paese terzo|extra ue|trasferiment",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "15",
+   "comma": "3-4",
+   "ambito": "Diritti dell'interessato",
+   "macro": "Diritto di accesso",
+   "obbligo": "Il titolare fornisce una copia dei dati trattati; per ulteriori copie può addebitare un contributo spese ragionevole basato sui costi amministrativi; se la richiesta è elettronica, i dati sono forniti in un formato elettronico di uso comune. La copia non deve ledere diritti e libertà altrui.",
+   "adempimento": "Consegnare gratuitamente copia dei dati in formato elettronico di uso comune",
+   "azioni": [
+    "Prevedere l'estrazione dei dati in formati di uso comune (PDF, CSV)",
+    "Oscurare i dati di terzi nelle copie",
+    "Definire il contributo spese per copie ulteriori"
+   ],
+   "processi": [
+    "P071",
+    "P121"
+   ],
+   "uffici": [
+    "DPO",
+    "IT",
+    "Customer service"
+   ],
+   "evidenze": [
+    "copie consegnate e registrate"
+   ],
+   "termini": "",
+   "destinatari": "interessati (clienti, dipendenti e altre persone fisiche)",
+   "parole": "copia dei dati|accesso ai dati",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "16",
+   "comma": "",
+   "ambito": "Diritti dell'interessato",
+   "macro": "Diritto di rettifica",
+   "obbligo": "L'interessato ha diritto di ottenere senza ingiustificato ritardo la rettifica dei dati inesatti e l'integrazione dei dati incompleti, anche con dichiarazione integrativa.",
+   "adempimento": "Rettificare o integrare senza ritardo i dati inesatti o incompleti su richiesta",
+   "azioni": [
+    "Definire il flusso di rettifica anagrafica su richiesta del cliente",
+    "Verificare la documentazione a supporto della rettifica",
+    "Propagare la rettifica a tutti i sistemi collegati"
+   ],
+   "processi": [
+    "P069",
+    "P071"
+   ],
+   "uffici": [
+    "Rete commerciale",
+    "Customer service",
+    "IT",
+    "DPO"
+   ],
+   "evidenze": [
+    "log delle rettifiche",
+    "registro delle richieste"
+   ],
+   "termini": "senza ingiustificato ritardo",
+   "destinatari": "interessati (clienti, dipendenti e altre persone fisiche)",
+   "parole": "rettific|aggiornamento anagraf|integrazione dati",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "17",
+   "comma": "1",
+   "ambito": "Diritti dell'interessato",
+   "macro": "Diritto alla cancellazione",
+   "obbligo": "Il titolare cancella senza ingiustificato ritardo i dati se: non sono più necessari, l'interessato revoca il consenso senza altra base giuridica, l'interessato si oppone (art. 21) senza motivi prevalenti o per marketing, i dati sono trattati illecitamente, la cancellazione è imposta dalla legge, i dati riguardano servizi della società dell'informazione offerti a minori.",
+   "adempimento": "Cancellare senza ritardo i dati quando ricorre uno dei motivi previsti",
+   "azioni": [
+    "Definire procedura di cancellazione su richiesta con verifica dei motivi",
+    "Implementare funzionalità di cancellazione o anonimizzazione nei sistemi",
+    "Verificare obblighi di conservazione di legge prima della cancellazione",
+    "Dare riscontro all'interessato"
+   ],
+   "processi": [
+    "P071",
+    "P121",
+    "P156"
+   ],
+   "uffici": [
+    "DPO",
+    "IT",
+    "Customer service",
+    "Legale"
+   ],
+   "evidenze": [
+    "registro delle richieste di cancellazione",
+    "log delle cancellazioni"
+   ],
+   "termini": "senza ingiustificato ritardo",
+   "destinatari": "interessati (clienti, dipendenti e altre persone fisiche)",
+   "parole": "cancellazion|oblio|estinzione rapporto",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "17",
+   "comma": "2",
+   "ambito": "Diritti dell'interessato",
+   "macro": "Diritto alla cancellazione",
+   "obbligo": "Se ha reso pubblici i dati e deve cancellarli, il titolare, tenuto conto della tecnologia e dei costi, adotta misure ragionevoli, anche tecniche, per informare gli altri titolari che li trattano della richiesta di cancellare link, copie o riproduzioni.",
+   "adempimento": "Informare gli altri titolari della richiesta di cancellare dati resi pubblici",
+   "azioni": [
+    "Individuare i casi di dati resi pubblici (sito, social, pubblicazioni)",
+    "Inviare comunicazione ai titolari che li trattano"
+   ],
+   "processi": [
+    "P048",
+    "P071"
+   ],
+   "uffici": [
+    "Comunicazione",
+    "DPO",
+    "Marketing"
+   ],
+   "evidenze": [
+    "comunicazioni inviate ad altri titolari"
+   ],
+   "termini": "",
+   "destinatari": "interessati (clienti, dipendenti e altre persone fisiche)",
+   "parole": "pubblicat|social|sito",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "17",
+   "comma": "3",
+   "ambito": "Diritti dell'interessato",
+   "macro": "Diritto alla cancellazione",
+   "obbligo": "La cancellazione non si applica nella misura in cui il trattamento sia necessario per libertà di espressione, adempimento di un obbligo giuridico o compito di interesse pubblico, sanità pubblica, archiviazione/ricerca/statistica, o accertamento, esercizio o difesa di un diritto in giudizio.",
+   "adempimento": "Motivare il mancato accoglimento della cancellazione per obblighi di legge o difesa",
+   "azioni": [
+    "Mappare gli obblighi di conservazione che prevalgono sulla cancellazione (es. antiriciclaggio, contabili, fiscali)",
+    "Limitare i dati conservati alle sole finalità prevalenti",
+    "Comunicare all'interessato i motivi del diniego parziale"
+   ],
+   "processi": [
+    "P071",
+    "P041",
+    "P148"
+   ],
+   "uffici": [
+    "DPO",
+    "Legale",
+    "Antiriciclaggio"
+   ],
+   "evidenze": [
+    "mappa obblighi di conservazione",
+    "risposte motivate"
+   ],
+   "termini": "",
+   "destinatari": "interessati (clienti, dipendenti e altre persone fisiche)",
+   "parole": "cancellazion|conservazion|obbligo di legge",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "18",
+   "comma": "1",
+   "ambito": "Diritti dell'interessato",
+   "macro": "Diritto di limitazione",
+   "obbligo": "L'interessato ha diritto alla limitazione del trattamento se contesta l'esattezza dei dati (per il tempo della verifica), se il trattamento è illecito e chiede la limitazione invece della cancellazione, se i dati gli servono per un diritto in giudizio benché non più necessari al titolare, o in attesa della verifica sull'opposizione ex art. 21.1.",
+   "adempimento": "Limitare il trattamento dei dati nelle ipotesi previste su richiesta",
+   "azioni": [
+    "Implementare nei sistemi un contrassegno di limitazione sui dati",
+    "Definire i casi e la durata della limitazione nella procedura",
+    "Dare riscontro all'interessato"
+   ],
+   "processi": [
+    "P069",
+    "P071",
+    "P121"
+   ],
+   "uffici": [
+    "DPO",
+    "IT",
+    "Customer service"
+   ],
+   "evidenze": [
+    "log dei contrassegni di limitazione",
+    "registro delle richieste"
+   ],
+   "termini": "",
+   "destinatari": "interessati (clienti, dipendenti e altre persone fisiche)",
+   "parole": "limitazion",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "18",
+   "comma": "2",
+   "ambito": "Diritti dell'interessato",
+   "macro": "Diritto di limitazione",
+   "obbligo": "I dati limitati possono essere trattati, salvo la conservazione, solo con il consenso dell'interessato, per un diritto in giudizio, per tutelare i diritti di altra persona o per motivi di interesse pubblico rilevante.",
+   "adempimento": "Bloccare ogni uso dei dati limitati salvo conservazione e casi ammessi",
+   "azioni": [
+    "Configurare blocchi applicativi sui dati contrassegnati",
+    "Controllare periodicamente l'assenza di utilizzi non ammessi"
+   ],
+   "processi": [
+    "P121",
+    "P127"
+   ],
+   "uffici": [
+    "IT",
+    "DPO"
+   ],
+   "evidenze": [
+    "controlli sugli accessi ai dati limitati"
+   ],
+   "termini": "",
+   "destinatari": "interessati (clienti, dipendenti e altre persone fisiche)",
+   "parole": "limitazion|blocco",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "18",
+   "comma": "3",
+   "ambito": "Diritti dell'interessato",
+   "macro": "Diritto di limitazione",
+   "obbligo": "L'interessato che ha ottenuto la limitazione è informato dal titolare prima che la limitazione sia revocata.",
+   "adempimento": "Avvisare l'interessato prima di revocare la limitazione",
+   "azioni": [
+    "Prevedere nella procedura l'avviso preventivo all'interessato",
+    "Archiviare la comunicazione"
+   ],
+   "processi": [
+    "P071"
+   ],
+   "uffici": [
+    "DPO",
+    "Customer service"
+   ],
+   "evidenze": [
+    "comunicazioni di revoca della limitazione"
+   ],
+   "termini": "prima della revoca",
+   "destinatari": "interessati (clienti, dipendenti e altre persone fisiche)",
+   "parole": "limitazion",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "19",
+   "comma": "",
+   "ambito": "Diritti dell'interessato",
+   "macro": "Notifica ai destinatari",
+   "obbligo": "Il titolare comunica a ciascun destinatario cui sono stati trasmessi i dati le rettifiche, cancellazioni o limitazioni effettuate (artt. 16, 17.1, 18), salvo impossibilità o sforzo sproporzionato, e comunica all'interessato tali destinatari se lo richiede.",
+   "adempimento": "Comunicare ai destinatari dei dati rettifiche, cancellazioni e limitazioni effettuate",
+   "azioni": [
+    "Mantenere traccia dei destinatari a cui i dati sono comunicati (outsourcer, SIC, partner)",
+    "Prevedere flussi di notifica automatica o manuale verso i destinatari",
+    "Fornire all'interessato l'elenco dei destinatari su richiesta"
+   ],
+   "processi": [
+    "P161",
+    "P155",
+    "P071"
+   ],
+   "uffici": [
+    "DPO",
+    "IT",
+    "Acquisti",
+    "Customer service"
+   ],
+   "evidenze": [
+    "log delle notifiche ai destinatari",
+    "elenco destinatari per trattamento"
+   ],
+   "termini": "",
+   "destinatari": "interessati (clienti, dipendenti e altre persone fisiche)",
+   "parole": "destinatar|comunicazione a terzi|outsourc",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "20",
+   "comma": "1",
+   "ambito": "Diritti dell'interessato",
+   "macro": "Diritto alla portabilità",
+   "obbligo": "L'interessato ha diritto di ricevere in formato strutturato, di uso comune e leggibile da dispositivo automatico i dati da lui forniti e di trasmetterli a un altro titolare, se il trattamento si basa su consenso o contratto ed è effettuato con mezzi automatizzati.",
+   "adempimento": "Fornire i dati forniti dal cliente in formato strutturato e leggibile automaticamente",
+   "azioni": [
+    "Individuare i trattamenti soggetti a portabilità (consenso o contratto, automatizzati)",
+    "Predisporre esportazioni in formati strutturati (CSV, XML, JSON)",
+    "Definire la procedura di gestione delle richieste di portabilità"
+   ],
+   "processi": [
+    "P071",
+    "P120",
+    "P161"
+   ],
+   "uffici": [
+    "IT",
+    "DPO",
+    "Customer service"
+   ],
+   "evidenze": [
+    "file di esportazione consegnati",
+    "registro delle richieste"
+   ],
+   "termini": "entro 1 mese (art. 12)",
+   "destinatari": "interessati (clienti, dipendenti e altre persone fisiche)",
+   "parole": "portabilit|esportazion",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "20",
+   "comma": "2",
+   "ambito": "Diritti dell'interessato",
+   "macro": "Diritto alla portabilità",
+   "obbligo": "L'interessato ha diritto alla trasmissione diretta dei dati da un titolare all'altro, se tecnicamente fattibile.",
+   "adempimento": "Trasmettere direttamente i dati a un altro titolare se tecnicamente fattibile",
+   "azioni": [
+    "Valutare la fattibilità tecnica della trasmissione diretta",
+    "Utilizzare canali sicuri per la trasmissione"
+   ],
+   "processi": [
+    "P120",
+    "P121"
+   ],
+   "uffici": [
+    "IT",
+    "DPO"
+   ],
+   "evidenze": [
+    "log di trasmissione"
+   ],
+   "termini": "",
+   "destinatari": "interessati (clienti, dipendenti e altre persone fisiche)",
+   "parole": "portabilit|trasferimento dati",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "21",
+   "comma": "1",
+   "ambito": "Diritti dell'interessato",
+   "macro": "Diritto di opposizione",
+   "obbligo": "L'interessato può opporsi in qualsiasi momento, per motivi legati alla sua situazione particolare, al trattamento basato su interesse pubblico o legittimo interesse (art. 6.1 e-f), compresa la profilazione; il titolare si astiene salvo dimostri motivi legittimi cogenti prevalenti o la necessità per un diritto in giudizio.",
+   "adempimento": "Interrompere i trattamenti basati su legittimo interesse in caso di opposizione",
+   "azioni": [
+    "Definire la procedura di valutazione delle opposizioni",
+    "Documentare i motivi legittimi cogenti eventualmente prevalenti",
+    "Sospendere il trattamento in attesa della verifica (art. 18)"
+   ],
+   "processi": [
+    "P071",
+    "P037"
+   ],
+   "uffici": [
+    "DPO",
+    "Legale",
+    "Customer service"
+   ],
+   "evidenze": [
+    "registro delle opposizioni con esito",
+    "valutazioni motivate"
+   ],
+   "termini": "in qualsiasi momento",
+   "destinatari": "interessati (clienti, dipendenti e altre persone fisiche)",
+   "parole": "opposizion|legittimo interesse|profilazion",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "21",
+   "comma": "2-3",
+   "ambito": "Diritti dell'interessato",
+   "macro": "Diritto di opposizione",
+   "obbligo": "Per il marketing diretto l'interessato può opporsi in qualsiasi momento, anche alla profilazione connessa; a seguito dell'opposizione i dati non sono più trattati per tali finalità.",
+   "adempimento": "Cessare ogni trattamento per marketing diretto dopo l'opposizione del cliente",
+   "azioni": [
+    "Registrare l'opposizione nei sistemi CRM e nelle liste di contatto",
+    "Escludere i soggetti opponenti da campagne e profilazione commerciale",
+    "Verificare le liste prima di ogni campagna"
+   ],
+   "processi": [
+    "P068",
+    "P067",
+    "P069"
+   ],
+   "uffici": [
+    "Marketing",
+    "Rete commerciale",
+    "IT",
+    "DPO"
+   ],
+   "evidenze": [
+    "liste di esclusione aggiornate",
+    "controlli pre-campagna"
+   ],
+   "termini": "in qualsiasi momento",
+   "destinatari": "interessati (clienti, dipendenti e altre persone fisiche)",
+   "parole": "marketing|campagn|opposizion|profilazion|newsletter",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "21",
+   "comma": "4",
+   "ambito": "Diritti dell'interessato",
+   "macro": "Diritto di opposizione",
+   "obbligo": "Il diritto di opposizione dei parr. 1 e 2 è esplicitamente portato all'attenzione dell'interessato, presentato chiaramente e separatamente da ogni altra informazione, al più tardi alla prima comunicazione.",
+   "adempimento": "Evidenziare separatamente il diritto di opposizione entro la prima comunicazione",
+   "azioni": [
+    "Inserire nell'informativa un paragrafo distinto e in evidenza sul diritto di opposizione",
+    "Richiamare il diritto nelle comunicazioni commerciali"
+   ],
+   "processi": [
+    "P068",
+    "P069"
+   ],
+   "uffici": [
+    "DPO",
+    "Legale",
+    "Marketing"
+   ],
+   "evidenze": [
+    "informativa con sezione dedicata",
+    "modelli di comunicazione commerciale"
+   ],
+   "termini": "al più tardi alla prima comunicazione",
+   "destinatari": "interessati (clienti, dipendenti e altre persone fisiche)",
+   "parole": "opposizion|informativa|comunicazion.*commercial",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "21",
+   "comma": "5",
+   "ambito": "Diritti dell'interessato",
+   "macro": "Diritto di opposizione",
+   "obbligo": "Nei servizi della società dell'informazione, fatta salva la direttiva 2002/58/CE, l'interessato può esercitare l'opposizione con mezzi automatizzati che utilizzano specifiche tecniche.",
+   "adempimento": "Consentire l'opposizione tramite strumenti automatizzati nei canali digitali",
+   "azioni": [
+    "Prevedere nell'home banking e nelle app funzioni di opposizione/disiscrizione",
+    "Recepire i segnali tecnici di opposizione"
+   ],
+   "processi": [
+    "P063",
+    "P064"
+   ],
+   "uffici": [
+    "IT",
+    "Marketing",
+    "DPO"
+   ],
+   "evidenze": [
+    "funzionalità di opt-out nei canali digitali"
+   ],
+   "termini": "",
+   "destinatari": "interessati (clienti, dipendenti e altre persone fisiche)",
+   "parole": "opt-out|disiscri|home banking|app",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "22",
+   "comma": "1-2",
+   "ambito": "Diritti dell'interessato",
+   "macro": "Decisioni automatizzate",
+   "obbligo": "L'interessato ha diritto di non essere sottoposto a decisioni basate unicamente su trattamento automatizzato, compresa la profilazione, con effetti giuridici o analoghi significativi, salvo che la decisione sia necessaria per un contratto, autorizzata dalla legge con misure adeguate, o basata sul consenso esplicito.",
+   "adempimento": "Censire le decisioni interamente automatizzate e verificarne la deroga applicabile",
+   "azioni": [
+    "Mappare i processi con decisioni automatizzate (es. concessione credito online, scoring)",
+    "Documentare la deroga applicabile (contratto, legge, consenso esplicito)",
+    "Raccogliere il consenso esplicito quando necessario"
+   ],
+   "processi": [
+    "P081",
+    "P063",
+    "P064",
+    "P120"
+   ],
+   "uffici": [
+    "Crediti",
+    "DPO",
+    "IT",
+    "Risk management"
+   ],
+   "evidenze": [
+    "mappa delle decisioni automatizzate",
+    "valutazioni di conformità"
+   ],
+   "termini": "",
+   "destinatari": "interessati (clienti, dipendenti e altre persone fisiche)",
+   "parole": "scoring|decisione automatizzat|profilazion|rating|delibera automatica",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "22",
+   "comma": "3",
+   "ambito": "Diritti dell'interessato",
+   "macro": "Decisioni automatizzate",
+   "obbligo": "Nei casi di decisione necessaria per contratto o basata sul consenso esplicito, il titolare attua misure appropriate, almeno il diritto di ottenere l'intervento umano, di esprimere la propria opinione e di contestare la decisione.",
+   "adempimento": "Garantire intervento umano, espressione dell'opinione e contestazione delle decisioni automatizzate",
+   "azioni": [
+    "Prevedere un canale di revisione umana delle decisioni automatizzate",
+    "Informare il cliente della possibilità di contestare",
+    "Registrare le richieste di riesame e gli esiti"
+   ],
+   "processi": [
+    "P081",
+    "P071"
+   ],
+   "uffici": [
+    "Crediti",
+    "Customer service",
+    "DPO"
+   ],
+   "evidenze": [
+    "registro dei riesami umani",
+    "procedura di contestazione"
+   ],
+   "termini": "",
+   "destinatari": "interessati (clienti, dipendenti e altre persone fisiche)",
+   "parole": "scoring|decisione automatizzat|riesame|contestazion",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "22",
+   "comma": "4",
+   "ambito": "Diritti dell'interessato",
+   "macro": "Decisioni automatizzate",
+   "obbligo": "Le decisioni automatizzate non si basano su categorie particolari di dati (art. 9.1), salvo consenso esplicito o interesse pubblico rilevante (art. 9.2 a o g) e misure adeguate a tutela dell'interessato.",
+   "adempimento": "Escludere dati particolari dai modelli decisionali automatizzati salvo deroghe",
+   "azioni": [
+    "Verificare le variabili dei modelli di scoring escludendo dati particolari",
+    "Documentare le eventuali deroghe e misure di tutela"
+   ],
+   "processi": [
+    "P081",
+    "P120",
+    "P160"
+   ],
+   "uffici": [
+    "Crediti",
+    "Risk management",
+    "IT",
+    "DPO"
+   ],
+   "evidenze": [
+    "documentazione delle variabili dei modelli"
+   ],
+   "termini": "",
+   "destinatari": "interessati (clienti, dipendenti e altre persone fisiche)",
+   "parole": "scoring|modell|dati particolari|salute",
+   "rischio": ""
+  }
+ ],
+ "esclusi": [
+  {
+   "num": "1",
+   "motivo": "oggetto e finalità, senza obblighi autonomi"
+  },
+  {
+   "num": "2",
+   "motivo": "ambito di applicazione materiale, senza obblighi autonomi"
+  },
+  {
+   "num": "3",
+   "motivo": "ambito di applicazione territoriale, senza obblighi autonomi"
+  },
+  {
+   "num": "4",
+   "motivo": "definizioni"
+  },
+  {
+   "num": "23",
+   "motivo": "limitazioni dei diritti rimesse al legislatore UE/nazionale, norma rivolta agli Stati membri"
+  }
+ ]
+}

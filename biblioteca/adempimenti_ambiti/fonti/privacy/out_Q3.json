@@ -1,0 +1,1321 @@
+{
+ "fetta": "Q3",
+ "voci": [
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "44",
+   "comma": "",
+   "ambito": "Trasferimenti di dati verso paesi terzi",
+   "macro": "Principio generale",
+   "obbligo": "Qualunque trasferimento di dati personali verso un paese terzo o un'organizzazione internazionale, compresi i trasferimenti successivi, ha luogo soltanto se titolare e responsabile del trattamento rispettano le condizioni del capo V (artt. 44-49), senza pregiudicare il livello di protezione garantito dal regolamento.",
+   "adempimento": "Censire e sottoporre a verifica preventiva ogni trasferimento di dati extra UE",
+   "azioni": [
+    "Mappare nel registro dei trattamenti i flussi verso paesi terzi, inclusi i sub-trasferimenti dei fornitori",
+    "Introdurre un controllo privacy preventivo (Transfer Impact Assessment) prima di attivare servizi con trattamento extra UE",
+    "Prevedere nei contratti con i fornitori il divieto di trasferimenti successivi senza autorizzazione",
+    "Aggiornare la policy privacy di gruppo sui trasferimenti internazionali"
+   ],
+   "processi": [
+    "P007",
+    "P155",
+    "P120",
+    "P159"
+   ],
+   "uffici": [
+    "DPO",
+    "Compliance",
+    "Legale",
+    "Acquisti",
+    "IT"
+   ],
+   "evidenze": [
+    "mappatura dei trasferimenti extra UE nel registro dei trattamenti",
+    "valutazioni di impatto sui trasferimenti archiviate",
+    "clausole contrattuali sui sub-trasferimenti"
+   ],
+   "termini": "preventivo rispetto al trasferimento",
+   "destinatari": "interessati (clienti, dipendenti, fornitori persone fisiche)",
+   "parole": "paese terz|extra ue|trasferiment|cloud|outsourc|fornitor",
+   "rischio": "Sanzione amministrativa pecuniaria fino a 20 000 000 EUR o fino al 4% del fatturato mondiale totale annuo (art. 83, par. 5, lett. c)"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "45",
+   "comma": "1",
+   "ambito": "Trasferimenti di dati verso paesi terzi",
+   "macro": "Decisione di adeguatezza",
+   "obbligo": "Il trasferimento verso un paese terzo, un territorio, un settore specifico o un'organizzazione internazionale per cui la Commissione ha deciso che è garantito un livello di protezione adeguato è ammesso senza autorizzazioni specifiche.",
+   "adempimento": "Verificare l'esistenza di una decisione di adeguatezza prima del trasferimento",
+   "azioni": [
+    "Consultare l'elenco delle decisioni di adeguatezza pubblicato in GUUE e sul sito della Commissione",
+    "Registrare per ciascun flusso la base del trasferimento (decisione di adeguatezza e relativo ambito settoriale)",
+    "Verificare che il destinatario rientri nell'ambito geografico e settoriale della decisione (es. adesione a un framework certificato)"
+   ],
+   "processi": [
+    "P155",
+    "P159",
+    "P035"
+   ],
+   "uffici": [
+    "DPO",
+    "Compliance",
+    "Acquisti"
+   ],
+   "evidenze": [
+    "registro dei trattamenti con indicazione della decisione di adeguatezza",
+    "verifiche di adesione del destinatario"
+   ],
+   "termini": "",
+   "destinatari": "interessati (clienti, dipendenti, fornitori persone fisiche)",
+   "parole": "adeguatezza|paese terz|trasferiment|extra ue",
+   "rischio": "Sanzione amministrativa pecuniaria fino a 20 000 000 EUR o fino al 4% del fatturato mondiale totale annuo (art. 83, par. 5, lett. c)"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "45",
+   "comma": "5",
+   "ambito": "Trasferimenti di dati verso paesi terzi",
+   "macro": "Decisione di adeguatezza",
+   "obbligo": "La Commissione può revocare, modificare o sospendere una decisione di adeguatezza, senza effetto retroattivo, se il paese terzo non garantisce più un livello adeguato; in tal caso il trasferimento resta possibile solo a norma degli articoli da 46 a 49 (par. 7). La Commissione riesamina le decisioni almeno ogni quattro anni.",
+   "adempimento": "Monitorare revoche o sospensioni delle decisioni di adeguatezza e adeguare i trasferimenti",
+   "azioni": [
+    "Inserire le decisioni di adeguatezza nel monitoraggio normativo di Compliance",
+    "In caso di revoca o sospensione, individuare i flussi impattati e adottare garanzie alternative (art. 46) o sospendere il trasferimento",
+    "Informare i fornitori interessati e aggiornare contratti e informative"
+   ],
+   "processi": [
+    "P032",
+    "P035",
+    "P155"
+   ],
+   "uffici": [
+    "Compliance",
+    "DPO",
+    "Legale",
+    "Acquisti"
+   ],
+   "evidenze": [
+    "report di monitoraggio normativo",
+    "piano di remediation dei flussi impattati"
+   ],
+   "termini": "tempestivo, alla pubblicazione della decisione di revoca/sospensione; riesame Commissione almeno ogni 4 anni",
+   "destinatari": "interessati (clienti, dipendenti, fornitori persone fisiche)",
+   "parole": "adeguatezza|revoca|sospension|paese terz",
+   "rischio": "Sanzione amministrativa pecuniaria fino a 20 000 000 EUR o fino al 4% del fatturato mondiale totale annuo (art. 83, par. 5, lett. c)"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "46",
+   "comma": "1",
+   "ambito": "Trasferimenti di dati verso paesi terzi",
+   "macro": "Garanzie adeguate",
+   "obbligo": "In mancanza di una decisione di adeguatezza, il titolare o il responsabile può trasferire dati verso un paese terzo o un'organizzazione internazionale solo se ha fornito garanzie adeguate e a condizione che gli interessati dispongano di diritti azionabili e mezzi di ricorso effettivi.",
+   "adempimento": "Adottare garanzie adeguate per i trasferimenti verso paesi non adeguati",
+   "azioni": [
+    "Valutare la legislazione del paese terzo e l'effettiva azionabilità dei diritti (Transfer Impact Assessment)",
+    "Adottare misure supplementari tecniche (cifratura, pseudonimizzazione) e contrattuali dove necessario",
+    "Documentare la scelta della garanzia per ogni flusso"
+   ],
+   "processi": [
+    "P155",
+    "P120",
+    "P124",
+    "P159"
+   ],
+   "uffici": [
+    "DPO",
+    "Legale",
+    "IT",
+    "Sicurezza",
+    "Acquisti"
+   ],
+   "evidenze": [
+    "Transfer Impact Assessment",
+    "contratti con garanzie firmate",
+    "registro dei trattamenti aggiornato"
+   ],
+   "termini": "preventivo rispetto al trasferimento",
+   "destinatari": "interessati (clienti, dipendenti, fornitori persone fisiche)",
+   "parole": "clausole contrattuali tipo|scc|garanzie adeguate|paese terz",
+   "rischio": "Sanzione amministrativa pecuniaria fino a 20 000 000 EUR o fino al 4% del fatturato mondiale totale annuo (art. 83, par. 5, lett. c)"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "46",
+   "comma": "2",
+   "ambito": "Trasferimenti di dati verso paesi terzi",
+   "macro": "Garanzie adeguate",
+   "obbligo": "Costituiscono garanzie adeguate senza autorizzazione specifica dell'autorità: strumenti vincolanti tra autorità pubbliche, norme vincolanti d'impresa (art. 47), clausole tipo adottate dalla Commissione, clausole tipo adottate da un'autorità di controllo e approvate dalla Commissione, codici di condotta (art. 40) o meccanismi di certificazione (art. 42) con impegno vincolante del destinatario nel paese terzo.",
+   "adempimento": "Inserire clausole contrattuali tipo o altre garanzie ammesse nei contratti con destinatari extra UE",
+   "azioni": [
+    "Utilizzare nei contratti di fornitura e outsourcing le clausole contrattuali tipo della Commissione nel modulo pertinente",
+    "Verificare per codici di condotta o certificazioni l'impegno vincolante ed esecutivo del destinatario",
+    "Tenere un repertorio delle clausole firmate e delle relative scadenze/versioni"
+   ],
+   "processi": [
+    "P155",
+    "P148",
+    "P150"
+   ],
+   "uffici": [
+    "Legale",
+    "Acquisti",
+    "DPO"
+   ],
+   "evidenze": [
+    "clausole contrattuali tipo sottoscritte",
+    "repertorio contrattuale delle garanzie"
+   ],
+   "termini": "",
+   "destinatari": "interessati (clienti, dipendenti, fornitori persone fisiche)",
+   "parole": "clausole contrattuali tipo|scc|norme vincolanti|codice di condotta|certificazion",
+   "rischio": "Sanzione amministrativa pecuniaria fino a 20 000 000 EUR o fino al 4% del fatturato mondiale totale annuo (art. 83, par. 5, lett. c)"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "46",
+   "comma": "3",
+   "ambito": "Trasferimenti di dati verso paesi terzi",
+   "macro": "Garanzie adeguate",
+   "obbligo": "Le clausole contrattuali ad hoc tra esportatore e destinatario nel paese terzo (e le disposizioni di accordi amministrativi tra autorità pubbliche) possono costituire garanzie adeguate solo previa autorizzazione dell'autorità di controllo competente, che applica il meccanismo di coerenza (par. 4).",
+   "adempimento": "Richiedere l'autorizzazione del Garante per clausole contrattuali non standard",
+   "azioni": [
+    "Individuare i contratti con clausole sui trasferimenti diverse da quelle tipo",
+    "Predisporre e presentare l'istanza di autorizzazione al Garante prima del trasferimento",
+    "Non avviare il trasferimento fino al rilascio dell'autorizzazione"
+   ],
+   "processi": [
+    "P046",
+    "P148",
+    "P155"
+   ],
+   "uffici": [
+    "Legale",
+    "DPO",
+    "Compliance"
+   ],
+   "evidenze": [
+    "istanza e provvedimento di autorizzazione del Garante"
+   ],
+   "termini": "autorizzazione preventiva",
+   "destinatari": "interessati (clienti, dipendenti, fornitori persone fisiche)",
+   "parole": "clausole contrattuali|autorizzazione|garante",
+   "rischio": "Sanzione amministrativa pecuniaria fino a 20 000 000 EUR o fino al 4% del fatturato mondiale totale annuo (art. 83, par. 5, lett. c)"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "46",
+   "comma": "5",
+   "ambito": "Trasferimenti di dati verso paesi terzi",
+   "macro": "Garanzie adeguate",
+   "obbligo": "Le autorizzazioni rilasciate in base all'art. 26, par. 2, della direttiva 95/46/CE restano valide fino a modifica, sostituzione o abrogazione da parte dell'autorità; le decisioni della Commissione ex art. 26, par. 4, della direttiva restano in vigore fino a modifica, sostituzione o abrogazione.",
+   "adempimento": "Verificare la validità attuale delle autorizzazioni e clausole adottate sotto la direttiva 95/46",
+   "azioni": [
+    "Censire i trasferimenti basati su autorizzazioni o clausole della direttiva 95/46/CE",
+    "Verificare se siano state sostituite o abrogate e migrare i contratti alle nuove clausole tipo"
+   ],
+   "processi": [
+    "P035",
+    "P155"
+   ],
+   "uffici": [
+    "DPO",
+    "Legale"
+   ],
+   "evidenze": [
+    "inventario delle garanzie legacy e piano di migrazione"
+   ],
+   "termini": "",
+   "destinatari": "interessati (clienti, dipendenti, fornitori persone fisiche)",
+   "parole": "clausole contrattuali|95/46|autorizzazion",
+   "rischio": "Sanzione amministrativa pecuniaria fino a 20 000 000 EUR o fino al 4% del fatturato mondiale totale annuo (art. 83, par. 5, lett. c)"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "47",
+   "comma": "1",
+   "ambito": "Trasferimenti di dati verso paesi terzi",
+   "macro": "Norme vincolanti d'impresa",
+   "obbligo": "Le norme vincolanti d'impresa (BCR) sono approvate dall'autorità di controllo competente a condizione che siano giuridicamente vincolanti e si applichino a tutti i membri interessati del gruppo e ai loro dipendenti, conferiscano espressamente agli interessati diritti azionabili e soddisfino i requisiti del par. 2.",
+   "adempimento": "Adottare e far approvare BCR vincolanti per i trasferimenti infragruppo extra UE",
+   "azioni": [
+    "Valutare se il gruppo bancario utilizzi BCR per i trasferimenti verso società del gruppo in paesi terzi",
+    "Rendere le BCR vincolanti per tutte le società del gruppo e i dipendenti (accordo infragruppo, regolamento interno)",
+    "Presentare le BCR all'autorità capofila per l'approvazione"
+   ],
+   "processi": [
+    "P007",
+    "P116",
+    "P046"
+   ],
+   "uffici": [
+    "DPO",
+    "Legale",
+    "Compliance",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "BCR approvate dall'autorità",
+    "accordo infragruppo vincolante"
+   ],
+   "termini": "",
+   "destinatari": "interessati (clienti, dipendenti, fornitori persone fisiche)",
+   "parole": "norme vincolanti d'impresa|bcr|infragrupp|gruppo",
+   "rischio": "Sanzione amministrativa pecuniaria fino a 20 000 000 EUR o fino al 4% del fatturato mondiale totale annuo (art. 83, par. 5, lett. c)"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "47",
+   "comma": "2",
+   "ambito": "Trasferimenti di dati verso paesi terzi",
+   "macro": "Norme vincolanti d'impresa",
+   "obbligo": "Le BCR specificano almeno: struttura e contatti del gruppo; trasferimenti, categorie di dati, finalità e paesi terzi; natura vincolante; applicazione dei principi (minimizzazione, conservazione, privacy by design, sicurezza, trasferimenti successivi); diritti degli interessati e mezzi di ricorso; responsabilità del membro stabilito nell'UE per violazioni dei membri extra UE; informativa; compiti del DPO; procedure di reclamo; verifiche di conformità; registrazione e comunicazione delle modifiche; cooperazione con l'autorità; segnalazione di requisiti di legge locali contrari; formazione del personale con accesso permanente o regolare ai dati.",
+   "adempimento": "Inserire nelle BCR tutti i contenuti minimi e attuarne i meccanismi di controllo",
+   "azioni": [
+    "Verificare con checklist la presenza di tutti gli elementi delle lettere da a) a n)",
+    "Istituire procedure infragruppo di reclamo, audit di conformità e comunicazione degli esiti al DPO e al consiglio della capogruppo",
+    "Erogare formazione privacy al personale con accesso regolare ai dati",
+    "Registrare le modifiche alle BCR e comunicarle all'autorità di controllo"
+   ],
+   "processi": [
+    "P028",
+    "P037",
+    "P131",
+    "P071"
+   ],
+   "uffici": [
+    "DPO",
+    "Compliance",
+    "Internal Audit",
+    "Risorse umane"
+   ],
+   "evidenze": [
+    "checklist di conformità delle BCR",
+    "report di audit infragruppo",
+    "registri formazione",
+    "log delle modifiche comunicate all'autorità"
+   ],
+   "termini": "",
+   "destinatari": "interessati (clienti, dipendenti, fornitori persone fisiche)",
+   "parole": "norme vincolanti d'impresa|bcr|formazione privacy|reclam",
+   "rischio": "Sanzione amministrativa pecuniaria fino a 20 000 000 EUR o fino al 4% del fatturato mondiale totale annuo (art. 83, par. 5, lett. c)"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "48",
+   "comma": "",
+   "ambito": "Trasferimenti di dati verso paesi terzi",
+   "macro": "Richieste di autorità di paesi terzi",
+   "obbligo": "Sentenze e decisioni di autorità giudiziarie o amministrative di paesi terzi che dispongono il trasferimento o la comunicazione di dati personali possono essere riconosciute o eseguite solo se basate su un accordo internazionale in vigore (es. trattato di mutua assistenza giudiziaria), fatti salvi gli altri presupposti del capo V.",
+   "adempimento": "Gestire le richieste di autorità extra UE solo sulla base di accordi internazionali",
+   "azioni": [
+    "Adottare una procedura per la ricezione e valutazione legale delle richieste di dati da autorità di paesi terzi",
+    "Verificare l'esistenza di un accordo internazionale (MLAT) o di altra base del capo V prima di comunicare dati",
+    "Prevedere nei contratti con fornitori extra UE l'obbligo di notificare e contestare le richieste delle autorità locali"
+   ],
+   "processi": [
+    "P150",
+    "P148",
+    "P155"
+   ],
+   "uffici": [
+    "Legale",
+    "DPO",
+    "Compliance"
+   ],
+   "evidenze": [
+    "registro delle richieste ricevute da autorità estere e relative valutazioni"
+   ],
+   "termini": "",
+   "destinatari": "interessati (clienti, dipendenti, fornitori persone fisiche)",
+   "parole": "autorità estera|richiesta di dati|rogatoria|mutua assistenza",
+   "rischio": "Sanzione amministrativa pecuniaria fino a 20 000 000 EUR o fino al 4% del fatturato mondiale totale annuo (art. 83, par. 5, lett. c)"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "49",
+   "comma": "1",
+   "ambito": "Trasferimenti di dati verso paesi terzi",
+   "macro": "Deroghe",
+   "obbligo": "In mancanza di adeguatezza o garanzie adeguate, il trasferimento è ammesso solo se: a) consenso esplicito dell'interessato informato dei rischi; b) necessario all'esecuzione di un contratto o di misure precontrattuali; c) necessario per un contratto a favore dell'interessato; d) importanti motivi di interesse pubblico; e) accertamento, esercizio o difesa di un diritto in giudizio; f) interessi vitali; g) da registro pubblico. Le lettere a), b) e c) non si applicano alle autorità pubbliche nei pubblici poteri (par. 3).",
+   "adempimento": "Applicare le deroghe ai trasferimenti solo nei casi tassativi e documentarle",
+   "azioni": [
+    "Utilizzare le deroghe solo in via residuale e per trasferimenti occasionali (es. bonifici esteri, garanzie internazionali)",
+    "Predisporre modulo di consenso esplicito con informativa specifica sui rischi del trasferimento",
+    "Documentare per ciascun trasferimento la deroga applicata e la sua necessità"
+   ],
+   "processi": [
+    "P102",
+    "P113",
+    "P070",
+    "P159"
+   ],
+   "uffici": [
+    "DPO",
+    "Compliance",
+    "Sistemi di pagamento",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "moduli di consenso esplicito firmati",
+    "registro dei trasferimenti in deroga"
+   ],
+   "termini": "",
+   "destinatari": "interessati (clienti, dipendenti, fornitori persone fisiche)",
+   "parole": "bonifico ester|swift|paese terz|consenso esplicito|trade finance",
+   "rischio": "Sanzione amministrativa pecuniaria fino a 20 000 000 EUR o fino al 4% del fatturato mondiale totale annuo (art. 83, par. 5, lett. c)"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "49",
+   "comma": "1",
+   "ambito": "Trasferimenti di dati verso paesi terzi",
+   "macro": "Deroghe",
+   "obbligo": "Se non è applicabile alcuna base degli artt. 45, 46 o deroga del primo comma, il trasferimento è ammesso solo se non ripetitivo, riguarda un numero limitato di interessati, è necessario per interessi legittimi cogenti non prevalsi dai diritti dell'interessato e il titolare ha valutato tutte le circostanze fornendo garanzie adeguate. Il titolare informa del trasferimento l'autorità di controllo e informa l'interessato del trasferimento e degli interessi legittimi cogenti perseguiti.",
+   "adempimento": "Notificare al Garante e informare l'interessato dei trasferimenti per interessi legittimi cogenti",
+   "azioni": [
+    "Effettuare e documentare la valutazione delle circostanze e del bilanciamento degli interessi",
+    "Inviare comunicazione al Garante del trasferimento",
+    "Informare l'interessato del trasferimento e degli interessi cogenti in aggiunta all'informativa artt. 13-14"
+   ],
+   "processi": [
+    "P046",
+    "P070",
+    "P159"
+   ],
+   "uffici": [
+    "DPO",
+    "Legale",
+    "Compliance"
+   ],
+   "evidenze": [
+    "valutazione documentata",
+    "comunicazione al Garante",
+    "informativa specifica all'interessato"
+   ],
+   "termini": "",
+   "destinatari": "interessati (clienti, dipendenti, fornitori persone fisiche)",
+   "parole": "interesse legittimo cogente|paese terz|trasferiment",
+   "rischio": "Sanzione amministrativa pecuniaria fino a 20 000 000 EUR o fino al 4% del fatturato mondiale totale annuo (art. 83, par. 5, lett. c)"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "49",
+   "comma": "2",
+   "ambito": "Trasferimenti di dati verso paesi terzi",
+   "macro": "Deroghe",
+   "obbligo": "Il trasferimento da registro pubblico (par. 1, lett. g) non può riguardare la totalità dei dati o intere categorie di dati del registro; se il registro è consultabile da chi ha un legittimo interesse, il trasferimento è ammesso solo su richiesta di tali persone o se esse ne sono destinatarie.",
+   "adempimento": "Limitare i trasferimenti da registri pubblici ai soli dati richiesti",
+   "azioni": [
+    "Verificare che le estrazioni da registri pubblici trasferite extra UE non riguardino interi registri o categorie",
+    "Accertare la richiesta o la qualità di destinatario del soggetto con legittimo interesse"
+   ],
+   "processi": [
+    "P159",
+    "P161"
+   ],
+   "uffici": [
+    "DPO",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "evidenza delle richieste e delle estrazioni limitate"
+   ],
+   "termini": "",
+   "destinatari": "interessati (clienti, dipendenti, fornitori persone fisiche)",
+   "parole": "registro pubblico|estrazione|paese terz",
+   "rischio": "Sanzione amministrativa pecuniaria fino a 20 000 000 EUR o fino al 4% del fatturato mondiale totale annuo (art. 83, par. 5, lett. c)"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "49",
+   "comma": "6",
+   "ambito": "Trasferimenti di dati verso paesi terzi",
+   "macro": "Deroghe",
+   "obbligo": "Il titolare o il responsabile attesta nel registro delle attività di trattamento (art. 30) la valutazione e le garanzie adeguate relative ai trasferimenti per interessi legittimi cogenti (par. 1, secondo comma).",
+   "adempimento": "Annotare nel registro dei trattamenti valutazione e garanzie dei trasferimenti in deroga",
+   "azioni": [
+    "Aggiornare il registro dei trattamenti con la valutazione e le garanzie adottate",
+    "Controllare periodicamente la completezza delle annotazioni"
+   ],
+   "processi": [
+    "P159",
+    "P035"
+   ],
+   "uffici": [
+    "DPO",
+    "Compliance"
+   ],
+   "evidenze": [
+    "registro delle attività di trattamento aggiornato"
+   ],
+   "termini": "contestuale al trasferimento",
+   "destinatari": "interessati (clienti, dipendenti, fornitori persone fisiche)",
+   "parole": "registro dei trattamenti|trasferiment|paese terz",
+   "rischio": "Sanzione amministrativa pecuniaria fino a 20 000 000 EUR o fino al 4% del fatturato mondiale totale annuo (art. 83, par. 5, lett. c)"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "56",
+   "comma": "6",
+   "ambito": "Disposizioni generali per il trattamento dei dati",
+   "macro": "Rapporti con l'autorità",
+   "obbligo": "Per i trattamenti transfrontalieri l'autorità di controllo dello stabilimento principale o unico del titolare/responsabile agisce come autorità capofila ed è l'unico interlocutore del titolare o del responsabile in merito a tali trattamenti.",
+   "adempimento": "Individuare lo stabilimento principale e l'autorità capofila per i trattamenti transfrontalieri",
+   "azioni": [
+    "Determinare lo stabilimento principale del gruppo nell'UE e documentarne la motivazione",
+    "Indirizzare le comunicazioni sui trattamenti transfrontalieri all'autorità capofila",
+    "Aggiornare la procedura di gestione dei rapporti con le autorità privacy"
+   ],
+   "processi": [
+    "P046",
+    "P007"
+   ],
+   "uffici": [
+    "DPO",
+    "Legale",
+    "Compliance"
+   ],
+   "evidenze": [
+    "documento di individuazione dello stabilimento principale",
+    "registro delle comunicazioni con l'autorità capofila"
+   ],
+   "termini": "",
+   "destinatari": "banche con stabilimenti o clienti in più Stati membri",
+   "parole": "autorità capofila|transfrontalier|stabilimento principale",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "58",
+   "comma": "1",
+   "ambito": "Disposizioni generali per il trattamento dei dati",
+   "macro": "Rapporti con l'autorità",
+   "obbligo": "L'autorità di controllo può ingiungere a titolare, responsabile e rappresentante di fornire ogni informazione necessaria, condurre attività di revisione, notificare presunte violazioni, ottenere accesso a tutti i dati personali e informazioni e accesso a tutti i locali, strumenti e mezzi di trattamento.",
+   "adempimento": "Garantire collaborazione, informazioni e accesso al Garante in caso di ispezioni",
+   "azioni": [
+    "Adottare una procedura per la gestione delle ispezioni e delle richieste di informazioni del Garante",
+    "Nominare referenti per le ispezioni e preparare documentazione pronta (registro, DPIA, policy, contratti)",
+    "Garantire tecnicamente l'accesso ai dati e ai sistemi richiesti"
+   ],
+   "processi": [
+    "P046",
+    "P037",
+    "P121"
+   ],
+   "uffici": [
+    "DPO",
+    "Compliance",
+    "Legale",
+    "IT"
+   ],
+   "evidenze": [
+    "procedura ispezioni",
+    "verbali di ispezione",
+    "riscontri alle richieste del Garante"
+   ],
+   "termini": "nei termini fissati dall'autorità",
+   "destinatari": "titolare e responsabili del trattamento",
+   "parole": "garante|ispezion|richiesta di informazioni|accesso ai locali",
+   "rischio": "Sanzione fino a 20 000 000 EUR o 4% del fatturato per negato accesso (art. 83, par. 5, lett. e)"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "58",
+   "comma": "2",
+   "ambito": "Disposizioni generali per il trattamento dei dati",
+   "macro": "Rapporti con l'autorità",
+   "obbligo": "L'autorità può rivolgere avvertimenti e ammonimenti, ingiungere di soddisfare le richieste degli interessati, conformare i trattamenti entro un termine, comunicare all'interessato una violazione, imporre limitazioni o divieti di trattamento, ordinare rettifica, cancellazione o limitazione, infliggere sanzioni pecuniarie e ordinare la sospensione dei flussi verso paesi terzi.",
+   "adempimento": "Eseguire nei termini i provvedimenti correttivi del Garante",
+   "azioni": [
+    "Registrare i provvedimenti correttivi ricevuti con scadenze e owner",
+    "Pianificare e attuare le misure di adeguamento richieste",
+    "Sospendere i flussi o i trattamenti vietati e comunicarlo ai fornitori",
+    "Rendicontare all'organo di amministrazione l'esecuzione dei provvedimenti"
+   ],
+   "processi": [
+    "P046",
+    "P035",
+    "P036"
+   ],
+   "uffici": [
+    "DPO",
+    "Compliance",
+    "Legale",
+    "IT"
+   ],
+   "evidenze": [
+    "registro dei provvedimenti e stato di esecuzione",
+    "comunicazioni di ottemperanza al Garante"
+   ],
+   "termini": "entro il termine fissato nel provvedimento",
+   "destinatari": "titolare e responsabili del trattamento",
+   "parole": "provvedimento|ingiunzione|garante|sospensione dei flussi|divieto di trattamento",
+   "rischio": "Sanzione fino a 20 000 000 EUR o 4% del fatturato per inosservanza (art. 83, par. 5, lett. e, e par. 6)"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "60",
+   "comma": "10",
+   "ambito": "Disposizioni generali per il trattamento dei dati",
+   "macro": "Rapporti con l'autorità",
+   "obbligo": "Ricevuta la notifica della decisione dell'autorità capofila, il titolare o responsabile adotta le misure necessarie per garantire la conformità alla decisione per i trattamenti in tutti i suoi stabilimenti nell'Unione e notifica le misure adottate all'autorità capofila.",
+   "adempimento": "Attuare in tutti gli stabilimenti UE la decisione dell'autorità capofila e notificarne l'esecuzione",
+   "azioni": [
+    "Diffondere la decisione a tutte le entità/stabilimenti UE interessati",
+    "Attuare le misure correttive e raccogliere evidenze",
+    "Notificare all'autorità capofila le misure adottate"
+   ],
+   "processi": [
+    "P046",
+    "P035"
+   ],
+   "uffici": [
+    "DPO",
+    "Compliance",
+    "Legale"
+   ],
+   "evidenze": [
+    "notifica delle misure all'autorità capofila",
+    "piano di attuazione per stabilimento"
+   ],
+   "termini": "dopo la notifica della decisione",
+   "destinatari": "banche con stabilimenti in più Stati membri",
+   "parole": "autorità capofila|decisione|transfrontalier",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "77",
+   "comma": "1",
+   "ambito": "Diritti dell'interessato",
+   "macro": "Reclamo all'autorità",
+   "obbligo": "L'interessato che ritenga che il trattamento violi il regolamento ha il diritto di proporre reclamo a un'autorità di controllo, in particolare nello Stato membro di residenza abituale, di lavoro o della presunta violazione.",
+   "adempimento": "Informare gli interessati del diritto di reclamo e gestire i reclami trasmessi dal Garante",
+   "azioni": [
+    "Indicare nelle informative il diritto di proporre reclamo al Garante",
+    "Prevedere una procedura per gestire le richieste del Garante originate da reclami degli interessati",
+    "Coordinare la gestione dei reclami privacy con l'ufficio reclami della banca"
+   ],
+   "processi": [
+    "P071",
+    "P046",
+    "P070"
+   ],
+   "uffici": [
+    "DPO",
+    "Ufficio reclami",
+    "Compliance"
+   ],
+   "evidenze": [
+    "informative con indicazione del diritto di reclamo",
+    "registro dei reclami privacy e dei riscontri al Garante"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti e interessati",
+   "parole": "reclam|garante|informativa privacy",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "78",
+   "comma": "1",
+   "ambito": "Disposizioni generali per il trattamento dei dati",
+   "macro": "Ricorsi",
+   "obbligo": "Ogni persona fisica o giuridica ha il diritto di proporre un ricorso giurisdizionale effettivo avverso una decisione giuridicamente vincolante dell'autorità di controllo che la riguarda, dinanzi alle autorità giurisdizionali dello Stato membro in cui l'autorità è stabilita (par. 3).",
+   "adempimento": "Valutare tempestivamente l'impugnazione dei provvedimenti vincolanti del Garante",
+   "azioni": [
+    "Sottoporre ogni provvedimento vincolante del Garante a valutazione legale",
+    "Rispettare i termini nazionali per l'impugnazione (in Italia art. 152 Codice privacy e d.lgs. 150/2011)",
+    "Documentare la decisione di impugnare o ottemperare"
+   ],
+   "processi": [
+    "P147",
+    "P148"
+   ],
+   "uffici": [
+    "Legale",
+    "DPO"
+   ],
+   "evidenze": [
+    "pareri legali sui provvedimenti",
+    "atti di impugnazione"
+   ],
+   "termini": "termini previsti dal diritto nazionale per l'impugnazione",
+   "destinatari": "banca quale destinataria di decisioni del Garante",
+   "parole": "provvedimento|ricorso|impugnazion|garante",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "79",
+   "comma": "1",
+   "ambito": "Diritti dell'interessato",
+   "macro": "Ricorso giurisdizionale",
+   "obbligo": "Ogni interessato ha il diritto di proporre un ricorso giurisdizionale effettivo contro il titolare o il responsabile qualora ritenga violati i suoi diritti; le azioni sono promosse dinanzi ai giudici dello Stato membro di stabilimento del titolare/responsabile o di residenza abituale dell'interessato (par. 2).",
+   "adempimento": "Presidiare il contenzioso privacy promosso dagli interessati",
+   "azioni": [
+    "Censire e gestire i contenziosi privacy con accantonamenti adeguati",
+    "Analizzare le cause ricorrenti per correggere i processi",
+    "Indicare nelle informative i mezzi di tutela"
+   ],
+   "processi": [
+    "P147",
+    "P148",
+    "P021"
+   ],
+   "uffici": [
+    "Legale",
+    "DPO",
+    "Compliance"
+   ],
+   "evidenze": [
+    "registro del contenzioso privacy",
+    "analisi delle cause"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti e interessati",
+   "parole": "ricorso|contenzios|causa|tribunale",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "80",
+   "comma": "1",
+   "ambito": "Diritti dell'interessato",
+   "macro": "Rappresentanza",
+   "obbligo": "L'interessato può dare mandato a un organismo, organizzazione o associazione senza scopo di lucro attivi nella protezione dei dati di proporre reclamo ed esercitare per suo conto i diritti degli artt. 77, 78 e 79 e, se previsto dal diritto nazionale, il risarcimento (art. 82); gli Stati membri possono consentire a tali organismi di agire anche senza mandato (par. 2).",
+   "adempimento": "Gestire le istanze presentate da associazioni rappresentative degli interessati",
+   "azioni": [
+    "Prevedere nella procedura reclami/diritti la verifica del mandato conferito all'associazione",
+    "Riscontrare le istanze dell'associazione con le stesse garanzie dovute all'interessato",
+    "Monitorare le azioni rappresentative (anche collettive)"
+   ],
+   "processi": [
+    "P071",
+    "P147"
+   ],
+   "uffici": [
+    "DPO",
+    "Legale",
+    "Ufficio reclami"
+   ],
+   "evidenze": [
+    "copie dei mandati e riscontri alle associazioni"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti e interessati",
+   "parole": "associazion|mandato|rappresentan|azione collettiva",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "82",
+   "comma": "1",
+   "ambito": "Disposizioni generali per il trattamento dei dati",
+   "macro": "Risarcimento e responsabilità",
+   "obbligo": "Chiunque subisca un danno materiale o immateriale causato da una violazione del regolamento ha diritto al risarcimento dal titolare o dal responsabile. Il titolare risponde per il danno del trattamento illecito; il responsabile solo se non ha adempiuto gli obblighi a lui diretti o ha agito in modo difforme dalle legittime istruzioni del titolare (par. 2).",
+   "adempimento": "Prevenire e gestire le richieste di risarcimento per violazioni privacy",
+   "azioni": [
+    "Valutare il rischio risarcitorio privacy nel framework dei rischi operativi",
+    "Valutare coperture assicurative cyber/privacy",
+    "Impartire istruzioni scritte ai responsabili e verificarne il rispetto"
+   ],
+   "processi": [
+    "P019",
+    "P020",
+    "P147",
+    "P155"
+   ],
+   "uffici": [
+    "Legale",
+    "Risk management",
+    "DPO"
+   ],
+   "evidenze": [
+    "registro delle richieste risarcitorie",
+    "polizze assicurative",
+    "istruzioni ai responsabili"
+   ],
+   "termini": "",
+   "destinatari": "tutti gli interessati",
+   "parole": "risarciment|danno|data breach|violazione dei dati",
+   "rischio": "Obbligo di risarcire il danno materiale o immateriale"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "82",
+   "comma": "3",
+   "ambito": "Disposizioni generali per il trattamento dei dati",
+   "macro": "Risarcimento e responsabilità",
+   "obbligo": "Il titolare o il responsabile è esonerato dalla responsabilità se dimostra che l'evento dannoso non gli è in alcun modo imputabile.",
+   "adempimento": "Conservare la documentazione di accountability per provare la non imputabilità del danno",
+   "azioni": [
+    "Mantenere aggiornate evidenze di misure tecniche e organizzative (policy, DPIA, log, audit)",
+    "Conservare le prove di formazione e istruzioni impartite",
+    "Prevedere tempi di conservazione dei log adeguati alla difesa in giudizio"
+   ],
+   "processi": [
+    "P156",
+    "P128",
+    "P035"
+   ],
+   "uffici": [
+    "DPO",
+    "IT",
+    "Sicurezza",
+    "Legale"
+   ],
+   "evidenze": [
+    "fascicolo di accountability",
+    "log di sicurezza conservati"
+   ],
+   "termini": "",
+   "destinatari": "tutti gli interessati",
+   "parole": "accountability|log|prova|misure di sicurezza",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "82",
+   "comma": "4",
+   "ambito": "Disposizioni generali per il trattamento dei dati",
+   "macro": "Risarcimento e responsabilità",
+   "obbligo": "Se più titolari e/o responsabili sono coinvolti nello stesso trattamento e responsabili del danno, ciascuno risponde in solido per l'intero ammontare; chi ha pagato l'intero risarcimento può rivalersi sugli altri per la loro parte di responsabilità (par. 5). Le azioni sono promosse dinanzi ai giudici di cui all'art. 79, par. 2 (par. 6).",
+   "adempimento": "Disciplinare nei contratti con contitolari e responsabili la ripartizione delle responsabilità",
+   "azioni": [
+    "Inserire negli accordi di contitolarità e nelle nomine dei responsabili clausole di manleva e regresso",
+    "Verificare la solidità finanziaria/assicurativa dei responsabili",
+    "Gestire le azioni di regresso"
+   ],
+   "processi": [
+    "P155",
+    "P148",
+    "P147"
+   ],
+   "uffici": [
+    "Legale",
+    "Acquisti",
+    "DPO"
+   ],
+   "evidenze": [
+    "accordi di contitolarità e contratti con clausole di manleva"
+   ],
+   "termini": "",
+   "destinatari": "contitolari e responsabili del trattamento",
+   "parole": "contitolar|responsabile del trattamento|manleva|regresso",
+   "rischio": "Responsabilità solidale per l'intero ammontare del danno"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "83",
+   "comma": "2",
+   "ambito": "Disposizioni generali per il trattamento dei dati",
+   "macro": "Sanzioni",
+   "obbligo": "Nel decidere se infliggere una sanzione pecuniaria e nel fissarne l'importo si tiene conto, tra l'altro, di natura, gravità e durata della violazione, dolo o colpa, misure adottate per attenuare il danno, misure tecniche e organizzative (artt. 25 e 32), precedenti violazioni, cooperazione con l'autorità, categorie di dati, modo in cui l'autorità ha conosciuto la violazione (notifica), rispetto di precedenti provvedimenti, adesione a codici di condotta o certificazioni, benefici finanziari conseguiti. In caso di più violazioni sullo stesso trattamento l'importo non supera quello della violazione più grave (par. 3).",
+   "adempimento": "Rafforzare i fattori attenuanti: cooperazione, notifica tempestiva, misure e codici di condotta",
+   "azioni": [
+    "Notificare tempestivamente le violazioni e documentare le misure di attenuazione del danno",
+    "Cooperare con il Garante per porre rimedio alle violazioni",
+    "Valutare l'adesione a codici di condotta o certificazioni",
+    "Tracciare le violazioni pregresse e le azioni correttive"
+   ],
+   "processi": [
+    "P033",
+    "P034",
+    "P046",
+    "P128"
+   ],
+   "uffici": [
+    "Compliance",
+    "DPO",
+    "Legale",
+    "Sicurezza"
+   ],
+   "evidenze": [
+    "registro delle violazioni e delle misure di attenuazione",
+    "evidenze di cooperazione con il Garante"
+   ],
+   "termini": "",
+   "destinatari": "titolare e responsabili del trattamento",
+   "parole": "sanzion|violazione|data breach|codice di condotta|certificazion",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "83",
+   "comma": "4",
+   "ambito": "Disposizioni generali per il trattamento dei dati",
+   "macro": "Sanzioni",
+   "obbligo": "La violazione degli obblighi di titolare e responsabile a norma degli artt. 8, 11, da 25 a 39, 42 e 43 è soggetta a sanzioni amministrative pecuniarie fino a 10 000 000 EUR o, per le imprese, fino al 2% del fatturato mondiale totale annuo dell'esercizio precedente, se superiore.",
+   "adempimento": "Presidiare gli obblighi organizzativi privacy soggetti a sanzione fino al 2% del fatturato",
+   "azioni": [
+    "Includere nel risk assessment di compliance gli obblighi degli artt. 25-39 (privacy by design, registro, sicurezza, breach, DPIA, DPO)",
+    "Pianificare controlli di secondo livello su tali obblighi",
+    "Riportare il rischio sanzionatorio agli organi aziendali"
+   ],
+   "processi": [
+    "P033",
+    "P034",
+    "P036"
+   ],
+   "uffici": [
+    "Compliance",
+    "DPO",
+    "Risk management"
+   ],
+   "evidenze": [
+    "risk assessment di compliance privacy",
+    "report agli organi aziendali"
+   ],
+   "termini": "",
+   "destinatari": "titolare e responsabili del trattamento",
+   "parole": "sanzion|registro dei trattamenti|dpia|dpo|data breach",
+   "rischio": "Sanzione fino a 10 000 000 EUR o 2% del fatturato mondiale annuo"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "83",
+   "comma": "5",
+   "ambito": "Disposizioni generali per il trattamento dei dati",
+   "macro": "Sanzioni",
+   "obbligo": "Sono soggette a sanzioni fino a 20 000 000 EUR o, per le imprese, fino al 4% del fatturato mondiale totale annuo dell'esercizio precedente, se superiore, le violazioni di: principi e condizioni del consenso (artt. 5, 6, 7 e 9); diritti degli interessati (artt. 12-22); trasferimenti verso paesi terzi (artt. 44-49); obblighi nazionali del capo IX; inosservanza di ordini, limitazioni o sospensione dei flussi (art. 58, par. 2) o negato accesso (art. 58, par. 1).",
+   "adempimento": "Presidiare principi, diritti e trasferimenti soggetti a sanzione fino al 4% del fatturato",
+   "azioni": [
+    "Mappare nel risk assessment gli obblighi soggetti alla fascia sanzionatoria più alta",
+    "Controllare periodicamente basi giuridiche, consensi, riscontri ai diritti e trasferimenti",
+    "Quantificare il rischio sanzionatorio nella reportistica di compliance"
+   ],
+   "processi": [
+    "P033",
+    "P034",
+    "P036",
+    "P021"
+   ],
+   "uffici": [
+    "Compliance",
+    "DPO",
+    "Risk management"
+   ],
+   "evidenze": [
+    "risk assessment e piani di controllo",
+    "report sanzionatorio agli organi"
+   ],
+   "termini": "",
+   "destinatari": "titolare e responsabili del trattamento",
+   "parole": "sanzion|consenso|base giuridica|diritti dell'interessato|paese terz",
+   "rischio": "Sanzione fino a 20 000 000 EUR o 4% del fatturato mondiale annuo"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "83",
+   "comma": "6",
+   "ambito": "Disposizioni generali per il trattamento dei dati",
+   "macro": "Sanzioni",
+   "obbligo": "L'inosservanza di un ordine dell'autorità di controllo di cui all'art. 58, par. 2, è soggetta a sanzioni amministrative pecuniarie fino a 20 000 000 EUR o, per le imprese, fino al 4% del fatturato mondiale totale annuo dell'esercizio precedente, se superiore.",
+   "adempimento": "Monitorare l'ottemperanza agli ordini del Garante per evitare sanzioni fino al 4%",
+   "azioni": [
+    "Tracciare scadenze e stato di attuazione di ogni ordine del Garante",
+    "Escalation agli organi aziendali in caso di ritardi"
+   ],
+   "processi": [
+    "P046",
+    "P035"
+   ],
+   "uffici": [
+    "Compliance",
+    "DPO",
+    "Legale"
+   ],
+   "evidenze": [
+    "scadenzario dei provvedimenti",
+    "evidenze di ottemperanza"
+   ],
+   "termini": "entro i termini dell'ordine",
+   "destinatari": "titolare e responsabili del trattamento",
+   "parole": "provvedimento|ordine|garante|ottemperanz",
+   "rischio": "Sanzione fino a 20 000 000 EUR o 4% del fatturato mondiale annuo"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "84",
+   "comma": "1",
+   "ambito": "Disposizioni generali per il trattamento dei dati",
+   "macro": "Sanzioni",
+   "obbligo": "Gli Stati membri stabiliscono le altre sanzioni per le violazioni del regolamento, in particolare per quelle non soggette a sanzioni pecuniarie dell'art. 83; le sanzioni devono essere effettive, proporzionate e dissuasive (rinvio al diritto nazionale: in Italia artt. 166-172 del Codice privacy, incluse fattispecie penali).",
+   "adempimento": "Presidiare le sanzioni nazionali, anche penali, previste dal Codice privacy",
+   "azioni": [
+    "Integrare nel risk assessment le fattispecie sanzionatorie nazionali (es. trattamento illecito, comunicazione illecita, falsità al Garante)",
+    "Formare il personale sulle responsabilità penali connesse ai dati",
+    "Valutare i riflessi sul modello organizzativo 231"
+   ],
+   "processi": [
+    "P033",
+    "P131",
+    "P148"
+   ],
+   "uffici": [
+    "Compliance",
+    "Legale",
+    "DPO",
+    "Risorse umane"
+   ],
+   "evidenze": [
+    "risk assessment aggiornato",
+    "registri formazione"
+   ],
+   "termini": "",
+   "destinatari": "titolare, responsabili e personale autorizzato",
+   "parole": "sanzion|reato|trattamento illecito|codice privacy",
+   "rischio": "Sanzioni nazionali amministrative e penali"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "87",
+   "comma": "",
+   "ambito": "Regole ulteriori",
+   "macro": "Numero di identificazione nazionale",
+   "obbligo": "Gli Stati membri possono precisare condizioni specifiche per il trattamento del numero di identificazione nazionale o di altro mezzo di identificazione d'uso generale; tali identificativi sono utilizzati soltanto in presenza di garanzie adeguate per i diritti e le libertà dell'interessato.",
+   "adempimento": "Trattare codice fiscale e identificativi generali solo con garanzie adeguate",
+   "azioni": [
+    "Limitare l'uso di codice fiscale e numeri di documento alle finalità necessarie (adeguata verifica, segnalazioni)",
+    "Applicare controlli di accesso e mascheramento degli identificativi nei sistemi e nelle stampe",
+    "Verificare la conformità alle norme nazionali specifiche sugli identificativi"
+   ],
+   "processi": [
+    "P069",
+    "P039",
+    "P127",
+    "P159"
+   ],
+   "uffici": [
+    "DPO",
+    "IT",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "profili di accesso agli identificativi",
+    "evidenze di mascheramento"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "codice fiscale|documento d'identit|identificativ|anagrafe",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "88",
+   "comma": "1",
+   "ambito": "Regole ulteriori",
+   "macro": "Rapporti di lavoro",
+   "obbligo": "Gli Stati membri possono prevedere, con legge o contratti collettivi, norme più specifiche per il trattamento dei dati dei dipendenti (assunzione, esecuzione del contratto, gestione e organizzazione del lavoro, parità e diversità, salute e sicurezza, protezione dei beni, diritti connessi al lavoro, cessazione), che includono misure a salvaguardia della dignità, in particolare su trasparenza, trasferimenti infragruppo e sistemi di monitoraggio sul posto di lavoro (par. 2).",
+   "adempimento": "Applicare ai dati dei dipendenti le norme nazionali e collettive su lavoro e controlli",
+   "azioni": [
+    "Rispettare le norme nazionali (artt. 113-114 Codice privacy, art. 4 Statuto dei lavoratori) e i contratti collettivi",
+    "Attivare strumenti di monitoraggio (videosorveglianza, controlli su posta e internet) solo previo accordo sindacale o autorizzazione e con informativa",
+    "Fornire informativa trasparente ai dipendenti e regolare i trasferimenti infragruppo dei loro dati",
+    "Aggiornare il regolamento interno sull'uso degli strumenti informatici"
+   ],
+   "processi": [
+    "P129",
+    "P130",
+    "P133",
+    "P134"
+   ],
+   "uffici": [
+    "Risorse umane",
+    "DPO",
+    "Legale",
+    "IT",
+    "Relazioni sindacali"
+   ],
+   "evidenze": [
+    "informative ai dipendenti",
+    "accordi sindacali o autorizzazioni per i controlli",
+    "regolamento interno strumenti informatici"
+   ],
+   "termini": "",
+   "destinatari": "dipendenti e candidati",
+   "parole": "dipendent|personale|videosorvegl|monitoraggio|assunzion|candidat",
+   "rischio": "Sanzione fino a 20 000 000 EUR o 4% del fatturato per violazione degli obblighi nazionali del capo IX (art. 83, par. 5, lett. d)"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "89",
+   "comma": "1",
+   "ambito": "Regole ulteriori",
+   "macro": "Archiviazione, ricerca e statistica",
+   "obbligo": "Il trattamento a fini di archiviazione nel pubblico interesse, di ricerca scientifica o storica o a fini statistici è soggetto a garanzie adeguate: misure tecniche e organizzative, in particolare per la minimizzazione, che possono includere la pseudonimizzazione; se le finalità possono essere conseguite con dati che non consentono di identificare l'interessato, devono essere conseguite in tal modo.",
+   "adempimento": "Usare dati anonimi o pseudonimizzati per trattamenti statistici e di ricerca",
+   "azioni": [
+    "Censire i trattamenti a fini statistici o di ricerca (es. analisi, archivio storico)",
+    "Applicare anonimizzazione o pseudonimizzazione e minimizzazione dei dati",
+    "Documentare le garanzie adottate nel registro dei trattamenti"
+   ],
+   "processi": [
+    "P159",
+    "P160",
+    "P156"
+   ],
+   "uffici": [
+    "DPO",
+    "IT",
+    "Data governance"
+   ],
+   "evidenze": [
+    "procedure di anonimizzazione/pseudonimizzazione",
+    "registro dei trattamenti"
+   ],
+   "termini": "",
+   "destinatari": "interessati i cui dati sono usati a fini statistici, di ricerca o di archiviazione",
+   "parole": "statistic|ricerca|archivio storico|pseudonimizz|anonimizz",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "89",
+   "comma": "2",
+   "ambito": "Regole ulteriori",
+   "macro": "Archiviazione, ricerca e statistica",
+   "obbligo": "Il diritto dell'Unione o degli Stati membri può prevedere deroghe ai diritti di accesso, rettifica, limitazione e opposizione (artt. 15, 16, 18, 21) per ricerca e statistica, e anche agli artt. 19 e 20 per l'archiviazione nel pubblico interesse (par. 3), solo se tali diritti rischiano di rendere impossibile o pregiudicare gravemente le finalità; le deroghe valgono solo per tali finalità se il trattamento serve anche altri scopi (par. 4).",
+   "adempimento": "Applicare deroghe ai diritti solo nei limiti di legge e per finalità ammesse",
+   "azioni": [
+    "Verificare la base normativa nazionale prima di negare un diritto per finalità di ricerca, statistica o archiviazione",
+    "Separare i trattamenti con altre finalità per non estendere le deroghe",
+    "Motivare per iscritto il diniego all'interessato"
+   ],
+   "processi": [
+    "P071",
+    "P159"
+   ],
+   "uffici": [
+    "DPO",
+    "Legale"
+   ],
+   "evidenze": [
+    "motivazioni dei dinieghi e base normativa"
+   ],
+   "termini": "",
+   "destinatari": "interessati i cui dati sono usati a fini statistici, di ricerca o di archiviazione",
+   "parole": "statistic|ricerca|archiviazion|diritto di accesso|opposizion",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "95",
+   "comma": "",
+   "ambito": "Cookie",
+   "macro": "Rapporto con la direttiva ePrivacy",
+   "obbligo": "Il regolamento non impone obblighi supplementari ai fornitori di servizi di comunicazione elettronica accessibili al pubblico per le materie soggette a obblighi specifici della direttiva 2002/58/CE; per cookie, comunicazioni elettroniche e marketing elettronico restano applicabili le norme nazionali di recepimento (in Italia artt. 121-132 Codice privacy).",
+   "adempimento": "Coordinare GDPR e norme ePrivacy per cookie e comunicazioni elettroniche",
+   "azioni": [
+    "Applicare ai cookie e strumenti di tracciamento del sito e dell'app le regole ePrivacy (art. 122 Codice privacy) e le linee guida del Garante",
+    "Gestire banner e registrazione del consenso ai cookie non tecnici",
+    "Applicare le regole sulle comunicazioni commerciali elettroniche (art. 130 Codice privacy)"
+   ],
+   "processi": [
+    "P063",
+    "P064",
+    "P068",
+    "P120"
+   ],
+   "uffici": [
+    "IT",
+    "Marketing",
+    "DPO",
+    "Compliance"
+   ],
+   "evidenze": [
+    "cookie policy e banner conformi",
+    "log dei consensi ai cookie",
+    "consensi al marketing elettronico"
+   ],
+   "termini": "",
+   "destinatari": "utenti dei siti e delle app, clienti contattati con mezzi elettronici",
+   "parole": "cookie|tracciament|banner|sito web|app|newsletter|sms|email",
+   "rischio": ""
+  }
+ ],
+ "esclusi": [
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "50",
+   "motivo": "cooperazione internazionale rivolta a Commissione e autorità di controllo"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "51",
+   "motivo": "istituzione delle autorità di controllo: norma rivolta agli Stati membri"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "52",
+   "motivo": "indipendenza delle autorità di controllo: norma rivolta ad autorità e Stati membri"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "53",
+   "motivo": "requisiti dei membri delle autorità: rivolto agli Stati membri"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "54",
+   "motivo": "norme sull'istituzione dell'autorità: rivolto agli Stati membri"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "55",
+   "motivo": "competenza territoriale delle autorità: norma rivolta alle autorità"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "57",
+   "motivo": "compiti delle autorità di controllo: nessun obbligo diretto per la banca"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "59",
+   "motivo": "relazione annuale delle autorità di controllo"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "61",
+   "motivo": "assistenza reciproca tra autorità di controllo"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "62",
+   "motivo": "operazioni congiunte tra autorità di controllo"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "63",
+   "motivo": "meccanismo di coerenza tra autorità"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "64",
+   "motivo": "pareri del Comitato europeo"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "65",
+   "motivo": "decisioni vincolanti del Comitato europeo"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "66",
+   "motivo": "procedura d'urgenza delle autorità"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "67",
+   "motivo": "atti di esecuzione della Commissione sullo scambio di informazioni tra autorità"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "68",
+   "motivo": "istituzione del Comitato europeo"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "69",
+   "motivo": "indipendenza del Comitato europeo"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "70",
+   "motivo": "compiti del Comitato europeo"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "71",
+   "motivo": "relazioni del Comitato europeo"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "72",
+   "motivo": "procedura interna del Comitato europeo"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "73",
+   "motivo": "presidente del Comitato europeo"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "74",
+   "motivo": "compiti del presidente del Comitato europeo"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "75",
+   "motivo": "segreteria del Comitato europeo"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "76",
+   "motivo": "riservatezza delle deliberazioni del Comitato europeo"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "81",
+   "motivo": "sospensione delle azioni: norma rivolta alle autorità giurisdizionali"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "85",
+   "motivo": "libertà di espressione: deroghe rimesse agli Stati membri, trattamenti giornalistici non pertinenti per la banca"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "86",
+   "motivo": "accesso ai documenti ufficiali di autorità e organismi pubblici"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "90",
+   "motivo": "obblighi di segretezza: norme rimesse agli Stati membri sui poteri delle autorità"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "91",
+   "motivo": "norme per chiese e associazioni religiose"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "92",
+   "motivo": "esercizio della delega alla Commissione"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "93",
+   "motivo": "procedura di comitato della Commissione"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "94",
+   "motivo": "abrogazione della direttiva 95/46/CE e rinvii"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "96",
+   "motivo": "accordi internazionali conclusi dagli Stati membri"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "97",
+   "motivo": "relazioni della Commissione"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "98",
+   "motivo": "riesame di altri atti legislativi da parte della Commissione"
+  },
+  {
+   "fonte_id": "UE-32016R0679",
+   "num": "99",
+   "motivo": "entrata in vigore e applicazione (dal 25 maggio 2018)"
+  }
+ ]
+}

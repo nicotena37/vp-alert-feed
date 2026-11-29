@@ -110,6 +110,7 @@ exec((SP / "adempimenti_trasparenza_analitica.py").read_text(encoding="utf-8")) 
 exec((SP / "adempimenti_aml_analitica.py").read_text(encoding="utf-8"))   # 29/11/2026: antiriciclaggio analitico parte per parte
 exec((SP / "adempimenti_reclami_usura_analitica.py").read_text(encoding="utf-8"))   # 29/11/2026: reclami e usura analitici
 exec((SP / "adempimenti_pagamenti_analitica.py").read_text(encoding="utf-8"))   # 29/11/2026: incassi e pagamenti analitici
+exec((SP / "adempimenti_privacy_analitica.py").read_text(encoding="utf-8"))   # 29/11/2026: privacy analitica
 out = SP / "biblioteca" / "adempimenti_ambiti"; out.mkdir(exist_ok=True)
 _SINT = json.loads((out / "sintesi.json").read_text(encoding="utf-8")) if (out / "sintesi.json").exists() else {}
 for _L in LIB.values():

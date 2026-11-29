@@ -1,0 +1,1050 @@
+{
+ "fetta": "Q6",
+ "voci": [
+  {
+   "fonte_id": "GPDP-562f9e455b",
+   "num": "par. 3",
+   "comma": "",
+   "ambito": "Cookie",
+   "macro": "Ambito di applicazione",
+   "obbligo": "Il fingerprinting e gli altri strumenti di tracciamento 'passivi' rientrano nell'ambito delle Linee guida e sono soggetti alle stesse regole dei cookie; per tali strumenti l'utente non può rimuoverli da sé e deve rivolgersi al titolare.",
+   "adempimento": "Applicare le regole su cookie anche a fingerprinting e altri tracciamenti passivi",
+   "azioni": [
+    "Censire nei siti e nelle app gli strumenti di tracciamento passivi (fingerprinting, pixel, SDK)",
+    "Sottoporre tali strumenti alla stessa valutazione tecnico/non tecnico dei cookie",
+    "Prevedere un canale per le richieste degli utenti relative ai tracciamenti passivi"
+   ],
+   "processi": [
+    "P063",
+    "P064",
+    "P120",
+    "P032"
+   ],
+   "uffici": [
+    "IT",
+    "Marketing",
+    "Compliance",
+    "DPO"
+   ],
+   "evidenze": [
+    "inventario degli strumenti di tracciamento",
+    "esito della valutazione per ciascuno strumento"
+   ],
+   "termini": "",
+   "destinatari": "tutti gli utenti del sito web e delle app (clienti e non clienti)",
+   "parole": "fingerprint|tracciament|pixel|sdk",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "GPDP-562f9e455b",
+   "num": "par. 4",
+   "comma": "",
+   "ambito": "Cookie",
+   "macro": "Classificazione dei cookie",
+   "obbligo": "I cookie e gli altri identificatori vanno classificati in base alla finalità: tecnici (solo per la trasmissione della comunicazione o strettamente necessari al servizio richiesto, art. 122, c.1 Codice) o di profilazione/non tecnici; la categoria non tecnica va intesa in senso ampio e le eccezioni al divieto sono restrittive.",
+   "adempimento": "Classificare cookie e identificatori per finalità: tecnici o di profilazione",
+   "azioni": [
+    "Redigere e aggiornare il censimento dei cookie di prima e terza parte con finalità e durata",
+    "Classificare ogni cookie come tecnico o non tecnico in modo restrittivo",
+    "Far validare la classificazione da Compliance/DPO a ogni rilascio del sito"
+   ],
+   "processi": [
+    "P063",
+    "P064",
+    "P120",
+    "P037"
+   ],
+   "uffici": [
+    "IT",
+    "Marketing",
+    "Compliance",
+    "DPO"
+   ],
+   "evidenze": [
+    "registro dei cookie con classificazione",
+    "verbale di validazione"
+   ],
+   "termini": "ad ogni modifica del sito",
+   "destinatari": "tutti gli utenti del sito web e delle app (clienti e non clienti)",
+   "parole": "cookie|tracciament|profilazion",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "GPDP-562f9e455b",
+   "num": "par. 5",
+   "comma": "",
+   "ambito": "Cookie",
+   "macro": "Base giuridica e consenso",
+   "obbligo": "Per i cookie e identificatori tecnici basta fornire specifica informativa (anche nella generale); i cookie e strumenti per finalità diverse da quelle tecniche possono essere usati solo previo consenso informato dell'utente (art. 122 Codice). Non è mai invocabile il legittimo interesse del titolare per giustificare cookie o altri strumenti di tracciamento.",
+   "adempimento": "Usare cookie non tecnici solo con consenso preventivo, mai su legittimo interesse",
+   "azioni": [
+    "Bloccare tecnicamente l'esecuzione dei cookie non tecnici fino al consenso",
+    "Rimuovere dalla CMP e dall'informativa ogni riferimento al legittimo interesse per i cookie",
+    "Inserire nell'informativa generale la descrizione dei cookie tecnici"
+   ],
+   "processi": [
+    "P063",
+    "P064",
+    "P120",
+    "P068"
+   ],
+   "uffici": [
+    "IT",
+    "Marketing",
+    "Compliance",
+    "DPO"
+   ],
+   "evidenze": [
+    "configurazione della consent management platform",
+    "informativa cookie aggiornata"
+   ],
+   "termini": "preventivo",
+   "destinatari": "tutti gli utenti del sito web e delle app (clienti e non clienti)",
+   "parole": "cookie|consenso|legittimo interesse",
+   "rischio": "trattamento illecito sanzionabile ai sensi del Regolamento"
+  },
+  {
+   "fonte_id": "GPDP-562f9e455b",
+   "num": "par. 5",
+   "comma": "",
+   "ambito": "Cookie",
+   "macro": "Modalità di consenso",
+   "obbligo": "Il semplice scrolling non è idoneo a esprimere il consenso; può essere solo una componente di un processo più articolato che generi un evento informatico inequivoco, registrabile e documentabile. Le modalità alternative di consenso devono rendere inequivoco per l'utente l'effetto della sua azione ed evitare 'falsi positivi'; senza tale evento l'azione non vale come consenso.",
+   "adempimento": "Non considerare lo scrolling come consenso; registrare un evento inequivoco",
+   "azioni": [
+    "Eliminare dalla CMP il consenso tramite scroll o prosecuzione della navigazione",
+    "Registrare a log ogni consenso con data, ora e scelte",
+    "Valutare con rigore e documentare (accountability) eventuali modalità alternative"
+   ],
+   "processi": [
+    "P063",
+    "P064",
+    "P120"
+   ],
+   "uffici": [
+    "IT",
+    "Marketing",
+    "Compliance"
+   ],
+   "evidenze": [
+    "log dei consensi",
+    "documento di valutazione delle modalità di consenso"
+   ],
+   "termini": "",
+   "destinatari": "tutti gli utenti del sito web e delle app (clienti e non clienti)",
+   "parole": "scroll|consenso|banner",
+   "rischio": "consenso non valido"
+  },
+  {
+   "fonte_id": "GPDP-562f9e455b",
+   "num": "par. 5",
+   "comma": "",
+   "ambito": "Cookie",
+   "macro": "Cookie wall",
+   "obbligo": "Il cookie wall (accesso al sito condizionato al consenso, 'take it or leave it') è illecito, salvo il caso da verificare caso per caso in cui il titolare offra un accesso a contenuto o servizio equivalente senza consenso, conforme ai principi dell'art. 5, par. 1 del Regolamento.",
+   "adempimento": "Non condizionare l'accesso al sito o all'app al consenso ai cookie",
+   "azioni": [
+    "Verificare che sito, area pubblica e app siano fruibili senza accettare cookie non tecnici",
+    "Se si offre un'alternativa equivalente, documentarne la valutazione di liceità e correttezza",
+    "Inserire il controllo nelle checklist di rilascio"
+   ],
+   "processi": [
+    "P063",
+    "P064",
+    "P120",
+    "P037"
+   ],
+   "uffici": [
+    "IT",
+    "Marketing",
+    "Compliance"
+   ],
+   "evidenze": [
+    "test di navigazione senza consenso",
+    "valutazione documentata dell'alternativa"
+   ],
+   "termini": "",
+   "destinatari": "tutti gli utenti del sito web e delle app (clienti e non clienti)",
+   "parole": "cookie wall|consenso|accesso al sito",
+   "rischio": "consenso non libero, trattamento illecito"
+  },
+  {
+   "fonte_id": "GPDP-562f9e455b",
+   "num": "par. 5",
+   "comma": "",
+   "ambito": "Cookie",
+   "macro": "Durata del consenso e riproposizione",
+   "obbligo": "Se l'utente mantiene le impostazioni di default o acconsente solo ad alcuni cookie, la scelta va registrata e il consenso non va richiesto di nuovo, salvo che: mutino significativamente le condizioni del trattamento (es. nuove terze parti); non sia possibile sapere se il cookie è già memorizzato (es. cancellazione dei cookie); siano trascorsi almeno 6 mesi dalla precedente presentazione del banner.",
+   "adempimento": "Registrare le scelte e non riproporre il banner prima di 6 mesi",
+   "azioni": [
+    "Configurare la CMP per memorizzare la scelta (anche di rifiuto) tramite cookie tecnico",
+    "Impostare la riproposizione del banner non prima di 6 mesi",
+    "Riproporre il banner in caso di modifiche significative (es. nuove terze parti)"
+   ],
+   "processi": [
+    "P063",
+    "P064",
+    "P120"
+   ],
+   "uffici": [
+    "IT",
+    "Marketing",
+    "Compliance"
+   ],
+   "evidenze": [
+    "parametri della CMP (durata 6 mesi)",
+    "log delle versioni del banner e delle terze parti"
+   ],
+   "termini": "riproposizione non prima di 6 mesi",
+   "destinatari": "tutti gli utenti del sito web e delle app (clienti e non clienti)",
+   "parole": "banner|consenso|6 mesi|terze parti",
+   "rischio": "lesione della libertà del consenso"
+  },
+  {
+   "fonte_id": "GPDP-562f9e455b",
+   "num": "par. 7.1",
+   "comma": "",
+   "ambito": "Cookie",
+   "macro": "Privacy by default",
+   "obbligo": "Per impostazione predefinita (art. 25, par. 2 Regolamento), al primo accesso al sito nessun cookie o strumento diverso da quelli tecnici deve essere posizionato né deve essere usata alcuna altra tecnica attiva o passiva di tracciamento; l'obbligo è sanzionabile.",
+   "adempimento": "Non installare cookie non tecnici al primo accesso al sito",
+   "azioni": [
+    "Verificare con scansioni periodiche che al primo accesso siano presenti solo cookie tecnici",
+    "Configurare i tag manager in blocco preventivo",
+    "Correggere tempestivamente le anomalie rilevate"
+   ],
+   "processi": [
+    "P063",
+    "P064",
+    "P120",
+    "P035"
+   ],
+   "uffici": [
+    "IT",
+    "Marketing",
+    "Compliance"
+   ],
+   "evidenze": [
+    "report di scansione dei cookie al primo accesso",
+    "ticket di correzione"
+   ],
+   "termini": "",
+   "destinatari": "tutti gli utenti del sito web e delle app (clienti e non clienti)",
+   "parole": "cookie|primo accesso|default|tag",
+   "rischio": "sanzione ai sensi del Regolamento"
+  },
+  {
+   "fonte_id": "GPDP-562f9e455b",
+   "num": "par. 7.1",
+   "comma": "",
+   "ambito": "Cookie",
+   "macro": "Banner",
+   "obbligo": "Il banner (modello suggerito) deve comparire al primo accesso con dimensioni tali da creare una percettibile discontinuità senza indurre scelte inconsapevoli, valutate anche per i diversi dispositivi; deve avere una X in alto a destra per chiuderlo mantenendo le impostazioni di default, con evidenza grafica pari agli altri comandi: proseguire senza consenso deve essere immediato e accessibile quanto prestarlo.",
+   "adempimento": "Predisporre un banner con chiusura tramite X equivalente all'accettazione",
+   "azioni": [
+    "Progettare il banner con dimensioni adeguate su desktop e mobile",
+    "Inserire il comando X che mantiene le impostazioni di default",
+    "Verificare la parità grafica tra X, 'accetta' e altri comandi"
+   ],
+   "processi": [
+    "P063",
+    "P064",
+    "P120"
+   ],
+   "uffici": [
+    "IT",
+    "Marketing",
+    "Compliance"
+   ],
+   "evidenze": [
+    "specifiche grafiche del banner",
+    "test su diversi dispositivi"
+   ],
+   "termini": "",
+   "destinatari": "tutti gli utenti del sito web e delle app (clienti e non clienti)",
+   "parole": "banner|cookie",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "GPDP-562f9e455b",
+   "num": "par. 7.1",
+   "comma": "",
+   "ambito": "Cookie",
+   "macro": "Contenuto del banner",
+   "obbligo": "Il banner deve contenere almeno: i) l'avvertenza che la chiusura con la X mantiene le impostazioni di default; ii) un'informativa minima su cookie tecnici e, previo consenso, di profilazione/analisi; iii) il link alla privacy policy o informativa estesa (second layer, accessibile con un click anche dal footer di ogni pagina) con i contenuti degli artt. 12 e 13 Regolamento; iv) un comando per accettare tutti i cookie; v) il link a un'area per scelte analitiche per funzionalità, terze parti (elenco costantemente aggiornato) e cookie, anche per categorie omogenee.",
+   "adempimento": "Inserire nel banner avvertenza X, informativa breve, link, accetta tutti e scelte analitiche",
+   "azioni": [
+    "Redigere il testo dell'informativa breve con l'avvertenza sulla X",
+    "Inserire link all'informativa estesa nel banner e nel footer di ogni pagina",
+    "Creare l'area delle preferenze con elenco aggiornato delle terze parti",
+    "Vigilare sulle terze parti aggiunte alle categorie omogenee"
+   ],
+   "processi": [
+    "P063",
+    "P064",
+    "P120",
+    "P155"
+   ],
+   "uffici": [
+    "IT",
+    "Marketing",
+    "Compliance",
+    "Legale",
+    "DPO"
+   ],
+   "evidenze": [
+    "testo del banner approvato",
+    "elenco delle terze parti aggiornato e datato"
+   ],
+   "termini": "elenco terze parti costantemente aggiornato",
+   "destinatari": "tutti gli utenti del sito web e delle app (clienti e non clienti)",
+   "parole": "banner|informativa|terze parti|privacy policy",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "GPDP-562f9e455b",
+   "num": "par. 7.1",
+   "comma": "",
+   "ambito": "Cookie",
+   "macro": "Consenso granulare opt-in",
+   "obbligo": "Le scelte granulari devono essere tutte preimpostate sul diniego; l'azione positiva al primo accesso deve essere esclusivamente di consenso (opt-in) e mai di diniego (opt-out). Il consenso è valido solo se frutto di un intervento attivo, consapevole, riscontrabile e dimostrabile, libero, informato, inequivoco e specifico per ciascuna finalità. Se si usano solo cookie tecnici basta l'informativa in homepage o generale, senza banner.",
+   "adempimento": "Preimpostare tutte le scelte granulari sul rifiuto e usare solo opt-in",
+   "azioni": [
+    "Configurare i selettori dell'area preferenze come disattivati di default",
+    "Raccogliere il consenso distinto per ciascuna finalità",
+    "Se il sito usa solo cookie tecnici, dare l'informativa in homepage senza banner"
+   ],
+   "processi": [
+    "P063",
+    "P064",
+    "P120"
+   ],
+   "uffici": [
+    "IT",
+    "Marketing",
+    "Compliance"
+   ],
+   "evidenze": [
+    "configurazione dei selettori",
+    "log dei consensi per finalità"
+   ],
+   "termini": "",
+   "destinatari": "tutti gli utenti del sito web e delle app (clienti e non clienti)",
+   "parole": "consenso|opt-in|granular|cookie",
+   "rischio": "consenso non valido"
+  },
+  {
+   "fonte_id": "GPDP-562f9e455b",
+   "num": "par. 7.1",
+   "comma": "",
+   "ambito": "Cookie",
+   "macro": "Revoca e modifica delle scelte",
+   "obbligo": "L'utente deve poter modificare le scelte in ogni momento (prestare un consenso negato o revocare quello prestato) in modo semplice, immediato e intuitivo tramite un'area accessibile da un link nel footer (es. 'rivedi le tue scelte sui cookie'); le scelte successive sovrascrivono le precedenti. I comandi e i caratteri devono avere uguali dimensioni, enfasi e colori. È buona prassi un'icona in ogni pagina che indichi lo stato dei consensi.",
+   "adempimento": "Inserire nel footer il link 'rivedi le tue scelte sui cookie' per modificare o revocare",
+   "azioni": [
+    "Aggiungere in ogni pagina il link nel footer all'area preferenze",
+    "Gestire la sovrascrittura delle scelte precedenti",
+    "Uniformare dimensioni, colori ed enfasi dei comandi",
+    "Valutare l'icona di stato dei consensi"
+   ],
+   "processi": [
+    "P063",
+    "P064",
+    "P120"
+   ],
+   "uffici": [
+    "IT",
+    "Marketing",
+    "Compliance"
+   ],
+   "evidenze": [
+    "screenshot del footer e dell'area preferenze",
+    "test di revoca del consenso"
+   ],
+   "termini": "in ogni momento",
+   "destinatari": "tutti gli utenti del sito web e delle app (clienti e non clienti)",
+   "parole": "revoca|rivedi le tue scelte|cookie|footer",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "GPDP-562f9e455b",
+   "num": "par. 7.1",
+   "comma": "",
+   "ambito": "Cookie",
+   "macro": "Registrazione delle scelte",
+   "obbligo": "Il gestore del sito memorizza le azioni e le scelte dell'utente (default, consenso anche granulare, revoca) tramite cookie tecnici o altre modalità e tiene costantemente aggiornata la documentazione delle scelte. Per gli utenti autenticati il consenso può essere raccolto alla creazione dell'account, ma deve essere consentito di scegliere, citandolo nell'informativa, se accettare il tracciamento incrociato tra dispositivi diversi.",
+   "adempimento": "Documentare le scelte degli utenti e chiedere consenso specifico al tracciamento cross-device",
+   "azioni": [
+    "Conservare evidenza aggiornata delle scelte di ciascun utente",
+    "Per i clienti autenticati di internet e mobile banking raccogliere il consenso alla creazione dell'account",
+    "Prevedere un'opzione specifica per il tracciamento cross-device e citarla nell'informativa"
+   ],
+   "processi": [
+    "P063",
+    "P064",
+    "P120",
+    "P079",
+    "P069"
+   ],
+   "uffici": [
+    "IT",
+    "Marketing",
+    "Compliance",
+    "DPO"
+   ],
+   "evidenze": [
+    "archivio dei consensi",
+    "informativa con menzione del cross-device"
+   ],
+   "termini": "",
+   "destinatari": "tutti gli utenti del sito web e delle app (clienti e non clienti)",
+   "parole": "consenso|account|cross-device|dispositiv",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "GPDP-562f9e455b",
+   "num": "par. 7.1",
+   "comma": "",
+   "ambito": "Cookie",
+   "macro": "Cookie analytics",
+   "obbligo": "I cookie analytics sono equiparati ai tecnici (senza consenso) solo se impediscono l'individuazione diretta dell'interessato (single out): per quelli di terze parti occorrono misure di minimizzazione, ad esempio mascheramento almeno della quarta componente dell'indirizzo IPv4 (e misure analoghe per IPv6); devono servire solo a statistiche aggregate su un singolo sito o app; i terzi fornitori non devono combinare i dati con altre elaborazioni né trasmetterli ad altri terzi (salvo statistiche su più domini dello stesso publisher o gruppo). Statistiche su più domini del medesimo titolare sono lecite anche senza minimizzazione se elaborate in proprio e senza finalità di decisioni commerciali.",
+   "adempimento": "Usare analytics senza consenso solo con IP mascherato e statistiche aggregate",
+   "azioni": [
+    "Configurare il mascheramento IP (almeno ultimo ottetto IPv4, analogo per IPv6)",
+    "Limitare gli analytics a statistiche aggregate per singolo sito/app",
+    "Inserire nei contratti con i fornitori di web analytics il divieto di combinazione e cessione",
+    "In assenza delle misure, sottoporre gli analytics a consenso"
+   ],
+   "processi": [
+    "P063",
+    "P064",
+    "P120",
+    "P155",
+    "P054"
+   ],
+   "uffici": [
+    "IT",
+    "Marketing",
+    "Acquisti",
+    "Compliance",
+    "DPO"
+   ],
+   "evidenze": [
+    "configurazione dello strumento di analytics",
+    "clausole contrattuali con il fornitore"
+   ],
+   "termini": "",
+   "destinatari": "tutti gli utenti del sito web e delle app (clienti e non clienti)",
+   "parole": "analytics|statistic|indirizzo ip|web measurement",
+   "rischio": "necessità del consenso; trattamento illecito"
+  },
+  {
+   "fonte_id": "GPDP-562f9e455b",
+   "num": "par. 8.1",
+   "comma": "",
+   "ambito": "Cookie",
+   "macro": "Informativa",
+   "obbligo": "L'informativa deve rispettare gli artt. 12 e 13 del Regolamento, indicando anche gli altri destinatari dei dati e i tempi di conservazione, e spiegare come esercitare tutti i diritti, compreso l'accesso e il reclamo all'Autorità di controllo; può essere multilayer e multichannel (video, pop-up, voce, chatbot, telefono), ma il titolare deve verificarne completezza, chiarezza, efficacia e fruibilità.",
+   "adempimento": "Rendere un'informativa cookie completa su destinatari, conservazione e diritti",
+   "azioni": [
+    "Aggiornare l'informativa estesa con destinatari, durata dei cookie e diritti",
+    "Indicare modalità di esercizio dei diritti e reclamo al Garante",
+    "Verificare completezza e chiarezza dei canali informativi usati"
+   ],
+   "processi": [
+    "P063",
+    "P064",
+    "P120",
+    "P071"
+   ],
+   "uffici": [
+    "Compliance",
+    "Legale",
+    "DPO",
+    "Marketing"
+   ],
+   "evidenze": [
+    "informativa cookie datata e versionata",
+    "verifica periodica dei contenuti"
+   ],
+   "termini": "",
+   "destinatari": "tutti gli utenti del sito web e delle app (clienti e non clienti)",
+   "parole": "informativa|privacy policy|conservazione|diritti",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "GPDP-562f9e455b",
+   "num": "par. 8.1",
+   "comma": "",
+   "ambito": "Cookie",
+   "macro": "Accessibilità",
+   "obbligo": "Il titolare deve adottare ogni accorgimento perché le informazioni del banner siano fruibili, senza discriminazioni, anche da persone con disabilità che usano tecnologie assistive, in linea con la legge 9 gennaio 2004, n. 4.",
+   "adempimento": "Rendere il banner cookie accessibile alle tecnologie assistive",
+   "azioni": [
+    "Testare il banner con screen reader e navigazione da tastiera",
+    "Correggere le non conformità di accessibilità"
+   ],
+   "processi": [
+    "P063",
+    "P064",
+    "P120"
+   ],
+   "uffici": [
+    "IT",
+    "Marketing"
+   ],
+   "evidenze": [
+    "report di test di accessibilità"
+   ],
+   "termini": "",
+   "destinatari": "tutti gli utenti del sito web e delle app (clienti e non clienti)",
+   "parole": "accessibilit|banner|disabilit",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "GPDP-562f9e455b",
+   "num": "par. 8.2",
+   "comma": "",
+   "ambito": "Cookie",
+   "macro": "Codifica dei cookie",
+   "obbligo": "I titolari devono rendere manifesti, integrando l'informativa (o la privacy policy), almeno i criteri di codifica degli identificatori adottati, che consentano di distinguere i cookie tecnici dagli analytics e da quelli di profilazione; i criteri possono essere richiesti dal Garante.",
+   "adempimento": "Pubblicare nell'informativa i criteri di codifica dei cookie",
+   "azioni": [
+    "Definire i criteri di codifica (tecnici, analytics, profilazione)",
+    "Inserirli nell'informativa o nella privacy policy",
+    "Tenerli pronti per l'eventuale richiesta del Garante"
+   ],
+   "processi": [
+    "P063",
+    "P064",
+    "P120",
+    "P046"
+   ],
+   "uffici": [
+    "IT",
+    "Compliance",
+    "DPO"
+   ],
+   "evidenze": [
+    "documento dei criteri di codifica",
+    "informativa integrata"
+   ],
+   "termini": "a richiesta del Garante",
+   "destinatari": "tutti gli utenti del sito web e delle app (clienti e non clienti)",
+   "parole": "codifica|cookie|classificazion",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "GPDP-562f9e455b",
+   "num": "par. 8.2",
+   "comma": "",
+   "ambito": "Cookie",
+   "macro": "Termine di adeguamento",
+   "obbligo": "I soggetti tenuti dovevano conformarsi alle Linee guida entro 6 mesi dalla pubblicazione in Gazzetta Ufficiale (9 luglio 2021); i consensi già raccolti restano validi solo se conformi al Regolamento e registrati e documentabili, anche con evidenze informatiche.",
+   "adempimento": "Verificare che i consensi pregressi siano conformi e documentati",
+   "azioni": [
+    "Verificare la documentabilità dei consensi raccolti prima dell'adeguamento",
+    "Raccogliere di nuovo il consenso se non documentabile",
+    "Conservare le evidenze informatiche dei consensi"
+   ],
+   "processi": [
+    "P063",
+    "P064",
+    "P120",
+    "P156"
+   ],
+   "uffici": [
+    "IT",
+    "Compliance",
+    "DPO"
+   ],
+   "evidenze": [
+    "evidenze informatiche dei consensi",
+    "report di verifica"
+   ],
+   "termini": "6 mesi dalla pubblicazione in G.U.",
+   "destinatari": "tutti gli utenti del sito web e delle app (clienti e non clienti)",
+   "parole": "consenso|cookie|adeguament",
+   "rischio": "consenso non valido"
+  },
+  {
+   "fonte_id": "GPDP-593afe2ef5",
+   "num": "Premessa",
+   "comma": "",
+   "ambito": "Sicurezza dati e sistemi",
+   "macro": "Ambito soggettivo",
+   "obbligo": "Gli obblighi di comunicazione delle violazioni (art. 32-bis Codice) gravano solo sui fornitori di servizi di comunicazione elettronica accessibili al pubblico e solo per i dati connessi al servizio (non per personale o contabilità); vi rientrano anche i servizi di mobile payment con addebito sul credito/conto telefonico e i content provider limitatamente alla posta elettronica. Sono esclusi chi offre comunicazioni a gruppi delimitati (es. dipendenti), esercizi che mettono a disposizione terminali o wi-fi, content provider e motori di ricerca.",
+   "adempimento": "Verificare se la banca rientra tra i fornitori soggetti all'art. 32-bis",
+   "azioni": [
+    "Valutare se la banca eroga servizi di comunicazione elettronica accessibili al pubblico",
+    "Documentare l'esito della valutazione",
+    "Se applicabile, attivare la procedura specifica del provvedimento"
+   ],
+   "processi": [
+    "P032",
+    "P033"
+   ],
+   "uffici": [
+    "Compliance",
+    "Legale",
+    "DPO"
+   ],
+   "evidenze": [
+    "parere sull'applicabilità"
+   ],
+   "termini": "",
+   "destinatari": "fornitori di servizi di comunicazione elettronica accessibili al pubblico (per la banca solo se eroga tali servizi; altrimenti riferimento di buona prassi)",
+   "parole": "data breach|violazion|comunicazione elettronica",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "GPDP-593afe2ef5",
+   "num": "Premessa",
+   "comma": "",
+   "ambito": "Soggetti che effettuano il trattamento",
+   "macro": "Servizi affidati a terzi",
+   "obbligo": "Se il fornitore affida l'erogazione del servizio ad altri soggetti, questi devono configurare correttamente i ruoli di titolare e responsabile e comunicare al fornitore senza indebito ritardo, entro 24 ore dalla conoscenza, la violazione e tutte le informazioni necessarie agli adempimenti (art. 32-bis, c. 8).",
+   "adempimento": "Imporre ai terzi affidatari la comunicazione delle violazioni entro 24 ore",
+   "azioni": [
+    "Definire nei contratti i ruoli titolare/responsabile",
+    "Inserire l'obbligo di comunicare le violazioni entro 24 ore",
+    "Verificare periodicamente il rispetto da parte dei fornitori"
+   ],
+   "processi": [
+    "P155",
+    "P128"
+   ],
+   "uffici": [
+    "Acquisti",
+    "Legale",
+    "Sicurezza IT",
+    "DPO"
+   ],
+   "evidenze": [
+    "contratti con clausola data breach",
+    "nomine a responsabile"
+   ],
+   "termini": "entro 24 ore dalla conoscenza",
+   "destinatari": "fornitori di servizi di comunicazione elettronica accessibili al pubblico (per la banca solo se eroga tali servizi; altrimenti riferimento di buona prassi)",
+   "parole": "fornitor|outsourc|responsabile del trattamento|violazion",
+   "rischio": "sanzioni dell'art. 162-ter, c. 5 e art. 168 per false comunicazioni"
+  },
+  {
+   "fonte_id": "GPDP-593afe2ef5",
+   "num": "Premessa",
+   "comma": "",
+   "ambito": "Sicurezza dati e sistemi",
+   "macro": "Gestione della sicurezza",
+   "obbligo": "Il fornitore deve adottare misure tecniche e organizzative adeguate al rischio, garantire che i dati siano accessibili solo al personale autorizzato, attuare una politica di sicurezza, informare contraenti, Garante, Agcom e utenti di un particolare rischio di violazione della sicurezza della rete, e predisporre un piano di gestione delle violazioni con procedure definite a priori.",
+   "adempimento": "Adottare una politica di sicurezza e un piano di gestione delle violazioni",
+   "azioni": [
+    "Approvare la politica di sicurezza e la procedura di gestione dei data breach",
+    "Limitare gli accessi ai dati al personale autorizzato",
+    "Definire ruoli e flussi di escalation degli incidenti"
+   ],
+   "processi": [
+    "P125",
+    "P127",
+    "P128"
+   ],
+   "uffici": [
+    "Sicurezza IT",
+    "IT",
+    "Compliance",
+    "DPO"
+   ],
+   "evidenze": [
+    "politica di sicurezza approvata",
+    "procedura di gestione delle violazioni"
+   ],
+   "termini": "",
+   "destinatari": "fornitori di servizi di comunicazione elettronica accessibili al pubblico (per la banca solo se eroga tali servizi; altrimenti riferimento di buona prassi)",
+   "parole": "sicurezza|data breach|incident|accessi",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "GPDP-593afe2ef5",
+   "num": "Premessa",
+   "comma": "",
+   "ambito": "Sicurezza dati e sistemi",
+   "macro": "Analisi dei rischi",
+   "obbligo": "Il fornitore deve ricognire i dati trattati e i rischi, attribuire un valore ai dati e alle minacce, fissare la soglia di accettazione e soglie di rischio (es. basso, medio, alto) per decidere le misure e se comunicare la violazione agli interessati.",
+   "adempimento": "Eseguire l'analisi dei rischi sui dati con soglie basso, medio, alto",
+   "azioni": [
+    "Censire i dati personali e le minacce",
+    "Definire la soglia di accettazione del rischio",
+    "Fissare le soglie di rischio usate anche per la comunicazione agli interessati"
+   ],
+   "processi": [
+    "P019",
+    "P020",
+    "P123"
+   ],
+   "uffici": [
+    "Sicurezza IT",
+    "Risk management",
+    "DPO"
+   ],
+   "evidenze": [
+    "documento di analisi dei rischi"
+   ],
+   "termini": "",
+   "destinatari": "fornitori di servizi di comunicazione elettronica accessibili al pubblico (per la banca solo se eroga tali servizi; altrimenti riferimento di buona prassi)",
+   "parole": "analisi dei rischi|rischio|data breach",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "GPDP-593afe2ef5",
+   "num": "Premessa",
+   "comma": "",
+   "ambito": "Sicurezza dati e sistemi",
+   "macro": "Misure di sicurezza",
+   "obbligo": "Misure suggerite: rendere i dati non disponibili al termine delle attività, cancellandoli o anonimizzandoli anche nei backup e disaster recovery, anche con crittografia; adottare misure specifiche per i dispositivi portatili con livello di sicurezza analogo agli altri dispositivi.",
+   "adempimento": "Cancellare o anonimizzare i dati a fine trattamento e proteggere i dispositivi portatili",
+   "azioni": [
+    "Definire procedure di cancellazione/anonimizzazione anche su backup",
+    "Cifrare i dispositivi portatili",
+    "Applicare ai portatili le stesse policy di sicurezza delle postazioni"
+   ],
+   "processi": [
+    "P124",
+    "P121"
+   ],
+   "uffici": [
+    "Sicurezza IT",
+    "IT"
+   ],
+   "evidenze": [
+    "procedure di cancellazione",
+    "inventario dispositivi cifrati"
+   ],
+   "termini": "",
+   "destinatari": "fornitori di servizi di comunicazione elettronica accessibili al pubblico (per la banca solo se eroga tali servizi; altrimenti riferimento di buona prassi)",
+   "parole": "cancellazion|anonimizz|backup|dispositivi portatili",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "GPDP-593afe2ef5",
+   "num": "Premessa",
+   "comma": "",
+   "ambito": "Sicurezza dati e sistemi",
+   "macro": "Comunicazione al Garante",
+   "obbligo": "Il fornitore deve comunicare la violazione al Garante senza indebiti ritardi: prima comunicazione sommaria entro 24 ore dalla conoscenza e comunicazione dettagliata entro 3 giorni, usando il modello del Garante (inviato via PEC con firma digitale). Contenuto minimo: dati identificativi del fornitore, breve descrizione, data anche presunta della violazione e della scoperta, luogo (anche smarrimento di dispositivi), natura e tipologia dei dati, sistemi coinvolti e loro ubicazione; inoltre conseguenze, misure proposte o adottate, punti di contatto, misure raccomandate, ragioni dell'eventuale ritardo nella rilevazione e misure per evitarlo, sistemi applicativi colpiti.",
+   "adempimento": "Comunicare la violazione al Garante entro 24 ore e completarla entro 3 giorni",
+   "azioni": [
+    "Predisporre il modello di comunicazione e la casella PEC",
+    "Raccogliere le informazioni minime entro 24 ore",
+    "Inviare la comunicazione dettagliata entro 3 giorni",
+    "Indicare le ragioni dell'eventuale scoperta tardiva"
+   ],
+   "processi": [
+    "P046",
+    "P128"
+   ],
+   "uffici": [
+    "DPO",
+    "Sicurezza IT",
+    "Compliance",
+    "Legale"
+   ],
+   "evidenze": [
+    "ricevute PEC di invio al Garante",
+    "modelli compilati"
+   ],
+   "termini": "24 ore (sommaria); 3 giorni (dettagliata)",
+   "destinatari": "fornitori di servizi di comunicazione elettronica accessibili al pubblico (per la banca solo se eroga tali servizi; altrimenti riferimento di buona prassi)",
+   "parole": "data breach|violazion|garante|notific",
+   "rischio": "sanzione amministrativa da 25.000 a 150.000 euro per omessa o ritardata comunicazione (art. 162-ter); reclusione da 6 mesi a 3 anni per falsità (art. 168)"
+  },
+  {
+   "fonte_id": "GPDP-593afe2ef5",
+   "num": "Premessa",
+   "comma": "",
+   "ambito": "Sicurezza dati e sistemi",
+   "macro": "Inventario delle violazioni",
+   "obbligo": "Il fornitore deve tenere un inventario aggiornato delle violazioni (art. 32-bis, c. 7) con le sole informazioni su circostanze, conseguenze e provvedimenti, tracciando le fasi di gestione dalla scoperta alla chiusura e le comunicazioni inviate; la violazione va registrata contestualmente alla comunicazione al Garante e integrata tempestivamente; l'inventario va messo a disposizione del Garante e protetto da misure di integrità e immodificabilità.",
+   "adempimento": "Tenere un registro immodificabile delle violazioni aggiornato contestualmente alla comunicazione",
+   "azioni": [
+    "Istituire il registro delle violazioni con campi su circostanze, conseguenze e rimedi",
+    "Registrare ogni violazione contestualmente alla comunicazione al Garante",
+    "Garantire integrità e immodificabilità delle registrazioni",
+    "Usare il registro per analisi statistiche e miglioramento della sicurezza"
+   ],
+   "processi": [
+    "P128",
+    "P156"
+   ],
+   "uffici": [
+    "DPO",
+    "Sicurezza IT",
+    "Compliance"
+   ],
+   "evidenze": [
+    "registro delle violazioni",
+    "log di immodificabilità"
+   ],
+   "termini": "contestuale alla comunicazione al Garante",
+   "destinatari": "fornitori di servizi di comunicazione elettronica accessibili al pubblico (per la banca solo se eroga tali servizi; altrimenti riferimento di buona prassi)",
+   "parole": "registro delle violazioni|inventario|data breach",
+   "rischio": "sanzione amministrativa da 20.000 a 120.000 euro (art. 162-ter, c. 4)"
+  },
+  {
+   "fonte_id": "GPDP-593afe2ef5",
+   "num": "Premessa",
+   "comma": "",
+   "ambito": "Sicurezza dati e sistemi",
+   "macro": "Comunicazione agli interessati",
+   "obbligo": "Se la violazione può pregiudicare i dati o la riservatezza di contraenti o altre persone, il fornitore deve comunicarla anche a loro entro 3 giorni dalla conoscenza, con lo stesso contenuto della comunicazione al Garante; non è dovuta se i dati erano resi inintelligibili (cifratura sicura, hashing a chiave, anonimizzazione con policy di custodia delle chiavi), salvo distruzione o perdita dei dati; le violazioni di credenziali di autenticazione o chiavi di cifratura vanno sempre comunicate immediatamente. Il Garante può autorizzare un ritardo o imporre la comunicazione.",
+   "adempimento": "Comunicare la violazione agli interessati entro 3 giorni, subito se riguarda credenziali",
+   "azioni": [
+    "Predisporre i testi di comunicazione agli interessati",
+    "Comunicare immediatamente le violazioni di credenziali e chiavi",
+    "Documentare l'inintelligibilità dei dati se si omette la comunicazione",
+    "Adottare policy di custodia delle chiavi di cifratura"
+   ],
+   "processi": [
+    "P071",
+    "P070",
+    "P128"
+   ],
+   "uffici": [
+    "DPO",
+    "Sicurezza IT",
+    "Rete commerciale",
+    "Compliance"
+   ],
+   "evidenze": [
+    "comunicazioni inviate agli interessati",
+    "documentazione della cifratura applicata"
+   ],
+   "termini": "entro 3 giorni; immediata per credenziali",
+   "destinatari": "fornitori di servizi di comunicazione elettronica accessibili al pubblico (per la banca solo se eroga tali servizi; altrimenti riferimento di buona prassi)",
+   "parole": "data breach|violazion|credenziali|comunicazione ai clienti",
+   "rischio": "sanzione da 150 a 1.000 euro per ciascun contraente o persona per omessa o ritardata comunicazione, entro il 5% del volume d'affari (art. 162-ter)"
+  },
+  {
+   "fonte_id": "GPDP-593afe2ef5",
+   "num": "Premessa",
+   "comma": "",
+   "ambito": "Sicurezza dati e sistemi",
+   "macro": "Canale e valutazione del rischio",
+   "obbligo": "Il fornitore sceglie il canale più idoneo a raggiungere tempestivamente gli interessati (preferibilmente individuale; con numeri molto elevati anche avvisi su quotidiani o radio, entro 3 giorni). La valutazione per comunicare agli interessati considera: misure già in essere (es. crittografia), tipologia dei dati (traffico, credenziali), tipo di violazione, identificabilità delle persone, attualità dei dati, contesto (es. sanitario), anche con metriche quantitative; nel dubbio si considera il caso peggiore.",
+   "adempimento": "Valutare il rischio con criteri definiti e scegliere il canale di comunicazione",
+   "azioni": [
+    "Definire una metrica di valutazione della gravità della violazione",
+    "Considerare nel dubbio lo scenario peggiore",
+    "Predisporre canali alternativi (avvisi pubblici) per violazioni massive"
+   ],
+   "processi": [
+    "P020",
+    "P071",
+    "P048"
+   ],
+   "uffici": [
+    "DPO",
+    "Sicurezza IT",
+    "Risk management",
+    "Comunicazione"
+   ],
+   "evidenze": [
+    "schede di valutazione della gravità",
+    "evidenza del canale usato"
+   ],
+   "termini": "entro 3 giorni",
+   "destinatari": "fornitori di servizi di comunicazione elettronica accessibili al pubblico (per la banca solo se eroga tali servizi; altrimenti riferimento di buona prassi)",
+   "parole": "valutazione del rischio|data breach|avviso",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "GPDP-593afe2ef5",
+   "num": "par. 4",
+   "comma": "",
+   "ambito": "Sicurezza dati e sistemi",
+   "macro": "Modello di comunicazione",
+   "obbligo": "Nel modello di comunicazione al Garante (Allegato 1) vanno indicati: titolare e persona addetta con contatti, natura della comunicazione (nuova, seguito, ritiro), breve descrizione, quando si è verificata la violazione (data, intervallo, non determinato, ancora in corso), dove è avvenuta, modalità di esposizione (lettura, copia, alterazione, cancellazione, furto), dispositivo coinvolto e descrizione dei sistemi e della loro ubicazione.",
+   "adempimento": "Compilare il modello del Garante con tempi, luogo, tipo di violazione e sistemi",
+   "azioni": [
+    "Predisporre una scheda interna di raccolta dati allineata al modello",
+    "Indicare tipo di violazione e dispositivo coinvolto",
+    "Descrivere sistemi e loro ubicazione"
+   ],
+   "processi": [
+    "P128",
+    "P046"
+   ],
+   "uffici": [
+    "DPO",
+    "Sicurezza IT"
+   ],
+   "evidenze": [
+    "modello compilato"
+   ],
+   "termini": "",
+   "destinatari": "fornitori di servizi di comunicazione elettronica accessibili al pubblico (per la banca solo se eroga tali servizi; altrimenti riferimento di buona prassi)",
+   "parole": "data breach|modello|violazion",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "GPDP-593afe2ef5",
+   "num": "par. 8",
+   "comma": "",
+   "ambito": "Sicurezza dati e sistemi",
+   "macro": "Modello di comunicazione",
+   "obbligo": "Il modello richiede di indicare quante persone sono state colpite: numero esatto, numero approssimativo o numero ancora sconosciuto.",
+   "adempimento": "Stimare e indicare il numero di persone colpite dalla violazione",
+   "azioni": [
+    "Estrarre dai sistemi il numero di interessati coinvolti",
+    "Aggiornare la stima nelle comunicazioni successive"
+   ],
+   "processi": [
+    "P128",
+    "P159"
+   ],
+   "uffici": [
+    "DPO",
+    "Sicurezza IT",
+    "IT"
+   ],
+   "evidenze": [
+    "estrazione del numero di interessati"
+   ],
+   "termini": "",
+   "destinatari": "fornitori di servizi di comunicazione elettronica accessibili al pubblico (per la banca solo se eroga tali servizi; altrimenti riferimento di buona prassi)",
+   "parole": "data breach|interessati coinvolti",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "GPDP-593afe2ef5",
+   "num": "par. 9",
+   "comma": "",
+   "ambito": "Sicurezza dati e sistemi",
+   "macro": "Modello di comunicazione",
+   "obbligo": "Il modello richiede: tipo di dati coinvolti (anagrafici, telefoni, email, credenziali, dati di pagamento come conto corrente e carte, altri dati, sensibili e giudiziari), livello di gravità (basso, medio, alto, molto alto), misure tecniche e organizzative applicate ai dati, se e quando la violazione è stata comunicata ai contraenti, il testo e il canale della comunicazione, le misure per contenere la violazione e prevenirne altre, se coinvolge persone in altri Paesi UE.",
+   "adempimento": "Indicare tipo di dati, gravità, misure e comunicazioni agli interessati nel modello",
+   "azioni": [
+    "Classificare i dati coinvolti (inclusi dati di pagamento)",
+    "Attribuire il livello di gravità",
+    "Allegare testo e canale della comunicazione agli interessati",
+    "Descrivere misure di contenimento e prevenzione"
+   ],
+   "processi": [
+    "P128",
+    "P046",
+    "P071"
+   ],
+   "uffici": [
+    "DPO",
+    "Sicurezza IT",
+    "Compliance"
+   ],
+   "evidenze": [
+    "modello compilato",
+    "testo della comunicazione ai clienti"
+   ],
+   "termini": "",
+   "destinatari": "fornitori di servizi di comunicazione elettronica accessibili al pubblico (per la banca solo se eroga tali servizi; altrimenti riferimento di buona prassi)",
+   "parole": "data breach|dati di pagamento|gravit",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "GPDP-593afe2ef5",
+   "num": "par. 17",
+   "comma": "",
+   "ambito": "Sicurezza dati e sistemi",
+   "macro": "Modello di comunicazione",
+   "obbligo": "Il modello chiede se la comunicazione è stata effettuata anche alle autorità competenti di altri Paesi UE (no/sì, specificando).",
+   "adempimento": "Indicare l'eventuale comunicazione alle autorità di altri Paesi UE",
+   "azioni": [
+    "Verificare la presenza di interessati in altri Paesi UE",
+    "Valutare e documentare le comunicazioni alle autorità estere"
+   ],
+   "processi": [
+    "P046",
+    "P128"
+   ],
+   "uffici": [
+    "DPO",
+    "Legale"
+   ],
+   "evidenze": [
+    "evidenza delle comunicazioni ad autorità estere"
+   ],
+   "termini": "",
+   "destinatari": "fornitori di servizi di comunicazione elettronica accessibili al pubblico (per la banca solo se eroga tali servizi; altrimenti riferimento di buona prassi)",
+   "parole": "data breach|autorit|paesi ue",
+   "rischio": ""
+  }
+ ],
+ "esclusi": [
+  {
+   "fonte_id": "GPDP-562f9e455b",
+   "num": "Premessa",
+   "motivo": "preambolo, rinvii e visti (nessun obbligo)"
+  },
+  {
+   "fonte_id": "GPDP-562f9e455b",
+   "num": "par. 1",
+   "motivo": "considerazioni preliminari e quadro normativo, senza obblighi specifici"
+  },
+  {
+   "fonte_id": "GPDP-562f9e455b",
+   "num": "par. 2",
+   "motivo": "descrittivo: funzione dei cookie"
+  },
+  {
+   "fonte_id": "GPDP-562f9e455b",
+   "num": "par. 1 (2)",
+   "motivo": "duplicato: versione inglese del par. 1"
+  },
+  {
+   "fonte_id": "GPDP-562f9e455b",
+   "num": "par. 2 (2)",
+   "motivo": "duplicato: versione inglese del par. 2"
+  },
+  {
+   "fonte_id": "GPDP-562f9e455b",
+   "num": "par. 3 (2)",
+   "motivo": "duplicato: versione inglese del par. 3"
+  },
+  {
+   "fonte_id": "GPDP-562f9e455b",
+   "num": "par. 4 (2)",
+   "motivo": "duplicato: versione inglese del par. 4"
+  },
+  {
+   "fonte_id": "GPDP-562f9e455b",
+   "num": "par. 5 (2)",
+   "motivo": "duplicato: versione inglese del par. 5"
+  },
+  {
+   "fonte_id": "GPDP-562f9e455b",
+   "num": "par. 6.1",
+   "motivo": "duplicato: versione inglese dei par. 6.1-6.2, già trattati nel blocco 'par. 5' italiano"
+  },
+  {
+   "fonte_id": "GPDP-562f9e455b",
+   "num": "par. 7.1 (2)",
+   "motivo": "duplicato: versione inglese del par. 7.1"
+  },
+  {
+   "fonte_id": "GPDP-562f9e455b",
+   "num": "par. 7.2",
+   "motivo": "duplicato: versione inglese del par. 7.2, già trattato nel blocco 'par. 7.1' italiano"
+  },
+  {
+   "fonte_id": "GPDP-562f9e455b",
+   "num": "par. 8",
+   "motivo": "duplicato: titolo della versione inglese del par. 8, senza contenuto"
+  },
+  {
+   "fonte_id": "GPDP-562f9e455b",
+   "num": "par. 8.1 (2)",
+   "motivo": "duplicato: versione inglese del par. 8.1"
+  },
+  {
+   "fonte_id": "GPDP-562f9e455b",
+   "num": "par. 8.2 (2)",
+   "motivo": "duplicato: versione inglese del par. 8.2 e del dispositivo"
+  }
+ ]
+}
