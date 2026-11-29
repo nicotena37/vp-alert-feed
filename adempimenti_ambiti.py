@@ -106,6 +106,7 @@ lib("Antiriciclaggio||Contrasto al finanziamento del terrorismo", "FT", [("FT-M1
 ])
 exec((SP / "adempimenti_aml_reclami.py").read_text(encoding="utf-8"))   # 29/11/2026: antiriciclaggio completo + gestione reclami
 exec((SP / "adempimenti_trasparenza_usura.py").read_text(encoding="utf-8"))   # 29/11/2026: trasparenza + usura, elenco «da analizzare»
+exec((SP / "adempimenti_trasparenza_analitica.py").read_text(encoding="utf-8"))   # 29/11/2026: trasparenza analitica articolo per articolo
 out = SP / "biblioteca" / "adempimenti_ambiti"; out.mkdir(exist_ok=True)
 _SINT = json.loads((out / "sintesi.json").read_text(encoding="utf-8")) if (out / "sintesi.json").exists() else {}
 for _L in LIB.values():

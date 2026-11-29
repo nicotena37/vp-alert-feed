@@ -1,0 +1,1381 @@
+{
+ "fetta": "S2",
+ "voci": [
+  {
+   "num": "Sezione III - par. 2",
+   "comma": "",
+   "ambito": "Tutela del consumatore",
+   "macro": "Contratti",
+   "obbligo": "I contratti sono redatti in forma scritta (il documento informatico vale nei casi di legge, artt. 20-21 D.Lgs. 82/2005). In caso di inosservanza il contratto è nullo e la nullità può essere fatta valere solo dal cliente. Le integrazioni di un contratto già concluso restano soggette a forma scritta.",
+   "adempimento": "Stipulare per iscritto tutti i contratti e le loro integrazioni",
+   "azioni": [
+    "Prevedere nella normativa interna l'obbligo di forma scritta per contratti e integrazioni",
+    "Configurare i sistemi di firma elettronica conformi al CAD per i contratti digitali",
+    "Bloccare l'attivazione dei rapporti in assenza di contratto firmato",
+    "Controlli di primo livello sulla completezza delle firme"
+   ],
+   "processi": [
+    "P072",
+    "P082",
+    "P079",
+    "P116"
+   ],
+   "uffici": [
+    "Legale",
+    "Organizzazione",
+    "Rete commerciale",
+    "IT"
+   ],
+   "evidenze": [
+    "contratti firmati archiviati",
+    "esiti dei controlli sulla presenza della firma"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "contratt|sottoscri|firma",
+   "rischio": "nullità del contratto (relativa, solo a favore del cliente)"
+  },
+  {
+   "num": "Sezione III - par. 2",
+   "comma": "",
+   "ambito": "Tutela del consumatore",
+   "macro": "Contratti",
+   "obbligo": "La forma scritta non è obbligatoria per operazioni in esecuzione di contratti scritti (es. operazioni regolate in conto corrente) e per operazioni occasionali (es. cambio valuta, assegni circolari) fino a 5.000 euro, purché l'intermediario ne mantenga evidenza e consegni o invii tempestivamente conferma scritta o su supporto durevole con prezzo, commissioni e spese addebitate; restano fermi gli obblighi di pubblicità e l'art. 117, commi 6 e 7, T.U.",
+   "adempimento": "Registrare le operazioni occasionali e inviare conferma scritta con prezzo e spese",
+   "azioni": [
+    "Definire la procedura per operazioni occasionali entro 5.000 euro",
+    "Generare automaticamente la conferma dell'operazione con prezzo, commissioni e spese",
+    "Conservare evidenza delle operazioni occasionali",
+    "Bloccare l'esenzione oltre la soglia di 5.000 euro"
+   ],
+   "processi": [
+    "P100",
+    "P101",
+    "P116",
+    "P156"
+   ],
+   "uffici": [
+    "Organizzazione",
+    "IT",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "registrazioni delle operazioni occasionali",
+    "copie delle conferme consegnate o inviate"
+   ],
+   "termini": "conferma tempestiva",
+   "destinatari": "tutti i clienti",
+   "parole": "valuta|assegn|circolar|occasional|conferma",
+   "rischio": ""
+  },
+  {
+   "num": "Sezione III - par. 2",
+   "comma": "",
+   "ambito": "Tutela del consumatore",
+   "macro": "Contratti",
+   "obbligo": "Un esemplare del contratto, comprensivo delle condizioni generali, è consegnato al cliente; la consegna è attestata da una sottoscrizione del cliente, distinta dalla firma del contratto, apposta sull'esemplare conservato dall'intermediario.",
+   "adempimento": "Consegnare copia del contratto e acquisire firma separata di avvenuta consegna",
+   "azioni": [
+    "Inserire nei moduli contrattuali una casella di firma per ricevuta dell'esemplare",
+    "Consegnare sempre condizioni generali insieme al contratto",
+    "Controllare la presenza della firma di consegna sull'esemplare banca"
+   ],
+   "processi": [
+    "P072",
+    "P082",
+    "P079",
+    "P156"
+   ],
+   "uffici": [
+    "Organizzazione",
+    "Legale",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "esemplari banca con firma di ricevuta",
+    "check-list di apertura rapporto"
+   ],
+   "termini": "alla stipula",
+   "destinatari": "tutti i clienti",
+   "parole": "contratt|consegna|esemplare|sottoscri",
+   "rischio": ""
+  },
+  {
+   "num": "Sezione III - par. 2",
+   "comma": "",
+   "ambito": "Tutela del consumatore",
+   "macro": "Offerta a distanza e fuori sede",
+   "obbligo": "Nei contratti conclusi con strumenti informatici o telematici si osservano anche le norme specifiche su tali tecniche; la copia del contratto può essere consegnata tramite lo stesso strumento purché su supporto durevole, acquisendo l'attestazione esplicita del cliente, separata dalla sottoscrizione, anche in via telematica.",
+   "adempimento": "Fornire copia online su supporto durevole e acquisire attestazione separata di ricezione",
+   "azioni": [
+    "Rendere disponibile il contratto in PDF non modificabile nell'area riservata",
+    "Inserire nel flusso online un'attestazione esplicita di ricezione separata dalla firma",
+    "Tracciare con log l'attestazione e la consegna"
+   ],
+   "processi": [
+    "P063",
+    "P064",
+    "P079",
+    "P120"
+   ],
+   "uffici": [
+    "IT",
+    "Organizzazione",
+    "Legale"
+   ],
+   "evidenze": [
+    "log di consegna del contratto digitale",
+    "attestazioni telematiche del cliente"
+   ],
+   "termini": "alla stipula",
+   "destinatari": "tutti i clienti",
+   "parole": "online|digitale|internet banking|mobile|firma elettronica",
+   "rischio": ""
+  },
+  {
+   "num": "Sezione III - par. 3",
+   "comma": "",
+   "ambito": "Tutela del consumatore",
+   "macro": "Contratti",
+   "obbligo": "I contratti indicano il tasso d'interesse e ogni altro prezzo e condizione praticati, inclusi gli oneri di mora per i crediti, le commissioni, le voci di spesa a carico del cliente (comprese le spese per le comunicazioni della sezione IV) e tutte le condizioni applicate, incluse le condizioni generali.",
+   "adempimento": "Riportare nel contratto tassi, prezzi, spese e tutte le condizioni applicate",
+   "azioni": [
+    "Verificare i modelli contrattuali rispetto al foglio informativo",
+    "Inserire oneri di mora e spese di comunicazione nei contratti di credito e di durata",
+    "Controllo di coerenza contratto/documento di sintesi prima della firma"
+   ],
+   "processi": [
+    "P057",
+    "P082",
+    "P072",
+    "P116"
+   ],
+   "uffici": [
+    "Legale",
+    "Compliance",
+    "Organizzazione",
+    "Crediti"
+   ],
+   "evidenze": [
+    "modelli contrattuali approvati",
+    "verifiche di coerenza con i fogli informativi"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "contratt|condizioni|tass|spese",
+   "rischio": ""
+  },
+  {
+   "num": "Sezione III - par. 3",
+   "comma": "",
+   "ambito": "Tutela del consumatore",
+   "macro": "Contratti",
+   "obbligo": "Sono nulle e si considerano non apposte le clausole di rinvio agli usi per tassi, prezzi e condizioni e quelle che prevedono condizioni sfavorevoli rispetto a quelle pubblicizzate nei fogli informativi e documenti di sintesi; in tal caso, o se il contratto non indica tassi e condizioni, si applicano i tassi BOT (minimo per le attive, massimo per le passive) dei 12 mesi precedenti e gli altri prezzi pubblicizzati più favorevoli; in mancanza di pubblicità nulla è dovuto.",
+   "adempimento": "Eliminare rinvii agli usi e condizioni peggiorative rispetto alla pubblicità",
+   "azioni": [
+    "Revisione legale periodica dei modelli contrattuali per clausole di rinvio agli usi",
+    "Controllo automatico che le condizioni contrattuali non siano peggiori di quelle del foglio informativo",
+    "Gestire i reclami e rimborsi con l'applicazione dei tassi sostitutivi"
+   ],
+   "processi": [
+    "P082",
+    "P072",
+    "P037",
+    "P147"
+   ],
+   "uffici": [
+    "Legale",
+    "Compliance",
+    "IT"
+   ],
+   "evidenze": [
+    "report dei controlli condizioni contratto vs foglio informativo",
+    "pareri legali sui modelli"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "contratt|condizioni|foglio informativo|tass",
+   "rischio": "nullità della clausola e applicazione del tasso sostitutivo BOT"
+  },
+  {
+   "num": "Sezione III - par. 3",
+   "comma": "",
+   "ambito": "Tutela del consumatore",
+   "macro": "Contratti",
+   "obbligo": "In presenza di clausole di indicizzazione il contratto riporta il valore del parametro alla conclusione e le modalità di rilevazione del suo andamento; se elementi di costo dipendono da quotazioni di titoli, valute a data futura o non sono individuati alla redazione, il contratto indica gli elementi per determinarli (e, se il contratto non è scritto, anche nei fogli informativi e nella conferma dell'operazione).",
+   "adempimento": "Indicare parametro di indicizzazione e criteri di calcolo dei costi variabili",
+   "azioni": [
+    "Valorizzare automaticamente il parametro alla data di stipula nel contratto",
+    "Descrivere fonte e modalità di rilevazione del parametro",
+    "Inserire i criteri di calcolo dei costi variabili nelle conferme"
+   ],
+   "processi": [
+    "P082",
+    "P081",
+    "P072",
+    "P120"
+   ],
+   "uffici": [
+    "Crediti",
+    "Legale",
+    "IT"
+   ],
+   "evidenze": [
+    "contratti con valore del parametro alla stipula",
+    "conferme operazione con elementi di calcolo"
+   ],
+   "termini": "alla stipula",
+   "destinatari": "tutti i clienti",
+   "parole": "indicizz|tasso variabile|euribor|parametro",
+   "rischio": ""
+  },
+  {
+   "num": "Sezione III - par. 3",
+   "comma": "",
+   "ambito": "Tutela del consumatore",
+   "macro": "Contratti",
+   "obbligo": "La facoltà di modifica unilaterale può essere convenuta solo secondo l'art. 118 T.U.; per i tassi si richiama l'art. 120 T.U.; nei finanziamenti il tasso annuo indicato non tiene conto degli interessi di mora sulle rate non pagate.",
+   "adempimento": "Pattuire lo ius variandi solo nei limiti dell'art. 118 T.U.",
+   "azioni": [
+    "Verificare che le clausole di modifica unilaterale rispettino art. 118 T.U.",
+    "Escludere gli interessi di mora dal calcolo del tasso annuo indicato",
+    "Allineare la clausola di calcolo degli interessi all'art. 120 T.U."
+   ],
+   "processi": [
+    "P082",
+    "P072",
+    "P116"
+   ],
+   "uffici": [
+    "Legale",
+    "Compliance",
+    "Crediti"
+   ],
+   "evidenze": [
+    "modelli contrattuali con clausola ius variandi verificata"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "modifica unilaterale|ius variandi|tass|mora",
+   "rischio": ""
+  },
+  {
+   "num": "Sezione III - par. 3",
+   "comma": "",
+   "ambito": "Tutela del consumatore",
+   "macro": "Credito immobiliare ai consumatori",
+   "obbligo": "Nei contratti di credito fondiario diversi da quelli dell'art. 120-ter T.U. vanno riportati, anche in allegato, esempi della formula del compenso onnicomprensivo per estinzione anticipata (delibera CICR 9 febbraio 2000), prevedendo che nessun altro onere può essere addebitato.",
+   "adempimento": "Allegare ai contratti di credito fondiario esempi di calcolo del compenso di estinzione",
+   "azioni": [
+    "Predisporre l'allegato con esempi di calcolo del compenso onnicomprensivo",
+    "Inserire la clausola che esclude ogni altro onere",
+    "Verificare in fase di estinzione che non siano addebitati oneri ulteriori"
+   ],
+   "processi": [
+    "P082",
+    "P084"
+   ],
+   "uffici": [
+    "Crediti",
+    "Legale"
+   ],
+   "evidenze": [
+    "allegato esempi di calcolo nei contratti di credito fondiario",
+    "controlli sui conteggi di estinzione"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "fondiari|mutu|estinzione anticipata",
+   "rischio": ""
+  },
+  {
+   "num": "Sezione III - par. 3",
+   "comma": "",
+   "ambito": "Tutela del consumatore",
+   "macro": "Credito immobiliare ai consumatori",
+   "obbligo": "Le banche che offrono mutui a tasso variabile garantiti da ipoteca per l'acquisto dell'abitazione principale devono offrire anche mutui indicizzati al tasso di rifinanziamento principale BCE, con tasso complessivo in linea con le altre indicizzazioni (art. 2, comma 5, D.L. 185/2008); gli spread non devono discostarsi in modo rilevante e ingiustificato dal diverso costo di copertura del rischio di tasso.",
+   "adempimento": "Offrire mutui prima casa indicizzati al tasso BCE con spread coerente",
+   "azioni": [
+    "Inserire nel catalogo prodotti il mutuo indicizzato al tasso BCE",
+    "Documentare la giustificazione dello spread rispetto ai mutui Euribor",
+    "Monitorare periodicamente gli spread applicati"
+   ],
+   "processi": [
+    "P057",
+    "P081",
+    "P058"
+   ],
+   "uffici": [
+    "Marketing",
+    "Crediti",
+    "Compliance"
+   ],
+   "evidenze": [
+    "catalogo prodotti con mutuo indicizzato BCE",
+    "analisi di pricing dello spread"
+   ],
+   "termini": "",
+   "destinatari": "consumatori",
+   "parole": "mutu|abitazione principale|bce|ipotec",
+   "rischio": ""
+  },
+  {
+   "num": "Sezione III - par. 3",
+   "comma": "",
+   "ambito": "Tutela del consumatore",
+   "macro": "Contratti",
+   "obbligo": "Per la remunerazione degli affidamenti e degli sconfinamenti si rinvia al decreto MEF-Presidente CICR del 30 giugno 2012 (art. 117-bis T.U.).",
+   "adempimento": "Applicare la disciplina della remunerazione di affidamenti e sconfinamenti (rinvio)",
+   "azioni": [
+    "Verificare che commissioni su affidamenti e sconfinamenti rispettino il decreto CICR 30/6/2012",
+    "Configurare i sistemi di calcolo delle commissioni conformi"
+   ],
+   "processi": [
+    "P072",
+    "P082",
+    "P084"
+   ],
+   "uffici": [
+    "Crediti",
+    "Compliance",
+    "IT"
+   ],
+   "evidenze": [
+    "parametrizzazione delle commissioni di affidamento e sconfinamento"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "affidament|sconfinament|fido|commissione",
+   "rischio": ""
+  },
+  {
+   "num": "Sezione III - par. 4",
+   "comma": "",
+   "ambito": "Servizi al consumatore",
+   "macro": "Conti di pagamento",
+   "obbligo": "Ai sensi dell'art. 126-noviesdecies T.U. le banche offrono ai consumatori un conto di base con le caratteristiche dell'art. 126-vicies semel T.U.; se già offrono un conto gratuito (ICC pari a 0 euro) per i servizi e le operazioni del decreto MEF l'obbligo è soddisfatto, e il foglio informativo specifica che il conto tiene luogo del conto di base ed è soggetto alla sua disciplina. Si applica il par. 4.1.1-bis della sezione VI.",
+   "adempimento": "Offrire ai consumatori il conto di base o un conto equivalente gratuito",
+   "azioni": [
+    "Inserire il conto di base nel catalogo prodotti",
+    "Se si usa un conto gratuito, indicarlo nel foglio informativo come sostitutivo del conto di base",
+    "Formare la rete sull'offerta del conto di base"
+   ],
+   "processi": [
+    "P057",
+    "P072",
+    "P131"
+   ],
+   "uffici": [
+    "Marketing",
+    "Organizzazione",
+    "Rete commerciale",
+    "Compliance"
+   ],
+   "evidenze": [
+    "foglio informativo del conto di base",
+    "catalogo prodotti"
+   ],
+   "termini": "",
+   "destinatari": "consumatori",
+   "parole": "conto di base|conto di pagamento|conto corrente",
+   "rischio": ""
+  },
+  {
+   "num": "Sezione III - par. 4",
+   "comma": "",
+   "ambito": "Servizi al consumatore",
+   "macro": "Conti di pagamento",
+   "obbligo": "Il conto di base include, a fronte di un canone annuale onnicomprensivo, un numero determinato di operazioni e servizi fissati dal T.U. (Allegato A) e dal decreto MEF; è offerto senza spese alle fasce socialmente svantaggiate individuate dal decreto; possono essere addebitate spese per le operazioni in numero superiore e aggiuntive alle condizioni del decreto. Si applicano tutte le disposizioni di legge su operazioni e servizi bancari.",
+   "adempimento": "Applicare canone onnicomprensivo e gratuità per le fasce svantaggiate",
+   "azioni": [
+    "Parametrizzare canone e franchigie di operazioni secondo il decreto MEF",
+    "Verificare i requisiti per la gratuità delle fasce svantaggiate",
+    "Addebitare solo le operazioni eccedenti o aggiuntive nei limiti del decreto"
+   ],
+   "processi": [
+    "P072",
+    "P120",
+    "P037"
+   ],
+   "uffici": [
+    "Organizzazione",
+    "IT",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "parametrizzazione del conto di base",
+    "documentazione dei requisiti per la gratuità"
+   ],
+   "termini": "canone annuale",
+   "destinatari": "consumatori",
+   "parole": "conto di base|canone",
+   "rischio": ""
+  },
+  {
+   "num": "Sezione III - par. 4",
+   "comma": "",
+   "ambito": "Servizi al consumatore",
+   "macro": "Conti di pagamento",
+   "obbligo": "In deroga alla sezione II par. 8 e all'Allegato 5A, l'ICC del conto di base è calcolato considerando tutti i servizi e le operazioni inclusi e con riferimento ai soli profili tipo del decreto MEF.",
+   "adempimento": "Calcolare l'ICC del conto di base sui profili tipo del decreto MEF",
+   "azioni": [
+    "Configurare il calcolo dell'ICC con tutti i servizi inclusi",
+    "Usare solo i profili tipo del decreto MEF",
+    "Controllare l'ICC riportato nel foglio informativo"
+   ],
+   "processi": [
+    "P072",
+    "P057",
+    "P120"
+   ],
+   "uffici": [
+    "Organizzazione",
+    "IT",
+    "Compliance"
+   ],
+   "evidenze": [
+    "calcolo ICC documentato",
+    "foglio informativo con ICC"
+   ],
+   "termini": "",
+   "destinatari": "consumatori",
+   "parole": "conto di base|icc|indicatore dei costi",
+   "rischio": ""
+  },
+  {
+   "num": "Sezione III - par. 5",
+   "comma": "",
+   "ambito": "Tutela del consumatore",
+   "macro": "Contratti",
+   "obbligo": "Ai sensi dell'art. 120-bis T.U. il cliente può recedere in ogni momento da un contratto a tempo indeterminato senza penalità e senza spese; il rimborso delle spese per servizi aggiuntivi richiesti in occasione del recesso è ammesso solo per servizi non necessari al recesso o, se necessari, quando richiedono l'intervento di un terzo e le spese sono state pubblicizzate e riportate nel contratto (art. 10-bis delibera CICR 4/3/2003), quantificate secondo la sezione XI par. 2.",
+   "adempimento": "Consentire il recesso senza penali e spese dai contratti a tempo indeterminato",
+   "azioni": [
+    "Prevedere nei contratti il recesso gratuito in ogni momento",
+    "Bloccare l'addebito di spese di chiusura non ammesse",
+    "Pubblicizzare e contrattualizzare le sole spese per servizi aggiuntivi ammessi"
+   ],
+   "processi": [
+    "P072",
+    "P084",
+    "P071",
+    "P120"
+   ],
+   "uffici": [
+    "Organizzazione",
+    "IT",
+    "Legale",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "procedura di estinzione dei rapporti",
+    "verifica assenza addebiti alla chiusura"
+   ],
+   "termini": "in ogni momento",
+   "destinatari": "tutti i clienti",
+   "parole": "recesso|estinzione|chiusura",
+   "rischio": ""
+  },
+  {
+   "num": "Sezione III - par. 6",
+   "comma": "",
+   "ambito": "Tutela del consumatore",
+   "macro": "Contratti",
+   "obbligo": "Rinvio agli artt. 120, commi 01, 1 e 3 (decorrenza delle valute e calcolo degli interessi), 120-ter (estinzione anticipata dei mutui immobiliari) e 120-quater (surrogazione e portabilità) del T.U.",
+   "adempimento": "Applicare le norme su valute, estinzione anticipata e portabilità dei mutui (rinvio)",
+   "azioni": [
+    "Verificare la parametrizzazione delle valute e del calcolo interessi secondo art. 120 T.U.",
+    "Gestire l'estinzione anticipata dei mutui senza penali nei casi dell'art. 120-ter",
+    "Presidiare le procedure di surrogazione secondo art. 120-quater"
+   ],
+   "processi": [
+    "P072",
+    "P084",
+    "P083"
+   ],
+   "uffici": [
+    "Crediti",
+    "Organizzazione",
+    "IT"
+   ],
+   "evidenze": [
+    "procedure di surroga ed estinzione",
+    "parametri di valuta verificati"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "valuta|estinzione anticipata|surroga|portabilit",
+   "rischio": ""
+  },
+  {
+   "num": "Sezione IV",
+   "comma": "",
+   "ambito": "Tutela del consumatore",
+   "macro": "Comunicazioni alla clientela",
+   "obbligo": "Il responsabile delle comunicazioni alla clientela è la controparte contrattuale: in caso di cessione del contratto il cessionario; in caso di cessione del credito il cedente, salvo diversa pattuizione; nelle cartolarizzazioni (L. 130/1999) può essere il soggetto individuato contrattualmente. Al cliente va comunque comunicato il responsabile.",
+   "adempimento": "Individuare e comunicare al cliente il responsabile delle comunicazioni dopo cessioni",
+   "azioni": [
+    "Definire nei contratti di cessione/cartolarizzazione chi è responsabile delle comunicazioni",
+    "Inviare al cliente l'informativa sul soggetto responsabile",
+    "Verificare la continuità delle comunicazioni periodiche dopo la cessione"
+   ],
+   "processi": [
+    "P084",
+    "P086",
+    "P150"
+   ],
+   "uffici": [
+    "Legale",
+    "Crediti",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "contratti di cessione con clausola sulle comunicazioni",
+    "lettere di informativa ai clienti"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "cession|cartolarizz",
+   "rischio": ""
+  },
+  {
+   "num": "Sezione IV",
+   "comma": "",
+   "ambito": "Tutela del consumatore",
+   "macro": "Comunicazioni alla clientela",
+   "obbligo": "Nei rapporti con non consumatori, in caso di cessione di rapporti ex art. 58 T.U. o di operazioni con successione e cambio IBAN (es. fusioni), se non si seguono procedure analoghe al par. 2-ter sez. XI, il cessionario comunica almeno 30 giorni prima ai titolari di conti correnti e di pagamento le informazioni per fruire senza interruzioni dei servizi; nelle procedure di risoluzione delle crisi entro 20 giorni lavorativi dalla cessione. Per le sofferenze resta fermo il par. 4 della sezione VII-ter.",
+   "adempimento": "Avvisare almeno 30 giorni prima i correntisti del cambio IBAN da cessione",
+   "azioni": [
+    "Pianificare nei progetti di fusione/cessione l'invio delle comunicazioni ai correntisti",
+    "Predisporre lettera con nuovo IBAN e istruzioni per i servizi di pagamento",
+    "Tracciare data di invio per dimostrare il preavviso di 30 giorni"
+   ],
+   "processi": [
+    "P072",
+    "P015",
+    "P102",
+    "P103"
+   ],
+   "uffici": [
+    "Organizzazione",
+    "Sistemi di pagamento",
+    "Legale",
+    "IT"
+   ],
+   "evidenze": [
+    "log di invio delle comunicazioni con data",
+    "piano di migrazione"
+   ],
+   "termini": "almeno 30 giorni prima; 20 giorni lavorativi in caso di risoluzione",
+   "destinatari": "clienti diversi dai consumatori",
+   "parole": "iban|fusione|cession|migrazione",
+   "rischio": ""
+  },
+  {
+   "num": "Sezione IV - par. 2",
+   "comma": "",
+   "ambito": "Tutela del consumatore",
+   "macro": "Comunicazioni alla clientela",
+   "obbligo": "Le modifiche unilaterali sono disciplinate dall'art. 118 T.U. e, riguardando solo le variazioni previste dal contratto, non possono introdurre nuove clausole; non rilevano le variazioni di parametri prescelti dalle parti e sottratte alla loro volontà. Le comunicazioni di modifica unilaterale sono sempre gratuite.",
+   "adempimento": "Gestire le modifiche unilaterali secondo art. 118 T.U. con comunicazioni gratuite",
+   "azioni": [
+    "Verificare che ogni proposta di modifica rientri tra quelle previste dal contratto",
+    "Escludere l'introduzione di nuove clausole tramite ius variandi",
+    "Inviare la proposta senza addebito di spese",
+    "Controllo di Compliance preventivo sulle campagne di variazione"
+   ],
+   "processi": [
+    "P072",
+    "P084",
+    "P037",
+    "P120"
+   ],
+   "uffici": [
+    "Compliance",
+    "Organizzazione",
+    "Legale",
+    "IT"
+   ],
+   "evidenze": [
+    "dossier delle manovre di modifica unilaterale",
+    "log di invio gratuito"
+   ],
+   "termini": "termini dell'art. 118 T.U.",
+   "destinatari": "tutti i clienti",
+   "parole": "modifica unilaterale|variazione|ius variandi|proposta di modifica",
+   "rischio": "inefficacia delle modifiche sfavorevoli (art. 118 T.U.)"
+  },
+  {
+   "num": "Sezione IV - par. 2",
+   "comma": "",
+   "ambito": "Tutela del consumatore",
+   "macro": "Comunicazioni alla clientela",
+   "obbligo": "Nei rapporti al portatore le modifiche unilaterali sono comunicate, rispettando lo stesso termine, con strumenti impersonali accessibili nelle dipendenze (es. cartello nei locali aperti al pubblico) e contestualmente sul sito internet, ove esistente.",
+   "adempimento": "Comunicare le modifiche ai rapporti al portatore con avvisi in filiale e sul sito",
+   "azioni": [
+    "Predisporre cartelli di avviso nelle dipendenze",
+    "Pubblicare contestualmente la notizia sul sito internet",
+    "Verificare l'affissione con check-list di filiale"
+   ],
+   "processi": [
+    "P075",
+    "P061",
+    "P063"
+   ],
+   "uffici": [
+    "Rete commerciale",
+    "Marketing",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "foto o attestazioni di affissione",
+    "pagina del sito con data di pubblicazione"
+   ],
+   "termini": "stesso termine dell'art. 118 T.U.",
+   "destinatari": "tutti i clienti",
+   "parole": "portatore|libretto|avviso",
+   "rischio": ""
+  },
+  {
+   "num": "Sezione IV - par. 2",
+   "comma": "",
+   "ambito": "Tutela del consumatore",
+   "macro": "Credito ai consumatori",
+   "obbligo": "Nei contratti di credito immobiliare ai consumatori e di credito ai consumatori la comunicazione di modifica unilaterale è integrata con gli elementi degli artt. 120-noviesdecies, comma 2-bis, e 125-bis, comma 3-bis, T.U.",
+   "adempimento": "Integrare le comunicazioni di modifica nei crediti ai consumatori con gli elementi di legge",
+   "azioni": [
+    "Aggiornare i modelli di comunicazione di modifica per credito ai consumatori e immobiliare",
+    "Verificare la presenza degli elementi richiesti dagli artt. 120-noviesdecies e 125-bis T.U."
+   ],
+   "processi": [
+    "P084",
+    "P120"
+   ],
+   "uffici": [
+    "Crediti",
+    "Legale",
+    "Compliance"
+   ],
+   "evidenze": [
+    "modelli di comunicazione aggiornati"
+   ],
+   "termini": "",
+   "destinatari": "consumatori",
+   "parole": "credito ai consumatori|mutu|modifica unilaterale|prestit",
+   "rischio": ""
+  },
+  {
+   "num": "Sezione IV - par. 3.1",
+   "comma": "",
+   "ambito": "Tutela del consumatore",
+   "macro": "Comunicazioni alla clientela",
+   "obbligo": "Nei contratti di durata l'intermediario fornisce, alla scadenza e comunque almeno una volta all'anno, una comunicazione analitica sullo svolgimento del rapporto e sulle condizioni economiche applicate, mediante rendiconto (estratto conto per i rapporti in c/c) e documento di sintesi; le parti possono concordare una diversa periodicità. In assenza di opposizione scritta le comunicazioni si intendono approvate dopo 60 giorni dal ricevimento. Per le garanzie, le comunicazioni contengono le informazioni rilevanti (es. esposizione del debitore principale).",
+   "adempimento": "Inviare almeno una volta l'anno il rendiconto e il documento di sintesi",
+   "azioni": [
+    "Pianificare le elaborazioni periodiche di rendiconto e documento di sintesi",
+    "Includere le informazioni per i garanti",
+    "Monitorare gli invii falliti o non recapitati",
+    "Gestire le opposizioni scritte entro 60 giorni"
+   ],
+   "processi": [
+    "P072",
+    "P073",
+    "P084",
+    "P074"
+   ],
+   "uffici": [
+    "Organizzazione",
+    "IT",
+    "Crediti"
+   ],
+   "evidenze": [
+    "log di invio delle comunicazioni periodiche",
+    "copie dei rendiconti archiviate"
+   ],
+   "termini": "almeno annuale; approvazione tacita dopo 60 giorni",
+   "destinatari": "tutti i clienti",
+   "parole": "rendiconto|estratto conto|documento di sintesi|comunicazione periodica",
+   "rischio": ""
+  },
+  {
+   "num": "Sezione IV - par. 3.1",
+   "comma": "",
+   "ambito": "Tutela del consumatore",
+   "macro": "Comunicazioni alla clientela",
+   "obbligo": "Il rendiconto indica tutte le movimentazioni, le somme addebitate o accreditate, il saldo e ogni informazione utile; il documento di sintesi, datato e numerato progressivamente, aggiorna quello unito al contratto, evidenzia graficamente (es. grassetto) le condizioni modificate e, in quello inviato con il rendiconto al 31 dicembre, indica il numero complessivo delle variazioni dell'anno.",
+   "adempimento": "Redigere rendiconto e documento di sintesi con contenuti ed evidenze richiesti",
+   "azioni": [
+    "Configurare la numerazione progressiva e la data del documento di sintesi",
+    "Evidenziare in grassetto le condizioni variate",
+    "Inserire il contatore annuo delle variazioni nel documento al 31 dicembre"
+   ],
+   "processi": [
+    "P072",
+    "P073",
+    "P084",
+    "P120"
+   ],
+   "uffici": [
+    "IT",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "campioni di documenti di sintesi verificati",
+    "specifiche dei tracciati di stampa"
+   ],
+   "termini": "al 31 dicembre per il numero delle variazioni",
+   "destinatari": "tutti i clienti",
+   "parole": "documento di sintesi|rendiconto|estratto conto",
+   "rischio": ""
+  },
+  {
+   "num": "Sezione IV - par. 3.1",
+   "comma": "",
+   "ambito": "Tutela del consumatore",
+   "macro": "Comunicazioni alla clientela",
+   "obbligo": "Le comunicazioni periodiche possono essere omesse, se convenuto, per rapporti senza movimenti da oltre un anno con saldo creditore non superiore a 2.500 euro; il documento di sintesi può essere omesso se le condizioni non sono variate, purché il cliente possa ottenerne gratuitamente e tempestivamente copia o, in regime telematico, accedervi sempre sul sito o riceverlo via e-mail.",
+   "adempimento": "Omettere comunicazioni solo nei casi ammessi garantendo accesso gratuito al documento di sintesi",
+   "azioni": [
+    "Parametrizzare l'omissione per rapporti dormienti con saldo fino a 2.500 euro solo se pattuita",
+    "Rendere disponibile il documento di sintesi aggiornato nell'area riservata",
+    "Gestire gratuitamente e tempestivamente le richieste di copia"
+   ],
+   "processi": [
+    "P072",
+    "P073",
+    "P063",
+    "P071"
+   ],
+   "uffici": [
+    "IT",
+    "Organizzazione",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "regole di soppressione documentate",
+    "registro delle richieste di copia evase"
+   ],
+   "termini": "rapporti senza movimenti da oltre un anno",
+   "destinatari": "tutti i clienti",
+   "parole": "documento di sintesi|comunicazione periodica|dormient",
+   "rischio": ""
+  },
+  {
+   "num": "Sezione IV - par. 3.1",
+   "comma": "",
+   "ambito": "Tutela del consumatore",
+   "macro": "Comunicazioni alla clientela",
+   "obbligo": "Il contratto stabilisce le modalità di invio e i costi delle diverse tecniche; le modalità disponibili includono sempre forma cartacea ed elettronica, su supporto durevole; il cliente può cambiarle in ogni momento salvo incompatibilità; solo con clienti obbligati alla PEC l'offerta può prevedere la sola forma elettronica.",
+   "adempimento": "Offrire comunicazioni cartacee ed elettroniche e consentire il cambio di modalità",
+   "azioni": [
+    "Prevedere nel contratto modalità e costi di invio",
+    "Permettere al cliente di cambiare modalità da filiale e canali online",
+    "Limitare la sola forma elettronica ai clienti obbligati alla PEC"
+   ],
+   "processi": [
+    "P072",
+    "P063",
+    "P071",
+    "P079"
+   ],
+   "uffici": [
+    "Organizzazione",
+    "IT",
+    "Legale"
+   ],
+   "evidenze": [
+    "contratti con clausola sulle modalità di invio",
+    "log delle variazioni di modalità richieste"
+   ],
+   "termini": "in ogni momento",
+   "destinatari": "tutti i clienti",
+   "parole": "comunicazion|cartace|elettronic|pec|documenti online",
+   "rischio": ""
+  },
+  {
+   "num": "Sezione IV - par. 3.1",
+   "comma": "",
+   "ambito": "Tutela del consumatore",
+   "macro": "Comunicazioni alla clientela",
+   "obbligo": "Ai sensi dell'art. 127-bis T.U. le comunicazioni periodiche (par. 3.1 e 3.2) sono gratuite se telematiche; il contratto può prevedere spese, adeguate e proporzionate ai costi e quantificate secondo la sezione XI par. 2, solo per invii non telematici, ulteriori o più frequenti o con strumenti diversi da quelli contrattuali.",
+   "adempimento": "Non addebitare spese per comunicazioni telematiche e contenere quelle cartacee ai costi",
+   "azioni": [
+    "Azzerare le spese per le comunicazioni telematiche",
+    "Documentare la quantificazione dei costi delle comunicazioni cartacee",
+    "Verificare periodicamente gli addebiti per spese di comunicazione"
+   ],
+   "processi": [
+    "P072",
+    "P120",
+    "P037"
+   ],
+   "uffici": [
+    "Organizzazione",
+    "Compliance",
+    "IT"
+   ],
+   "evidenze": [
+    "analisi di quantificazione delle spese",
+    "report sugli addebiti per comunicazioni"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "spese di invio|comunicazion|postali",
+   "rischio": ""
+  },
+  {
+   "num": "Sezione IV - par. 3.1",
+   "comma": "",
+   "ambito": "Tutela del consumatore",
+   "macro": "Comunicazioni alla clientela",
+   "obbligo": "Se il contratto prevede lo strumento informatico, i termini per recesso o contestazione dell'estratto conto decorrono dalla ricezione, intesa come possibilità di accedere al contenuto; le comunicazioni periodiche informano dell'esistenza di procedure di portabilità dei rapporti e rinviano alle Guide della sezione II par. 2 ove previste.",
+   "adempimento": "Indicare nelle comunicazioni la portabilità e far decorrere i termini dall'accesso",
+   "azioni": [
+    "Tracciare la data di messa a disposizione e accesso delle comunicazioni online",
+    "Inserire nei rendiconti il richiamo alle procedure di portabilità e alle Guide",
+    "Calcolare i termini di contestazione dalla ricezione"
+   ],
+   "processi": [
+    "P063",
+    "P072",
+    "P084"
+   ],
+   "uffici": [
+    "IT",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "log di disponibilità e accesso ai documenti online",
+    "modelli di rendiconto con richiamo alla portabilità"
+   ],
+   "termini": "dalla ricezione",
+   "destinatari": "tutti i clienti",
+   "parole": "estratto conto|portabilit|trasferimento|comunicazioni online",
+   "rischio": ""
+  },
+  {
+   "num": "Sezione IV - par. 3.2",
+   "comma": "",
+   "ambito": "Tutela del consumatore",
+   "macro": "Comunicazioni alla clientela",
+   "obbligo": "Per i rapporti in conto corrente estratto conto e documento di sintesi sono inviati con periodicità annuale o, a scelta del cliente, semestrale, trimestrale o mensile; negli estratti conto sono indicate le modalità di calcolo degli interessi.",
+   "adempimento": "Inviare l'estratto conto con la periodicità scelta e il calcolo degli interessi",
+   "azioni": [
+    "Raccogliere la scelta di periodicità all'apertura del conto",
+    "Configurare le elaborazioni secondo la periodicità scelta",
+    "Inserire nell'estratto le modalità di calcolo degli interessi"
+   ],
+   "processi": [
+    "P072",
+    "P120"
+   ],
+   "uffici": [
+    "Organizzazione",
+    "IT"
+   ],
+   "evidenze": [
+    "anagrafica della periodicità scelta",
+    "estratti conto campione"
+   ],
+   "termini": "annuale, semestrale, trimestrale o mensile",
+   "destinatari": "tutti i clienti",
+   "parole": "estratto conto|conto corrente",
+   "rischio": ""
+  },
+  {
+   "num": "Sezione IV - par. 3.2",
+   "comma": "",
+   "ambito": "Tutela del consumatore",
+   "macro": "Comunicazioni alla clientela",
+   "obbligo": "Per clienti al dettaglio titolari di conto corrente, l'estratto conto al 31 dicembre riporta il riepilogo delle spese complessive dell'anno per tenuta del conto, gestione della liquidità e pagamenti, con numero delle operazioni per categoria, totale e parziali per servizio, e con separata evidenza dei costi di affidamenti e sconfinamenti (non per i conti di pagamento della sez. VI par. 4.1.1-bis, che rinviano al Riepilogo delle spese).",
+   "adempimento": "Riportare nell'estratto al 31 dicembre il riepilogo annuo delle spese",
+   "azioni": [
+    "Sviluppare il prospetto riepilogativo annuale delle spese per servizio",
+    "Separare i costi di affidamenti e sconfinamenti",
+    "Includere spese di carte, bonifici, assegni, utenze e invio documenti"
+   ],
+   "processi": [
+    "P072",
+    "P109",
+    "P110",
+    "P120"
+   ],
+   "uffici": [
+    "IT",
+    "Organizzazione",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "estratti conto al 31 dicembre con riepilogo spese",
+    "test di quadratura del riepilogo"
+   ],
+   "termini": "annuale al 31 dicembre",
+   "destinatari": "clienti al dettaglio",
+   "parole": "estratto conto|riepilogo|spese|conto corrente",
+   "rischio": ""
+  },
+  {
+   "num": "Sezione IV - par. 3.2",
+   "comma": "",
+   "ambito": "Servizi al consumatore",
+   "macro": "Conti di pagamento",
+   "obbligo": "Ai consumatori titolari di conti di pagamento (sez. VI par. 4.1.1-bis) è fornito gratuitamente almeno una volta l'anno il Riepilogo delle spese conforme al Reg. (UE) 2018/33, con tutte le spese del periodo, tasso e interessi debitori per sconfinamenti senza affidamento e tasso e interessi creditori, usando la terminologia standardizzata della Banca d'Italia (art. 126-undecies T.U.).",
+   "adempimento": "Fornire gratuitamente almeno una volta l'anno il Riepilogo delle spese",
+   "azioni": [
+    "Produrre il Riepilogo delle spese secondo il formato del Reg. UE 2018/33",
+    "Usare la terminologia standardizzata dell'elenco Banca d'Italia",
+    "Non addebitare costi per il Riepilogo",
+    "Tracciare l'invio annuale"
+   ],
+   "processi": [
+    "P072",
+    "P120",
+    "P063"
+   ],
+   "uffici": [
+    "IT",
+    "Organizzazione",
+    "Sistemi di pagamento",
+    "Compliance"
+   ],
+   "evidenze": [
+    "Riepiloghi delle spese archiviati",
+    "log di invio annuale"
+   ],
+   "termini": "almeno annuale",
+   "destinatari": "consumatori",
+   "parole": "riepilogo delle spese|conto di pagamento|conto corrente",
+   "rischio": ""
+  },
+  {
+   "num": "Sezione IV - par. 3.2",
+   "comma": "",
+   "ambito": "Servizi al consumatore",
+   "macro": "Conti di pagamento",
+   "obbligo": "Il Riepilogo delle spese al 31 dicembre riporta l'ICC pubblicizzato nel Documento informativo sulle spese alla data di invio (o, per conti non più commercializzati, ricalcolato con le modifiche generalizzate), secondo gli Allegati 6 e 6A, e nel riquadro 'Indicatore dei costi complessivi' la frase prescritta che invita a confrontare le spese con i costi orientativi e verificare offerte più convenienti.",
+   "adempimento": "Inserire ICC e frase standard di confronto nel Riepilogo delle spese",
+   "azioni": [
+    "Valorizzare l'ICC dal Documento informativo sulle spese alla data di invio",
+    "Ricalcolare l'ICC per i conti non più commercializzati",
+    "Inserire testualmente la frase prescritta nel riquadro ICC"
+   ],
+   "processi": [
+    "P072",
+    "P120",
+    "P057"
+   ],
+   "uffici": [
+    "IT",
+    "Organizzazione",
+    "Compliance"
+   ],
+   "evidenze": [
+    "Riepilogo delle spese campione verificato",
+    "calcolo ICC documentato"
+   ],
+   "termini": "al 31 dicembre",
+   "destinatari": "consumatori",
+   "parole": "riepilogo delle spese|icc|indicatore dei costi",
+   "rischio": ""
+  },
+  {
+   "num": "Sezione IV - par. 3.2",
+   "comma": "",
+   "ambito": "Tutela del consumatore",
+   "macro": "Comunicazioni alla clientela",
+   "obbligo": "Per i libretti di risparmio al portatore le banche mettono a disposizione l'estratto conto annuale e il documento di sintesi per 30 giorni dal 1° gennaio presso la succursale del rapporto; il documento di sintesi può essere omesso se le condizioni non sono variate.",
+   "adempimento": "Mettere a disposizione in filiale per 30 giorni l'estratto dei libretti al portatore",
+   "azioni": [
+    "Stampare e rendere disponibili in filiale gli estratti dei libretti al portatore dal 1° gennaio",
+    "Conservare evidenza della disponibilità per 30 giorni"
+   ],
+   "processi": [
+    "P075",
+    "P061"
+   ],
+   "uffici": [
+    "Rete commerciale",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "evidenza di disponibilità in filiale"
+   ],
+   "termini": "30 giorni dal 1° gennaio",
+   "destinatari": "tutti i clienti",
+   "parole": "libretto|portatore|risparmio",
+   "rischio": ""
+  },
+  {
+   "num": "Sezione IV - par. 3.2",
+   "comma": "",
+   "ambito": "Tutela del consumatore",
+   "macro": "Credito immobiliare ai consumatori",
+   "obbligo": "Per i contratti di credito fondiario le comunicazioni periodiche includono le modalità di estinzione anticipata e gli oneri connessi, espressi come compenso onnicomprensivo.",
+   "adempimento": "Indicare nelle comunicazioni sui mutui fondiari modalità e oneri di estinzione",
+   "azioni": [
+    "Integrare i modelli di comunicazione periodica dei mutui fondiari",
+    "Calcolare e riportare il compenso onnicomprensivo"
+   ],
+   "processi": [
+    "P084",
+    "P120"
+   ],
+   "uffici": [
+    "Crediti",
+    "IT"
+   ],
+   "evidenze": [
+    "comunicazioni periodiche dei mutui fondiari"
+   ],
+   "termini": "periodica",
+   "destinatari": "tutti i clienti",
+   "parole": "fondiari|mutu|estinzione anticipata",
+   "rischio": ""
+  },
+  {
+   "num": "Sezione IV - par. 3.2",
+   "comma": "",
+   "ambito": "Tutela del consumatore",
+   "macro": "Comunicazioni alla clientela",
+   "obbligo": "Per i depositi titoli a custodia e amministrazione le parti possono convenire di omettere la comunicazione se il valore nominale non supera 10.000 euro e non vi sono movimenti da oltre un anno, o, entro lo stesso limite, anche con movimenti se le informazioni sono già in altre comunicazioni riepilogative.",
+   "adempimento": "Applicare l'omissione delle comunicazioni sui depositi titoli solo entro 10.000 euro",
+   "azioni": [
+    "Parametrizzare l'omissione per depositi titoli fino a 10.000 euro se pattuita",
+    "Verificare che le informazioni siano presenti in altre comunicazioni riepilogative"
+   ],
+   "processi": [
+    "P074",
+    "P094"
+   ],
+   "uffici": [
+    "Organizzazione",
+    "IT"
+   ],
+   "evidenze": [
+    "regole di soppressione documentate",
+    "clausole contrattuali di omissione"
+   ],
+   "termini": "assenza di movimenti da oltre un anno",
+   "destinatari": "tutti i clienti",
+   "parole": "deposito titoli|custodia|dossier titoli",
+   "rischio": ""
+  },
+  {
+   "num": "Sezione IV - par. 4",
+   "comma": "",
+   "ambito": "Tutela del consumatore",
+   "macro": "Comunicazioni alla clientela",
+   "obbligo": "Il cliente, chi gli succede e chi subentra nell'amministrazione dei suoi beni hanno diritto di ottenere, a proprie spese, entro un congruo termine e comunque non oltre 90 giorni dalla richiesta, copia della documentazione su singole operazioni degli ultimi 10 anni; possono essere addebitati solo i costi di produzione e l'intermediario indica al momento della richiesta il presumibile importo delle spese. Resta fermo il diritto di accesso ai dati personali.",
+   "adempimento": "Evadere entro 90 giorni le richieste di documentazione degli ultimi 10 anni",
+   "azioni": [
+    "Istituire un registro delle richieste di documentazione con scadenza a 90 giorni",
+    "Comunicare al cliente il preventivo di spesa al momento della richiesta",
+    "Addebitare solo i costi di produzione secondo tariffario",
+    "Garantire la conservazione e reperibilità dei documenti per 10 anni"
+   ],
+   "processi": [
+    "P071",
+    "P156",
+    "P072",
+    "P084"
+   ],
+   "uffici": [
+    "Organizzazione",
+    "Rete commerciale",
+    "Legale"
+   ],
+   "evidenze": [
+    "registro richieste con date di ricevimento ed evasione",
+    "preventivi di spesa comunicati"
+   ],
+   "termini": "entro 90 giorni; operazioni degli ultimi 10 anni",
+   "destinatari": "tutti i clienti",
+   "parole": "richiesta document|copia|119|archivio",
+   "rischio": ""
+  },
+  {
+   "num": "Sezione V",
+   "comma": "",
+   "ambito": "Tutela del consumatore",
+   "macro": "Offerta a distanza e fuori sede",
+   "obbligo": "Nell'uso di tecniche di comunicazione a distanza (anche da parte di soggetti incaricati) per informativa precontrattuale, comunicazioni non richieste e stipula, gli obblighi della sezione si aggiungono a quelli delle altre sezioni; si applicano anche le norme del Codice del Consumo (sez. IV-bis, artt. 67-bis e 67-decies) sulla commercializzazione a distanza di servizi finanziari ai consumatori.",
+   "adempimento": "Presidiare l'offerta a distanza applicando anche il Codice del Consumo (rinvio)",
+   "azioni": [
+    "Mappare i canali a distanza e i soggetti incaricati dell'offerta",
+    "Integrare la normativa interna con gli obblighi del Codice del Consumo",
+    "Vincolare contrattualmente i soggetti incaricati al rispetto della disciplina"
+   ],
+   "processi": [
+    "P063",
+    "P064",
+    "P065",
+    "P116"
+   ],
+   "uffici": [
+    "Compliance",
+    "Organizzazione",
+    "Legale"
+   ],
+   "evidenze": [
+    "normativa interna sui canali a distanza",
+    "contratti con soggetti incaricati"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "online|internet banking|mobile|contact center|distanza",
+   "rischio": ""
+  },
+  {
+   "num": "Sezione V - par. 2.2",
+   "comma": "",
+   "ambito": "Tutela del consumatore",
+   "macro": "Offerta a distanza e fuori sede",
+   "obbligo": "Gli intermediari e i soggetti incaricati con sito internet pubblicano sul sito le Guide e i fogli informativi dei prodotti offerti e, per i conti di pagamento della sez. VI par. 4.1.1-bis, il Documento informativo sulle spese e il glossario.",
+   "adempimento": "Pubblicare sul sito Guide, fogli informativi, Documento informativo sulle spese e glossario",
+   "azioni": [
+    "Gestire la sezione trasparenza del sito con tutti i documenti aggiornati",
+    "Verificare periodicamente la corrispondenza tra catalogo prodotti e documenti pubblicati",
+    "Estendere l'obbligo ai soggetti incaricati con sito proprio"
+   ],
+   "processi": [
+    "P063",
+    "P057",
+    "P048"
+   ],
+   "uffici": [
+    "Marketing",
+    "IT",
+    "Compliance"
+   ],
+   "evidenze": [
+    "pagina trasparenza del sito con storico versioni",
+    "check periodico di allineamento"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "sito|foglio informativo|guida|trasparenza",
+   "rischio": ""
+  },
+  {
+   "num": "Sezione V - par. 2.2",
+   "comma": "",
+   "ambito": "Tutela del consumatore",
+   "macro": "Offerta a distanza e fuori sede",
+   "obbligo": "Con altre tecniche a distanza, i fogli informativi, il Documento informativo sulle spese, il glossario e le Guide sono messi a disposizione con la stessa tecnica usata per la conclusione, su carta o altro supporto durevole, in tempo utile prima che il cliente sia vincolato; i fogli informativi e documenti di sintesi includono i costi del mezzo di comunicazione, i recapiti dell'intermediario e le informazioni degli artt. 67-quater-67-octies Codice del Consumo, tra cui esistenza o meno del diritto di recesso entro 14 giorni e relative modalità e importi (con le esclusioni per i servizi di pagamento ex art. 126-quater T.U.).",
+   "adempimento": "Fornire su supporto durevole l'informativa precontrattuale prima della conclusione a distanza",
+   "azioni": [
+    "Inserire nei flussi online la consegna obbligatoria dei documenti precontrattuali prima della firma",
+    "Integrare fogli informativi con costi del canale, recapiti e diritto di recesso di 14 giorni",
+    "Tracciare la messa a disposizione con log"
+   ],
+   "processi": [
+    "P063",
+    "P064",
+    "P065",
+    "P079"
+   ],
+   "uffici": [
+    "IT",
+    "Organizzazione",
+    "Legale",
+    "Compliance"
+   ],
+   "evidenze": [
+    "log di consegna dei documenti precontrattuali",
+    "fogli informativi per canale a distanza"
+   ],
+   "termini": "prima che il cliente sia vincolato; recesso entro 14 giorni",
+   "destinatari": "tutti i clienti",
+   "parole": "online|distanza|foglio informativo|recesso",
+   "rischio": ""
+  },
+  {
+   "num": "Sezione V - par. 2.2",
+   "comma": "",
+   "ambito": "Tutela del consumatore",
+   "macro": "Offerta a distanza e fuori sede",
+   "obbligo": "Per il credito immobiliare ai consumatori si applica la sezione VI-bis e per il credito ai consumatori la sezione VII. Nelle comunicazioni telefoniche ai consumatori (art. 67-novies Codice del Consumo) l'intermediario dichiara all'inizio identità e fine commerciale; previo consenso fornisce solo identità e rapporto dell'operatore, caratteristiche principali, costo totale o base di calcolo, esistenza del diritto di recesso, informando che ulteriori informazioni sono disponibili su richiesta.",
+   "adempimento": "Applicare lo script obbligatorio nelle chiamate commerciali ai consumatori",
+   "azioni": [
+    "Predisporre script telefonici con identità e fine commerciale all'avvio",
+    "Raccogliere il consenso prima di fornire le informazioni ridotte",
+    "Registrare e campionare le chiamate per controllo qualità",
+    "Formare gli operatori del contact center"
+   ],
+   "processi": [
+    "P065",
+    "P068",
+    "P131"
+   ],
+   "uffici": [
+    "Rete commerciale",
+    "Marketing",
+    "Compliance"
+   ],
+   "evidenze": [
+    "script approvati",
+    "registrazioni e controlli a campione"
+   ],
+   "termini": "all'inizio della conversazione",
+   "destinatari": "consumatori",
+   "parole": "telefon|contact center|chiamat|teleselling",
+   "rischio": ""
+  },
+  {
+   "num": "Sezione V - par. 2.2",
+   "comma": "",
+   "ambito": "Tutela del consumatore",
+   "macro": "Offerta a distanza e fuori sede",
+   "obbligo": "Con tecniche a distanza il testo contrattuale è fornito su carta o altro supporto durevole (gli obblighi della sez. II par. 6 si intendono assolti con l'art. 67-undecies, comma 1, Codice del Consumo); se il contratto è concluso su richiesta del cliente con una tecnica che non consente di trasmettere Guida, foglio informativo, Documento informativo sulle spese e glossario, questi sono messi a disposizione subito dopo la conclusione (salvo operazioni in esecuzione di contratti già stipulati).",
+   "adempimento": "Trasmettere contratto e documenti di trasparenza su supporto durevole, anche subito dopo",
+   "azioni": [
+    "Inviare automaticamente il contratto su supporto durevole dopo la stipula a distanza",
+    "Prevedere l'invio immediato post-conclusione dei documenti non trasmissibili prima",
+    "Monitorare gli invii mancati"
+   ],
+   "processi": [
+    "P063",
+    "P065",
+    "P079",
+    "P156"
+   ],
+   "uffici": [
+    "IT",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "log di invio dei contratti e documenti",
+    "archivio dei contratti a distanza"
+   ],
+   "termini": "subito dopo la conclusione",
+   "destinatari": "tutti i clienti",
+   "parole": "distanza|online|contratt|telefon",
+   "rischio": ""
+  },
+  {
+   "num": "Sezione V - par. 2.3",
+   "comma": "",
+   "ambito": "Tutela del consumatore",
+   "macro": "Offerta a distanza e fuori sede",
+   "obbligo": "Ai sensi dell'art. 67-sexiesdecies Codice del Consumo l'intermediario richiede il preventivo consenso del consumatore all'uso di chiamate automatizzate, fax o strumenti di comunicazione individuale (e-mail, posta, telefono), senza costi per il consumatore; il consenso deve essere libero, esplicito e differenziato per finalità e categorie di servizi. Può non richiederlo se il consumatore ha fornito i recapiti e-mail o postali in occasione di un servizio analogo, ma ad ogni comunicazione va informato della possibilità di opporsi in ogni momento, gratuitamente, con un indirizzo valido. Restano ferme le norme su commercio elettronico, privacy e pratiche commerciali scorrette.",
+   "adempimento": "Acquisire consenso specifico per le comunicazioni commerciali a distanza e gestire l'opposizione",
+   "azioni": [
+    "Raccogliere consensi differenziati per finalità e categoria di servizio",
+    "Verificare il consenso prima di ogni campagna",
+    "Inserire in ogni comunicazione il recapito gratuito per opporsi",
+    "Gestire tempestivamente le liste di opposizione"
+   ],
+   "processi": [
+    "P068",
+    "P069",
+    "P065",
+    "P054"
+   ],
+   "uffici": [
+    "Marketing",
+    "Compliance",
+    "IT"
+   ],
+   "evidenze": [
+    "registro dei consensi",
+    "liste di opposizione aggiornate",
+    "controlli pre-campagna"
+   ],
+   "termini": "in ogni momento per l'opposizione",
+   "destinatari": "consumatori",
+   "parole": "campagn|consenso|marketing|newsletter|e-mail",
+   "rischio": "sanzioni per pratiche commerciali scorrette e violazioni privacy"
+  },
+  {
+   "num": "Sezione V - par. 3",
+   "comma": "",
+   "ambito": "Tutela del consumatore",
+   "macro": "Offerta a distanza e fuori sede",
+   "obbligo": "La stipula a distanza è ammessa nel rispetto della sezione III par. 2; il consumatore ha diritto di chiedere in ogni momento copia cartacea del contratto e di cambiare la tecnica di comunicazione, salvo incompatibilità (art. 67-undecies, comma 3, Codice del Consumo).",
+   "adempimento": "Garantire copia cartacea del contratto e cambio del canale su richiesta",
+   "azioni": [
+    "Gestire le richieste di copia cartacea dei contratti online",
+    "Consentire il cambio della tecnica di comunicazione",
+    "Verificare la conformità dei processi di stipula a distanza alla sez. III par. 2"
+   ],
+   "processi": [
+    "P079",
+    "P063",
+    "P071"
+   ],
+   "uffici": [
+    "Organizzazione",
+    "IT",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "registro richieste di copia cartacea",
+    "procedure di stipula a distanza"
+   ],
+   "termini": "in qualsiasi momento",
+   "destinatari": "consumatori",
+   "parole": "distanza|online|copia del contratto",
+   "rischio": ""
+  },
+  {
+   "num": "Sezione V - par. 3",
+   "comma": "",
+   "ambito": "Tutela del consumatore",
+   "macro": "Offerta a distanza e fuori sede",
+   "obbligo": "Il consumatore non è tenuto ad alcuna prestazione per servizi non richiesti e l'assenza di risposta non implica consenso (art. 67-quinquiesdecies Codice del Consumo).",
+   "adempimento": "Non attivare né addebitare servizi non richiesti dal consumatore",
+   "azioni": [
+    "Bloccare l'attivazione di servizi senza richiesta esplicita",
+    "Escludere meccanismi di silenzio-assenso nelle offerte",
+    "Rimborsare addebiti per servizi non richiesti"
+   ],
+   "processi": [
+    "P068",
+    "P072",
+    "P037"
+   ],
+   "uffici": [
+    "Compliance",
+    "Marketing",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "evidenza della richiesta del cliente per ogni servizio attivato",
+    "report reclami su servizi non richiesti"
+   ],
+   "termini": "",
+   "destinatari": "consumatori",
+   "parole": "non richiest|attivazione|silenzio",
+   "rischio": "nessun corrispettivo dovuto dal consumatore"
+  }
+ ],
+ "esclusi": [
+  {
+   "num": "Sezione III",
+   "motivo": "introduzione della sezione, nessun obbligo"
+  },
+  {
+   "num": "Sezione IV - par. 3",
+   "motivo": "solo titolo, contenuto nei par. 3.1 e 3.2"
+  },
+  {
+   "num": "Sezione V - par. 2",
+   "motivo": "solo titolo, contenuto nei sottoparagrafi"
+  },
+  {
+   "num": "Sezione V - par. 2.1",
+   "motivo": "indice dell'ambito di applicazione"
+  },
+  {
+   "num": "Sezione V - par. 2.1.1",
+   "motivo": "criteri della Banca d'Italia per qualificare l'attività svolta in Italia, ambito di applicazione"
+  },
+  {
+   "num": "Sezione V - par. 2.1.2",
+   "motivo": "ambito di applicazione della disciplina ai consumatori, nessun obbligo autonomo"
+  },
+  {
+   "num": "Sezione V - par. 2.1.3",
+   "motivo": "ambito di applicazione per non consumatori e intermediari UE, nessun obbligo autonomo"
+  }
+ ]
+}

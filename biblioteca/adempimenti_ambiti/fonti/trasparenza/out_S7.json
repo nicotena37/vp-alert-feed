@@ -1,0 +1,1706 @@
+{
+ "fetta": "S7",
+ "voci": [
+  {
+   "num": "121",
+   "comma": "2",
+   "ambito": "Tutela del consumatore",
+   "macro": "Credito ai consumatori",
+   "obbligo": "Nel costo totale del credito (e quindi nel TAEG) sono inclusi anche i costi dei servizi accessori connessi, compresi i premi assicurativi, se la conclusione del contratto per tali servizi è un requisito per ottenere il credito o per ottenerlo alle condizioni offerte; le modalità di calcolo del TAEG sono fissate dalla Banca d'Italia (comma 3).",
+   "adempimento": "Includere nel TAEG i costi dei servizi accessori obbligatori, comprese le polizze",
+   "azioni": [
+    "Censire per ciascun prodotto di credito i servizi accessori obbligatori o condizionanti",
+    "Configurare il motore di calcolo TAEG per includere premi e costi accessori secondo le regole Banca d'Italia",
+    "Eseguire controlli a campione sul TAEG calcolato in SECCI e contratti",
+    "Aggiornare la normativa interna di prodotto"
+   ],
+   "processi": [
+    "P057",
+    "P081",
+    "P082",
+    "P077"
+   ],
+   "uffici": [
+    "Crediti",
+    "Organizzazione",
+    "IT",
+    "Compliance"
+   ],
+   "evidenze": [
+    "schede prodotto con mappatura dei servizi accessori",
+    "test di calcolo TAEG archiviati",
+    "esiti dei controlli di secondo livello"
+   ],
+   "termini": "adeguamento entro il 20 novembre 2026 (o 90 giorni dalle disposizioni attuative Banca d'Italia, se successivo), per i contratti stipulati dopo tale termine",
+   "destinatari": "consumatori",
+   "parole": "taeg|costo totale del credito|servizi accessori|polizz|premio assicurativ",
+   "rischio": "nullità delle clausole sui costi non inclusi correttamente nel TAEG (art. 125-bis, c. 6)"
+  },
+  {
+   "num": "122",
+   "comma": "1",
+   "ambito": "Tutela del consumatore",
+   "macro": "Credito ai consumatori",
+   "obbligo": "Il capo sul credito ai consumatori si applica ai contratti di credito comunque denominati, salvo le esclusioni elencate (es. finanziamenti oltre 100.000 euro, finanziamenti per acquisto/conservazione di immobili o garantiti da ipoteca, dilazioni gratuite, leasing senza obbligo od opzione di acquisto, carte di debito differito a 40 giorni senza interessi); per il comma 1-bis vi rientrano comunque i crediti non garantiti per ristrutturazione di immobili residenziali anche oltre 100.000 euro.",
+   "adempimento": "Mappare i prodotti di credito rientranti nel perimetro del credito ai consumatori",
+   "azioni": [
+    "Classificare il catalogo prodotti rispetto alle esclusioni e alla nuova soglia di 100.000 euro",
+    "Includere nel perimetro i prestiti non garantiti per ristrutturazione di immobili residenziali anche oltre soglia",
+    "Parametrizzare i sistemi per applicare la disciplina corretta a ciascun prodotto",
+    "Aggiornare la mappatura alla data di adeguamento al d.lgs. 212/2025"
+   ],
+   "processi": [
+    "P057",
+    "P081",
+    "P007",
+    "P115"
+   ],
+   "uffici": [
+    "Compliance",
+    "Organizzazione",
+    "Crediti",
+    "Legale"
+   ],
+   "evidenze": [
+    "mappatura del perimetro prodotti approvata",
+    "verbali di aggiornamento del catalogo prodotti"
+   ],
+   "termini": "adeguamento entro il 20 novembre 2026 (o 90 giorni dalle disposizioni attuative Banca d'Italia, se successivo), per i contratti stipulati dopo tale termine",
+   "destinatari": "consumatori",
+   "parole": "credito ai consumatori|prestito personal|ristrutturazion|perimetro",
+   "rischio": ""
+  },
+  {
+   "num": "122",
+   "comma": "1-ter",
+   "ambito": "Tutela del consumatore",
+   "macro": "Credito ai consumatori",
+   "obbligo": "Nelle dilazioni di pagamento offerte dal fornitore sulla base di convenzioni con soggetti terzi che prevedono la cessione pro soluto del credito, si ha offerta di credito da parte di terzi e il cessionario è tenuto al rispetto degli obblighi previsti dal capo per i finanziatori.",
+   "adempimento": "Applicare la disciplina del credito ai consumatori ai crediti acquistati da convenzioni di dilazione",
+   "azioni": [
+    "Censire le convenzioni con esercenti che prevedono cessione pro soluto di dilazioni di pagamento",
+    "Applicare a tali crediti gli obblighi informativi, contrattuali e di merito creditizio del finanziatore",
+    "Inserire clausole contrattuali con i convenzionati per l'adempimento degli obblighi verso i consumatori"
+   ],
+   "processi": [
+    "P056",
+    "P081",
+    "P113",
+    "P148"
+   ],
+   "uffici": [
+    "Legale",
+    "Compliance",
+    "Crediti"
+   ],
+   "evidenze": [
+    "elenco convenzioni con cessione pro soluto",
+    "contratti di convenzione aggiornati"
+   ],
+   "termini": "adeguamento entro il 20 novembre 2026 (o 90 giorni dalle disposizioni attuative Banca d'Italia, se successivo), per i contratti stipulati dopo tale termine",
+   "destinatari": "consumatori",
+   "parole": "dilazion|buy now pay later|bnpl|cessione pro soluto|convenzion",
+   "rischio": ""
+  },
+  {
+   "num": "122-bis",
+   "comma": "1",
+   "ambito": "Tutela del consumatore",
+   "macro": "Credito ai consumatori",
+   "obbligo": "Il finanziatore e l'intermediario del credito si comportano con diligenza, correttezza e trasparenza, tenendo conto dei diritti e degli interessi dei consumatori; la Banca d'Italia detta le disposizioni attuative (comma 3).",
+   "adempimento": "Garantire condotta diligente, corretta e trasparente nell'offerta di credito ai consumatori",
+   "azioni": [
+    "Recepire il principio nella policy sul credito ai consumatori e nel codice di condotta",
+    "Introdurre controlli sulle pratiche commerciali della rete",
+    "Formare il personale di vendita sui diritti dei consumatori"
+   ],
+   "processi": [
+    "P007",
+    "P067",
+    "P081",
+    "P131"
+   ],
+   "uffici": [
+    "Compliance",
+    "Rete commerciale",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "policy approvata dal CdA",
+    "registri formazione",
+    "esiti controlli sulla rete"
+   ],
+   "termini": "adeguamento entro il 20 novembre 2026 (o 90 giorni dalle disposizioni attuative Banca d'Italia, se successivo), per i contratti stipulati dopo tale termine",
+   "destinatari": "consumatori",
+   "parole": "credito ai consumatori|correttezza|condotta",
+   "rischio": ""
+  },
+  {
+   "num": "122-bis",
+   "comma": "2",
+   "ambito": "Tutela del consumatore",
+   "macro": "Credito ai consumatori",
+   "obbligo": "Nelle attività del capo il finanziatore e l'intermediario del credito: a) forniscono gratuitamente ai consumatori le informazioni, compresi i chiarimenti adeguati; b) non praticano condizioni discriminatorie verso consumatori soggiornanti legalmente nell'UE per cittadinanza, residenza o altre situazioni dell'art. 21 della Carta dei diritti fondamentali UE, salvo condizioni differenti giustificate da criteri oggettivi.",
+   "adempimento": "Fornire gratuitamente le informazioni ed evitare condizioni discriminatorie nell'accesso al credito",
+   "azioni": [
+    "Verificare che nessuna spesa sia applicata per informazioni e chiarimenti precontrattuali",
+    "Rivedere criteri di accesso e pricing escludendo variabili discriminatorie (cittadinanza, residenza)",
+    "Documentare i criteri oggettivi che giustificano condizioni differenziate",
+    "Controllare periodicamente gli esiti di concessione per gruppi di clientela"
+   ],
+   "processi": [
+    "P081",
+    "P060",
+    "P070",
+    "P033"
+   ],
+   "uffici": [
+    "Crediti",
+    "Compliance",
+    "Rete commerciale",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "fogli informativi senza costi per informazioni",
+    "documentazione dei criteri di pricing e accettazione",
+    "report di analisi di non discriminazione"
+   ],
+   "termini": "adeguamento entro il 20 novembre 2026 (o 90 giorni dalle disposizioni attuative Banca d'Italia, se successivo), per i contratti stipulati dopo tale termine",
+   "destinatari": "consumatori",
+   "parole": "informazioni precontrattual|chiariment|discrimin|residenza|cittadinanza",
+   "rischio": ""
+  },
+  {
+   "num": "123",
+   "comma": "01",
+   "ambito": "Tutela del consumatore",
+   "macro": "Pubblicità e informazione precontrattuale",
+   "obbligo": "Fermo il Codice del consumo, gli annunci pubblicitari sui contratti di credito sono corretti, chiari e non ingannevoli e non contengono formulazioni che inducano false aspettative su disponibilità o costo del credito o sull'importo totale dovuto.",
+   "adempimento": "Realizzare pubblicità del credito corretta, chiara e non ingannevole",
+   "azioni": [
+    "Prevedere la validazione Compliance preventiva dei messaggi pubblicitari sul credito",
+    "Adottare checklist di verifica contro formulazioni ingannevoli su costo e disponibilità",
+    "Archiviare i materiali pubblicitari approvati"
+   ],
+   "processi": [
+    "P068",
+    "P054",
+    "P063",
+    "P064"
+   ],
+   "uffici": [
+    "Marketing",
+    "Compliance"
+   ],
+   "evidenze": [
+    "checklist di approvazione pubblicità",
+    "archivio annunci approvati"
+   ],
+   "termini": "adeguamento entro il 20 novembre 2026 (o 90 giorni dalle disposizioni attuative Banca d'Italia, se successivo), per i contratti stipulati dopo tale termine",
+   "destinatari": "consumatori",
+   "parole": "pubblicit|annunc|campagn|promozion",
+   "rischio": ""
+  },
+  {
+   "num": "123",
+   "comma": "02",
+   "ambito": "Tutela del consumatore",
+   "macro": "Pubblicità e informazione precontrattuale",
+   "obbligo": "Gli annunci pubblicitari sui contratti di credito includono un avvertimento chiaro ed evidenziato che prendere in prestito denaro comporta dei costi.",
+   "adempimento": "Inserire in ogni annuncio sul credito l'avvertimento evidenziato sui costi del prestito",
+   "azioni": [
+    "Definire il testo standard dell'avvertimento e il formato grafico/sonoro per ogni canale",
+    "Aggiornare i template pubblicitari (web, app, stampa, radio, social)",
+    "Verificare la presenza dell'avvertimento in sede di approvazione"
+   ],
+   "processi": [
+    "P068",
+    "P054",
+    "P063",
+    "P064"
+   ],
+   "uffici": [
+    "Marketing",
+    "Compliance",
+    "IT"
+   ],
+   "evidenze": [
+    "template con avvertimento",
+    "checklist di approvazione"
+   ],
+   "termini": "adeguamento entro il 20 novembre 2026 (o 90 giorni dalle disposizioni attuative Banca d'Italia, se successivo), per i contratti stipulati dopo tale termine",
+   "destinatari": "consumatori",
+   "parole": "pubblicit|annunc|avvertiment",
+   "rischio": ""
+  },
+  {
+   "num": "123",
+   "comma": "1",
+   "ambito": "Tutela del consumatore",
+   "macro": "Pubblicità e informazione precontrattuale",
+   "obbligo": "Gli annunci che riportano il tasso o cifre sul costo del credito indicano, con un esempio rappresentativo e in forma chiara, concisa, evidenziata e leggibile/udibile: a) tasso fisso, variabile o misto e spese incluse nel costo totale; b) importo totale del credito; c) TAEG; d) servizi accessori necessari non inclusi nel TAEG; e) durata; e-bis) per le dilazioni, prezzo in contanti e anticipi; f) se determinabile, importo totale dovuto e importo delle rate. Il CICR individua deroghe, annunci vietati e caratteristiche delle informazioni (comma 2-bis).",
+   "adempimento": "Riportare nell'annuncio le informazioni di base con esempio rappresentativo",
+   "azioni": [
+    "Predisporre l'esempio rappresentativo per ciascun prodotto pubblicizzato",
+    "Inserire nei template tutte le informazioni di base (tasso, importo, TAEG, durata, importo dovuto, rate)",
+    "Controllare la coerenza delle cifre con fogli informativi e SECCI",
+    "Adeguare i template alle disposizioni CICR/Banca d'Italia"
+   ],
+   "processi": [
+    "P068",
+    "P054",
+    "P057",
+    "P063"
+   ],
+   "uffici": [
+    "Marketing",
+    "Compliance",
+    "Crediti"
+   ],
+   "evidenze": [
+    "calcoli dell'esempio rappresentativo archiviati",
+    "annunci approvati con informazioni di base"
+   ],
+   "termini": "adeguamento entro il 20 novembre 2026 (o 90 giorni dalle disposizioni attuative Banca d'Italia, se successivo), per i contratti stipulati dopo tale termine",
+   "destinatari": "consumatori",
+   "parole": "pubblicit|esempio rappresentativo|taeg|annunc",
+   "rischio": ""
+  },
+  {
+   "num": "123",
+   "comma": "2",
+   "ambito": "Tutela del consumatore",
+   "macro": "Pubblicità e informazione precontrattuale",
+   "obbligo": "È vietata la pubblicità di prodotti di credito che: a) suggerisce che il credito migliorerebbe la situazione finanziaria; b) afferma che crediti in essere o registrati nelle banche dati hanno influenza minima o nulla sulla valutazione; c) suggerisce falsamente che il credito aumenta le risorse, sostituisce il risparmio o migliora il tenore di vita.",
+   "adempimento": "Escludere dalla pubblicità del credito i messaggi vietati",
+   "azioni": [
+    "Inserire i divieti nella checklist di revisione pubblicitaria",
+    "Formare Marketing e agenzie esterne sui messaggi vietati",
+    "Effettuare controlli ex post sulle campagne in corso, anche social e influencer"
+   ],
+   "processi": [
+    "P068",
+    "P054",
+    "P048"
+   ],
+   "uffici": [
+    "Marketing",
+    "Compliance"
+   ],
+   "evidenze": [
+    "checklist con divieti",
+    "report controlli ex post sulle campagne"
+   ],
+   "termini": "adeguamento entro il 20 novembre 2026 (o 90 giorni dalle disposizioni attuative Banca d'Italia, se successivo), per i contratti stipulati dopo tale termine",
+   "destinatari": "consumatori",
+   "parole": "pubblicit|annunc|campagn|social",
+   "rischio": "pubblicità vietata"
+  },
+  {
+   "num": "123-bis",
+   "comma": "1",
+   "ambito": "Tutela del consumatore",
+   "macro": "Pubblicità e informazione precontrattuale",
+   "obbligo": "Il finanziatore o l'intermediario mette a disposizione in qualsiasi momento informazioni generali chiare e comprensibili sui contratti di credito disponibili, su carta o altro supporto durevole; presso le dipendenze almeno su supporto cartaceo. Contenuto e modalità sono precisati dalla Banca d'Italia (comma 2).",
+   "adempimento": "Mettere sempre a disposizione le informazioni generali sui contratti di credito",
+   "azioni": [
+    "Redigere il documento di informazioni generali per i prodotti di credito ai consumatori",
+    "Pubblicarlo sul sito/app e renderlo disponibile in forma cartacea in filiale",
+    "Aggiornarlo a ogni modifica di prodotto e verificarne la disponibilità con controlli in filiale"
+   ],
+   "processi": [
+    "P057",
+    "P061",
+    "P063",
+    "P068"
+   ],
+   "uffici": [
+    "Marketing",
+    "Compliance",
+    "Rete commerciale",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "documento di informazioni generali datato e versionato",
+    "esiti dei controlli in filiale",
+    "pagina web pubblicata"
+   ],
+   "termini": "adeguamento entro il 20 novembre 2026 (o 90 giorni dalle disposizioni attuative Banca d'Italia, se successivo), per i contratti stipulati dopo tale termine",
+   "destinatari": "consumatori",
+   "parole": "informazioni generali|foglio informativo|credito ai consumatori",
+   "rischio": ""
+  },
+  {
+   "num": "124",
+   "comma": "1, 2",
+   "ambito": "Tutela del consumatore",
+   "macro": "Pubblicità e informazione precontrattuale",
+   "obbligo": "Il finanziatore o l'intermediario fornisce al consumatore, in base alle condizioni offerte e alle preferenze e informazioni del consumatore, le informazioni precontrattuali per confrontare le offerte, su carta o altro supporto durevole tramite il modulo 'Informazioni europee di base sul credito ai consumatori' (SECCI); ogni informazione aggiuntiva è data in un documento distinto.",
+   "adempimento": "Consegnare il modulo SECCI personalizzato prima della conclusione del contratto",
+   "azioni": [
+    "Generare il SECCI personalizzato dai sistemi di istruttoria",
+    "Consegnare le informazioni aggiuntive in documento separato",
+    "Tracciare consegna e data su supporto durevole",
+    "Controllare a campione la completezza dei SECCI"
+   ],
+   "processi": [
+    "P081",
+    "P082",
+    "P063",
+    "P066"
+   ],
+   "uffici": [
+    "Crediti",
+    "IT",
+    "Rete commerciale",
+    "Compliance"
+   ],
+   "evidenze": [
+    "copie SECCI consegnate con data",
+    "log di consegna su supporto durevole"
+   ],
+   "termini": "adeguamento entro il 20 novembre 2026 (o 90 giorni dalle disposizioni attuative Banca d'Italia, se successivo), per i contratti stipulati dopo tale termine",
+   "destinatari": "consumatori",
+   "parole": "secci|informazioni europee di base|precontrattual",
+   "rischio": ""
+  },
+  {
+   "num": "124",
+   "comma": "1-bis",
+   "ambito": "Tutela del consumatore",
+   "macro": "Pubblicità e informazione precontrattuale",
+   "obbligo": "Le informazioni precontrattuali sono fornite in tempo utile prima che il consumatore sia vincolato, anche a distanza; se fornite meno di un giorno prima, il finanziatore invia su carta o supporto durevole, tra 1 e 7 giorni dopo la conclusione del contratto (o dopo l'offerta vincolante), un promemoria sul diritto di recesso e sulla procedura ex art. 125-ter.",
+   "adempimento": "Inviare il promemoria sul recesso se il SECCI arriva meno di un giorno prima",
+   "azioni": [
+    "Registrare a sistema data e ora di consegna del SECCI e di firma",
+    "Automatizzare l'invio del promemoria sul recesso tra 1 e 7 giorni dalla conclusione",
+    "Predisporre il testo del promemoria con procedura di recesso",
+    "Monitorare il rispetto dei tempi"
+   ],
+   "processi": [
+    "P082",
+    "P083",
+    "P063",
+    "P064"
+   ],
+   "uffici": [
+    "IT",
+    "Crediti",
+    "Compliance"
+   ],
+   "evidenze": [
+    "log orari consegna SECCI e firma",
+    "log di invio dei promemoria"
+   ],
+   "termini": "promemoria tra 1 e 7 giorni dopo la conclusione se informazioni fornite meno di un giorno prima; adeguamento entro il 20 novembre 2026 (o 90 giorni dalle disposizioni attuative Banca d'Italia, se successivo), per i contratti stipulati dopo tale termine",
+   "destinatari": "consumatori",
+   "parole": "secci|promemoria|recesso|offerta vincolante",
+   "rischio": ""
+  },
+  {
+   "num": "124",
+   "comma": "4",
+   "ambito": "Tutela del consumatore",
+   "macro": "Pubblicità e informazione precontrattuale",
+   "obbligo": "Su richiesta, il finanziatore o l'intermediario fornisce gratuitamente, oltre al SECCI, copia della bozza del contratto su carta o supporto durevole, se il finanziatore intende procedere alla conclusione del contratto.",
+   "adempimento": "Consegnare gratuitamente su richiesta la bozza del contratto di credito",
+   "azioni": [
+    "Prevedere a sistema la stampa/invio della bozza contrattuale",
+    "Istruire la rete sulla gratuità e sulle condizioni di consegna",
+    "Tracciare le richieste e le consegne"
+   ],
+   "processi": [
+    "P081",
+    "P082",
+    "P070"
+   ],
+   "uffici": [
+    "Rete commerciale",
+    "Crediti",
+    "IT"
+   ],
+   "evidenze": [
+    "registro richieste e consegne di bozza"
+   ],
+   "termini": "adeguamento entro il 20 novembre 2026 (o 90 giorni dalle disposizioni attuative Banca d'Italia, se successivo), per i contratti stipulati dopo tale termine",
+   "destinatari": "consumatori",
+   "parole": "bozza del contratto|copia del contratto",
+   "rischio": ""
+  },
+  {
+   "num": "124",
+   "comma": "5",
+   "ambito": "Tutela del consumatore",
+   "macro": "Pubblicità e informazione precontrattuale",
+   "obbligo": "Prima della conclusione il finanziatore o l'intermediario fornisce chiarimenti adeguati affinché il consumatore valuti se contratto e servizi accessori proposti siano adatti alle sue esigenze e alla sua situazione finanziaria; contenuto e portata sono fissati dalla Banca d'Italia (comma 7).",
+   "adempimento": "Fornire chiarimenti adeguati sull'adeguatezza del credito e dei servizi accessori",
+   "azioni": [
+    "Definire una procedura e uno script di chiarimenti adeguati per canale",
+    "Formare il personale sulle caratteristiche essenziali e sugli effetti dei prodotti e servizi accessori",
+    "Documentare l'avvenuta fornitura dei chiarimenti"
+   ],
+   "processi": [
+    "P081",
+    "P070",
+    "P131",
+    "P065"
+   ],
+   "uffici": [
+    "Rete commerciale",
+    "Crediti",
+    "Compliance"
+   ],
+   "evidenze": [
+    "evidenza dei chiarimenti forniti",
+    "registri della formazione"
+   ],
+   "termini": "adeguamento entro il 20 novembre 2026 (o 90 giorni dalle disposizioni attuative Banca d'Italia, se successivo), per i contratti stipulati dopo tale termine",
+   "destinatari": "consumatori",
+   "parole": "chiarimenti adeguati|servizi accessori|esigenze",
+   "rischio": ""
+  },
+  {
+   "num": "124",
+   "comma": "6",
+   "ambito": "Tutela del consumatore",
+   "macro": "Pubblicità e informazione precontrattuale",
+   "obbligo": "I fornitori di beni o servizi che operano come intermediari del credito a titolo accessorio non sono tenuti agli obblighi precontrattuali dei commi 1, 1-bis, 2 e 4, ma il finanziatore assicura che il consumatore riceva comunque tali informazioni.",
+   "adempimento": "Assicurare l'informativa precontrattuale nei finanziamenti tramite esercenti convenzionati",
+   "azioni": [
+    "Prevedere invio diretto del SECCI al consumatore per le pratiche raccolte da convenzionati",
+    "Inserire obblighi nelle convenzioni con gli esercenti",
+    "Controllare a campione le pratiche finalizzate"
+   ],
+   "processi": [
+    "P056",
+    "P081",
+    "P082"
+   ],
+   "uffici": [
+    "Crediti",
+    "Legale",
+    "Compliance"
+   ],
+   "evidenze": [
+    "convenzioni aggiornate",
+    "log di invio SECCI per pratiche finalizzate"
+   ],
+   "termini": "adeguamento entro il 20 novembre 2026 (o 90 giorni dalle disposizioni attuative Banca d'Italia, se successivo), per i contratti stipulati dopo tale termine",
+   "destinatari": "consumatori",
+   "parole": "credito finalizzat|convenzionat|esercent|secci",
+   "rischio": ""
+  },
+  {
+   "num": "124",
+   "comma": "6-bis",
+   "ambito": "Tutela del consumatore",
+   "macro": "Pubblicità e informazione precontrattuale",
+   "obbligo": "Fatto salvo il GDPR, finanziatori e intermediari informano in modo chiaro e comprensibile i consumatori quando presentano un'offerta personalizzata basata sul trattamento automatizzato di dati personali.",
+   "adempimento": "Informare il consumatore delle offerte personalizzate basate su trattamento automatizzato",
+   "azioni": [
+    "Censire le offerte generate da modelli automatizzati o profilazione",
+    "Inserire l'informativa nei canali di offerta (app, web, CRM)",
+    "Coordinare con il DPO i testi informativi"
+   ],
+   "processi": [
+    "P068",
+    "P063",
+    "P064",
+    "P120"
+   ],
+   "uffici": [
+    "Marketing",
+    "IT",
+    "Compliance",
+    "Legale"
+   ],
+   "evidenze": [
+    "testi informativi pubblicati",
+    "inventario dei modelli di offerta personalizzata"
+   ],
+   "termini": "adeguamento entro il 20 novembre 2026 (o 90 giorni dalle disposizioni attuative Banca d'Italia, se successivo), per i contratti stipulati dopo tale termine",
+   "destinatari": "consumatori",
+   "parole": "offerta personalizzat|profilazion|automatizzat",
+   "rischio": ""
+  },
+  {
+   "num": "124-bis",
+   "comma": "1, 1-quater",
+   "ambito": "Tutela del consumatore",
+   "macro": "Merito creditizio e banche dati",
+   "obbligo": "Prima della conclusione il finanziatore svolge una valutazione approfondita del merito creditizio, anche nell'interesse del consumatore per evitare prestiti irresponsabili e sovraindebitamento, tenendo conto dei fattori pertinenti; eroga il credito solo se la valutazione indica che gli obblighi saranno verosimilmente adempiuti.",
+   "adempimento": "Valutare in modo approfondito il merito creditizio ed erogare solo con esito positivo",
+   "azioni": [
+    "Aggiornare la policy e le regole di istruttoria con i fattori pertinenti di sostenibilità",
+    "Introdurre blocchi a sistema all'erogazione in caso di esito negativo",
+    "Monitorare deroghe e override",
+    "Controllare a campione le pratiche"
+   ],
+   "processi": [
+    "P081",
+    "P083",
+    "P007",
+    "P085"
+   ],
+   "uffici": [
+    "Crediti",
+    "Risk management",
+    "Compliance",
+    "IT"
+   ],
+   "evidenze": [
+    "schede istruttorie con esito della valutazione",
+    "log dei blocchi di erogazione",
+    "report sulle deroghe"
+   ],
+   "termini": "adeguamento entro il 20 novembre 2026 (o 90 giorni dalle disposizioni attuative Banca d'Italia, se successivo), per i contratti stipulati dopo tale termine",
+   "destinatari": "consumatori",
+   "parole": "merito creditizio|istruttori|sovraindebitament|delibera",
+   "rischio": ""
+  },
+  {
+   "num": "124-bis",
+   "comma": "1-bis",
+   "ambito": "Tutela del consumatore",
+   "macro": "Merito creditizio e banche dati",
+   "obbligo": "La valutazione si basa su informazioni economico-finanziarie necessarie e proporzionate a natura, durata, valore e rischi del credito, esclusi i dati particolari dell'art. 9 GDPR, ottenute da fonti interne o esterne (incluso il consumatore e, ove necessario, banche dati) e opportunamente verificate; i social network non sono fonti esterne; l'intermediario trasmette al finanziatore le informazioni raccolte.",
+   "adempimento": "Valutare il merito solo con dati proporzionati e verificati, esclusi social e dati sensibili",
+   "azioni": [
+    "Definire l'elenco delle informazioni richieste per fascia di prodotto",
+    "Escludere dai modelli dati art. 9 GDPR e dati da social network",
+    "Prevedere controlli di verifica documentale delle informazioni",
+    "Disciplinare con gli intermediari la trasmissione delle informazioni"
+   ],
+   "processi": [
+    "P081",
+    "P159",
+    "P160",
+    "P120"
+   ],
+   "uffici": [
+    "Crediti",
+    "IT",
+    "Compliance",
+    "Legale"
+   ],
+   "evidenze": [
+    "data dictionary dei modelli di scoring",
+    "evidenze di verifica documentale"
+   ],
+   "termini": "adeguamento entro il 20 novembre 2026 (o 90 giorni dalle disposizioni attuative Banca d'Italia, se successivo), per i contratti stipulati dopo tale termine",
+   "destinatari": "consumatori",
+   "parole": "merito creditizio|reddito|banca dati|scoring",
+   "rischio": ""
+  },
+  {
+   "num": "124-bis",
+   "comma": "1-ter",
+   "ambito": "Adempimenti organizzativi in materia di trasparenza",
+   "macro": "Merito creditizio e banche dati",
+   "obbligo": "Fermo la normativa prudenziale, i finanziatori elaborano, documentano e tengono aggiornate le procedure di valutazione del merito creditizio e documentano e aggiornano le informazioni utilizzate.",
+   "adempimento": "Formalizzare e aggiornare le procedure di valutazione del merito creditizio",
+   "azioni": [
+    "Redigere il regolamento/procedura sul merito creditizio dei consumatori",
+    "Prevedere revisione periodica della procedura",
+    "Conservare le informazioni utilizzate per ogni pratica"
+   ],
+   "processi": [
+    "P116",
+    "P081",
+    "P156"
+   ],
+   "uffici": [
+    "Organizzazione",
+    "Crediti",
+    "Compliance"
+   ],
+   "evidenze": [
+    "procedura approvata e versionata",
+    "fascicoli di pratica conservati"
+   ],
+   "termini": "adeguamento entro il 20 novembre 2026 (o 90 giorni dalle disposizioni attuative Banca d'Italia, se successivo), per i contratti stipulati dopo tale termine",
+   "destinatari": "consumatori",
+   "parole": "merito creditizio|procedur|fascicol",
+   "rischio": ""
+  },
+  {
+   "num": "124-bis",
+   "comma": "1-quinquies",
+   "ambito": "Tutela del consumatore",
+   "macro": "Merito creditizio e banche dati",
+   "obbligo": "L'errata valutazione del merito creditizio non può motivare modifiche unilaterali svantaggiose o la risoluzione del contratto, salvo che il consumatore abbia omesso intenzionalmente le informazioni o fornito informazioni false.",
+   "adempimento": "Non usare errori di valutazione del merito come motivo di modifiche o risoluzione",
+   "azioni": [
+    "Inserire il divieto nelle procedure di gestione delle modifiche unilaterali e della risoluzione",
+    "Prevedere verifica legale prima di risolvere per errata valutazione",
+    "Documentare i casi di informazioni false o omesse"
+   ],
+   "processi": [
+    "P084",
+    "P086",
+    "P150"
+   ],
+   "uffici": [
+    "Legale",
+    "Crediti",
+    "Compliance"
+   ],
+   "evidenze": [
+    "pareri legali sulle risoluzioni",
+    "registro dei casi"
+   ],
+   "termini": "",
+   "destinatari": "consumatori",
+   "parole": "risoluzion|modifica unilateral|merito creditizio",
+   "rischio": ""
+  },
+  {
+   "num": "124-bis",
+   "comma": "2",
+   "ambito": "Tutela del consumatore",
+   "macro": "Merito creditizio e banche dati",
+   "obbligo": "Se le parti convengono di modificare l'importo totale del credito dopo la conclusione, il finanziatore svolge una nuova valutazione del merito creditizio su informazioni aggiornate prima di un aumento significativo dell'importo.",
+   "adempimento": "Rivalutare il merito creditizio prima di aumentare significativamente l'importo del credito",
+   "azioni": [
+    "Definire la soglia di aumento significativo",
+    "Bloccare a sistema gli aumenti senza nuova istruttoria",
+    "Acquisire informazioni aggiornate dal cliente e dalle banche dati"
+   ],
+   "processi": [
+    "P084",
+    "P081",
+    "P109"
+   ],
+   "uffici": [
+    "Crediti",
+    "IT"
+   ],
+   "evidenze": [
+    "pratiche di aumento fido con nuova istruttoria"
+   ],
+   "termini": "prima dell'aumento",
+   "destinatari": "consumatori",
+   "parole": "aumento|fido|merito creditizio|massimale",
+   "rischio": ""
+  },
+  {
+   "num": "124-bis",
+   "comma": "2-bis, 2-ter, 2-quater, 2-quinquies",
+   "ambito": "Tutela del consumatore",
+   "macro": "Merito creditizio e banche dati",
+   "obbligo": "Se la valutazione si fonda anche in parte su trattamento automatizzato, il consumatore ha diritto all'intervento umano: spiegazione chiara della valutazione (logica, rischi, rilevanza ed effetti), esprimere la propria opinione, chiedere il riesame; se il trattamento è di un terzo il finanziatore acquisisce da esso le informazioni per la spiegazione; il finanziatore informa il consumatore di tali diritti (e dell'eventuale terzo) prima dell'avvio del trattamento; restano fermi i diritti GDPR.",
+   "adempimento": "Garantire intervento umano, spiegazione e riesame nelle valutazioni automatizzate del merito",
+   "azioni": [
+    "Predisporre l'informativa sui diritti da fornire prima dello scoring automatizzato",
+    "Definire la procedura di spiegazione, raccolta opinione e riesame con analisti dedicati",
+    "Prevedere contrattualmente con i provider di scoring la fornitura delle informazioni esplicative",
+    "Tracciare richieste ed esiti dei riesami"
+   ],
+   "processi": [
+    "P081",
+    "P120",
+    "P155",
+    "P071"
+   ],
+   "uffici": [
+    "Crediti",
+    "IT",
+    "Legale",
+    "Compliance"
+   ],
+   "evidenze": [
+    "informativa pre-trattamento",
+    "registro richieste di riesame",
+    "contratti con i provider di scoring"
+   ],
+   "termini": "informativa prima dell'avvio del trattamento automatizzato",
+   "destinatari": "consumatori",
+   "parole": "scoring|automatizzat|riesame|intervento umano|merito creditizio",
+   "rischio": ""
+  },
+  {
+   "num": "124-bis",
+   "comma": "2-sexies",
+   "ambito": "Tutela del consumatore",
+   "macro": "Merito creditizio e banche dati",
+   "obbligo": "Se la domanda di credito è respinta, il finanziatore informa senza indugio il consumatore e, se del caso, lo indirizza a servizi di consulenza sul debito facilmente accessibili; se del caso, informa che la decisione è basata su trattamento automatizzato, dei diritti del comma 2-bis e della procedura di riesame.",
+   "adempimento": "Comunicare senza indugio il rifiuto con indicazioni su consulenza sul debito e riesame",
+   "azioni": [
+    "Predisporre template di comunicazione di rifiuto",
+    "Inserire riferimenti ai servizi di consulenza sul debito",
+    "Automatizzare l'invio dopo l'esito negativo"
+   ],
+   "processi": [
+    "P081",
+    "P070",
+    "P063"
+   ],
+   "uffici": [
+    "Crediti",
+    "IT",
+    "Compliance"
+   ],
+   "evidenze": [
+    "copie delle comunicazioni di rifiuto",
+    "log di invio"
+   ],
+   "termini": "senza indugio",
+   "destinatari": "consumatori",
+   "parole": "rifiut|respint|declin|esito negativo",
+   "rischio": ""
+  },
+  {
+   "num": "125",
+   "comma": "1-bis, 1-quinquies",
+   "ambito": "Tutela del consumatore",
+   "macro": "Merito creditizio e banche dati",
+   "obbligo": "Alle banche dati sul credito accedono solo finanziatori vigilati che osservano pienamente il GDPR; finanziatori e intermediari non trattano, ai fini del merito creditizio, i dati particolari dell'art. 9 GDPR né i dati personali ottenuti dai social network.",
+   "adempimento": "Accedere alle banche dati nel rispetto del GDPR, senza dati sensibili o social",
+   "azioni": [
+    "Verificare la conformità GDPR degli accessi a SIC e Centrale dei rischi",
+    "Escludere i dati vietati dai flussi di valutazione",
+    "Profilare gli accessi alle banche dati per finalità"
+   ],
+   "processi": [
+    "P081",
+    "P127",
+    "P160"
+   ],
+   "uffici": [
+    "Crediti",
+    "IT",
+    "Compliance",
+    "Legale"
+   ],
+   "evidenze": [
+    "log di accesso alle banche dati",
+    "registro dei trattamenti"
+   ],
+   "termini": "",
+   "destinatari": "consumatori",
+   "parole": "banca dati|sic|centrale dei rischi|crif|merito creditizio",
+   "rischio": ""
+  },
+  {
+   "num": "125",
+   "comma": "2",
+   "ambito": "Tutela del consumatore",
+   "macro": "Merito creditizio e banche dati",
+   "obbligo": "Se il rifiuto della domanda si basa su informazioni di una banca dati, il finanziatore informa il consumatore immediatamente e gratuitamente del risultato della consultazione, degli estremi della banca dati e delle informazioni segnaletiche che hanno determinato il rifiuto.",
+   "adempimento": "Comunicare gratuitamente il rifiuto basato su banca dati con estremi e segnalazioni",
+   "azioni": [
+    "Predisporre la comunicazione di rifiuto con estremi della banca dati e informazioni segnaletiche",
+    "Collegare l'invio all'esito negativo dovuto a banca dati",
+    "Tracciare l'invio"
+   ],
+   "processi": [
+    "P081",
+    "P070"
+   ],
+   "uffici": [
+    "Crediti",
+    "IT"
+   ],
+   "evidenze": [
+    "copie comunicazioni di rifiuto",
+    "log di invio"
+   ],
+   "termini": "immediatamente",
+   "destinatari": "consumatori",
+   "parole": "rifiut|banca dati|sic|segnalazion",
+   "rischio": ""
+  },
+  {
+   "num": "125",
+   "comma": "3, 5",
+   "ambito": "Tutela del consumatore",
+   "macro": "Merito creditizio e banche dati",
+   "obbligo": "I finanziatori informano preventivamente il consumatore la prima volta che segnalano informazioni negative a una banca dati e, entro 30 giorni dalla registrazione, della registrazione e dei suoi diritti GDPR (anche con solleciti o comunicazioni autonome); informano inoltre sugli effetti delle informazioni negative sulla capacità di accedere al credito.",
+   "adempimento": "Preavvisare la prima segnalazione negativa e informare entro 30 giorni dalla registrazione",
+   "azioni": [
+    "Automatizzare il preavviso di prima segnalazione negativa nei solleciti",
+    "Inviare entro 30 giorni l'informativa sulla registrazione e sui diritti GDPR",
+    "Inserire l'informativa sugli effetti delle segnalazioni negative",
+    "Monitorare i tempi di invio"
+   ],
+   "processi": [
+    "P084",
+    "P086",
+    "P137",
+    "P070"
+   ],
+   "uffici": [
+    "Crediti",
+    "IT",
+    "Compliance"
+   ],
+   "evidenze": [
+    "lettere di preavviso archiviate",
+    "log di invio entro 30 giorni"
+   ],
+   "termini": "preavviso prima della prima segnalazione; informativa entro 30 giorni dalla registrazione",
+   "destinatari": "consumatori",
+   "parole": "segnalazion|sollecit|preavviso|banca dati|insolut",
+   "rischio": ""
+  },
+  {
+   "num": "125",
+   "comma": "4",
+   "ambito": "Tutela del consumatore",
+   "macro": "Merito creditizio e banche dati",
+   "obbligo": "I finanziatori assicurano che le informazioni comunicate alle banche dati siano esatte, aggiornate e, in caso di errore, prontamente rettificate.",
+   "adempimento": "Garantire esattezza e pronta rettifica delle segnalazioni alle banche dati",
+   "azioni": [
+    "Implementare controlli di qualità sui flussi di segnalazione",
+    "Definire la procedura di rettifica rapida su reclamo o errore",
+    "Riconciliare periodicamente i dati segnalati con le posizioni"
+   ],
+   "processi": [
+    "P137",
+    "P160",
+    "P084",
+    "P071"
+   ],
+   "uffici": [
+    "Crediti",
+    "IT",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "report dei controlli di qualità",
+    "registro delle rettifiche"
+   ],
+   "termini": "rettifica pronta",
+   "destinatari": "consumatori",
+   "parole": "segnalazion|rettific|banca dati|centrale dei rischi",
+   "rischio": ""
+  },
+  {
+   "num": "125-bis",
+   "comma": "1",
+   "ambito": "Tutela del consumatore",
+   "macro": "Contratti",
+   "obbligo": "I contratti di credito e le loro modifiche sono redatti su carta o supporto durevole che soddisfi la forma scritta, contengono in modo chiaro e conciso le informazioni stabilite dalla Banca d'Italia; una copia è consegnata al cliente.",
+   "adempimento": "Redigere i contratti e le modifiche per iscritto e consegnarne copia",
+   "azioni": [
+    "Aggiornare i modelli contrattuali con tutte le informazioni prescritte",
+    "Garantire la firma su supporto durevole anche per i canali digitali",
+    "Tracciare la consegna della copia al cliente"
+   ],
+   "processi": [
+    "P082",
+    "P063",
+    "P079",
+    "P156"
+   ],
+   "uffici": [
+    "Legale",
+    "Crediti",
+    "IT"
+   ],
+   "evidenze": [
+    "modelli contrattuali approvati",
+    "evidenza di consegna copia"
+   ],
+   "termini": "adeguamento entro il 20 novembre 2026 (o 90 giorni dalle disposizioni attuative Banca d'Italia, se successivo), per i contratti stipulati dopo tale termine",
+   "destinatari": "consumatori",
+   "parole": "contratt|stipul|firma|copia",
+   "rischio": ""
+  },
+  {
+   "num": "125-bis",
+   "comma": "2",
+   "ambito": "Tutela del consumatore",
+   "macro": "Contratti",
+   "obbligo": "Ai contratti di credito si applicano gli artt. 117, commi 2, 3 e 6, 118-bis, 119, comma 4, e 120, comma 2 TUB; ai fini dell'art. 117, comma 6, rileva la difformità tra clausole contrattuali e tassi, prezzi e condizioni forniti nel SECCI.",
+   "adempimento": "Allineare condizioni contrattuali a quelle del SECCI e applicare le regole TUB richiamate",
+   "azioni": [
+    "Controllare la coerenza automatica tra SECCI e contratto",
+    "Applicare le regole su forma, consegna e richiesta di documentazione (art. 119 c. 4)",
+    "Verificare il rispetto delle regole di calcolo interessi (art. 120 c. 2)"
+   ],
+   "processi": [
+    "P082",
+    "P084",
+    "P135"
+   ],
+   "uffici": [
+    "Crediti",
+    "Legale",
+    "IT"
+   ],
+   "evidenze": [
+    "report di riconciliazione SECCI-contratto"
+   ],
+   "termini": "",
+   "destinatari": "consumatori",
+   "parole": "contratt|secci|condizioni",
+   "rischio": "nullità delle clausole difformi (art. 117, c. 6)"
+  },
+  {
+   "num": "125-bis",
+   "comma": "3",
+   "ambito": "Tutela del consumatore",
+   "macro": "Contratti",
+   "obbligo": "In caso di offerta contestuale di più contratti da concludere per iscritto, diversi dai contratti collegati, il consenso del consumatore è acquisito distintamente per ciascun contratto con documenti separati.",
+   "adempimento": "Acquisire consensi separati per ciascun contratto offerto contestualmente",
+   "azioni": [
+    "Separare moduli di adesione per polizze e altri prodotti abbinati",
+    "Configurare i flussi digitali con firme distinte",
+    "Controllare a campione le pratiche con prodotti abbinati"
+   ],
+   "processi": [
+    "P082",
+    "P077",
+    "P063"
+   ],
+   "uffici": [
+    "Crediti",
+    "Rete commerciale",
+    "IT",
+    "Compliance"
+   ],
+   "evidenze": [
+    "documenti di adesione separati firmati"
+   ],
+   "termini": "",
+   "destinatari": "consumatori",
+   "parole": "polizz|abbinat|consenso|adesion",
+   "rischio": ""
+  },
+  {
+   "num": "125-bis",
+   "comma": "3-bis, 3-ter",
+   "ambito": "Tutela del consumatore",
+   "macro": "Comunicazioni alla clientela",
+   "obbligo": "Il finanziatore comunica su carta o supporto durevole qualsiasi modifica delle condizioni prima che abbia effetto, illustrando contenuto, tempi, procedure di reclamo e relativi termini, e la facoltà di esposto alla Banca d'Italia con i recapiti; alle modifiche unilaterali si applica l'art. 118, con comunicazione integrata da tali informazioni.",
+   "adempimento": "Comunicare in anticipo le modifiche contrattuali con reclami ed esposto alla Banca d'Italia",
+   "azioni": [
+    "Aggiornare i template di comunicazione delle modifiche con reclami e recapiti Banca d'Italia",
+    "Rispettare preavviso e giustificato motivo dell'art. 118 per le modifiche unilaterali",
+    "Tracciare l'invio su supporto durevole"
+   ],
+   "processi": [
+    "P084",
+    "P070",
+    "P071"
+   ],
+   "uffici": [
+    "Legale",
+    "Compliance",
+    "IT",
+    "Crediti"
+   ],
+   "evidenze": [
+    "comunicazioni di modifica archiviate",
+    "log di invio"
+   ],
+   "termini": "prima che la modifica abbia effetto; preavviso art. 118",
+   "destinatari": "consumatori",
+   "parole": "modifica|proposta di modifica|unilateral",
+   "rischio": "inefficacia delle modifiche (art. 118)"
+  },
+  {
+   "num": "125-bis",
+   "comma": "4",
+   "ambito": "Tutela del consumatore",
+   "macro": "Comunicazioni alla clientela",
+   "obbligo": "Nei contratti di credito di durata il finanziatore fornisce periodicamente, su carta o supporto durevole, una comunicazione completa e chiara sullo svolgimento del rapporto, con contenuti e modalità fissati dalla Banca d'Italia.",
+   "adempimento": "Inviare periodicamente la comunicazione sullo svolgimento del rapporto di credito",
+   "azioni": [
+    "Configurare la produzione periodica dell'estratto/rendiconto",
+    "Verificare completezza dei contenuti richiesti",
+    "Monitorare gli invii e gli scarti"
+   ],
+   "processi": [
+    "P084",
+    "P121",
+    "P109"
+   ],
+   "uffici": [
+    "IT",
+    "Crediti",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "log di invio delle comunicazioni periodiche"
+   ],
+   "termini": "periodica secondo Banca d'Italia",
+   "destinatari": "consumatori",
+   "parole": "rendicont|estratto conto|comunicazione periodica",
+   "rischio": ""
+  },
+  {
+   "num": "125-bis",
+   "comma": "5, 6, 7",
+   "ambito": "Tutela del consumatore",
+   "macro": "Contratti",
+   "obbligo": "Nessuna somma può essere richiesta o addebitata senza espressa previsione contrattuale; sono nulle (senza nullità del contratto) le clausole su costi non inclusi o inclusi erroneamente nel TAEG pubblicizzato; in assenza o nullità delle clausole il TAEG equivale al tasso nominale minimo dei BOT annuali dei 12 mesi precedenti, senza altre somme, e la durata è di 36 mesi.",
+   "adempimento": "Addebitare solo costi contrattualizzati e correttamente inclusi nel TAEG",
+   "azioni": [
+    "Riconciliare voci di costo applicate con le previsioni contrattuali",
+    "Bloccare a sistema addebiti non parametrizzati",
+    "Verificare l'inclusione di tutti i costi nel TAEG del SECCI",
+    "Gestire i rimborsi in caso di nullità"
+   ],
+   "processi": [
+    "P084",
+    "P135",
+    "P082",
+    "P147"
+   ],
+   "uffici": [
+    "Crediti",
+    "IT",
+    "Legale",
+    "Compliance"
+   ],
+   "evidenze": [
+    "report di riconciliazione costi",
+    "esiti controlli TAEG"
+   ],
+   "termini": "",
+   "destinatari": "consumatori",
+   "parole": "taeg|spese|commission|addebit",
+   "rischio": "nullità delle clausole; TAEG sostitutivo al tasso minimo BOT e durata 36 mesi"
+  },
+  {
+   "num": "125-bis",
+   "comma": "8, 9",
+   "ambito": "Tutela del consumatore",
+   "macro": "Contratti",
+   "obbligo": "Il contratto è nullo se non contiene tipo di contratto, parti, importo totale del finanziamento e condizioni di prelievo e rimborso; in tal caso il consumatore restituisce solo le somme utilizzate e può pagarle a rate con la stessa periodicità o in 36 rate mensili.",
+   "adempimento": "Verificare la presenza degli elementi essenziali del contratto di credito",
+   "azioni": [
+    "Inserire controlli bloccanti sui campi essenziali dei contratti",
+    "Eseguire controlli di secondo livello sui contratti stipulati",
+    "Definire la gestione dei casi di nullità"
+   ],
+   "processi": [
+    "P082",
+    "P029",
+    "P147"
+   ],
+   "uffici": [
+    "Legale",
+    "Crediti",
+    "Audit"
+   ],
+   "evidenze": [
+    "checklist di controllo contratti",
+    "esiti controlli di secondo livello"
+   ],
+   "termini": "",
+   "destinatari": "consumatori",
+   "parole": "contratt|stipul|importo totale",
+   "rischio": "nullità del contratto; restituzione solo delle somme utilizzate in 36 rate"
+  },
+  {
+   "num": "125-ter",
+   "comma": "1, 1-bis, 1-ter, 1-quater",
+   "ambito": "Tutela del consumatore",
+   "macro": "Contratti",
+   "obbligo": "Il consumatore può recedere entro 14 giorni dalla conclusione o, se successiva, dalla ricezione di tutte le condizioni e informazioni; se non le ha ricevute il recesso scade comunque dopo 12 mesi e 14 giorni, salvo che non sia stato informato del diritto di recesso; nei contratti collegati con rimborso completo dei beni oltre 14 giorni vale il periodo più ampio.",
+   "adempimento": "Gestire il diritto di recesso di 14 giorni e i termini estesi",
+   "azioni": [
+    "Indicare nel contratto termini, condizioni e modalità del recesso",
+    "Calcolare a sistema la scadenza del recesso per ciascuna pratica",
+    "Gestire i casi di termine esteso (12 mesi e 14 giorni, contratti collegati)"
+   ],
+   "processi": [
+    "P082",
+    "P084",
+    "P071"
+   ],
+   "uffici": [
+    "Crediti",
+    "Legale",
+    "IT"
+   ],
+   "evidenze": [
+    "clausole di recesso nei contratti",
+    "registro delle richieste di recesso"
+   ],
+   "termini": "14 giorni; 12 mesi e 14 giorni in mancanza delle informazioni",
+   "destinatari": "consumatori",
+   "parole": "recesso|ripensamento",
+   "rischio": ""
+  },
+  {
+   "num": "125-ter",
+   "comma": "2, 3",
+   "ambito": "Tutela del consumatore",
+   "macro": "Contratti",
+   "obbligo": "Il consumatore che recede invia comunicazione su carta o supporto durevole indicato nel contratto (per contratti a distanza online si applica l'art. 54-bis Codice del consumo) e, entro 30 giorni, restituisce il capitale e paga gli interessi maturati e le somme non ripetibili versate alla PA; il finanziatore non può pretendere altre somme.",
+   "adempimento": "Gestire il recesso senza pretendere somme ulteriori a capitale, interessi e oneri PA",
+   "azioni": [
+    "Predisporre la funzione di recesso online e il canale indicato nel contratto",
+    "Calcolare restituzione di capitale e interessi maturati",
+    "Bloccare a sistema penali o spese sul recesso"
+   ],
+   "processi": [
+    "P084",
+    "P063",
+    "P071"
+   ],
+   "uffici": [
+    "Crediti",
+    "IT",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "conteggi di estinzione per recesso",
+    "log delle richieste online"
+   ],
+   "termini": "restituzione entro 30 giorni dalla comunicazione",
+   "destinatari": "consumatori",
+   "parole": "recesso|estinzion|funzione di recesso",
+   "rischio": ""
+  },
+  {
+   "num": "125-ter",
+   "comma": "4",
+   "ambito": "Tutela del consumatore",
+   "macro": "Contratti",
+   "obbligo": "Il recesso si estende automaticamente ai contratti per servizi accessori connessi resi dal finanziatore o da un terzo in base ad accordo con il finanziatore (accordo presunto, salvo prova contraria del terzo).",
+   "adempimento": "Estendere automaticamente il recesso ai servizi accessori connessi",
+   "azioni": [
+    "Collegare a sistema i servizi accessori al contratto di credito",
+    "Attivare la cessazione e il rimborso delle polizze connesse al recesso",
+    "Coordinare con le compagnie assicurative partner"
+   ],
+   "processi": [
+    "P084",
+    "P077"
+   ],
+   "uffici": [
+    "Crediti",
+    "IT",
+    "Legale"
+   ],
+   "evidenze": [
+    "evidenze di chiusura delle polizze collegate"
+   ],
+   "termini": "",
+   "destinatari": "consumatori",
+   "parole": "recesso|polizz|servizi accessori",
+   "rischio": ""
+  },
+  {
+   "num": "125-quater",
+   "comma": "1",
+   "ambito": "Tutela del consumatore",
+   "macro": "Contratti",
+   "obbligo": "Nei contratti di credito a tempo indeterminato il consumatore può recedere in ogni momento senza penalità e senza spese; il contratto può prevedere un preavviso non superiore a un mese.",
+   "adempimento": "Consentire il recesso senza spese dai contratti di credito a tempo indeterminato",
+   "azioni": [
+    "Verificare che i contratti a tempo indeterminato non prevedano penali o preavviso oltre un mese",
+    "Gestire le richieste di chiusura senza costi"
+   ],
+   "processi": [
+    "P084",
+    "P109",
+    "P072"
+   ],
+   "uffici": [
+    "Crediti",
+    "Legale"
+   ],
+   "evidenze": [
+    "clausole contrattuali verificate",
+    "registro chiusure"
+   ],
+   "termini": "preavviso massimo 1 mese",
+   "destinatari": "consumatori",
+   "parole": "tempo indeterminato|recesso|apertura di credito|carta di credito",
+   "rischio": ""
+  },
+  {
+   "num": "125-quater",
+   "comma": "2",
+   "ambito": "Tutela del consumatore",
+   "macro": "Contratti",
+   "obbligo": "I contratti a tempo indeterminato possono prevedere il recesso del finanziatore con preavviso di almeno due mesi su carta o supporto durevole e la sospensione per giusta causa dell'utilizzo del credito, comunicata in anticipo o, se impossibile, subito dopo.",
+   "adempimento": "Comunicare recesso con preavviso di due mesi e sospensioni per giusta causa",
+   "azioni": [
+    "Predisporre template di recesso e di sospensione",
+    "Rispettare il preavviso minimo di 2 mesi",
+    "Documentare la giusta causa delle sospensioni"
+   ],
+   "processi": [
+    "P084",
+    "P085",
+    "P109"
+   ],
+   "uffici": [
+    "Crediti",
+    "Legale"
+   ],
+   "evidenze": [
+    "comunicazioni di recesso/sospensione archiviate"
+   ],
+   "termini": "preavviso di almeno 2 mesi; sospensione comunicata prima o subito dopo",
+   "destinatari": "consumatori",
+   "parole": "recesso|sospension|revoca",
+   "rischio": ""
+  },
+  {
+   "num": "125-quinquies",
+   "comma": "01, 1, 2",
+   "ambito": "Tutela del consumatore",
+   "macro": "Contratti",
+   "obbligo": "Il contratto di credito collegato si risolve di diritto senza penalità se il consumatore recede dal contratto di fornitura (artt. 52-57 Codice del consumo); in caso di inadempimento grave del fornitore, dopo la messa in mora, il consumatore può risolvere il contratto di credito; la risoluzione obbliga il finanziatore a rimborsare rate e oneri, senza che il consumatore restituisca quanto versato al fornitore.",
+   "adempimento": "Gestire la risoluzione dei crediti collegati per recesso o inadempimento del fornitore",
+   "azioni": [
+    "Definire la procedura di gestione delle richieste di risoluzione per inadempimento del fornitore",
+    "Rimborsare rate e oneri pagati",
+    "Attivare il recupero verso il fornitore convenzionato"
+   ],
+   "processi": [
+    "P084",
+    "P071",
+    "P147"
+   ],
+   "uffici": [
+    "Crediti",
+    "Legale"
+   ],
+   "evidenze": [
+    "pratiche di risoluzione e rimborsi"
+   ],
+   "termini": "",
+   "destinatari": "consumatori",
+   "parole": "credito finalizzat|collegat|risoluzion|fornitor",
+   "rischio": ""
+  },
+  {
+   "num": "125-quinquies",
+   "comma": "3",
+   "ambito": "Tutela del consumatore",
+   "macro": "Contratti",
+   "obbligo": "Nel leasing, dopo la messa in mora del fornitore, il consumatore può chiedere al finanziatore di agire per la risoluzione; la richiesta sospende il pagamento dei canoni e la risoluzione della fornitura risolve di diritto il leasing senza penalità.",
+   "adempimento": "Sospendere i canoni di leasing e agire contro il fornitore inadempiente su richiesta",
+   "azioni": [
+    "Prevedere la sospensione dei canoni a sistema",
+    "Avviare l'azione di risoluzione verso il fornitore"
+   ],
+   "processi": [
+    "P084",
+    "P147"
+   ],
+   "uffici": [
+    "Crediti",
+    "Legale"
+   ],
+   "evidenze": [
+    "registro richieste e sospensioni"
+   ],
+   "termini": "",
+   "destinatari": "consumatori",
+   "parole": "leasing|canon|fornitor",
+   "rischio": ""
+  },
+  {
+   "num": "125-quinquies",
+   "comma": "4",
+   "ambito": "Tutela del consumatore",
+   "macro": "Contratti",
+   "obbligo": "I diritti dell'articolo possono essere fatti valere anche verso il terzo cessionario dei diritti derivanti dal contratto di credito.",
+   "adempimento": "Garantire i diritti del consumatore anche in caso di cessione del credito",
+   "azioni": [
+    "Inserire nei contratti di cessione l'obbligo di rispettare i diritti del consumatore",
+    "Coordinare la gestione dei reclami con il cessionario"
+   ],
+   "processi": [
+    "P086",
+    "P148"
+   ],
+   "uffici": [
+    "Legale",
+    "Crediti"
+   ],
+   "evidenze": [
+    "contratti di cessione"
+   ],
+   "termini": "",
+   "destinatari": "consumatori",
+   "parole": "cession|cessionari",
+   "rischio": ""
+  },
+  {
+   "num": "125-sexies",
+   "comma": "1, 1-bis, 2",
+   "ambito": "Tutela del consumatore",
+   "macro": "Contratti",
+   "obbligo": "Il consumatore può rimborsare anticipatamente in tutto o in parte e ha diritto alla riduzione del costo totale del credito proporzionata alla durata residua, comprendente anche i costi non dipendenti dalla durata (up-front) e le spese a favore di terzi, esclusi imposte e costi di terzi pagati direttamente; i contratti indicano chiaramente il criterio di riduzione (proporzionalità lineare o costo ammortizzato; in mancanza, costo ammortizzato).",
+   "adempimento": "Ridurre proporzionalmente tutti i costi in caso di rimborso anticipato",
+   "azioni": [
+    "Indicare in contratto il criterio di riduzione",
+    "Aggiornare gli algoritmi di conteggio estintivo includendo i costi up-front",
+    "Verificare a campione i conteggi e gestire i reclami",
+    "Esercitare, ove pattuito, il regresso verso l'intermediario del credito (comma 3)"
+   ],
+   "processi": [
+    "P084",
+    "P135",
+    "P071"
+   ],
+   "uffici": [
+    "Crediti",
+    "IT",
+    "Legale"
+   ],
+   "evidenze": [
+    "conteggi estintivi archiviati",
+    "esiti dei controlli a campione"
+   ],
+   "termini": "",
+   "destinatari": "consumatori",
+   "parole": "estinzione anticipata|rimborso anticipato|conteggio estintiv",
+   "rischio": ""
+  },
+  {
+   "num": "125-sexies",
+   "comma": "4, 5",
+   "ambito": "Tutela del consumatore",
+   "macro": "Contratti",
+   "obbligo": "Il finanziatore ha diritto a un indennizzo equo e giustificato per i costi del rimborso anticipato, non superiore all'1% dell'importo rimborsato se la vita residua è oltre un anno o allo 0,5% se pari o inferiore, e mai oltre gli interessi residui; non è dovuto per rimborsi da assicurazione, aperture di credito, periodi a tasso non fisso, o estinzione totale pari o inferiore a 10.000 euro.",
+   "adempimento": "Applicare l'indennizzo per rimborso anticipato entro i limiti dell'1% e 0,5%",
+   "azioni": [
+    "Parametrizzare i limiti dell'indennizzo e i casi di esenzione",
+    "Controllare l'indennizzo applicato rispetto agli interessi residui",
+    "Aggiornare i fogli informativi"
+   ],
+   "processi": [
+    "P084",
+    "P135"
+   ],
+   "uffici": [
+    "Crediti",
+    "IT"
+   ],
+   "evidenze": [
+    "parametri a sistema",
+    "controlli sui conteggi"
+   ],
+   "termini": "",
+   "destinatari": "consumatori",
+   "parole": "indennizzo|estinzione anticipata|rimborso anticipato",
+   "rischio": ""
+  },
+  {
+   "num": "125-septies",
+   "comma": "1, 2",
+   "ambito": "Tutela del consumatore",
+   "macro": "Contratti",
+   "obbligo": "In caso di cessione del credito o del contratto il consumatore può opporre al cessionario tutte le eccezioni opponibili al cedente, inclusa la compensazione; il consumatore è informato della cessione, salvo che il cedente continui a gestire il credito d'accordo con il cessionario, secondo modalità della Banca d'Italia.",
+   "adempimento": "Informare il consumatore della cessione del credito e preservarne le eccezioni",
+   "azioni": [
+    "Inviare l'informativa di cessione ai debitori ceduti",
+    "Inserire nei contratti di cessione la salvezza delle eccezioni",
+    "Tracciare le comunicazioni"
+   ],
+   "processi": [
+    "P086",
+    "P148",
+    "P070"
+   ],
+   "uffici": [
+    "Legale",
+    "Crediti"
+   ],
+   "evidenze": [
+    "comunicazioni di cessione inviate",
+    "contratti di cessione"
+   ],
+   "termini": "",
+   "destinatari": "consumatori",
+   "parole": "cession|cessionari|cartolarizz",
+   "rischio": ""
+  },
+  {
+   "num": "125-octies",
+   "comma": "1, 2",
+   "ambito": "Tutela del consumatore",
+   "macro": "Comunicazioni alla clientela",
+   "obbligo": "Allo sconfinamento previsto in conto corrente si applica il capo I e gli artt. richiamati (121, 122, 124.1 c.1, 124-bis, 125, 125-septies, 125-octies.1, 125-decies, 125-terdecies); in caso di sconfinamento consistente oltre un mese il finanziatore comunica senza indugio su carta o supporto durevole sconfinamento, importo, tasso debitore, penali/spese/interessi di mora e data del rimborso.",
+   "adempimento": "Comunicare senza indugio gli sconfinamenti consistenti che durano oltre un mese",
+   "azioni": [
+    "Implementare il monitoraggio automatico degli sconfinamenti consistenti oltre un mese",
+    "Generare la comunicazione con importo, tasso, spese e data di rimborso",
+    "Rispettare il termine fissato dalla Banca d'Italia"
+   ],
+   "processi": [
+    "P072",
+    "P085",
+    "P084"
+   ],
+   "uffici": [
+    "IT",
+    "Crediti",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "log di invio delle comunicazioni di sconfinamento",
+    "report di monitoraggio"
+   ],
+   "termini": "senza indugio, dopo oltre un mese di sconfinamento consistente",
+   "destinatari": "consumatori",
+   "parole": "sconfinament|scoperto|conto corrente",
+   "rischio": ""
+  },
+  {
+   "num": "125-octies",
+   "comma": "2-bis",
+   "ambito": "Tutela del consumatore",
+   "macro": "Comunicazioni alla clientela",
+   "obbligo": "In caso di sconfinamento regolare, il finanziatore offre servizi di consulenza, se disponibili, e reindirizza gratuitamente il consumatore verso servizi di consulenza sul debito; criteri di regolarità e consistenza sono fissati dalla Banca d'Italia (comma 3).",
+   "adempimento": "Indirizzare gratuitamente a consulenza sul debito i clienti in sconfinamento regolare",
+   "azioni": [
+    "Identificare i casi di sconfinamento regolare secondo i criteri Banca d'Italia",
+    "Inviare informativa con riferimenti ai servizi di consulenza sul debito",
+    "Formare i gestori"
+   ],
+   "processi": [
+    "P072",
+    "P085",
+    "P070"
+   ],
+   "uffici": [
+    "Crediti",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "comunicazioni di reindirizzamento"
+   ],
+   "termini": "",
+   "destinatari": "consumatori",
+   "parole": "sconfinament|consulenza sul debito",
+   "rischio": ""
+  },
+  {
+   "num": "125-novies",
+   "comma": "1, 2",
+   "ambito": "Tutela del consumatore",
+   "macro": "Credito ai consumatori",
+   "obbligo": "L'intermediario del credito indica in pubblicità e documenti l'ampiezza dei poteri e se opera in esclusiva o come mediatore; il consumatore è informato del compenso dovuto all'intermediario, concordato su carta o supporto durevole prima della conclusione del contratto.",
+   "adempimento": "Verificare la trasparenza degli intermediari del credito sui poteri e sul compenso",
+   "azioni": [
+    "Inserire gli obblighi nei contratti con agenti e mediatori",
+    "Controllare la documentazione e la pubblicità della rete terza",
+    "Verificare l'accordo scritto sul compenso nelle pratiche intermediate"
+   ],
+   "processi": [
+    "P056",
+    "P066",
+    "P081"
+   ],
+   "uffici": [
+    "Compliance",
+    "Rete commerciale",
+    "Legale"
+   ],
+   "evidenze": [
+    "contratti con intermediari",
+    "esiti dei controlli sulla rete esterna"
+   ],
+   "termini": "prima della conclusione del contratto",
+   "destinatari": "consumatori (tramite intermediari del credito)",
+   "parole": "mediator|agent|intermediari del credito|compenso",
+   "rischio": ""
+  },
+  {
+   "num": "125-novies",
+   "comma": "3",
+   "ambito": "Tutela del consumatore",
+   "macro": "Credito ai consumatori",
+   "obbligo": "L'intermediario del credito comunica al finanziatore il compenso dovuto dal consumatore per i suoi servizi, ai fini del calcolo del TAEG secondo il CICR.",
+   "adempimento": "Includere nel TAEG il compenso dell'intermediario del credito",
+   "azioni": [
+    "Acquisire il compenso dell'intermediario a sistema in fase di istruttoria",
+    "Includerlo nel calcolo del TAEG",
+    "Controllare le pratiche intermediate"
+   ],
+   "processi": [
+    "P081",
+    "P082"
+   ],
+   "uffici": [
+    "Crediti",
+    "IT"
+   ],
+   "evidenze": [
+    "pratiche con compenso registrato",
+    "calcoli TAEG"
+   ],
+   "termini": "",
+   "destinatari": "consumatori",
+   "parole": "mediator|compenso|taeg",
+   "rischio": ""
+  },
+  {
+   "num": "125-decies",
+   "comma": "1",
+   "ambito": "Tutela del consumatore",
+   "macro": "Credito ai consumatori",
+   "obbligo": "Il finanziatore adotta procedure per gestire i rapporti con i consumatori in difficoltà nei pagamenti, per esercitare un ragionevole grado di tolleranza prima di avviare procedimenti esecutivi, incluse misure come la modifica delle condizioni del contratto, secondo le disposizioni Banca d'Italia (obblighi informativi, correttezza, stato di bisogno).",
+   "adempimento": "Adottare procedure di tolleranza per i consumatori in difficoltà nei pagamenti",
+   "azioni": [
+    "Formalizzare la procedura di gestione delle difficoltà di pagamento e delle misure di tolleranza",
+    "Definire le misure (rinegoziazione, sospensione, allungamento)",
+    "Prevedere tutele per consumatori vulnerabili",
+    "Formare il personale del recupero crediti"
+   ],
+   "processi": [
+    "P085",
+    "P086",
+    "P116",
+    "P084"
+   ],
+   "uffici": [
+    "Crediti",
+    "Organizzazione",
+    "Compliance"
+   ],
+   "evidenze": [
+    "procedura approvata",
+    "registro delle misure concesse"
+   ],
+   "termini": "prima dell'avvio di procedimenti esecutivi",
+   "destinatari": "consumatori",
+   "parole": "insolut|morosit|recupero|tolleranz|rinegoziaz",
+   "rischio": ""
+  },
+  {
+   "num": "125-decies",
+   "comma": "2",
+   "ambito": "Tutela del consumatore",
+   "macro": "Credito ai consumatori",
+   "obbligo": "Il finanziatore non può imporre al consumatore oneri da inadempimento superiori a quelli necessari a compensare i costi sostenuti a causa dell'inadempimento.",
+   "adempimento": "Limitare gli oneri da inadempimento ai costi effettivamente sostenuti",
+   "azioni": [
+    "Verificare la giustificazione dei costi di sollecito, mora e recupero",
+    "Allineare i parametri a sistema",
+    "Rivedere i fogli informativi"
+   ],
+   "processi": [
+    "P086",
+    "P084",
+    "P135"
+   ],
+   "uffici": [
+    "Crediti",
+    "Compliance",
+    "IT"
+   ],
+   "evidenze": [
+    "analisi dei costi di recupero",
+    "parametri aggiornati"
+   ],
+   "termini": "",
+   "destinatari": "consumatori",
+   "parole": "mora|sollecit|spese di recupero|insolut",
+   "rischio": ""
+  },
+  {
+   "num": "125-undecies",
+   "comma": "1",
+   "ambito": "Adempimenti organizzativi in materia di trasparenza",
+   "macro": "Requisiti organizzativi",
+   "obbligo": "I finanziatori remunerano il personale e, se del caso, gli intermediari del credito in modo da assicurare il rispetto degli obblighi del capo; la Banca d'Italia detta le disposizioni attuative (comma 3).",
+   "adempimento": "Definire politiche di remunerazione coerenti con gli obblighi verso i consumatori",
+   "azioni": [
+    "Rivedere i sistemi incentivanti della rete e degli intermediari sul credito ai consumatori",
+    "Escludere incentivi legati solo ai volumi",
+    "Verifica della Compliance sulle politiche"
+   ],
+   "processi": [
+    "P130",
+    "P007",
+    "P056"
+   ],
+   "uffici": [
+    "Risorse umane",
+    "Compliance",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "politica di remunerazione approvata",
+    "parere della Compliance"
+   ],
+   "termini": "",
+   "destinatari": "consumatori",
+   "parole": "remuneraz|incentiv|provvigion",
+   "rischio": ""
+  },
+  {
+   "num": "125-undecies",
+   "comma": "2",
+   "ambito": "Adempimenti organizzativi in materia di trasparenza",
+   "macro": "Requisiti organizzativi",
+   "obbligo": "I finanziatori assicurano che il personale abbia professionalità adeguata per predisporre, offrire e concludere contratti di credito o accessori, prestare servizi di consulenza e in relazione ai diritti dei consumatori.",
+   "adempimento": "Garantire professionalità adeguata del personale addetto al credito ai consumatori",
+   "azioni": [
+    "Identificare le categorie di personale interessate",
+    "Erogare formazione iniziale e periodica",
+    "Verificare le conoscenze e aggiornare i piani formativi"
+   ],
+   "processi": [
+    "P131",
+    "P130"
+   ],
+   "uffici": [
+    "Risorse umane",
+    "Compliance"
+   ],
+   "evidenze": [
+    "registri formazione e test",
+    "elenco personale abilitato"
+   ],
+   "termini": "",
+   "destinatari": "consumatori",
+   "parole": "formazion|professionalit|personale",
+   "rischio": ""
+  },
+  {
+   "num": "125-terdecies",
+   "comma": "2",
+   "ambito": "Tutela del consumatore",
+   "macro": "Credito ai consumatori",
+   "obbligo": "Fermi gli artt. 120-quinquiesdecies e 125-decies, i finanziatori indirizzano i consumatori in difficoltà nel rispettare gli impegni di credito immobiliare o ai consumatori verso i servizi di consulenza sul debito (fondazioni e associazioni antiusura iscritte presso il MEF).",
+   "adempimento": "Indirizzare i consumatori in difficoltà ai servizi di consulenza sul debito",
+   "azioni": [
+    "Censire i servizi di consulenza sul debito disponibili (fondazioni antiusura)",
+    "Inserire i riferimenti nelle comunicazioni di sollecito e di rifiuto",
+    "Formare i gestori del recupero"
+   ],
+   "processi": [
+    "P085",
+    "P086",
+    "P070"
+   ],
+   "uffici": [
+    "Crediti",
+    "Rete commerciale",
+    "Compliance"
+   ],
+   "evidenze": [
+    "comunicazioni con riferimenti alla consulenza sul debito"
+   ],
+   "termini": "",
+   "destinatari": "consumatori",
+   "parole": "consulenza sul debito|difficolt|insolut|antiusura",
+   "rischio": ""
+  }
+ ],
+ "esclusi": [
+  {
+   "num": "125-duodecies",
+   "motivo": "rivolto al Comitato per l'educazione finanziaria, nessun obbligo per la banca"
+  },
+  {
+   "num": "126",
+   "motivo": "facoltà regolamentare del MEF, nessun obbligo diretto per la banca"
+  }
+ ]
+}
