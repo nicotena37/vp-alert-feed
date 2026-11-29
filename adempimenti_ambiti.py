@@ -105,6 +105,7 @@ lib("Antiriciclaggio||Contrasto al finanziamento del terrorismo", "FT", [("FT-M1
   A("FT-02", "FT-M1", "Comunicare alla UIF le misure di congelamento e le operazioni dei soggetti designati", "liste", ["ADE-08"], [P("F", "7", "1", None, "Comunicare alla UIF le misure di congelamento applicate"), P("F", "7", "2", None, "Comunicare tempestivamente operazioni, rapporti e informazioni riconducibili ai soggetti designati")]),
 ])
 exec((SP / "adempimenti_aml_reclami.py").read_text(encoding="utf-8"))   # 29/11/2026: antiriciclaggio completo + gestione reclami
+exec((SP / "adempimenti_trasparenza_usura.py").read_text(encoding="utf-8"))   # 29/11/2026: trasparenza + usura, elenco «da analizzare»
 out = SP / "biblioteca" / "adempimenti_ambiti"; out.mkdir(exist_ok=True)
 _SINT = json.loads((out / "sintesi.json").read_text(encoding="utf-8")) if (out / "sintesi.json").exists() else {}
 for _L in LIB.values():
@@ -115,7 +116,7 @@ for amb, L in LIB.items():
     f = f"legal_{L['sigla'].lower()}.json"; (out / f).write_text(json.dumps(L, ensure_ascii=False), encoding="utf-8")
     vuoti = [(a["id"], p["rif"]) for a in L["adempimenti"] for p in a["punti"] if not p["estratto"]]
     fonti = sorted({p["norma"] for a in L["adempimenti"] for p in a["punti"]})
-    indice["ambiti"].append({"ambito": amb, "file": f, "n": len(L["adempimenti"]), "punti": sum(len(a["punti"]) for a in L["adempimenti"]), "macro": len(L["macro"]), "fonti": fonti})
+    indice["ambiti"].append({"ambito": amb, "file": f, "n": len(L["adempimenti"]), "punti": sum(len(a["punti"]) for a in L["adempimenti"]), "macro": len(L["macro"]), "fonti": fonti, "da_analizzare": L.get("da_analizzare", []) + [f"{p['norma']}, {p['rif']}: testo non in biblioteca" for a in L["adempimenti"] for p in a["punti"] if not p["estratto"]]})
     print(amb, len(L["macro"]), len(L["adempimenti"]), sum(len(a["punti"]) for a in L["adempimenti"]), "senza testo:", vuoti)
 (out / "legal_indice.json").write_text(json.dumps(indice, ensure_ascii=False, indent=1), encoding="utf-8")
 import runpy; runpy.run_path(str(SP / "genera_dora.py"))   # DORA: dalla fonte del risk assessment, aggiunta all'indice
