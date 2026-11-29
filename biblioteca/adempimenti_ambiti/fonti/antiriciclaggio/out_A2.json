@@ -1,0 +1,1365 @@
+{
+ "fetta": "A2",
+ "voci": [
+  {
+   "fonte_id": "IT-decreto.legislativo-2007-11-21-231",
+   "num": "17",
+   "comma": "1",
+   "ambito": "Gestione di adeguata verifica",
+   "macro": "Identificazione del cliente",
+   "obbligo": "La banca effettua l'adeguata verifica del cliente e del titolare effettivo all'instaurazione di un rapporto continuativo e per le operazioni occasionali pari o superiori a 15.000 euro, anche frazionate, o per i trasferimenti di fondi o di cripto-attività (reg. UE 2023/1113) superiori a 1.000 euro.",
+   "adempimento": "Eseguire l'adeguata verifica all'apertura dei rapporti e sulle operazioni occasionali sopra soglia",
+   "azioni": [
+    "Configurare blocchi in procedura di apertura rapporto senza completamento dell'adeguata verifica",
+    "Impostare controlli automatici di soglia 15.000 euro e di cumulo per operazioni frazionate",
+    "Applicare adeguata verifica ai trasferimenti di fondi occasionali superiori a 1.000 euro",
+    "Aggiornare la normativa interna sull'adeguata verifica"
+   ],
+   "processi": [
+    "P039",
+    "P069",
+    "P072",
+    "P102"
+   ],
+   "uffici": [
+    "Antiriciclaggio",
+    "Rete commerciale",
+    "IT",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "questionari di adeguata verifica archiviati",
+    "log dei controlli di soglia sulle operazioni occasionali"
+   ],
+   "termini": "prima dell'instaurazione del rapporto o dell'esecuzione dell'operazione",
+   "destinatari": "tutti i clienti",
+   "parole": "adeguata verifica|apertura rapporto|operazione occasionale|frazionat|15.000",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2007-11-21-231",
+   "num": "17",
+   "comma": "2",
+   "ambito": "Gestione di adeguata verifica",
+   "macro": "Identificazione del cliente",
+   "obbligo": "L'adeguata verifica va sempre effettuata quando vi è sospetto di riciclaggio o di finanziamento del terrorismo, a prescindere da deroghe, esenzioni o soglie, e quando vi sono dubbi sulla veridicità o adeguatezza dei dati identificativi già ottenuti.",
+   "adempimento": "Ripetere l'adeguata verifica in caso di sospetto o di dubbi sui dati identificativi",
+   "azioni": [
+    "Prevedere in procedura un trigger di riesecuzione dell'adeguata verifica su sospetto o dubbio",
+    "Collegare la rilevazione di anomalie con l'aggiornamento del profilo cliente",
+    "Formare la rete sui casi di adeguata verifica obbligatoria indipendente dalle soglie"
+   ],
+   "processi": [
+    "P039",
+    "P040",
+    "P044"
+   ],
+   "uffici": [
+    "Antiriciclaggio",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "registro degli aggiornamenti di adeguata verifica attivati da sospetto o dubbio"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "sospetto|dubbi|veridicit|riesecuzione adeguata verifica",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2007-11-21-231",
+   "num": "17",
+   "comma": "3",
+   "ambito": "Gestione di adeguata verifica",
+   "macro": "Approccio basato sul rischio",
+   "obbligo": "Le misure di adeguata verifica sono proporzionate al rischio e la banca deve dimostrare alle autorità di cui all'art. 21-bis, c.1, lett. a) che sono adeguate al rischio e basate su informazioni aggiornate, graduandole almeno in base a criteri relativi al cliente (natura giuridica, attività, comportamento, area geografica) e all'operazione/rapporto (tipologia, modalità, ammontare, frequenza e volume, ragionevolezza, area geografica di destinazione).",
+   "adempimento": "Profilare il rischio di ogni cliente con criteri documentati e dimostrabili",
+   "azioni": [
+    "Definire e mantenere un modello di profilatura del rischio che includa tutti i criteri dell'art. 17, c.3",
+    "Assegnare classi di rischio e misure di verifica differenziate per classe",
+    "Documentare la logica del modello e la sua taratura",
+    "Verificare periodicamente l'aggiornamento delle informazioni alla base del profilo"
+   ],
+   "processi": [
+    "P038",
+    "P039",
+    "P069"
+   ],
+   "uffici": [
+    "Antiriciclaggio",
+    "IT",
+    "Risk management"
+   ],
+   "evidenze": [
+    "documento metodologico di profilatura",
+    "profili di rischio storicizzati per cliente"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "profil|classe di rischio|rischio riciclaggio|approccio basato sul rischio",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2007-11-21-231",
+   "num": "17",
+   "comma": "4",
+   "ambito": "Gestione di adeguata verifica",
+   "macro": "Controllo costante",
+   "obbligo": "Gli obblighi si applicano ai nuovi clienti e ai clienti già acquisiti quando l'adeguata verifica è opportuna per il mutato livello di rischio; per i clienti già acquisiti la verifica si effettua anche in occasione degli adempimenti di cooperazione amministrativa fiscale (direttiva 2011/16/UE).",
+   "adempimento": "Aggiornare l'adeguata verifica dei clienti esistenti al mutare del rischio",
+   "azioni": [
+    "Prevedere campagne di aggiornamento dei clienti esistenti in base al rischio",
+    "Coordinare l'aggiornamento con gli adempimenti DAC/CRS",
+    "Generare alert al cambiamento del profilo di rischio"
+   ],
+   "processi": [
+    "P039",
+    "P040",
+    "P069"
+   ],
+   "uffici": [
+    "Antiriciclaggio",
+    "Rete commerciale",
+    "Fiscale"
+   ],
+   "evidenze": [
+    "piano e consuntivo delle campagne di aggiornamento",
+    "evidenza dell'aggiornamento in anagrafe"
+   ],
+   "termini": "al mutare del rischio",
+   "destinatari": "clienti già acquisiti",
+   "parole": "aggiornamento adeguata verifica|revisione profilo|clienti esistenti|crs|dac",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2007-11-21-231",
+   "num": "17",
+   "comma": "5",
+   "ambito": "Gestione di adeguata verifica",
+   "macro": "Identificazione del cliente",
+   "obbligo": "Le banche osservano gli obblighi di adeguata verifica quando agiscono da tramite o sono parte nel trasferimento di contante o titoli al portatore, in euro o valuta, tra soggetti diversi, di importo complessivo pari o superiore a 15.000 euro.",
+   "adempimento": "Sottoporre ad adeguata verifica i trasferimenti di contante o titoli al portatore da 15.000 euro",
+   "azioni": [
+    "Configurare controlli in cassa sui trasferimenti di contante o titoli al portatore tra soggetti diversi",
+    "Bloccare l'operazione in assenza di adeguata verifica completa",
+    "Formare gli operatori di sportello"
+   ],
+   "processi": [
+    "P039",
+    "P100"
+   ],
+   "uffici": [
+    "Antiriciclaggio",
+    "Rete commerciale",
+    "IT"
+   ],
+   "evidenze": [
+    "log delle operazioni di cassa sopra soglia con adeguata verifica"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "contante|titoli al portatore|cassa|versamento",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2007-11-21-231",
+   "num": "17",
+   "comma": "6",
+   "ambito": "Gestione di adeguata verifica",
+   "macro": "Identificazione del cliente",
+   "obbligo": "Nei servizi di pagamento e nella moneta elettronica prestati tramite agenti in attività finanziaria o soggetti convenzionati e agenti, la banca effettua l'adeguata verifica per le operazioni occasionali di qualsiasi importo; per il prelievo di contante, per le operazioni occasionali oltre 250 euro complessivi al giorno. Restano ferme le disposizioni dell'art. 44, c.3.",
+   "adempimento": "Applicare l'adeguata verifica a tutte le operazioni occasionali tramite agenti e convenzionati",
+   "azioni": [
+    "Inserire nelle convenzioni con agenti e convenzionati l'obbligo di adeguata verifica per ogni operazione occasionale",
+    "Impostare la soglia giornaliera di 250 euro per i prelievi di contante",
+    "Controllare periodicamente la rete di agenti"
+   ],
+   "processi": [
+    "P039",
+    "P112",
+    "P066"
+   ],
+   "uffici": [
+    "Antiriciclaggio",
+    "Sistemi di pagamento",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "convenzioni con agenti aggiornate",
+    "report dei controlli sulla rete distributiva"
+   ],
+   "termini": "250 euro al giorno per prelievo contante",
+   "destinatari": "clienti occasionali della rete di agenti",
+   "parole": "agent|convenzionat|money transfer|prelievo contante|moneta elettronica",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2007-11-21-231",
+   "num": "18",
+   "comma": "1",
+   "ambito": "Gestione di adeguata verifica",
+   "macro": "Identificazione del cliente",
+   "obbligo": "L'adeguata verifica comprende: a) identificazione e verifica dell'identità del cliente e dell'esecutore (compreso il potere di rappresentanza) su fonte affidabile e indipendente; b) identificazione e verifica del titolare effettivo con misure proporzionate al rischio, ricostruendo l'assetto proprietario e di controllo; c) acquisizione e valutazione di informazioni su scopo e natura del rapporto (anche per operazioni occasionali se rischio elevato); d) controllo costante per tutta la durata del rapporto, anche sull'origine dei fondi se necessario.",
+   "adempimento": "Svolgere tutte le quattro componenti dell'adeguata verifica per ogni cliente",
+   "azioni": [
+    "Predisporre il questionario di adeguata verifica con scopo e natura del rapporto",
+    "Verificare i poteri di rappresentanza dell'esecutore",
+    "Ricostruire la catena di controllo dei clienti persone giuridiche e trust",
+    "Attivare il controllo costante e la verifica dell'origine dei fondi in base al rischio"
+   ],
+   "processi": [
+    "P039",
+    "P040",
+    "P069"
+   ],
+   "uffici": [
+    "Antiriciclaggio",
+    "Rete commerciale",
+    "IT"
+   ],
+   "evidenze": [
+    "questionari compilati e firmati",
+    "documenti di verifica dei poteri",
+    "schede del titolare effettivo"
+   ],
+   "termini": "per tutta la durata del rapporto",
+   "destinatari": "tutti i clienti",
+   "parole": "identificazione|esecutore|titolare effettivo|scopo e natura|origine dei fondi",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2007-11-21-231",
+   "num": "18",
+   "comma": "2",
+   "ambito": "Gestione di adeguata verifica",
+   "macro": "Identificazione del cliente",
+   "obbligo": "L'identificazione e la verifica dell'identità di cliente, esecutore e titolare effettivo sono effettuate prima dell'instaurazione del rapporto continuativo o dell'esecuzione dell'operazione occasionale.",
+   "adempimento": "Completare identificazione e verifica prima di aprire il rapporto o eseguire l'operazione",
+   "azioni": [
+    "Inserire blocchi sistemici all'apertura senza identificazione completa",
+    "Controlli di primo livello sui fascicoli di apertura"
+   ],
+   "processi": [
+    "P039",
+    "P069",
+    "P072"
+   ],
+   "uffici": [
+    "Rete commerciale",
+    "IT",
+    "Antiriciclaggio"
+   ],
+   "evidenze": [
+    "log dei blocchi di apertura",
+    "esiti dei controlli di primo livello"
+   ],
+   "termini": "prima dell'instaurazione del rapporto",
+   "destinatari": "tutti i clienti",
+   "parole": "apertura rapporto|identificazione|accensione",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2007-11-21-231",
+   "num": "18",
+   "comma": "3",
+   "ambito": "Gestione di adeguata verifica",
+   "macro": "Identificazione del cliente",
+   "obbligo": "Con basso rischio la verifica dell'identità può essere posticipata dopo l'apertura del rapporto, se necessario alla normale gestione, acquisendo comunque i dati identificativi e quelli sull'operazione e completando la verifica entro trenta giorni; se poi la verifica è oggettivamente impossibile la banca si astiene (art. 42) e valuta la segnalazione di operazione sospetta (art. 35).",
+   "adempimento": "Completare entro trenta giorni le verifiche posticipate su clienti a basso rischio",
+   "azioni": [
+    "Tracciare in procedura le verifiche posticipate con scadenza a 30 giorni",
+    "Generare alert su verifiche non completate",
+    "Attivare l'astensione e la valutazione SOS in caso di impossibilità"
+   ],
+   "processi": [
+    "P039",
+    "P044",
+    "P069"
+   ],
+   "uffici": [
+    "Antiriciclaggio",
+    "Rete commerciale",
+    "IT"
+   ],
+   "evidenze": [
+    "scadenzario delle verifiche posticipate",
+    "evidenze di astensione e valutazioni SOS"
+   ],
+   "termini": "entro 30 giorni dall'instaurazione del rapporto",
+   "destinatari": "clienti a basso rischio",
+   "parole": "verifica posticipata|30 giorni|astensione|basso rischio",
+   "rischio": "obbligo di astensione e possibile segnalazione di operazione sospetta"
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2007-11-21-231",
+   "num": "19",
+   "comma": "1",
+   "ambito": "Gestione di adeguata verifica",
+   "macro": "Identificazione del cliente",
+   "obbligo": "L'identificazione avviene in presenza del cliente o dell'esecutore, anche tramite dipendenti o collaboratori, acquisendo i dati identificativi e copia cartacea o elettronica di un documento d'identità valido; il cliente fornisce sotto la propria responsabilità le informazioni sul titolare effettivo. Senza presenza fisica l'identificazione è assolta nei casi indicati (atti pubblici, firma digitale, SPID/eIDAS almeno significativo, dichiarazione consolare, cliente già identificato con dati aggiornati, bonifico con SCA per carte e strumenti, accesso al conto di pagamento per servizi PIS/AIS, modalità indicate dalle autorità di vigilanza).",
+   "adempimento": "Identificare il cliente con documento valido o con le modalità a distanza ammesse",
+   "azioni": [
+    "Acquisire e archiviare copia del documento d'identità in corso di validità",
+    "Configurare i canali di onboarding a distanza solo con le modalità ammesse (SPID, firma qualificata, bonifico SCA ecc.)",
+    "Acquisire la dichiarazione del cliente sul titolare effettivo",
+    "Formare il personale sulle modalità di identificazione"
+   ],
+   "processi": [
+    "P039",
+    "P069",
+    "P063",
+    "P064"
+   ],
+   "uffici": [
+    "Rete commerciale",
+    "IT",
+    "Antiriciclaggio",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "copie dei documenti d'identità archiviate",
+    "log delle identificazioni a distanza"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "documento d'identit|identificazione a distanza|spid|onboarding|firma digitale",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2007-11-21-231",
+   "num": "19",
+   "comma": "1",
+   "ambito": "Gestione di adeguata verifica",
+   "macro": "Identificazione del cliente",
+   "obbligo": "Verifica dell'identità di cliente, titolare effettivo ed esecutore: riscontro della veridicità dei dati solo se vi sono dubbi, incertezze o incongruenze, anche tramite il sistema pubblico di prevenzione del furto d'identità (SCIPAFI) o altre fonti attendibili e indipendenti; per i clienti diversi dalle persone fisiche e trust, misure commisurate al rischio per comprendere la struttura di proprietà e controllo. Il controllo costante verifica la coerenza dell'operatività con la conoscenza del cliente e il suo profilo di rischio, anche sull'origine dei fondi (lett. b, c, d).",
+   "adempimento": "Verificare i dati identificativi e la coerenza dell'operatività con il profilo cliente",
+   "azioni": [
+    "Integrare la consultazione SCIPAFI o banche dati pubbliche in caso di incongruenze",
+    "Verificare la compatibilità delle informazioni del cliente con quelle acquisite autonomamente",
+    "Implementare regole di monitoraggio della coerenza operativa con il profilo"
+   ],
+   "processi": [
+    "P039",
+    "P040"
+   ],
+   "uffici": [
+    "Antiriciclaggio",
+    "Rete commerciale",
+    "IT"
+   ],
+   "evidenze": [
+    "esiti delle interrogazioni SCIPAFI",
+    "report di monitoraggio della coerenza operativa"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "scipafi|furto d'identit|verifica identit|coerenza|origine dei fondi",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2007-11-21-231",
+   "num": "19",
+   "comma": "2",
+   "ambito": "Gestione di adeguata verifica",
+   "macro": "Approccio basato sul rischio",
+   "obbligo": "L'estensione delle verifiche, della valutazione e del controllo è commisurata al livello di rischio rilevato.",
+   "adempimento": "Commisurare profondità delle verifiche e del controllo al rischio rilevato",
+   "azioni": [
+    "Definire per ciascuna classe di rischio profondità e frequenza delle verifiche",
+    "Fissare periodicità di revisione del profilo differenziate per rischio"
+   ],
+   "processi": [
+    "P038",
+    "P039",
+    "P040"
+   ],
+   "uffici": [
+    "Antiriciclaggio"
+   ],
+   "evidenze": [
+    "matrice classe di rischio/misure",
+    "scadenzario di revisione"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "classe di rischio|revisione periodica|frequenza",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2007-11-21-231",
+   "num": "19",
+   "comma": "3",
+   "ambito": "Gestione di adeguata verifica",
+   "macro": "Identificazione del cliente",
+   "obbligo": "Per i prodotti assicurativi (soggetti di cui all'art. 3, c.2) va effettuata l'adeguata verifica del beneficiario della prestazione assicurativa appena individuato o designato e dell'effettivo percipiente e dei rispettivi titolari effettivi, acquisendo nome o denominazione del beneficiario o, se designato per classi, informazioni sufficienti a identificarlo al pagamento.",
+   "adempimento": "Verificare beneficiari e percipienti delle polizze vita distribuite",
+   "azioni": [
+    "Acquisire i dati dei beneficiari designati nelle polizze distribuite",
+    "Verificare il percipiente prima della liquidazione",
+    "Coordinarsi con le compagnie mandanti"
+   ],
+   "processi": [
+    "P039",
+    "P077"
+   ],
+   "uffici": [
+    "Bancassicurazione",
+    "Antiriciclaggio",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "anagrafiche beneficiari",
+    "check-list di liquidazione"
+   ],
+   "termini": "al momento della designazione e del pagamento",
+   "destinatari": "contraenti di polizze vita",
+   "parole": "polizz|beneficiario|liquidazione|assicurativ",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2007-11-21-231",
+   "num": "20",
+   "comma": "1-5",
+   "ambito": "Gestione di adeguata verifica",
+   "macro": "Titolare effettivo",
+   "obbligo": "Il titolare effettivo dei clienti diversi dalle persone fisiche è la persona fisica cui è attribuibile la proprietà diretta o indiretta o il controllo: partecipazione superiore al 25% del capitale (diretta o tramite controllate, fiduciarie o interposta persona); in mancanza, controllo della maggioranza dei voti, di voti sufficienti per un'influenza dominante o vincoli contrattuali; per le persone giuridiche private, cumulativamente fondatori in vita, beneficiari individuati e titolari di poteri di rappresentanza, direzione e amministrazione; in via residuale, i titolari di poteri di rappresentanza legale, amministrazione o direzione.",
+   "adempimento": "Individuare il titolare effettivo applicando a cascata i criteri dell'art. 20",
+   "azioni": [
+    "Implementare in procedura l'albero decisionale proprietà-controllo-criterio residuale",
+    "Calcolare le partecipazioni indirette lungo la catena societaria",
+    "Gestire il caso specifico delle persone giuridiche private (fondazioni, associazioni)",
+    "Formare la rete sul calcolo della soglia del 25%"
+   ],
+   "processi": [
+    "P039",
+    "P069"
+   ],
+   "uffici": [
+    "Antiriciclaggio",
+    "Rete commerciale",
+    "IT"
+   ],
+   "evidenze": [
+    "schede titolare effettivo con criterio applicato",
+    "organigrammi societari acquisiti"
+   ],
+   "termini": "",
+   "destinatari": "clienti diversi dalle persone fisiche",
+   "parole": "titolare effettivo|25 per cento|assetto proprietario|controllo|fondazion",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2007-11-21-231",
+   "num": "20",
+   "comma": "6",
+   "ambito": "Obblighi di conservazione",
+   "macro": "Titolare effettivo",
+   "obbligo": "La banca conserva traccia delle verifiche effettuate per individuare il titolare effettivo e, se individuato con il criterio residuale del comma 5, delle ragioni per cui non è stato possibile individuarlo con i commi 1-4.",
+   "adempimento": "Conservare traccia delle verifiche sul titolare effettivo e delle motivazioni residuali",
+   "azioni": [
+    "Prevedere un campo obbligatorio di motivazione per il criterio residuale",
+    "Archiviare i documenti consultati per la verifica",
+    "Controlli di secondo livello a campione"
+   ],
+   "processi": [
+    "P039",
+    "P041",
+    "P156"
+   ],
+   "uffici": [
+    "Antiriciclaggio",
+    "Rete commerciale",
+    "IT"
+   ],
+   "evidenze": [
+    "fascicolo elettronico con documenti di verifica",
+    "motivazioni registrate per il criterio residuale"
+   ],
+   "termini": "",
+   "destinatari": "clienti diversi dalle persone fisiche",
+   "parole": "titolare effettivo|criterio residuale|traccia delle verifiche",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2007-11-21-231",
+   "num": "21",
+   "comma": "1",
+   "ambito": "Obblighi di comunicazione",
+   "macro": "Titolare effettivo",
+   "obbligo": "Le imprese dotate di personalità giuridica iscritte al Registro delle imprese (quindi anche la banca come società) comunicano per via telematica, in esenzione da bollo, le informazioni sui propri titolari effettivi al Registro delle imprese; l'omessa comunicazione è punita con la sanzione dell'art. 2630 c.c.",
+   "adempimento": "Comunicare al Registro delle imprese i titolari effettivi della banca",
+   "azioni": [
+    "Individuare i titolari effettivi della banca secondo l'art. 20",
+    "Effettuare e aggiornare la comunicazione telematica al Registro delle imprese nei termini del DM attuativo",
+    "Conservare le ricevute di deposito"
+   ],
+   "processi": [
+    "P151",
+    "P153"
+   ],
+   "uffici": [
+    "Segreteria societaria",
+    "Legale",
+    "Antiriciclaggio"
+   ],
+   "evidenze": [
+    "ricevute di comunicazione al Registro delle imprese"
+   ],
+   "termini": "termini del decreto MEF ex art. 21, c.5",
+   "destinatari": "la banca come impresa",
+   "parole": "registro delle imprese|titolare effettivo|comunicazione",
+   "rischio": "sanzione amministrativa dell'art. 2630 c.c."
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2007-11-21-231",
+   "num": "21-ter",
+   "comma": "1-4",
+   "ambito": "Gestione di adeguata verifica",
+   "macro": "Titolare effettivo",
+   "obbligo": "La banca accede tempestivamente alle informazioni sulla titolarità effettiva nel Registro delle imprese esclusivamente a supporto dell'adeguata verifica, previo accreditamento telematico presso la Camera di commercio (con categoria, dati identificativi e PEC, autorità di vigilanza competente, finalità) e pagamento dei diritti di segreteria; l'accreditamento vale due anni e le modifiche dello status o la cessazione vanno comunicate entro dieci giorni.",
+   "adempimento": "Accreditarsi al Registro dei titolari effettivi e mantenere valido l'accreditamento",
+   "azioni": [
+    "Presentare la richiesta di accreditamento alla Camera di commercio competente",
+    "Monitorare la scadenza biennale e rinnovare",
+    "Comunicare entro dieci giorni le modifiche di status",
+    "Integrare la consultazione del registro nel processo di adeguata verifica"
+   ],
+   "processi": [
+    "P039",
+    "P069"
+   ],
+   "uffici": [
+    "Antiriciclaggio",
+    "IT",
+    "Legale"
+   ],
+   "evidenze": [
+    "PEC di conferma dell'accreditamento",
+    "scadenzario dei rinnovi"
+   ],
+   "termini": "accreditamento biennale; modifiche entro 10 giorni",
+   "destinatari": "clienti persone giuridiche e trust",
+   "parole": "registro titolari effettivi|accreditamento|camera di commercio",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2007-11-21-231",
+   "num": "21-ter",
+   "comma": "5-6",
+   "ambito": "Gestione di adeguata verifica",
+   "macro": "Titolare effettivo",
+   "obbligo": "La banca accreditata può designare come delegati all'accesso soggetti interni che supportano gli adempimenti antiriciclaggio e può accedere tramite proprie strutture tecniche collegate al sistema del gestore, restando responsabile del rispetto della finalità della consultazione.",
+   "adempimento": "Designare i delegati all'accesso e presidiare la finalità delle consultazioni",
+   "azioni": [
+    "Nominare formalmente i delegati all'accesso",
+    "Profilare gli accessi tecnici al registro",
+    "Tracciare le consultazioni e verificarne la finalità"
+   ],
+   "processi": [
+    "P039",
+    "P127"
+   ],
+   "uffici": [
+    "Antiriciclaggio",
+    "IT",
+    "Sicurezza"
+   ],
+   "evidenze": [
+    "elenco dei delegati",
+    "log delle consultazioni"
+   ],
+   "termini": "",
+   "destinatari": "clienti persone giuridiche e trust",
+   "parole": "delegat|accesso al registro|consultazione",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2007-11-21-231",
+   "num": "21-ter",
+   "comma": "7-8",
+   "ambito": "Obblighi di comunicazione",
+   "macro": "Titolare effettivo",
+   "obbligo": "La banca segnala tempestivamente alla Camera di commercio, con dichiarazione sostitutiva ex DPR 445/2000, le incongruenze tra le informazioni sulla titolarità effettiva del Registro e quelle acquisite in adeguata verifica; anche accreditamento, modifiche di status e delegati sono resi con dichiarazione sostitutiva.",
+   "adempimento": "Segnalare tempestivamente alla Camera di commercio le difformità sul titolare effettivo",
+   "azioni": [
+    "Definire la procedura di segnalazione delle difformità",
+    "Confrontare automaticamente i dati del registro con quelli di adeguata verifica",
+    "Registrare le segnalazioni inviate"
+   ],
+   "processi": [
+    "P039",
+    "P069"
+   ],
+   "uffici": [
+    "Antiriciclaggio",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "registro delle segnalazioni di difformità"
+   ],
+   "termini": "tempestivamente",
+   "destinatari": "clienti persone giuridiche e trust",
+   "parole": "difformit|incongruenz|titolare effettivo|camera di commercio",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2007-11-21-231",
+   "num": "21-ter",
+   "comma": "11-12",
+   "ambito": "Gestione di adeguata verifica",
+   "macro": "Titolare effettivo",
+   "obbligo": "La consultazione del Registro non esonera la banca dalla valutazione del rischio e dall'adozione di misure adeguate; la banca acquisisce e conserva prova dell'iscrizione del titolare effettivo nel Registro o un estratto idoneo a documentarla.",
+   "adempimento": "Conservare l'estratto del Registro senza rinunciare alla propria valutazione del rischio",
+   "azioni": [
+    "Archiviare nel fascicolo cliente l'estratto del Registro",
+    "Prevedere che la consultazione non sostituisca le verifiche proprie",
+    "Controlli a campione sulla presenza dell'estratto"
+   ],
+   "processi": [
+    "P039",
+    "P041",
+    "P156"
+   ],
+   "uffici": [
+    "Antiriciclaggio",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "estratti del Registro archiviati nel fascicolo"
+   ],
+   "termini": "",
+   "destinatari": "clienti persone giuridiche e trust",
+   "parole": "estratto|registro titolari effettivi|prova dell'iscrizione",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2007-11-21-231",
+   "num": "22",
+   "comma": "1-2",
+   "ambito": "Gestione di adeguata verifica",
+   "macro": "Identificazione del cliente",
+   "obbligo": "I clienti forniscono per iscritto, sotto la propria responsabilità, tutte le informazioni necessarie e aggiornate per l'adeguata verifica; le imprese con personalità giuridica e le persone giuridiche private forniscono ai soggetti obbligati informazioni adeguate, accurate e aggiornate sulla propria titolarità effettiva.",
+   "adempimento": "Acquisire per iscritto dal cliente le dichiarazioni per l'adeguata verifica",
+   "azioni": [
+    "Predisporre moduli di dichiarazione sottoscritti dal cliente",
+    "Richiedere alle persone giuridiche la dichiarazione sul titolare effettivo",
+    "Prevedere l'aggiornamento delle dichiarazioni"
+   ],
+   "processi": [
+    "P039",
+    "P069"
+   ],
+   "uffici": [
+    "Rete commerciale",
+    "Antiriciclaggio"
+   ],
+   "evidenze": [
+    "dichiarazioni firmate dal cliente archiviate"
+   ],
+   "termini": "",
+   "destinatari": "tutti i clienti",
+   "parole": "dichiarazione del cliente|questionario|titolare effettivo",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2007-11-21-231",
+   "num": "22",
+   "comma": "5",
+   "ambito": "Gestione di adeguata verifica",
+   "macro": "Titolare effettivo",
+   "obbligo": "I fiduciari di trust espressi e le persone con poteri equivalenti in istituti affini, quando in tale veste instaurano un rapporto o eseguono un'operazione occasionale, dichiarano il proprio stato ai soggetti obbligati (la titolarità effettiva del trust comprende costituente, fiduciario, guardiano, beneficiari e chi esercita il controllo).",
+   "adempimento": "Raccogliere la dichiarazione di status del fiduciario di trust e i titolari effettivi",
+   "azioni": [
+    "Inserire nel modulo di apertura la dichiarazione di fiduciario di trust",
+    "Acquisire i dati di costituente, fiduciari, guardiano, beneficiari e controllanti",
+    "Classificare i trust e gli istituti affini (c. 5-bis) nel profilo di rischio"
+   ],
+   "processi": [
+    "P039",
+    "P069"
+   ],
+   "uffici": [
+    "Rete commerciale",
+    "Antiriciclaggio"
+   ],
+   "evidenze": [
+    "dichiarazioni dei fiduciari",
+    "schede dei titolari effettivi dei trust"
+   ],
+   "termini": "",
+   "destinatari": "trust e istituti giuridici affini",
+   "parole": "trust|fiduciari|guardiano|beneficiari|istituti giuridici affini",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2007-11-21-231",
+   "num": "22",
+   "comma": "5-ter",
+   "ambito": "Obblighi di comunicazione",
+   "macro": "Titolare effettivo",
+   "obbligo": "La banca assicura che le informazioni sulla titolarità effettiva acquisite in adeguata verifica siano prontamente rese disponibili alle autorità di cui all'art. 21-bis, c.1, lett. a) (MEF, autorità di vigilanza, UIF, DIA, Guardia di finanza).",
+   "adempimento": "Rendere prontamente disponibili alle autorità le informazioni sul titolare effettivo",
+   "azioni": [
+    "Organizzare l'archivio dei titolari effettivi in modo estraibile",
+    "Definire la procedura di risposta alle richieste delle autorità",
+    "Testare i tempi di estrazione"
+   ],
+   "processi": [
+    "P041",
+    "P046",
+    "P156"
+   ],
+   "uffici": [
+    "Antiriciclaggio",
+    "IT",
+    "Legale"
+   ],
+   "evidenze": [
+    "registro delle richieste delle autorità e risposte"
+   ],
+   "termini": "prontamente",
+   "destinatari": "tutti i clienti",
+   "parole": "richieste autorit|titolare effettivo|estrazione",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2007-11-21-231",
+   "num": "23",
+   "comma": "1-2",
+   "ambito": "Gestione di adeguata verifica",
+   "macro": "Misure semplificate",
+   "obbligo": "In presenza di basso rischio la banca può applicare misure semplificate quanto a estensione e frequenza degli adempimenti dell'art. 18, commisurandole al rischio concreto e tenendo conto degli indici di basso rischio: clienti (società quotate trasparenti, PA, residenti in aree a basso rischio), prodotti (polizze vita con premio annuo fino a 1.000 euro o unico fino a 2.500 euro, previdenza complementare, prodotti di inclusione finanziaria, prodotti con limiti di spesa) e aree geografiche (Stati membri, Paesi terzi con presidi efficaci o bassa corruzione).",
+   "adempimento": "Applicare misure semplificate solo con basso rischio documentato e indici di legge",
+   "azioni": [
+    "Definire in policy i casi e le misure semplificate ammesse",
+    "Codificare gli indici di basso rischio in procedura",
+    "Documentare la motivazione della semplificazione per cliente",
+    "Verificare periodicamente il permanere del basso rischio"
+   ],
+   "processi": [
+    "P038",
+    "P039"
+   ],
+   "uffici": [
+    "Antiriciclaggio",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "policy di adeguata verifica semplificata",
+    "evidenza degli indici applicati"
+   ],
+   "termini": "",
+   "destinatari": "clienti a basso rischio",
+   "parole": "semplificat|basso rischio|quotat|pubblica amministrazione",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2007-11-21-231",
+   "num": "23",
+   "comma": "3",
+   "ambito": "Gestione di adeguata verifica",
+   "macro": "Misure semplificate",
+   "obbligo": "Le autorità di vigilanza possono individuare ulteriori fattori e misure semplificate; per la moneta elettronica le misure semplificate sono ammesse solo se cumulativamente: strumento non ricaricabile o con limite mensile di 150 euro spendibile solo in Italia, importo memorizzato non superiore a 150 euro, uso solo per acquisti, non alimentato con moneta elettronica anonima, controllo dell'emittente sulle operazioni anomale, nessun rimborso in contanti oltre 50 euro, nessun pagamento a distanza oltre 50 euro.",
+   "adempimento": "Rispettare le condizioni cumulative per la verifica semplificata sulla moneta elettronica",
+   "azioni": [
+    "Configurare i limiti di 150 e 50 euro sui prodotti prepagati",
+    "Recepire le disposizioni della Banca d'Italia sulle misure semplificate",
+    "Monitorare le operazioni anomale sulle carte prepagate"
+   ],
+   "processi": [
+    "P039",
+    "P110"
+   ],
+   "uffici": [
+    "Antiriciclaggio",
+    "Sistemi di pagamento",
+    "IT"
+   ],
+   "evidenze": [
+    "parametri di prodotto delle carte prepagate",
+    "report di monitoraggio delle prepagate"
+   ],
+   "termini": "",
+   "destinatari": "titolari di moneta elettronica",
+   "parole": "prepagat|moneta elettronica|150 euro",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2007-11-21-231",
+   "num": "23",
+   "comma": "4",
+   "ambito": "Gestione di adeguata verifica",
+   "macro": "Misure semplificate",
+   "obbligo": "Le misure semplificate sono comunque escluse quando vi è sospetto di riciclaggio o di finanziamento del terrorismo.",
+   "adempimento": "Revocare la verifica semplificata in presenza di sospetto",
+   "azioni": [
+    "Prevedere il passaggio automatico a misure ordinarie o rafforzate in caso di sospetto",
+    "Collegare l'esito delle valutazioni SOS al profilo cliente"
+   ],
+   "processi": [
+    "P039",
+    "P044"
+   ],
+   "uffici": [
+    "Antiriciclaggio"
+   ],
+   "evidenze": [
+    "log dei cambi di regime di verifica"
+   ],
+   "termini": "",
+   "destinatari": "clienti a basso rischio",
+   "parole": "sospetto|semplificat",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2007-11-21-231",
+   "num": "24",
+   "comma": "1-3",
+   "ambito": "Gestione di adeguata verifica",
+   "macro": "Misure rafforzate",
+   "obbligo": "Con elevato rischio la banca applica misure rafforzate considerando almeno i fattori di rischio relativi al cliente (circostanze anomale, aree ad alto rischio, veicoli di interposizione, azioni al portatore o fiduciari, attività ad alto uso di contante, assetto proprietario anomalo), ai prodotti/canali (personalizzazione per grandi patrimoni, anonimato, rapporti a distanza senza identificazione sicura, pagamenti da terzi non collegati, prodotti innovativi, operazioni su petrolio, armi, metalli preziosi, tabacco, beni culturali, avorio e specie protette) e geografici; esamina contesto e finalità delle operazioni insolitamente elevate o dubbie e rafforza le verifiche per accertare se siano sospette.",
+   "adempimento": "Applicare misure rafforzate ai clienti ad alto rischio secondo i fattori di legge",
+   "azioni": [
+    "Codificare i fattori di alto rischio dell'art. 24, c.2 nel modello di profilatura",
+    "Definire il contenuto delle misure rafforzate",
+    "Esaminare contesto e finalità delle operazioni di importo insolitamente elevato",
+    "Documentare gli approfondimenti svolti"
+   ],
+   "processi": [
+    "P038",
+    "P039",
+    "P040",
+    "P044"
+   ],
+   "uffici": [
+    "Antiriciclaggio",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "schede di adeguata verifica rafforzata",
+    "approfondimenti sulle operazioni insolite"
+   ],
+   "termini": "",
+   "destinatari": "clienti ad alto rischio",
+   "parole": "rafforzat|alto rischio|contante|metalli preziosi|operazioni insolite",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2007-11-21-231",
+   "num": "24",
+   "comma": "5",
+   "ambito": "Gestione di adeguata verifica",
+   "macro": "Misure rafforzate",
+   "obbligo": "La banca applica sempre misure rafforzate per: a) rapporti e operazioni che coinvolgono paesi terzi ad alto rischio; b) rapporti di corrispondenza transfrontalieri con pagamenti o servizi per cripto-attività con corrispondenti di Paesi terzi; c) rapporti con clienti o titolari effettivi PEP, salvo quando agiscono come organi della PA (misure commisurate al rischio).",
+   "adempimento": "Applicare sempre la verifica rafforzata a paesi ad alto rischio, corrispondenti esteri e PEP",
+   "azioni": [
+    "Integrare liste PEP e paesi ad alto rischio nei controlli di onboarding e di operatività",
+    "Classificare automaticamente in alto rischio i casi previsti",
+    "Censire i rapporti di corrispondenza con Paesi terzi"
+   ],
+   "processi": [
+    "P039",
+    "P040",
+    "P069",
+    "P146"
+   ],
+   "uffici": [
+    "Antiriciclaggio",
+    "IT",
+    "Estero"
+   ],
+   "evidenze": [
+    "elenco PEP censiti",
+    "censimento dei rapporti di corrispondenza",
+    "log screening paesi ad alto rischio"
+   ],
+   "termini": "",
+   "destinatari": "PEP, corrispondenti esteri, clienti collegati a paesi ad alto rischio",
+   "parole": "pep|persone politicamente esposte|paesi terzi ad alto rischio|corrispondenza",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2007-11-21-231",
+   "num": "24",
+   "comma": "6",
+   "ambito": "Gestione di adeguata verifica",
+   "macro": "Misure rafforzate",
+   "obbligo": "Con elevato rischio la banca applica misure rafforzate anche agli ex PEP cessati dalla carica da oltre un anno, nonché quando il beneficiario della prestazione assicurativa o il suo titolare effettivo sono stati PEP.",
+   "adempimento": "Valutare la verifica rafforzata per gli ex PEP oltre l'anno",
+   "azioni": [
+    "Mantenere lo storico dello status PEP",
+    "Valutare il rischio degli ex PEP prima del declassamento"
+   ],
+   "processi": [
+    "P039",
+    "P040"
+   ],
+   "uffici": [
+    "Antiriciclaggio"
+   ],
+   "evidenze": [
+    "valutazioni documentate sugli ex PEP"
+   ],
+   "termini": "cessazione da più di un anno",
+   "destinatari": "ex PEP",
+   "parole": "ex pep|persone politicamente esposte|cessat",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2007-11-21-231",
+   "num": "24",
+   "comma": "6-bis",
+   "ambito": "Gestione di adeguata verifica",
+   "macro": "Gruppo",
+   "obbligo": "La banca valuta in base al rischio se applicare misure rafforzate a succursali o filiazioni in paesi terzi ad alto rischio controllate da soggetti obbligati italiani o UE che si conformano alle politiche di gruppo.",
+   "adempimento": "Valutare la verifica rafforzata su succursali e filiazioni in paesi ad alto rischio",
+   "azioni": [
+    "Censire le controparti che sono succursali o filiazioni di gruppi UE in paesi ad alto rischio",
+    "Documentare la valutazione di rischio"
+   ],
+   "processi": [
+    "P038",
+    "P039"
+   ],
+   "uffici": [
+    "Antiriciclaggio"
+   ],
+   "evidenze": [
+    "valutazioni di rischio documentate"
+   ],
+   "termini": "",
+   "destinatari": "succursali e filiazioni in paesi terzi ad alto rischio",
+   "parole": "succursal|filiazion|paesi terzi ad alto rischio",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2007-11-21-231",
+   "num": "25",
+   "comma": "1",
+   "ambito": "Gestione di adeguata verifica",
+   "macro": "Misure rafforzate",
+   "obbligo": "Le misure rafforzate consistono nell'acquisire informazioni aggiuntive su cliente e titolare effettivo, approfondire gli elementi su scopo e natura del rapporto e intensificare la frequenza del controllo costante.",
+   "adempimento": "Acquisire informazioni aggiuntive e intensificare il controllo costante sui clienti ad alto rischio",
+   "azioni": [
+    "Predisporre un questionario rafforzato",
+    "Ridurre la periodicità di revisione dei clienti ad alto rischio",
+    "Intensificare le regole di monitoraggio"
+   ],
+   "processi": [
+    "P039",
+    "P040"
+   ],
+   "uffici": [
+    "Antiriciclaggio",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "questionari rafforzati",
+    "revisioni periodiche ravvicinate"
+   ],
+   "termini": "frequenza intensificata",
+   "destinatari": "clienti ad alto rischio",
+   "parole": "rafforzat|informazioni aggiuntive|revisione",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2007-11-21-231",
+   "num": "25",
+   "comma": "2",
+   "ambito": "Gestione di adeguata verifica",
+   "macro": "Misure rafforzate",
+   "obbligo": "Per i rapporti di corrispondenza transfrontalieri con pagamenti con enti di Paesi terzi, all'avvio del rapporto la banca: raccoglie informazioni su struttura proprietaria, attività e qualità della vigilanza; valuta i controlli antiriciclaggio del corrispondente; ottiene l'autorizzazione dell'alta dirigenza prima di aprire nuovi conti; formalizza per iscritto l'accordo; si assicura dell'adeguata verifica sui clienti con accesso diretto ai conti di passaggio; monitora costantemente il rapporto.",
+   "adempimento": "Svolgere la due diligence rafforzata sui corrispondenti bancari di Paesi terzi",
+   "azioni": [
+    "Somministrare questionari di due diligence (es. Wolfsberg) ai corrispondenti",
+    "Ottenere l'autorizzazione dell'alta dirigenza prima dell'apertura",
+    "Formalizzare per iscritto gli accordi di corrispondenza",
+    "Monitorare periodicamente i rapporti e i conti di passaggio"
+   ],
+   "processi": [
+    "P039",
+    "P145",
+    "P146"
+   ],
+   "uffici": [
+    "Antiriciclaggio",
+    "Estero",
+    "Finanza",
+    "Legale"
+   ],
+   "evidenze": [
+    "questionari di due diligence",
+    "delibere di autorizzazione",
+    "contratti di corrispondenza"
+   ],
+   "termini": "al momento dell'avvio del rapporto; monitoraggio costante",
+   "destinatari": "banche corrispondenti di Paesi terzi",
+   "parole": "corrispondent|conti di passaggio|wolfsberg|banca estera",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2007-11-21-231",
+   "num": "25",
+   "comma": "3",
+   "ambito": "Gestione di adeguata verifica",
+   "macro": "Misure rafforzate",
+   "obbligo": "È vietato aprire o mantenere, anche indirettamente, conti di corrispondenza con banche di comodo (shell bank).",
+   "adempimento": "Non aprire né mantenere conti di corrispondenza con banche di comodo",
+   "azioni": [
+    "Verificare che il corrispondente non sia una banca di comodo né serva banche di comodo",
+    "Chiudere i rapporti eventualmente individuati"
+   ],
+   "processi": [
+    "P039",
+    "P146"
+   ],
+   "uffici": [
+    "Antiriciclaggio",
+    "Estero"
+   ],
+   "evidenze": [
+    "dichiarazioni dei corrispondenti sull'assenza di shell bank"
+   ],
+   "termini": "",
+   "destinatari": "banche corrispondenti",
+   "parole": "banca di comodo|shell bank|corrispondent",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2007-11-21-231",
+   "num": "25",
+   "comma": "4",
+   "ambito": "Gestione di adeguata verifica",
+   "macro": "Misure rafforzate",
+   "obbligo": "La banca definisce procedure basate sul rischio per determinare se il cliente è una PEP e, in tal caso: ottiene l'autorizzazione dell'alta dirigenza prima di avviare o proseguire il rapporto o eseguire l'operazione; stabilisce l'origine del patrimonio e dei fondi; assicura un controllo costante e rafforzato.",
+   "adempimento": "Identificare le PEP e autorizzarne i rapporti a livello di alta dirigenza",
+   "azioni": [
+    "Integrare lo screening PEP su liste esterne e autodichiarazione",
+    "Prevedere il workflow autorizzativo dell'alta dirigenza",
+    "Acquisire documentazione sull'origine di patrimonio e fondi",
+    "Applicare monitoraggio rafforzato sui rapporti PEP"
+   ],
+   "processi": [
+    "P039",
+    "P040",
+    "P069"
+   ],
+   "uffici": [
+    "Antiriciclaggio",
+    "Rete commerciale",
+    "IT",
+    "Direzione generale"
+   ],
+   "evidenze": [
+    "autorizzazioni dell'alta dirigenza",
+    "documenti sull'origine dei fondi",
+    "esiti dello screening PEP"
+   ],
+   "termini": "prima di avviare o proseguire il rapporto",
+   "destinatari": "PEP",
+   "parole": "pep|persone politicamente esposte|origine del patrimonio|alta dirigenza",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2007-11-21-231",
+   "num": "25",
+   "comma": "4-bis",
+   "ambito": "Gestione di adeguata verifica",
+   "macro": "Misure rafforzate",
+   "obbligo": "Per rapporti e operazioni che coinvolgono paesi terzi ad alto rischio la banca acquisisce informazioni aggiuntive su scopo e natura, origine dei fondi e situazione economico-patrimoniale di cliente e titolare effettivo, motivazioni delle operazioni; ottiene l'autorizzazione dell'alta dirigenza; assicura un controllo costante rafforzato aumentando frequenza e intensità e individuando schemi operativi da approfondire. Le autorità possono prevedere ulteriori misure, informative periodiche o limitazioni (c. 4-ter) e richiedere di rafforzare o chiudere i conti di corrispondenza con tali paesi (c. 4-quater).",
+   "adempimento": "Applicare le misure rafforzate specifiche ai rapporti con paesi terzi ad alto rischio",
+   "azioni": [
+    "Rilevare automaticamente operazioni e rapporti con paesi ad alto rischio",
+    "Acquisire motivazioni, origine fondi e situazione patrimoniale",
+    "Ottenere l'autorizzazione dell'alta dirigenza",
+    "Recepire eventuali limitazioni o informative richieste dalla Banca d'Italia"
+   ],
+   "processi": [
+    "P039",
+    "P040",
+    "P102",
+    "P113"
+   ],
+   "uffici": [
+    "Antiriciclaggio",
+    "Sistemi di pagamento",
+    "Estero"
+   ],
+   "evidenze": [
+    "autorizzazioni dell'alta dirigenza",
+    "dossier di approfondimento",
+    "report sui flussi con paesi ad alto rischio"
+   ],
+   "termini": "prima di avviare o proseguire il rapporto",
+   "destinatari": "clienti e operazioni collegati a paesi terzi ad alto rischio",
+   "parole": "paesi terzi ad alto rischio|bonifici esteri|origine dei fondi|alta dirigenza",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2007-11-21-231",
+   "num": "25",
+   "comma": "5",
+   "ambito": "Gestione di adeguata verifica",
+   "macro": "Misure rafforzate",
+   "obbligo": "Se il beneficiario della prestazione assicurativa o il suo titolare effettivo è una PEP, al pagamento o alla cessione del contratto la banca informa l'alta dirigenza prima del pagamento dei proventi e esegue controlli più approfonditi sull'intero rapporto con il contraente.",
+   "adempimento": "Informare l'alta dirigenza prima di liquidare polizze a beneficiari PEP",
+   "azioni": [
+    "Screening PEP sui beneficiari prima della liquidazione",
+    "Informativa all'alta dirigenza",
+    "Approfondimento sull'intero rapporto con il contraente"
+   ],
+   "processi": [
+    "P039",
+    "P077"
+   ],
+   "uffici": [
+    "Bancassicurazione",
+    "Antiriciclaggio"
+   ],
+   "evidenze": [
+    "informative all'alta dirigenza",
+    "check-list di liquidazione"
+   ],
+   "termini": "prima del pagamento dei proventi",
+   "destinatari": "beneficiari di polizze PEP",
+   "parole": "polizz|beneficiario|pep|liquidazione",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2007-11-21-231",
+   "num": "26",
+   "comma": "1-2",
+   "ambito": "Gestione di adeguata verifica",
+   "macro": "Ricorso a terzi",
+   "obbligo": "La banca può ricorrere a terzi (intermediari bancari e finanziari italiani, di altri Stati membri o di Paesi terzi con obblighi e vigilanza equivalenti) per l'identificazione, il titolare effettivo e lo scopo e natura del rapporto (art. 18, c.1, lett. a-c), restando responsabile degli adempimenti; il controllo costante non è delegabile.",
+   "adempimento": "Ricorrere a terzi per l'adeguata verifica solo tra i soggetti ammessi, mantenendone la responsabilità",
+   "azioni": [
+    "Censire i terzi utilizzabili e verificarne i requisiti",
+    "Disciplinare per contratto il ricorso a terzi",
+    "Mantenere in capo alla banca il controllo costante"
+   ],
+   "processi": [
+    "P039",
+    "P155"
+   ],
+   "uffici": [
+    "Antiriciclaggio",
+    "Legale",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "elenco dei terzi ammessi",
+    "accordi di ricorso a terzi"
+   ],
+   "termini": "",
+   "destinatari": "clienti acquisiti tramite terzi",
+   "parole": "ricorso a terzi|intermediari terzi|attestazione",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2007-11-21-231",
+   "num": "27",
+   "comma": "1-3",
+   "ambito": "Gestione di adeguata verifica",
+   "macro": "Ricorso a terzi",
+   "obbligo": "Gli obblighi si considerano assolti previa idonea attestazione del terzo, univocamente riconducibile ad esso e da esso trasmessa, che confermi il corretto adempimento e la coincidenza tra cliente verificato e soggetto dell'attestazione; il terzo mette a disposizione le informazioni acquisite e trasmette senza ritardo, su richiesta, le copie dei documenti.",
+   "adempimento": "Acquisire l'attestazione del terzo e, su richiesta, le copie dei documenti",
+   "azioni": [
+    "Definire il formato dell'attestazione secondo le disposizioni della Banca d'Italia",
+    "Verificare univocità e contenuti dell'attestazione",
+    "Richiedere le copie documentali quando necessario"
+   ],
+   "processi": [
+    "P039",
+    "P156"
+   ],
+   "uffici": [
+    "Antiriciclaggio",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "attestazioni dei terzi archiviate"
+   ],
+   "termini": "copie trasmesse senza ritardo",
+   "destinatari": "clienti acquisiti tramite terzi",
+   "parole": "attestazione|terzi|copie dei documenti",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2007-11-21-231",
+   "num": "27",
+   "comma": "4-5",
+   "ambito": "Gestione di adeguata verifica",
+   "macro": "Ricorso a terzi",
+   "obbligo": "Per clienti contattati tramite agenti in attività finanziaria e mediatori creditizi o agenti (art. 3, c.3, lett. b e c), la banca può identificare acquisendo da tali soggetti le informazioni, anche senza presenza del cliente; per credito al consumo, leasing o altre operatività indicate dalla Banca d'Italia, l'identificazione può essere svolta da collaboratori esterni legati da convenzione che specifichi gli obblighi e le modalità.",
+   "adempimento": "Formalizzare convenzioni con collaboratori esterni per l'identificazione",
+   "azioni": [
+    "Stipulare convenzioni che specifichino obblighi antiriciclaggio e modalità",
+    "Verificare le informazioni acquisite da agenti e mediatori",
+    "Controllare periodicamente la rete esterna"
+   ],
+   "processi": [
+    "P039",
+    "P066",
+    "P081"
+   ],
+   "uffici": [
+    "Antiriciclaggio",
+    "Crediti",
+    "Legale",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "convenzioni sottoscritte",
+    "report dei controlli sui collaboratori esterni"
+   ],
+   "termini": "",
+   "destinatari": "clienti di credito al consumo e leasing",
+   "parole": "mediatori|agenti|credito al consumo|collaboratori esterni|convenzione",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2007-11-21-231",
+   "num": "27",
+   "comma": "5-bis",
+   "ambito": "Organizzazione e presidi antiriciclaggio",
+   "macro": "Gruppo",
+   "obbligo": "Le autorità di vigilanza possono ritenere assolti gli obblighi di ricorso a terzi per l'intermediario che applica procedure di gruppo e si avvale di terzi del gruppo, se la capogruppo è in Italia, UE o Paese terzo equivalente, l'applicazione è sottoposta ai controlli dell'autorità sulla capogruppo e le procedure mitigano i rischi geografici dei Paesi più rischiosi.",
+   "adempimento": "Applicare procedure di gruppo per l'adeguata verifica tramite terzi del gruppo",
+   "azioni": [
+    "Formalizzare le procedure di gruppo sull'adeguata verifica e conservazione",
+    "Includere presidi sui rischi geografici dei Paesi più rischiosi",
+    "Verificare l'applicazione nelle controllate"
+   ],
+   "processi": [
+    "P007",
+    "P039",
+    "P116"
+   ],
+   "uffici": [
+    "Antiriciclaggio",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "policy di gruppo",
+    "report dei controlli sulle controllate"
+   ],
+   "termini": "",
+   "destinatari": "entità del gruppo",
+   "parole": "gruppo|capogruppo|procedure di gruppo",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2007-11-21-231",
+   "num": "28",
+   "comma": "1",
+   "ambito": "Gestione di adeguata verifica",
+   "macro": "Ricorso a terzi",
+   "obbligo": "La banca, responsabile dell'adeguata verifica, valuta se elementi e verifiche dei terzi siano idonei e sufficienti, verifica nei limiti della diligenza professionale la veridicità dei documenti ricevuti e, in caso di dubbi sull'identità di cliente, esecutore o titolare effettivo, procede direttamente all'identificazione e all'adeguata verifica.",
+   "adempimento": "Valutare l'idoneità delle verifiche dei terzi e rifarle in caso di dubbi",
+   "azioni": [
+    "Controllo di qualità sulle pratiche ricevute da terzi",
+    "Procedura di identificazione diretta in caso di dubbi",
+    "Registrare gli esiti delle valutazioni"
+   ],
+   "processi": [
+    "P039"
+   ],
+   "uffici": [
+    "Antiriciclaggio",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "esiti dei controlli sulle pratiche dei terzi"
+   ],
+   "termini": "",
+   "destinatari": "clienti acquisiti tramite terzi",
+   "parole": "terzi|veridicit|dubbi|identificazione diretta",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2007-11-21-231",
+   "num": "29",
+   "comma": "1",
+   "ambito": "Gestione di adeguata verifica",
+   "macro": "Ricorso a terzi",
+   "obbligo": "È vietato avvalersi di terzi aventi sede in Paesi terzi ad alto rischio.",
+   "adempimento": "Escludere terzi con sede in paesi terzi ad alto rischio",
+   "azioni": [
+    "Verificare la sede dei terzi contro la lista dei paesi ad alto rischio",
+    "Aggiornare l'elenco dei terzi ammessi al mutare della lista"
+   ],
+   "processi": [
+    "P039"
+   ],
+   "uffici": [
+    "Antiriciclaggio"
+   ],
+   "evidenze": [
+    "elenco dei terzi verificato contro la lista UE dei paesi ad alto rischio"
+   ],
+   "termini": "",
+   "destinatari": "terzi",
+   "parole": "paesi terzi ad alto rischio|terzi",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2007-11-21-231",
+   "num": "30",
+   "comma": "1-1-bis",
+   "ambito": "Organizzazione e presidi antiriciclaggio",
+   "macro": "Esternalizzazione",
+   "obbligo": "Le regole sul ricorso a terzi non si applicano agli outsourcer o agenti equiparabili ai dipendenti o stabilmente incardinati nell'organizzazione della banca; le autorità di vigilanza possono individuare presidi organizzativi per esternalizzare identificazione e titolare effettivo (art. 18, c.1, lett. a e b) a soggetti diversi dai terzi, ferma la responsabilità della banca.",
+   "adempimento": "Presidiare l'esternalizzazione dell'adeguata verifica mantenendone la responsabilità",
+   "azioni": [
+    "Qualificare contrattualmente outsourcer e agenti come equiparati ai dipendenti o come terzi",
+    "Adottare i presidi organizzativi richiesti dalla Banca d'Italia per l'esternalizzazione",
+    "Controllare periodicamente le attività esternalizzate"
+   ],
+   "processi": [
+    "P039",
+    "P155",
+    "P114"
+   ],
+   "uffici": [
+    "Antiriciclaggio",
+    "Organizzazione",
+    "Legale"
+   ],
+   "evidenze": [
+    "contratti di esternalizzazione",
+    "report dei controlli sugli outsourcer"
+   ],
+   "termini": "",
+   "destinatari": "banca",
+   "parole": "esternalizz|outsourc|agent",
+   "rischio": ""
+  }
+ ],
+ "esclusi": [
+  {
+   "num": "21-bis",
+   "motivo": "accesso al Registro dei titolari effettivi riservato ad autorità; nessun obbligo per la banca"
+  },
+  {
+   "num": "21-quater",
+   "motivo": "accesso dei soggetti con legittimo interesse diversi dai soggetti obbligati nazionali; nessun obbligo per la banca"
+  },
+  {
+   "num": "21-quinquies",
+   "motivo": "procedura della Camera di commercio per il riconoscimento del legittimo interesse; rivolta ad altri soggetti"
+  },
+  {
+   "num": "21-sexies",
+   "motivo": "casi di esclusione dell'accesso decisi dalla Camera di commercio; nessun obbligo per la banca"
+  },
+  {
+   "num": "21-septies",
+   "motivo": "diritti di segreteria e modelli di certificati; il pagamento è già coperto dalla voce sull'art. 21-ter"
+  },
+  {
+   "num": "25-bis",
+   "motivo": "misure rafforzate per rapporti di corrispondenza dei prestatori di servizi per le cripto-attività; non applicabile alla banca salvo che presti tali servizi"
+  }
+ ]
+}
