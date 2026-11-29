@@ -113,16 +113,59 @@ lib("Contrasto all'usura||Obblighi informativi - Usura", "USI", [("USI-M1", "Pub
      PA(TEGMI, "Sezione II (2)", TEGM, "Invio tramite INFOSTAT con le regole tecniche di segnalazione")]),
 ])
 
+
+# ---------------- Approfondimento 29/11/2026 (sera): Codice del consumo, credito ai consumatori nel TUB, servizi di pagamento, ADR del consumo ----------------
+for k, i, nome in [("C", "IT-DLGS-2005-206", "Codice del consumo (d.lgs. 206/2005)"), ("S", "IT-DLGS-2010-11", "d.lgs. 11/2010 (servizi di pagamento)")]:
+    d, A_ = carica(i); SRC[k] = {"id": i, "nome": nome, "A": A_, "url": d.get("url", ""), "scaricato": d.get("scaricato_il", "")[:10]}
+estendi("Trasparenza e tutela del consumatore||Tutela del consumatore", [("TUC-M6", "Pratiche commerciali e clausole contrattuali (Codice del consumo)")], [
+  A("TUC-12", "TUC-M6", "Non adottare pratiche commerciali scorrette, ingannevoli o aggressive", "vendit|commercial|campagn|pubblicit", [], [
+     P("C", "20", None, None, "Divieto di pratiche commerciali scorrette: contrarie alla diligenza professionale e idonee a falsare le scelte del consumatore"),
+     P("C", "21", None, None, "Pratiche ingannevoli: informazioni false o presentate in modo da indurre in errore"),
+     P("C", "24", None, None, "Pratiche aggressive: molestie, coercizione o indebito condizionamento"),
+     P("C", "26", None, None, "Pratiche considerate in ogni caso aggressive")]),
+  A("TUC-13", "TUC-M6", "Eliminare dai contratti con i consumatori le clausole vessatorie", "contratt|clausol", [], [
+     P("C", "33", None, None, "Clausole vessatorie: significativo squilibrio a carico del consumatore; elenco delle clausole presunte vessatorie"),
+     P("C", "34", None, None, "Criteri di valutazione della vessatorietà"),
+     P("C", "36", None, None, "Nullità delle clausole vessatorie, contratto valido per il resto")]),
+  A("TUC-14", "TUC-M5", "Credito ai consumatori nel TUB: informazioni per il confronto, merito creditizio approfondito, contratto, recesso e rimborso anticipato", "credito al consumo|prestit|finanziament", [], [
+     P("T", "124", "1", None, "Informazioni precontrattuali per confrontare le offerte"),
+     P("T", "124-bis", "1", None, "Valutazione approfondita del merito creditizio prima del contratto"),
+     P("T", "125-bis", "1", None, "Contratto su supporto durevole con le informazioni stabilite dalla Banca d'Italia"),
+     P("T", "125-quater", "1", None, "Recesso in ogni momento dai contratti a tempo indeterminato, preavviso massimo di un mese"),
+     P("T", "125-sexies", "1", None, "Rimborso anticipato con riduzione del costo totale del credito")]),
+  A("TUC-15", "TUC-M5", "Pubblicità del credito corretta, chiara e non ingannevole", "pubblicit|credito", [], [
+     P("T", "120-octies", "1", None, "Annunci sui contratti di credito corretti, chiari e non ingannevoli")]),
+  A("TUC-16", "TUC-M3", "Cessione di crediti: informare i debitori ceduti secondo le regole del 2025 (direttiva SMD)", "cession|debitor", [], [
+     PA(TRI, "Sezione VII - par. 4 (2)", TR, "Informativa ai debitori ceduti dopo la cessione del credito e comunicazioni del gestore"),
+     PA("BDI-TRASP-2025-PROVV", "Premessa", "Provvedimento Banca d'Italia dell'11/2/2025 (trasparenza)", "Modifiche alle disposizioni per recepire la direttiva (UE) 2021/2167 su gestori e acquirenti di crediti")]),
+])
+estendi("Trasparenza e tutela del consumatore||Servizi al consumatore", [("SEC-M3", "Operazioni non autorizzate e strumenti di pagamento")], [
+  A("SEC-06", "SEC-M3", "Proteggere le credenziali e gestire il blocco degli strumenti di pagamento", "carte|credenzial|blocco|frod", [], [
+     P("S", "8", None, None, "Obblighi del prestatore: credenziali non accessibili a terzi, nessun invio non richiesto, strumenti per la comunicazione e il blocco"),
+     P("S", "7", None, None, "Obblighi dell'utente: uso conforme e comunicazione senza indugio di smarrimento, furto o uso non autorizzato")]),
+  A("SEC-07", "SEC-M3", "Rimborsare entro la giornata operativa successiva le operazioni non autorizzate e provare l'autenticazione", "frod|disconosc|rimbors", [], [
+     P("S", "9", None, None, "Diritto alla rettifica se l'utente comunica senza indugio (entro 13 mesi)"),
+     P("S", "10", None, None, "Onere della prova a carico del prestatore: autenticazione, registrazione, assenza di malfunzionamenti"),
+     P("S", "11", None, None, "Rimborso immediato, al più tardi entro la giornata operativa successiva, salvo sospetto fondato di frode comunicato alla Banca d'Italia"),
+     P("S", "12", None, None, "Limiti di responsabilità dell'utente: nessuna perdita dopo la comunicazione, franchigia salvo dolo o colpa grave")]),
+  A("SEC-08", "SEC-M1", "Trasferire i conti di pagamento nei tempi e con le modalità di legge", "trasferiment|portabilit|conto", [], [
+     P("T", "126-quinquiesdecies", None, None, "Servizio di trasferimento del conto di pagamento tra prestatori")]),
+])
+estendi("Gestione reclami||Disciplina delle Alternative Dispute Resolution", [], [
+  A("ADR-08", "ADR-M1", "Indicare sul sito e nelle condizioni generali gli organismi ADR a cui la banca aderisce", "ADR|sito|condizion", [], [
+     P("C", "141-sexies", None, None, "Obbligo di informare i consumatori sugli organismi ADR, con l'indirizzo del sito, sul sito web e nelle condizioni generali")]),
+])
+
 # ---------------- Cosa resta da analizzare (si vede nel sito, riquadro Legal inventory) ----------------
 DA_ANALIZZARE = {
   "Antiriciclaggio||Obblighi di comunicazione": ["Istruzioni UIF sulle comunicazioni oggettive: il testo scaricato è illeggibile (codifica del PDF), da riscaricare", "Provvedimento UIF sulle segnalazioni antiriciclaggio aggregate (S.AR.A.): non in biblioteca"],
   "Antiriciclaggio||Organizzazione e presidi antiriciclaggio": ["Aggiornamento 2023 delle disposizioni Banca d'Italia (esponente responsabile per l'antiriciclaggio): non in biblioteca", "Orientamenti EBA sul responsabile antiriciclaggio (EBA/GL/2022/05)"],
   "Antiriciclaggio||Contrasto al finanziamento del terrorismo": ["d.lgs. 109/2007: letti solo gli artt. 5 e 7; restano gli obblighi su risorse economiche e segnalazioni al Comitato"],
   "Antiriciclaggio||Gestione del contante": ["Comunicazioni e FAQ del MEF sui limiti al contante"],
-  "Gestione reclami||Disciplina delle Alternative Dispute Resolution": ["Regolamento Consob n. 19602/2016 sull'ACF: non in biblioteca", "Codice del consumo, parte sulle ADR (artt. 141 ss.)"],
-  "Gestione reclami||Disposizioni per la gestione dei reclami": ["Orientamenti EIOPA sulla gestione dei reclami da parte degli intermediari assicurativi"],
-  "Trasparenza e tutela del consumatore||Tutela del consumatore": ["Codice del consumo: pratiche commerciali scorrette e clausole vessatorie", "TUB artt. 121-126 (credito ai consumatori) e 120-quinquies ss. (credito immobiliare): letti solo tramite le disposizioni Banca d'Italia", "Provvedimento Banca d'Italia dell'11/2/2025 di modifica della trasparenza"],
-  "Trasparenza e tutela del consumatore||Servizi al consumatore": ["d.lgs. 11/2010 (servizi di pagamento): diritti e responsabilità nelle operazioni non autorizzate", "d.lgs. 37/2017 (trasferibilità dei conti di pagamento)"],
+  "Gestione reclami||Disciplina delle Alternative Dispute Resolution": ["Regolamento Consob n. 19602/2016 sull'ACF: non in biblioteca"],
+  "Gestione reclami||Disposizioni per la gestione dei reclami": ["Orientamenti EIOPA sulla gestione dei reclami da parte degli intermediari assicurativi: il testo scaricato è incompleto (solo le pagine iniziali)"],
+  "Trasparenza e tutela del consumatore||Tutela del consumatore": ["TUB artt. 120-quinquies ss. (credito immobiliare): letti tramite le disposizioni Banca d'Italia, manca la lettura diretta degli articoli", "Provvedimento Banca d'Italia dell'11/2/2025: in biblioteca c'è solo la premessa, non le singole modifiche"],
+  "Trasparenza e tutela del consumatore||Servizi al consumatore": ["TUB art. 126-noviesdecies (conto di base): articolo non presente nel testo del TUB in biblioteca", "d.lgs. 11/2010: restano gli obblighi su esecuzione, tempi e responsabilità per operazioni non eseguite (artt. 20-25)"],
   "Trasparenza e tutela del consumatore||Accessibilità e inclusione finanziaria": ["Allegato I del d.lgs. 82/2022 (requisiti tecnici) e linee guida AgID"],
   "Contrasto all'usura||Disposizioni in materia di usura": ["Istruzioni TEGM: letto solo l'impianto generale, non il dettaglio degli oneri inclusi ed esclusi", "Orientamenti della Banca d'Italia su interessi di mora e usura"],
 }
