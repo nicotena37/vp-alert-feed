@@ -7,7 +7,7 @@ _NOMID = {"UE-32022R2554": "Reg. (UE) 2022/2554 (DORA)", "UE-32024R1774": "Reg. 
           "UE-32025R1190": "Reg. (UE) 2025/1190 (RTS TLPT)", "UE-32024R1773": "Reg. (UE) 2024/1773 (RTS politica fornitori TIC)",
           "UE-32024R1772": "Reg. (UE) 2024/1772 (RTS classificazione incidenti)", "UE-32025R0301": "Reg. (UE) 2025/301 (RTS notifiche incidenti)",
           "UE-32025R0532": "Reg. (UE) 2025/532 (RTS subappalto)", "UE-32025R0302": "Reg. (UE) 2025/302 (ITS modelli di segnalazione)",
-          "UE-32024R2956": "Reg. (UE) 2024/2956 (ITS registro delle informazioni)", "IT-decreto.legislativo-2025-03-10-23": "d.lgs. 23/2025"}
+          "UE-32024R2956": "Reg. (UE) 2024/2956 (ITS registro delle informazioni)", "IT-decreto.legislativo-2025-03-10-23": "d.lgs. 23/2025", "IT-decreto.legislativo-2005-09-07-209": "Codice delle assicurazioni private (d.lgs. 209/2005)"}
 _NOMIDA = {"EBA-8edbe0bc94": "Orientamenti congiunti ESA su costi e perdite degli incidenti gravi TIC"}
 for _k, _n in _NOMID.items():
     if _k not in SRC:
@@ -17,7 +17,7 @@ _MACROD = ["Governance e gestione dei rischi TIC", "Sicurezza dei sistemi, dei d
            "Rischi da fornitori terzi di servizi TIC e registro degli accordi", "Fornitori terzi critici e sorveglianza",
            "Condivisione delle informazioni", "Vigilanza e sanzioni"]
 _VD = []
-for _i in range(1, 12):
+for _i in range(1, 15):   # D12: rettifica dell'ITS registro, d.lgs. 23/2025 art. 6, CAP art. 324, DORA artt. 62-63 (30/11/2026)
     _d = json.loads((_FD / f"out_D{_i}.json").read_text(encoding="utf-8"))
     _VD += [dict(v, fetta=_d["fetta"]) for v in _d["voci"]]
 _RAD = json.loads((SP / "biblioteca" / "adempimenti_ambiti" / "fonti" / "ra_dora_obblighi.json").read_text(encoding="utf-8"))
@@ -25,9 +25,19 @@ _RAIX = {}
 for _a in _RAD["adempimenti"]:
     for _f in _a["fonti"]:
         _RAIX.setdefault((_f["norma"], str(_f["art"])), []).append((str(_f.get("comma") or ""), _a))
+_BDA = SP / "biblioteca" / "testi_autorita"
 def _puntoD(v):
     fid = v.get("fonte_id") or ""
+    if fid.startswith(("BDI-DORA-", "EBA-DORA-")):   # comunicazioni Banca d'Italia e FAQ ESA (biblioteca_dora.py)
+        if (_BDA / f"{fid}.json").exists():
+            _t = json.loads((_BDA / f"{fid}.json").read_text(encoding="utf-8"))["titolo"]
+            return PA(fid, v["num"], _t, v["obbligo"])
+        if fid not in SRC:
+            _d, _A = carica(fid); SRC[fid] = {"id": fid, "nome": _d["titolo"], "A": _A, "url": _d.get("url", ""), "scaricato": _d.get("scaricato_il", "")[:10]}
     if fid in _NOMIDA: return PA(fid, v["num"], _NOMIDA[fid], v["obbligo"])
+    if str(v.get("comma") or "").startswith("rettifica"):
+        return {"norma": "Rettifica del Reg. (UE) 2024/2956 (GU L del 19.9.2025)", "rif": "Allegato I", "testo": v["obbligo"],
+                "estratto": "Sintesi della rettifica (testo ufficiale in inglese, non in biblioteca): " + v["obbligo"], "url": "https://eur-lex.europa.eu/eli/reg_impl/2024/2956/corrigendum/2025-09-19/oj/eng", "fonte_id": "UE-32024R2956-rett-20250919"}
     s = SRC[fid]; c = str(v.get("comma") or "").strip(); c1 = re.split(r"[,\s]+", c)[0] if c else None
     ue = fid.startswith("UE")
     num = str(v["num"]); art = num if re.fullmatch(r"\d+[a-z-]*", num) else None
@@ -53,11 +63,5 @@ for _n, v in enumerate(sorted(_VD, key=lambda v: (_MACROD.index(v["macro"]) if v
 lib(_AMBD, "DORA", [(i, m) for m, i in _mid.items() if any(x["macro"] == i for x in _adD)], _adD)
 LIB[_AMBD]["versione"] = "2026-11-30"
 LIB[_AMBD]["da_analizzare"] = [
-    "Comunicazioni e istruzioni della Banca d'Italia su DORA (invio del registro delle informazioni, canali e modalità di segnalazione degli incidenti): non in biblioteca",
-    "Q&A delle autorità europee di vigilanza (ESA) su DORA: non in biblioteca",
-    "Reg. (UE) 2025/1190, art. 10, par. 6: testo troncato nella fonte scaricata, da ricontrollare",
-    "Reg. (UE) 2024/2956: rinvii interni che sembrano refusi (B_07.01.0041 invece di 0050; B_06.01.0110 nel B_99.01), da verificare sulla versione consolidata",
-    "d.lgs. 23/2025, art. 6: intermediari ex art. 106 TUB (rilevante per i gruppi bancari che li controllano, dal 1° gennaio 2027)",
-    "Codice delle assicurazioni, art. 324 (modificato dal d.lgs. 23/2025): verificare se si applica alle banche iscritte nella sezione D del RUI",
-    "DORA artt. 62-63 (modifiche a MiFIR e al regolamento benchmark): rilevanti solo se la banca opera come APA/ARM o amministratore di indici",
+    "Q&A delle autorità europee (database Q&A DORA, domande singole): integrate solo le FAQ ESA sul registro delle informazioni (14/2/2025); le altre Q&A vanno lette dal database EBA/EIOPA/ESMA",
 ]

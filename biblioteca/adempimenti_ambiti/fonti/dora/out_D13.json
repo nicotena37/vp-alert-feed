@@ -1,0 +1,447 @@
+{
+ "fetta": "D13",
+ "voci": [
+  {
+   "fonte_id": "BDI-DORA-2abdcc1a",
+   "num": "Premessa",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Le entità finanziarie mantengono e aggiornano, a livello di entità e su base sub-consolidata e consolidata, il registro delle informazioni su tutti gli accordi contrattuali per servizi ICT prestati da fornitori terzi e lo mettono a disposizione dell'autorità (art. 28(3) DORA) trasmettendolo alla Banca d'Italia tramite la piattaforma INFOSTAT (https://infostat.bancaditalia.it) in formato \"CSV plain\". In prima applicazione l'invio era fissato al 15 aprile 2025, con data di riferimento dei dati al 31 marzo 2025.",
+   "adempimento": "Trasmettere il registro delle informazioni alla Banca d'Italia via INFOSTAT in formato CSV plain",
+   "azioni": [
+    "Mantenere il registro delle informazioni a livello individuale, sub-consolidato e consolidato su tutti gli accordi ICT con fornitori terzi",
+    "Abilitare le utenze INFOSTAT (anche tramite autoregistrazione: autoregistrazione@bancaditalia.it; help desk rdvi.helpdesk@bancaditalia.it, tel. 06 4792 6459)",
+    "Generare il file in formato CSV plain e trasmetterlo via INFOSTAT entro il termine fissato (prima applicazione: 15/4/2025, dati al 31/3/2025)",
+    "Conservare la ricevuta di invio e l'esito dei controlli"
+   ],
+   "processi": [
+    "P137",
+    "P155",
+    "P161",
+    "P046"
+   ],
+   "uffici": [
+    "Organizzazione",
+    "IT",
+    "Acquisti",
+    "Segnalazioni di vigilanza",
+    "Compliance"
+   ],
+   "evidenze": [
+    "registro delle informazioni alla data di riferimento",
+    "file CSV plain trasmessi e ricevute INFOSTAT",
+    "log di invio"
+   ],
+   "termini": "prima applicazione: invio entro 15 aprile 2025, dati al 31 marzo 2025",
+   "destinatari": "tutte le entità finanziarie vigilate dalla Banca d'Italia",
+   "parole": "registro delle informazioni|register of information|infostat|fornitor.*ict|accord.*contrattual",
+   "rischio": "Sanzioni amministrative ai sensi dell'art. 10 del d.lgs. 23/2025 per le violazioni del regolamento DORA e delle relative disposizioni attuative; richiesta di correzione e nuovo invio in caso di anomalie"
+  },
+  {
+   "fonte_id": "BDI-DORA-2abdcc1a",
+   "num": "Premessa",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "I registri trasmessi sono sottoposti a controlli di qualità dei dati: in caso di anomalie sostanziali la Banca d'Italia chiede di correggere gli errori e procedere a nuovo invio entro il 30 aprile 2025; nel mese di maggio 2025 le ESAs (EBA, ESMA, EIOPA) effettuano ulteriori controlli e, in caso di errori bloccanti, l'entità deve correggere e reinoltrare il registro alla Banca d'Italia, che lo invia alle ESAs.",
+   "adempimento": "Correggere gli errori segnalati sul registro e reinviarlo nei termini indicati",
+   "azioni": [
+    "Presidiare la casella/utenza INFOSTAT per ricevere esiti dei controlli di qualità della Banca d'Italia e delle ESAs",
+    "Analizzare anomalie sostanziali ed errori bloccanti e correggere i dati alla fonte",
+    "Effettuare il nuovo invio via INFOSTAT entro il termine richiesto (prima applicazione: 30 aprile 2025)",
+    "Introdurre controlli preventivi di qualità dei dati (validation rules ESAs) prima di ogni invio"
+   ],
+   "processi": [
+    "P160",
+    "P137",
+    "P046"
+   ],
+   "uffici": [
+    "Segnalazioni di vigilanza",
+    "Organizzazione",
+    "IT",
+    "Data governance"
+   ],
+   "evidenze": [
+    "esiti dei controlli di qualità ricevuti",
+    "evidenza delle correzioni e dei reinvii",
+    "report dei controlli preventivi"
+   ],
+   "termini": "nuovo invio entro 30 aprile 2025 (anomalie Banca d'Italia); reinoltro su richiesta dopo controlli ESAs di maggio 2025",
+   "destinatari": "tutte le entità finanziarie vigilate dalla Banca d'Italia",
+   "parole": "registro delle informazioni|qualità dei dati|errori bloccanti|reinvio|infostat",
+   "rischio": "Sanzioni amministrative ai sensi dell'art. 10 del d.lgs. 23/2025 per le violazioni del regolamento DORA e delle relative disposizioni attuative; richiesta di correzione e nuovo invio in caso di anomalie"
+  },
+  {
+   "fonte_id": "BDI-DORA-5b81e061",
+   "num": "Premessa",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "A regime, a partire dal 2026, il Registro delle Informazioni (mantenuto a livello di entità, sub-consolidato e consolidato) è trasmesso alla Banca d'Italia tramite la piattaforma INFOSTAT (https://infostat.bancaditalia.it) con cadenza annuale, entro il 15 marzo di ogni anno, con data di riferimento al 31 dicembre dell'anno precedente.",
+   "adempimento": "Trasmettere ogni anno entro il 15 marzo il Registro delle Informazioni via INFOSTAT",
+   "azioni": [
+    "Pianificare nel calendario segnalazioni l'invio annuale entro il 15 marzo con dati al 31 dicembre dell'anno precedente",
+    "Aggiornare e consolidare il registro (entità, sub-consolidato, consolidato) alla data del 31 dicembre",
+    "Trasmettere il registro via INFOSTAT e archiviare le ricevute",
+    "Verificare abilitazioni INFOSTAT (help desk rdvi.helpdesk@bancaditalia.it, tel. 06 4792 6459; autoregistrazione@bancaditalia.it)"
+   ],
+   "processi": [
+    "P137",
+    "P155",
+    "P161",
+    "P046"
+   ],
+   "uffici": [
+    "Organizzazione",
+    "Acquisti",
+    "IT",
+    "Segnalazioni di vigilanza",
+    "Compliance"
+   ],
+   "evidenze": [
+    "calendario segnalazioni",
+    "registro al 31 dicembre",
+    "ricevute di invio INFOSTAT"
+   ],
+   "termini": "annuale: entro il 15 marzo, data di riferimento 31 dicembre dell'anno precedente (dal 2026)",
+   "destinatari": "tutte le entità finanziarie vigilate dalla Banca d'Italia",
+   "parole": "registro delle informazioni|infostat|15 marzo|fornitor.*ict",
+   "rischio": "Sanzioni amministrative ai sensi dell'art. 10 del d.lgs. 23/2025 per le violazioni del regolamento DORA e delle relative disposizioni attuative; richiesta di correzione e nuovo invio in caso di anomalie"
+  },
+  {
+   "fonte_id": "BDI-DORA-5b81e061",
+   "num": "Premessa",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "I Registri delle Informazioni trasmessi sono sottoposti a controlli di qualità dei dati: in caso di anomalie la Banca d'Italia chiede alle entità finanziarie di correggere gli errori e procedere con un nuovo invio dei Registri.",
+   "adempimento": "Correggere le anomalie rilevate sul Registro e procedere a nuovo invio",
+   "azioni": [
+    "Monitorare gli esiti dei controlli di qualità sulle trasmissioni annuali",
+    "Correggere gli errori nella base dati del registro e rinviare via INFOSTAT",
+    "Tracciare le anomalie ricorrenti e le azioni correttive"
+   ],
+   "processi": [
+    "P160",
+    "P137",
+    "P046"
+   ],
+   "uffici": [
+    "Segnalazioni di vigilanza",
+    "Organizzazione",
+    "IT"
+   ],
+   "evidenze": [
+    "esiti dei controlli di qualità",
+    "evidenza dei reinvii",
+    "registro anomalie e azioni correttive"
+   ],
+   "termini": "su richiesta della Banca d'Italia dopo i controlli",
+   "destinatari": "tutte le entità finanziarie vigilate dalla Banca d'Italia",
+   "parole": "registro delle informazioni|qualità dei dati|anomali|reinvio",
+   "rischio": "Sanzioni amministrative ai sensi dell'art. 10 del d.lgs. 23/2025 per le violazioni del regolamento DORA e delle relative disposizioni attuative; richiesta di correzione e nuovo invio in caso di anomalie"
+  },
+  {
+   "fonte_id": "BDI-DORA-1beb7415",
+   "num": "Pagina",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Incidenti TIC: gestione, classificazione e segnalazione",
+   "obbligo": "Ai sensi dell'art. 11, par. 10, DORA e degli Orientamenti congiunti delle AEV (JC/GL/2024/34), i soggetti direttamente vigilati dalla Banca d'Italia (entità diverse dalle microimprese) trasmettono annualmente, entro il 31 maggio, le stime dei costi e delle perdite annuali aggregati causati da gravi incidenti ICT, su base consolidata (per gruppi bancari meno significativi e gruppi di SIM a livello consolidato), tramite la piattaforma INFOSTAT, utilizzando istruzioni e modulo pubblicati sul sito (22 maggio 2026). Per la segnalazione dovuta nel 2026 la scadenza è posticipata al 30 giugno 2026.",
+   "adempimento": "Inviare entro il 31 maggio le stime annuali di costi e perdite da gravi incidenti ICT",
+   "azioni": [
+    "Raccogliere per ogni grave incidente ICT dell'anno costi diretti/indiretti e perdite secondo gli Orientamenti JC/GL/2024/34",
+    "Aggregare le stime a livello consolidato di gruppo e farle validare da Risk management/Amministrazione",
+    "Compilare il modulo pubblicato dalla Banca d'Italia e trasmetterlo via INFOSTAT entro il 31 maggio (2026: entro il 30 giugno)",
+    "Riconciliare le stime con le perdite operative contabilizzate e con le segnalazioni DORAI"
+   ],
+   "processi": [
+    "P137",
+    "P020",
+    "P135",
+    "P128"
+   ],
+   "uffici": [
+    "Risk Management",
+    "IT",
+    "Amministrazione",
+    "Segnalazioni di vigilanza",
+    "Sicurezza informatica"
+   ],
+   "evidenze": [
+    "modulo compilato e ricevuta INFOSTAT",
+    "riconciliazione con il database perdite operative",
+    "verbale di validazione delle stime"
+   ],
+   "termini": "annuale entro il 31 maggio; per il 2026 entro il 30 giugno 2026",
+   "destinatari": "intermediari direttamente vigilati dalla Banca d'Italia diversi dalle microimprese (banche, SIM, gestori, IP, IMEL, CDP, Poste-Bancoposta ecc.)",
+   "parole": "costi e perdite|incident.*grav|stima dei costi|perdite operative|infostat",
+   "rischio": "Sanzioni amministrative ai sensi dell'art. 10 del d.lgs. 23/2025 per le violazioni del regolamento DORA e delle relative disposizioni attuative; richiesta di correzione e nuovo invio in caso di anomalie"
+  },
+  {
+   "fonte_id": "BDI-DORA-c807a41e",
+   "num": "par. 2.1",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Governance e gestione dei rischi TIC",
+   "obbligo": "Le entità finanziarie diverse dalle microimprese attribuiscono la responsabilità della gestione dei rischi ICT a una funzione di controllo ICT con adeguato livello di indipendenza (art. 6 DORA). Secondo la Banca d'Italia l'intermediario può: istituire/confermare un'autonoma funzione di controllo ICT con i requisiti delle funzioni di controllo di secondo livello; ripartirne i compiti tra risk management e compliance; oppure affidarla alla struttura di risk management o di compliance (o a quella unica che svolge entrambe). La scelta non deve pregiudicare l'efficace svolgimento dei compiti e la funzione non può in ogni caso essere affidata all'internal audit.",
+   "adempimento": "Collocare e formalizzare la funzione di controllo dei rischi ICT, esclusa l'internal audit",
+   "azioni": [
+    "Deliberare in CdA la collocazione organizzativa della funzione di controllo ICT tra le opzioni ammesse",
+    "Aggiornare regolamento delle funzioni di controllo, organigramma e funzionigramma garantendo indipendenza e assenza di conflitti d'interessi",
+    "Verificare che la funzione non sia attribuita all'internal audit e che disponga di risorse e competenze adeguate",
+    "Integrare il sistema dei controlli interni con tutte le nuove previsioni DORA"
+   ],
+   "processi": [
+    "P114",
+    "P006",
+    "P028",
+    "P007"
+   ],
+   "uffici": [
+    "Organizzazione",
+    "Risk Management",
+    "Compliance",
+    "Organi aziendali",
+    "IT"
+   ],
+   "evidenze": [
+    "delibera del CdA sulla collocazione della funzione",
+    "regolamento/funzionigramma aggiornato",
+    "valutazione di indipendenza"
+   ],
+   "termini": "dal 17 gennaio 2025",
+   "destinatari": "intermediari vigilati diversi dalle microimprese",
+   "parole": "funzione di controllo ict|rischi informatici|risk management|indipendenz",
+   "rischio": "Sanzioni amministrative ai sensi dell'art. 10 del d.lgs. 23/2025 per le violazioni del regolamento DORA e delle relative disposizioni attuative; richiesta di correzione e nuovo invio in caso di anomalie"
+  },
+  {
+   "fonte_id": "BDI-DORA-c807a41e",
+   "num": "par. 2.1",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Ai sensi dell'art. 28 DORA, a partire dal 17 gennaio 2025, prima di dare corso a eventuali accordi contrattuali previsti (planned) per l'utilizzo di servizi ICT a supporto di funzioni essenziali o importanti (FEI), gli intermediari informano tempestivamente la Banca d'Italia; l'informativa va resa anche quando una funzione diventa essenziale o importante. Non è previsto un potere di autorizzazione/nulla osta, ma restano fermi i poteri di intervento della Banca d'Italia su politiche e accordi pregiudizievoli per la sana e prudente gestione; non si applicano più i procedimenti di divieto di esternalizzazione per i servizi ICT a supporto di FEI.",
+   "adempimento": "Informare tempestivamente la Banca d'Italia prima di accordi ICT a supporto di FEI",
+   "azioni": [
+    "Inserire nella policy sui fornitori ICT lo step di comunicazione preventiva alla Banca d'Italia prima della stipula di accordi ICT a supporto di FEI",
+    "Prevedere la comunicazione anche quando una funzione già supportata da servizi ICT diventa essenziale o importante",
+    "Collegare la valutazione FEI del processo acquisti alla comunicazione all'autorità",
+    "Archiviare comunicazioni inviate ed eventuali riscontri della Vigilanza"
+   ],
+   "processi": [
+    "P155",
+    "P046",
+    "P007",
+    "P119"
+   ],
+   "uffici": [
+    "Acquisti",
+    "Organizzazione",
+    "Compliance",
+    "Legale",
+    "IT"
+   ],
+   "evidenze": [
+    "comunicazioni preventive alla Banca d'Italia con data anteriore alla stipula",
+    "schede di valutazione FEI",
+    "policy fornitori ICT aggiornata"
+   ],
+   "termini": "tempestivamente, prima di dare corso all'accordo (dal 17 gennaio 2025)",
+   "destinatari": "intermediari vigilati dalla Banca d'Italia (entità finanziarie DORA)",
+   "parole": "funzion.*essenzial|fei|accord.*contrattual|fornitor.*ict|esternalizzazion",
+   "rischio": "Sanzioni amministrative ai sensi dell'art. 10 del d.lgs. 23/2025 per le violazioni del regolamento DORA e delle relative disposizioni attuative; richiesta di correzione e nuovo invio in caso di anomalie"
+  },
+  {
+   "fonte_id": "BDI-DORA-c807a41e",
+   "num": "par. 2.1",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "I procedimenti amministrativi di divieto di esternalizzazione di funzioni essenziali o importanti previsti dalle disposizioni di vigilanza della Banca d'Italia continuano ad applicarsi in caso di esternalizzazione di servizi non-ICT; per i servizi ICT si applica il regime DORA in luogo delle discipline settoriali sull'esternalizzazione.",
+   "adempimento": "Distinguere esternalizzazioni ICT (regime DORA) e non-ICT (disciplina settoriale)",
+   "azioni": [
+    "Classificare ogni accordo di esternalizzazione come servizio ICT o non-ICT",
+    "Per le esternalizzazioni non-ICT di FEI continuare ad applicare la disciplina settoriale (Circ. 285) e i relativi procedimenti",
+    "Aggiornare la policy di esternalizzazione con il doppio regime"
+   ],
+   "processi": [
+    "P155",
+    "P007",
+    "P116"
+   ],
+   "uffici": [
+    "Acquisti",
+    "Organizzazione",
+    "Compliance",
+    "Legale"
+   ],
+   "evidenze": [
+    "policy di esternalizzazione aggiornata",
+    "inventario accordi con classificazione ICT/non-ICT"
+   ],
+   "termini": "dal 17 gennaio 2025",
+   "destinatari": "intermediari vigilati dalla Banca d'Italia",
+   "parole": "esternalizzazion|outsourcing|non-ict|fornitor",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "BDI-DORA-c807a41e",
+   "num": "par. 2.3",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Incidenti TIC: gestione, classificazione e segnalazione",
+   "obbligo": "In applicazione dell'art. 19 DORA, dal 17 gennaio 2025 gli intermediari classificano gli incidenti ICT e le minacce informatiche secondo il regolamento delegato (UE) 2024/1772. Gli obblighi si estendono agli incidenti operativi o di sicurezza dei pagamenti riguardanti enti creditizi, istituti di pagamento e IMEL; la disciplina previgente sugli incidenti è abrogata e sostituita.",
+   "adempimento": "Classificare incidenti ICT e minacce secondo il regolamento delegato (UE) 2024/1772",
+   "azioni": [
+    "Aggiornare la procedura di gestione incidenti con i criteri e le soglie di classificazione del reg. delegato 2024/1772",
+    "Includere nel perimetro gli incidenti operativi o di sicurezza dei pagamenti",
+    "Dismettere i riferimenti alla disciplina previgente sulla segnalazione degli incidenti",
+    "Formare i team di gestione incidenti sui nuovi criteri"
+   ],
+   "processi": [
+    "P128",
+    "P121",
+    "P116",
+    "P131"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza informatica",
+    "Risk Management",
+    "Organizzazione",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "procedura di gestione incidenti aggiornata",
+    "registro incidenti con classificazione documentata"
+   ],
+   "termini": "dal 17 gennaio 2025",
+   "destinatari": "intermediari vigilati dalla Banca d'Italia (banche, IP, IMEL inclusi gli incidenti di pagamento)",
+   "parole": "incident|classificazion|minacc|sicurezza dei pagamenti",
+   "rischio": "Sanzioni amministrative ai sensi dell'art. 10 del d.lgs. 23/2025 per le violazioni del regolamento DORA e delle relative disposizioni attuative; richiesta di correzione e nuovo invio in caso di anomalie"
+  },
+  {
+   "fonte_id": "BDI-DORA-c807a41e",
+   "num": "par. 2.3",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Incidenti TIC: gestione, classificazione e segnalazione",
+   "obbligo": "Gli intermediari segnalano alla Banca d'Italia, tramite la piattaforma Infostat, i gravi incidenti ICT con la rilevazione \"DORA – Segnalazione gravi incidenti ICT (DORAI)\" e, su base volontaria, le minacce informatiche significative con la rilevazione \"DORA – Segnalazione minacce informatiche significative (DORAM)\", rispettando contenuto e tempistiche dell'atto della Commissione del 23 ottobre 2024 (RTS su notifica iniziale, relazione intermedia e relazione finale). Si utilizza il modulo in formato \".xlsx\" pubblicato sul sito della Banca d'Italia (pagina dora-incidenti), compilato secondo l'ITS sui formati e modelli standard e le istruzioni operative.",
+   "adempimento": "Segnalare i gravi incidenti ICT via Infostat (DORAI) con il modulo xlsx",
+   "azioni": [
+    "Abilitare le utenze Infostat per le rilevazioni DORAI e DORAM",
+    "Predisporre il flusso di notifica iniziale, relazione intermedia e relazione finale nei termini degli RTS",
+    "Compilare il modulo .xlsx della Banca d'Italia secondo l'ITS e le istruzioni operative",
+    "Valutare e, se opportuno, notificare su base volontaria le minacce informatiche significative (DORAM)",
+    "Monitorare gli aggiornamenti delle istruzioni operative sulla pagina dora-incidenti"
+   ],
+   "processi": [
+    "P128",
+    "P137",
+    "P046",
+    "P121"
+   ],
+   "uffici": [
+    "Sicurezza informatica",
+    "IT",
+    "Segnalazioni di vigilanza",
+    "Compliance",
+    "Risk Management"
+   ],
+   "evidenze": [
+    "moduli .xlsx inviati e ricevute Infostat",
+    "timeline delle notifiche rispetto ai termini",
+    "registro delle minacce valutate"
+   ],
+   "termini": "secondo i termini degli RTS su notifica iniziale, relazione intermedia e finale (atto della Commissione 23 ottobre 2024)",
+   "destinatari": "intermediari vigilati dalla Banca d'Italia",
+   "parole": "incidente grave|dorai|doram|minacc.*significativ|infostat|notifica iniziale",
+   "rischio": "Sanzioni amministrative ai sensi dell'art. 10 del d.lgs. 23/2025 per le violazioni del regolamento DORA e delle relative disposizioni attuative; richiesta di correzione e nuovo invio in caso di anomalie"
+  },
+  {
+   "fonte_id": "BDI-DORA-c807a41e",
+   "num": "par. 2.4",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Test di resilienza operativa digitale e TLPT",
+   "obbligo": "Gli intermediari identificati secondo i criteri dell'atto delegato (art. 26 DORA) effettuano test avanzati di penetrazione basati sulle minacce (TLPT) con cadenza almeno triennale; la Banca d'Italia può ridurre o aumentare la frequenza in base al profilo di rischio e alle circostanze operative. La Banca d'Italia informerà gli intermediari identificati e definirà successivamente la pianificazione dei test, i cui esiti sono incorporati nei processi di supervisione.",
+   "adempimento": "Eseguire i TLPT almeno ogni tre anni se identificati dalla Banca d'Italia",
+   "azioni": [
+    "Verificare se la banca rientra tra i soggetti identificati e presidiare le comunicazioni della Banca d'Italia",
+    "Pianificare budget, fornitori (tester e threat intelligence) e governance del TLPT secondo la pianificazione dell'autorità",
+    "Eseguire il test, condividere gli esiti con l'autorità e attuare i piani di rimedio"
+   ],
+   "processi": [
+    "P123",
+    "P124",
+    "P046",
+    "P013"
+   ],
+   "uffici": [
+    "Sicurezza informatica",
+    "IT",
+    "Risk Management",
+    "Internal Audit"
+   ],
+   "evidenze": [
+    "comunicazione di identificazione e pianificazione",
+    "report del TLPT e attestazione",
+    "piani di rimedio"
+   ],
+   "termini": "almeno triennale (modificabile dalla Banca d'Italia)",
+   "destinatari": "enti significativi / identificati per i TLPT",
+   "parole": "tlpt|penetration test|threat-led|test avanzat",
+   "rischio": "Sanzioni amministrative ai sensi dell'art. 10 del d.lgs. 23/2025 per le violazioni del regolamento DORA e delle relative disposizioni attuative; richiesta di correzione e nuovo invio in caso di anomalie"
+  }
+ ],
+ "esclusi": [
+  {
+   "fonte_id": "BDI-DORA-a049c0c4",
+   "num": "Premessa",
+   "motivo": "duplicato di BDI-DORA-1beb7415 Pagina (stesso obbligo di invio delle stime di costi e perdite; la pagina è più completa: canale INFOSTAT, livello consolidato per gruppi meno significativi/SIM, JC/GL/2024/34)"
+  },
+  {
+   "fonte_id": "BDI-DORA-c807a41e",
+   "num": "Premessa",
+   "motivo": "frontespizio della comunicazione, senza obblighi"
+  },
+  {
+   "fonte_id": "BDI-DORA-c807a41e",
+   "num": "par. 1",
+   "motivo": "premessa descrittiva sul Regolamento DORA (contenuti, ESAs, applicazione dal 17 gennaio 2025), senza obblighi specifici"
+  },
+  {
+   "fonte_id": "BDI-DORA-c807a41e",
+   "num": "par. 2",
+   "motivo": "titolo di paragrafo senza contenuto"
+  },
+  {
+   "fonte_id": "BDI-DORA-53346212",
+   "num": "Pagina",
+   "motivo": "duplicato di BDI-DORA-c807a41e (pagina di avviso che riassume la comunicazione del 30/12/2024; resto menu e footer del sito)"
+  },
+  {
+   "fonte_id": "BDI-DORA-7d5649ef",
+   "num": "Pagina",
+   "motivo": "duplicato di BDI-DORA-1beb7415 Pagina / BDI-DORA-a049c0c4 (testo dell'avviso 22/5/2026 identico alla comunicazione sulle stime di costi e perdite)"
+  },
+  {
+   "fonte_id": "BDI-DORA-7e4c30e3",
+   "num": "Pagina",
+   "motivo": "duplicato di BDI-DORA-5b81e061 Premessa (notizia sulla trasmissione annuale del registro entro il 15 marzo)"
+  },
+  {
+   "fonte_id": "BDI-DORA-e919817d",
+   "num": "Pagina",
+   "motivo": "duplicato di BDI-DORA-5b81e061 Premessa (avviso 13/2/2026 sulla trasmissione annuale del registro)"
+  },
+  {
+   "fonte_id": "BDI-DORA-fcd1207e",
+   "num": "Pagina",
+   "motivo": "duplicato di BDI-DORA-2abdcc1a Premessa (notizia 14/3/2025 sulla prima trasmissione del registro entro il 15 aprile 2025)"
+  }
+ ]
+}

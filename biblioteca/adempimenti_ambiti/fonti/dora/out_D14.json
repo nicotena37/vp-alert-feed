@@ -1,0 +1,1407 @@
+{
+ "fetta": "D14",
+ "voci": [
+  {
+   "fonte_id": "EBA-DORA-3a6f94c0",
+   "num": "Premessa",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Dal 2025 le autorità competenti devono trasmettere alle AEV i registri di informazioni completi (art. 28, par. 3, DORA) richiesti alle entità finanziarie, con tutti i dati dell'Allegato I del Regolamento di esecuzione (UE) 2024/2956. Il registro va segnalato: a livello individuale per le entità non appartenenti a un gruppo o con capogruppo extra-UE senza capogruppo UE; al massimo livello di consolidamento nell'UE disponibile all'autorità (art. 46 DORA) per i gruppi; per un gruppo bancario l'autorità prudenziale trasmette un unico registro consolidato sul perimetro di consolidamento prudenziale (incluse eventuali SGR o altre entità rientranti nel perimetro, che non segnalano individualmente).",
+   "adempimento": "Determinare il livello (individuale o consolidato) e il perimetro di segnalazione del registro",
+   "azioni": [
+    "Verificare se la banca è stand-alone, capogruppo UE o controllata da capogruppo extra-UE senza capogruppo UE",
+    "Per il gruppo bancario, individuare tutte le entità finanziarie del perimetro di consolidamento prudenziale da includere nel registro consolidato",
+    "Coordinare con le controllate soggette ad autorità settoriali diverse (es. assicurazioni, SGR non consolidate) l'eventuale segnalazione separata",
+    "Formalizzare nella procedura interna il ruolo della capogruppo come soggetto segnalante (CON/IND)"
+   ],
+   "processi": [
+    "P137",
+    "P046",
+    "P153",
+    "P007"
+   ],
+   "uffici": [
+    "Compliance",
+    "Organizzazione",
+    "Segnalazioni di vigilanza",
+    "Acquisti/Outsourcing"
+   ],
+   "evidenze": [
+    "mappa del perimetro di consolidamento usata per il registro",
+    "procedura di segnalazione del registro approvata"
+   ],
+   "termini": "segnalazione annuale",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "registro delle informazioni|register of information|consolidat|perimetro",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "EBA-DORA-3a6f94c0",
+   "num": "Premessa",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Ogni entità finanziaria del gruppo resta responsabile della tenuta del proprio registro e deve poterlo produrre a livello individuale; la capogruppo deve poter produrre il registro a livello subconsolidato e consolidato, che comprende le informazioni su tutte le entità finanziarie del gruppo. I fornitori TIC del gruppo non sono entità finanziarie e non tengono registri, ma vanno registrati come fornitori infragruppo nei registri delle entità che ne usano i servizi. In assenza di capogruppo vigilata a cui consolidare (es. società sorelle con autorità diverse) i registri vanno segnalati su base individuale.",
+   "adempimento": "Tenere il registro a livello individuale e saperlo produrre a livello consolidato",
+   "azioni": [
+    "Assicurare che ogni entità del gruppo mantenga e aggiorni il proprio registro individuale",
+    "Predisporre presso la capogruppo un processo di aggregazione dei registri individuali in quello consolidato e subconsolidato",
+    "Censire le società di servizi TIC del gruppo come fornitori infragruppo",
+    "Definire ruoli e responsabilità tra capogruppo e controllate per la raccolta dei dati"
+   ],
+   "processi": [
+    "P137",
+    "P159",
+    "P155",
+    "P114"
+   ],
+   "uffici": [
+    "Acquisti/Outsourcing",
+    "IT",
+    "Organizzazione",
+    "Compliance"
+   ],
+   "evidenze": [
+    "registri individuali delle entità del gruppo",
+    "registro consolidato con evidenza dell'aggregazione"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "registro|infragruppo|intra-group|consolidat",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "EBA-DORA-3a6f94c0",
+   "num": "Premessa",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Poiché B_01.02.0010 (LEI) è l'unico valore chiave del modello B_01.02 non sono ammessi LEI duplicati: l'entità con più licenze sotto lo stesso LEI deve scegliere un solo tipo di entità finanziaria in B_01.02.0040, concordandolo con l'autorità competente, e deve comunque coprire nel registro tutti i contratti e i fornitori TIC relativi a tutte le tipologie di entità applicabili.",
+   "adempimento": "Indicare un solo tipo di entità finanziaria per LEI e registrare tutti i contratti",
+   "azioni": [
+    "Verificare le licenze detenute dalla banca e scegliere un solo tipo di entità in B_01.02.0040",
+    "Concordare con la Banca d'Italia/BCE il tipo di entità da utilizzare in caso di dubbio",
+    "Verificare che il registro includa i contratti TIC relativi a tutte le attività autorizzate"
+   ],
+   "processi": [
+    "P137",
+    "P046",
+    "P160"
+   ],
+   "uffici": [
+    "Segnalazioni di vigilanza",
+    "Compliance",
+    "Acquisti/Outsourcing"
+   ],
+   "evidenze": [
+    "evidenza della scelta del tipo di entità e del confronto con l'autorità",
+    "controllo di completezza dei contratti"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "b_01\\.02|tipo di entità|licenz",
+   "rischio": "segnalazione di errore di qualità dei dati per chiavi duplicate"
+  },
+  {
+   "fonte_id": "EBA-DORA-3a6f94c0",
+   "num": "Premessa",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Le autorità competenti devono trasmettere i registri alle AEV entro il 30 aprile 2025 e, dal 2026, entro il 31 marzo di ogni anno; esse fissano per le entità finanziarie scadenze anteriori e le comunicano. La data di riferimento è il 31 marzo 2025 per la prima segnalazione e il 31 dicembre dell'anno precedente dal 2026. Gli strumenti del dry run 2024 (modello Excel, convertitore .csv) non sono aggiornati né forniti per la segnalazione ufficiale: le entità devono predisporre proprie soluzioni basate sul modello dei dati e sulle specifiche tecniche definitive.",
+   "adempimento": "Rispettare le scadenze fissate dall'autorità competente per l'invio annuale del registro",
+   "azioni": [
+    "Recepire nel calendario delle segnalazioni la scadenza comunicata dalla Banca d'Italia/BCE (anteriore al 31 marzo)",
+    "Pianificare l'estrazione dei dati alla data di riferimento del 31 dicembre",
+    "Dotarsi di una soluzione di produzione dei file conforme al modello dei dati definitivo senza dipendere dagli strumenti del dry run",
+    "Monitorare le comunicazioni dell'autorità sulle scadenze"
+   ],
+   "processi": [
+    "P137",
+    "P046",
+    "P032",
+    "P120"
+   ],
+   "uffici": [
+    "Segnalazioni di vigilanza",
+    "Compliance",
+    "IT"
+   ],
+   "evidenze": [
+    "calendario delle segnalazioni",
+    "ricevuta di invio entro la scadenza"
+   ],
+   "termini": "entro la scadenza fissata dall'autorità (AEV: 30/4/2025; dal 2026 31 marzo di ogni anno); data di riferimento 31 dicembre",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "scadenz|data di riferimento|reference date|registro",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "EBA-DORA-3a6f94c0",
+   "num": "par. 13",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "La segnalazione considera i contratti validi o in vigore al momento della segnalazione; per la data di riferimento è controllato solo il formato. La segnalazione è sequenziale: le entità finanziarie inviano il registro alla propria autorità competente (non alle AEV), attraverso i canali indicati dall'autorità stessa.",
+   "adempimento": "Inviare il registro all'autorità competente tramite il canale da essa indicato",
+   "azioni": [
+    "Includere nella segnalazione i contratti in vigore alla data di riferimento",
+    "Usare il canale di trasmissione indicato dalla Banca d'Italia/BCE (es. infrastruttura di raccolta segnalazioni)",
+    "Abilitare le utenze necessarie all'invio e verificare il formato della data di riferimento"
+   ],
+   "processi": [
+    "P137",
+    "P046"
+   ],
+   "uffici": [
+    "Segnalazioni di vigilanza",
+    "Compliance",
+    "IT"
+   ],
+   "evidenze": [
+    "ricevute di trasmissione sul canale dell'autorità"
+   ],
+   "termini": "annuale",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "canale|invio|trasmission|registro",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "EBA-DORA-3a6f94c0",
+   "num": "par. 16",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Il registro può essere redatto in lingue diverse dall'inglese, ma la lingua deve essere unica e coerente per tutte le entità coperte dallo stesso registro; per alfabeti non latini si raccomanda di usare il più possibile l'alfabeto latino, salvo diversa istruzione (es. denominazioni legali).",
+   "adempimento": "Compilare il registro in un'unica lingua coerente per tutte le entità",
+   "azioni": [
+    "Definire la lingua del registro di gruppo (es. italiano o inglese) e comunicarla alle controllate",
+    "Controllare la coerenza linguistica dei campi descrittivi prima dell'invio"
+   ],
+   "processi": [
+    "P137",
+    "P160"
+   ],
+   "uffici": [
+    "Segnalazioni di vigilanza",
+    "Acquisti/Outsourcing"
+   ],
+   "evidenze": [
+    "istruzioni interne di compilazione",
+    "controllo di coerenza linguistica"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "lingua|language",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "EBA-DORA-3a6f94c0",
+   "num": "par. 16",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Le autorità competenti raccolgono i registri, ne controllano la qualità, trasmettono il riscontro sulla qualità dei dati e possono chiedere il reinvio; l'autorità competente per ciascuna entità è individuata ai sensi dell'art. 46 DORA. La banca deve rivolgersi all'autorità per eventuali invii di prova. Il registro DORA può essere usato anche per tenere il registro degli accordi di esternalizzazione (Orientamenti EBA in revisione), per assicurarne coerenza e ridurre discrepanze. Obbligo in parte indiretto.",
+   "adempimento": "Collaborare con l'autorità competente e allineare registro DORA e registro esternalizzazioni",
+   "azioni": [
+    "Individuare l'autorità competente per la raccolta del registro (art. 46 DORA)",
+    "Concordare con l'autorità eventuali invii di prova prima della scadenza",
+    "Riconciliare il registro DORA con il registro delle esternalizzazioni EBA e allinearne i dati comuni",
+    "Monitorare la revisione degli Orientamenti EBA sull'esternalizzazione"
+   ],
+   "processi": [
+    "P046",
+    "P155",
+    "P032",
+    "P160"
+   ],
+   "uffici": [
+    "Compliance",
+    "Acquisti/Outsourcing",
+    "Segnalazioni di vigilanza"
+   ],
+   "evidenze": [
+    "riconciliazione periodica tra registro DORA e registro esternalizzazioni",
+    "corrispondenza con l'autorità"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "esternalizz|outsourcing|autorità competente|registro",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "EBA-DORA-3a6f94c0",
+   "num": "par. 16",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Il registro va segnalato in formato plain-csv, in file .csv raccolti in .zip, secondo le specifiche tecniche e le regole di compilazione (filing rules) delle AEV; i file possono essere generati direttamente dai sistemi della banca o da qualsiasi strumento (anche database), purché il contenuto rispetti l'ITS e il file rispetti le specifiche. Le AEV non impongono formati per la tenuta del registro e non forniscono un modello Excel ufficiale. Il plain-csv può essere validato con i metadati xBRL-JSON della tassonomia.",
+   "adempimento": "Generare i file di segnalazione in plain-csv conformi alle specifiche tecniche AEV",
+   "azioni": [
+    "Scegliere lo strumento di tenuta del registro (applicativo, database) in grado di esportare i file .csv",
+    "Implementare l'esportazione secondo il modello dei dati, il dizionario, la tassonomia e le filing rules",
+    "Validare i file con i metadati xBRL-JSON prima dell'invio",
+    "Documentare la soluzione tecnica adottata"
+   ],
+   "processi": [
+    "P120",
+    "P121",
+    "P137",
+    "P159"
+   ],
+   "uffici": [
+    "IT",
+    "Segnalazioni di vigilanza",
+    "Acquisti/Outsourcing"
+   ],
+   "evidenze": [
+    "specifiche funzionali della procedura di esportazione",
+    "log di validazione dei file csv"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "csv|xbrl|formato|tassonomia",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "EBA-DORA-3a6f94c0",
+   "num": "par. 16",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Il file .zip va nominato secondo la convenzione ReportSubject.CON/.IND_Paese_DORA010100_DORA_DataRiferimento_TimestampCreazione.zip, dove ReportSubject è il LEI dell'entità segnalante, CON/IND indica il livello consolidato o individuale e il paese è in codice ISO a due lettere (es. DUMMYLEI123456789012.CON_IT_DORA010100_DORA_2025-03-31_20250421141632000.zip).",
+   "adempimento": "Nominare il file di segnalazione secondo la convenzione prevista dalle AEV",
+   "azioni": [
+    "Configurare la generazione automatica del nome file con LEI, CON/IND, IT, DORA010100, data di riferimento e timestamp",
+    "Verificare il nome del file prima dell'invio"
+   ],
+   "processi": [
+    "P137",
+    "P121"
+   ],
+   "uffici": [
+    "Segnalazioni di vigilanza",
+    "IT"
+   ],
+   "evidenze": [
+    "file inviati con nome conforme"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "nome file|naming|\\.zip",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "EBA-DORA-3a6f94c0",
+   "num": "par. 16",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Nei campi a tendina i valori descritti nell'ITS vanno sostituiti, ai fini della segnalazione, con i codici del modello dei dati (DPM) con prefisso 'eba_', secondo le filing rules e il file di mappatura delle AEV; i codici valgono per il pacchetto tecnico v4.0 (segnalazione 2025) e per gli anni successivi va verificato il framework vigente.",
+   "adempimento": "Usare i codici DPM con prefisso 'eba_' nei campi a tendina",
+   "azioni": [
+    "Caricare nel sistema la tabella di corrispondenza valori/codici del file di mappatura AEV",
+    "Verificare a ogni segnalazione la versione del framework di segnalazione EBA vigente e aggiornare i codici"
+   ],
+   "processi": [
+    "P137",
+    "P120",
+    "P032"
+   ],
+   "uffici": [
+    "IT",
+    "Segnalazioni di vigilanza"
+   ],
+   "evidenze": [
+    "tabella di decodifica aggiornata",
+    "verifica della versione del framework"
+   ],
+   "termini": "a ogni segnalazione verificare la versione vigente",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "eba_|codic|tendina|dpm",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "EBA-DORA-3a6f94c0",
+   "num": "par. 26",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Se non si riesce a compilare un campo obbligatorio lo si può lasciare vuoto (salvo diverse istruzioni o Q&A DORA 140-147), con segnalazione come problema di qualità; i campi chiave del modello dei dati non possono invece essere vuoti: se non c'è un valore va indicato 'Not Applicable' (v. anche Q&A 148).",
+   "adempimento": "Gestire i campi mancanti senza lasciare vuoti i campi chiave",
+   "azioni": [
+    "Individuare i campi chiave nel modello dei dati e impedirne la compilazione vuota",
+    "Prevedere il valore 'Not Applicable' per i campi chiave non applicabili",
+    "Ridurre al minimo i campi obbligatori vuoti e motivarli"
+   ],
+   "processi": [
+    "P160",
+    "P137"
+   ],
+   "uffici": [
+    "Segnalazioni di vigilanza",
+    "Acquisti/Outsourcing",
+    "IT"
+   ],
+   "evidenze": [
+    "report dei campi vuoti prima dell'invio"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "not applicable|campo chiave|chiave|vuot",
+   "rischio": "rilievo di qualità dei dati; rigetto del file in caso di chiavi vuote"
+  },
+  {
+   "fonte_id": "EBA-DORA-3a6f94c0",
+   "num": "par. 26",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "I file sono sottoposti a tre livelli di controllo: tecnico (il mancato rispetto comporta il rigetto e il reinvio), validazione DPM e regole di business, controlli LEI/EUID su basi esterne (GLEIF, BRIS). Il riscontro (zip con instance-status.csv e detailed-feedback.csv, esiti NOK/PEN/RES) è trasmesso dall'autorità; in presenza di rilievi nei VALIDATION_RESULTS il registro va corretto e reinviato entro i tempi fissati dall'autorità, con lo stesso nome file e un nuovo timestamp. L'assenza di rilievi non equivale ad accettazione: l'autorità può porre ulteriori domande.",
+   "adempimento": "Correggere i rilievi di qualità e reinviare il registro nei tempi indicati",
+   "azioni": [
+    "Eseguire prima dell'invio i controlli tecnici e le regole di validazione pubblicate dalle AEV",
+    "Ricevere e analizzare i file di riscontro (instance-status, detailed-feedback)",
+    "Correggere gli errori e reinviare il file con nuovo timestamp entro il termine dell'autorità",
+    "Rispondere alle ulteriori richieste di chiarimento dell'autorità"
+   ],
+   "processi": [
+    "P137",
+    "P160",
+    "P046"
+   ],
+   "uffici": [
+    "Segnalazioni di vigilanza",
+    "IT",
+    "Acquisti/Outsourcing",
+    "Compliance"
+   ],
+   "evidenze": [
+    "esito dei controlli pre-invio",
+    "file di riscontro archiviati",
+    "registro dei reinvii"
+   ],
+   "termini": "reinvio entro i termini indicati dall'autorità competente",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "validazion|riscontro|feedback|reinvi|rigett",
+   "rischio": "rigetto del file in caso di errori tecnici"
+  },
+  {
+   "fonte_id": "EBA-DORA-3a6f94c0",
+   "num": "par. 33",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Le istruzioni dell'ITS finale e il modello dei dati (DPM, tabelle annotate disponibili sul sito EBA) individuano i campi obbligatori e le relative condizioni.",
+   "adempimento": "Individuare dai documenti tecnici i campi obbligatori e condizionali del registro",
+   "azioni": [
+    "Acquisire il modello dei dati e le tabelle annotate DPM 4.0",
+    "Censire nel sistema i campi obbligatori e le condizioni di obbligatorietà",
+    "Impostare controlli bloccanti sui campi obbligatori"
+   ],
+   "processi": [
+    "P137",
+    "P120",
+    "P160"
+   ],
+   "uffici": [
+    "Segnalazioni di vigilanza",
+    "IT"
+   ],
+   "evidenze": [
+    "matrice dei campi obbligatori"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "obbligator|mandatory|modello dei dati",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "EBA-DORA-3a6f94c0",
+   "num": "par. 34",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "I valori chiave sono identificati nel DPM (tabelle annotate) con <Key value> e nello schema del modello dei dati (Data Model for DORA RoI).",
+   "adempimento": "Identificare i campi chiave di ogni modello del registro",
+   "azioni": [
+    "Censire le colonne chiave di ciascun modello",
+    "Impostare controlli di unicità e di non vuotezza sulle chiavi"
+   ],
+   "processi": [
+    "P120",
+    "P160"
+   ],
+   "uffici": [
+    "IT",
+    "Segnalazioni di vigilanza"
+   ],
+   "evidenze": [
+    "elenco delle chiavi per modello",
+    "controlli di unicità"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "key value|chiave",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "EBA-DORA-3a6f94c0",
+   "num": "par. 35",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "La colonna 'Link' delle tabelle DPM ha solo valore tecnico (sempre TRUE) e non richiede dati. Se per un elemento servono più valori (es. più data center) va aggiunta una riga per ciascun valore, compilando completamente tutte le colonne, senza creare duplicazioni dei valori chiave (segnalate come duplicati).",
+   "adempimento": "Compilare completamente le righe aggiuntive evitando duplicazioni delle chiavi",
+   "azioni": [
+    "Gestire i valori multipli con righe aggiuntive interamente compilate",
+    "Controllare l'assenza di chiavi duplicate prima dell'invio",
+    "Ignorare la colonna 'Link' delle tabelle annotate"
+   ],
+   "processi": [
+    "P160",
+    "P137"
+   ],
+   "uffici": [
+    "Segnalazioni di vigilanza",
+    "IT",
+    "Acquisti/Outsourcing"
+   ],
+   "evidenze": [
+    "controllo dei duplicati delle chiavi"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "righe aggiuntiv|duplicat|link",
+   "rischio": "rilievo di qualità per valori duplicati"
+  },
+  {
+   "fonte_id": "EBA-DORA-3a6f94c0",
+   "num": "par. 38",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Le AEV trattano i dati del registro con classificazione fino a 'EU SNC' sulla stessa infrastruttura della segnalazione prudenziale. L'ITS richiede di identificare le entità finanziarie esclusivamente con il LEI: nei modelli B_01.01 e B_01.02 è ammesso solo il LEI.",
+   "adempimento": "Identificare con il LEI tutte le entità finanziarie del registro",
+   "azioni": [
+    "Verificare che la banca e ogni entità finanziaria del gruppo abbiano un LEI",
+    "Ottenere il LEI per le entità che ne sono prive",
+    "Trattare il registro come informazione riservata nei flussi interni"
+   ],
+   "processi": [
+    "P137",
+    "P153",
+    "P160"
+   ],
+   "uffici": [
+    "Segnalazioni di vigilanza",
+    "Organizzazione",
+    "Compliance"
+   ],
+   "evidenze": [
+    "elenco LEI delle entità del gruppo"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "lei|b_01\\.01|b_01\\.02",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "EBA-DORA-3a6f94c0",
+   "num": "par. 1",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "I fornitori terzi di servizi TIC (B_05.01) si identificano con: LEI (tutti); EUID (persone giuridiche iscritte nei registri delle imprese UE); CRN, VAT, PNR o NIN solo per persone fisiche che agiscono a titolo professionale. Per le persone giuridiche solo LEI o EUID; per quelle di paesi terzi solo LEI. Gli identificativi sono chiavi: se vuoti il file non supera i controlli di integrità referenziale ed è rigettato. Se il LEI del fornitore (o della sua capogruppo) di paese terzo non è disponibile va indicato un altro identificativo disponibile: sarà segnalato come problema di qualità ma il file non sarà rigettato.",
+   "adempimento": "Identificare ogni fornitore TIC con LEI o EUID ammessi, senza lasciare vuoti",
+   "azioni": [
+    "Raccogliere dai fornitori il LEI (o EUID per i fornitori UE) già in fase di contrattualizzazione",
+    "Prevedere nei contratti/questionari l'obbligo del fornitore di comunicare il LEI",
+    "Per fornitori extra-UE senza LEI, inserire un identificativo alternativo e sollecitare l'ottenimento del LEI",
+    "Usare CRN/VAT/PNR/NIN solo per persone fisiche"
+   ],
+   "processi": [
+    "P155",
+    "P137",
+    "P160"
+   ],
+   "uffici": [
+    "Acquisti/Outsourcing",
+    "Segnalazioni di vigilanza",
+    "Legale"
+   ],
+   "evidenze": [
+    "anagrafe fornitori con LEI/EUID",
+    "clausole o questionari di raccolta del LEI"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "lei|euid|identificativ|fornitor",
+   "rischio": "rigetto del file per chiavi vuote; rilievo di qualità per identificativi non LEI"
+  },
+  {
+   "fonte_id": "EBA-DORA-3a6f94c0",
+   "num": "par. 41",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "L'EUID dei fornitori UE si ricerca manualmente nel sistema BRIS del Portale europeo della giustizia (senza API). Va sempre indicato l'identificativo della capogruppo ultima del fornitore (B_05.01.0110), usato dalle AEV per aggregare i fornitori dello stesso gruppo e verificato su GLEIF/BRIS.",
+   "adempimento": "Indicare l'identificativo della capogruppo ultima di ogni fornitore TIC",
+   "azioni": [
+    "Ricercare l'EUID in BRIS e il LEI della capogruppo ultima in GLEIF",
+    "Compilare B_05.01.0110 per tutti i fornitori",
+    "Aggiornare periodicamente i dati di gruppo dei fornitori"
+   ],
+   "processi": [
+    "P155",
+    "P160",
+    "P137"
+   ],
+   "uffici": [
+    "Acquisti/Outsourcing",
+    "Segnalazioni di vigilanza"
+   ],
+   "evidenze": [
+    "anagrafe fornitori con capogruppo ultima",
+    "estrazioni GLEIF/BRIS"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "euid|bris|gleif|capogruppo|b_05\\.01\\.0110",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "EBA-DORA-3a6f94c0",
+   "num": "par. 41",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Il numero di riferimento dell'accordo contrattuale è scelto dall'entità finanziaria, che ne deve assicurare la coerenza e l'univocità in tutto il registro, anche a livello di gruppo.",
+   "adempimento": "Attribuire numeri di riferimento contrattuali univoci a livello di gruppo",
+   "azioni": [
+    "Definire una regola di numerazione univoca dei contratti TIC per il gruppo",
+    "Controllare l'assenza di duplicati nel registro consolidato"
+   ],
+   "processi": [
+    "P155",
+    "P160"
+   ],
+   "uffici": [
+    "Acquisti/Outsourcing",
+    "Legale",
+    "IT"
+   ],
+   "evidenze": [
+    "regola di numerazione documentata",
+    "controllo di univocità"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "numero di riferimento|reference number|contratt",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "EBA-DORA-3a6f94c0",
+   "num": "par. 44",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "L'ITS richiede che il LEI sia attivo; i LEI sono verificati su GLEIF, ma nel 2025 le AEV non applicano controlli rigidi sullo stato (attivo, scaduto). L'EUID va riportato completo, compreso il punto che separa identificativo del paese/registro e identificativo della società.",
+   "adempimento": "Usare LEI attivi ed EUID completi del punto separatore",
+   "azioni": [
+    "Rinnovare il LEI della banca e delle entità del gruppo e verificarne lo stato su GLEIF",
+    "Controllare periodicamente lo stato dei LEI dei fornitori",
+    "Validare il formato EUID con il punto separatore"
+   ],
+   "processi": [
+    "P160",
+    "P153",
+    "P155"
+   ],
+   "uffici": [
+    "Segnalazioni di vigilanza",
+    "Acquisti/Outsourcing"
+   ],
+   "evidenze": [
+    "verifiche di stato LEI su GLEIF",
+    "controllo formale EUID"
+   ],
+   "termini": "rinnovo annuale del LEI",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "lei|euid|gleif|scadut",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "EBA-DORA-3a6f94c0",
+   "num": "par. 44",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Nelle istruzioni del modello B_06.01 pubblicate in Gazzetta Ufficiale manca la colonna B_06.01.0050, con numerazione errata delle successive: ai fini della segnalazione vale la numerazione del pacchetto tecnico v4.0 (B_06.01.0050 valutazione di criticità o importanza; 0060 motivi; 0070 data dell'ultima valutazione; 0080 RTO; 0090 RPO; 0100 impatto dell'interruzione della funzione; v. Q&A 171).",
+   "adempimento": "Compilare il modello B_06.01 secondo la numerazione del DPM v4.0",
+   "azioni": [
+    "Allineare la mappatura dei campi del modello B_06.01 al pacchetto tecnico v4.0",
+    "Verificare la corretta valorizzazione di criticità, motivi, data valutazione, RTO, RPO e impatto per ogni funzione"
+   ],
+   "processi": [
+    "P120",
+    "P137",
+    "P126"
+   ],
+   "uffici": [
+    "IT",
+    "Segnalazioni di vigilanza",
+    "Continuità operativa"
+   ],
+   "evidenze": [
+    "mappatura dei campi B_06.01"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "b_06\\.01|rto|rpo|criticità",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "EBA-DORA-3a6f94c0",
+   "num": "par. 3",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Nel campo B_05.01.0020 (tipo di codice) vanno usati solo i valori dell'elenco chiuso, senza codice paese: 'LEI', 'EUID', 'CRN', 'VAT', 'PNR', 'NIN'; la regola vale per tutti i campi che rinviano a B_05.01.0020.",
+   "adempimento": "Indicare il tipo di codice del fornitore solo con i valori dell'elenco chiuso",
+   "azioni": [
+    "Impostare nel sistema il dominio chiuso LEI/EUID/CRN/VAT/PNR/NIN senza prefisso paese",
+    "Verificare la coerenza dei campi collegati a B_05.01.0020"
+   ],
+   "processi": [
+    "P120",
+    "P160"
+   ],
+   "uffici": [
+    "IT",
+    "Segnalazioni di vigilanza"
+   ],
+   "evidenze": [
+    "dominio dei valori configurato"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "b_05\\.01\\.0020|tipo di codice",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "EBA-DORA-3a6f94c0",
+   "num": "par. 6",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Solo LEI o EUID possono essere usati per le persone giuridiche indicate in B_05.01.0070, codici alternativi solo per le persone fisiche, e solo il LEI per le persone giuridiche non stabilite nell'UE (Q&A 146). I refusi dell'ITS pubblicato (es. B_07.01.0110, nome del campo B_05.01.0090 che va riferito a B_05.01.0100) non incidono sulla segnalazione, che si basa sui codici del DPM.",
+   "adempimento": "Verificare la coerenza tra tipo di persona del fornitore e identificativo usato",
+   "azioni": [
+    "Controllare che a ogni fornitore persona giuridica corrisponda LEI o EUID e a quelli extra-UE solo il LEI",
+    "Tenere conto dei refusi noti dell'ITS nelle istruzioni interne"
+   ],
+   "processi": [
+    "P160",
+    "P155"
+   ],
+   "uffici": [
+    "Acquisti/Outsourcing",
+    "Segnalazioni di vigilanza"
+   ],
+   "evidenze": [
+    "controllo di coerenza persona/identificativo"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "b_05\\.01\\.0070|persona giuridica|persona fisica|lei",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "EBA-DORA-3a6f94c0",
+   "num": "par. 6",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Il registro comprende le succursali (con modelli dedicati); a livello consolidato e subconsolidato copre tutte le entità finanziarie e succursali del perimetro di consolidamento ai sensi della direttiva 2013/34/UE. Nella segnalazione alle AEV vanno incluse solo entità finanziarie e succursali autorizzate e operanti nell'UE: controllate e succursali in paesi terzi possono essere escluse. Il consolidamento riguarda tutte le entità finanziarie soggette a DORA del gruppo.",
+   "adempimento": "Includere nel registro succursali ed entità del perimetro di consolidamento contabile",
+   "azioni": [
+    "Censire le succursali UE ed extra-UE della banca e del gruppo",
+    "Tenere nel registro interno anche le entità e succursali extra-UE del perimetro ex direttiva 2013/34/UE",
+    "Filtrare per la segnalazione alle AEV le sole entità e succursali UE"
+   ],
+   "processi": [
+    "P137",
+    "P153",
+    "P114"
+   ],
+   "uffici": [
+    "Segnalazioni di vigilanza",
+    "Organizzazione",
+    "Amministrazione/Bilancio"
+   ],
+   "evidenze": [
+    "elenco succursali ed entità del perimetro",
+    "regola di filtro per la segnalazione"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "succursal|branch|perimetro|paesi terzi",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "EBA-DORA-3a6f94c0",
+   "num": "par. 6",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Non è richiesto di includere contratti cessati o scaduti: il campo B_02.02.0080 riporta la data di fine prevista dal contratto (es. futura) e il campo B_02.02.0090 (motivo della cessazione) va lasciato vuoto. È stato eliminato l'obbligo di conservare per 5 anni i contratti cessati: al registro e ai dati sottostanti si applicano le ordinarie politiche di conservazione dei dati della banca.",
+   "adempimento": "Segnalare solo contratti attivi e conservare i dati secondo le policy interne",
+   "azioni": [
+    "Escludere dalla segnalazione i contratti scaduti o risolti",
+    "Valorizzare B_02.02.0080 con la data di scadenza contrattuale e lasciare vuoto B_02.02.0090",
+    "Applicare al registro la policy di conservazione dei dati e documenti della banca"
+   ],
+   "processi": [
+    "P156",
+    "P155",
+    "P007",
+    "P137"
+   ],
+   "uffici": [
+    "Acquisti/Outsourcing",
+    "Segnalazioni di vigilanza",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "policy di conservazione applicata al registro",
+    "storico dei contratti cessati"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "cessat|scadut|conservazion|b_02\\.02\\.0080",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "EBA-DORA-3a6f94c0",
+   "num": "par. 6",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "I servizi TIC vanno individuati secondo la Q&A DORA 30; sono fornitori terzi di servizi TIC i soggetti che rientrano nella definizione dell'art. 3, punto 19, DORA e fornitori infragruppo quelli dell'art. 3, punto 20.",
+   "adempimento": "Classificare fornitori e servizi TIC secondo le definizioni DORA e la Q&A 30",
+   "azioni": [
+    "Applicare le definizioni dell'art. 3, punti 19-21, DORA nell'analisi dei contratti",
+    "Documentare la valutazione di inclusione o esclusione dei singoli servizi dal registro"
+   ],
+   "processi": [
+    "P155",
+    "P033",
+    "P119"
+   ],
+   "uffici": [
+    "Acquisti/Outsourcing",
+    "Compliance",
+    "IT"
+   ],
+   "evidenze": [
+    "analisi di classificazione dei contratti"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "servizi tic|ict services|fornitor",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "EBA-DORA-3a6f94c0",
+   "num": "par. 55",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "La qualificazione come servizi TIC dei servizi dei circuiti di pagamento (es. VISA, Mastercard) è trattata dalla Q&A DORA 161, ancora in elaborazione. Obbligo indiretto: la banca deve seguire l'esito della Q&A per decidere l'inclusione nel registro.",
+   "adempimento": "Monitorare la Q&A 161 per i servizi dei circuiti di pagamento",
+   "azioni": [
+    "Censire i rapporti con circuiti e operatori di sistemi di pagamento",
+    "Monitorare la pubblicazione della Q&A DORA 161 e aggiornare il registro di conseguenza"
+   ],
+   "processi": [
+    "P032",
+    "P155",
+    "P112"
+   ],
+   "uffici": [
+    "Compliance",
+    "Sistemi di pagamento",
+    "Acquisti/Outsourcing"
+   ],
+   "evidenze": [
+    "nota di valutazione sui circuiti di pagamento"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "visa|mastercard|circuit|pagament",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "EBA-DORA-3a6f94c0",
+   "num": "par. 55",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Governance e gestione dei rischi TIC",
+   "obbligo": "Non esiste un elenco ufficiale di funzioni per B_06.01.0010: la banca deve identificare tutte le proprie funzioni, secondo la propria organizzazione, supportate da servizi TIC di fornitori terzi (funzioni di business e di supporto; Q&A 19) e designare tra esse quelle critiche o importanti ai sensi dell'art. 3, punto 22, DORA; più righe per lo stesso fornitore collegato a più funzioni o servizi.",
+   "adempimento": "Identificare le funzioni supportate da servizi TIC e designare quelle critiche o importanti",
+   "azioni": [
+    "Redigere la mappa delle funzioni (core e di supporto) secondo l'organizzazione interna",
+    "Collegare ciascuna funzione ai servizi TIC e ai fornitori che la supportano",
+    "Valutare e designare le funzioni critiche o importanti, documentandone i motivi",
+    "Aggiungere una riga per ogni funzione collegata allo stesso fornitore"
+   ],
+   "processi": [
+    "P115",
+    "P126",
+    "P019",
+    "P155"
+   ],
+   "uffici": [
+    "Organizzazione",
+    "Risk management",
+    "Continuità operativa",
+    "Acquisti/Outsourcing"
+   ],
+   "evidenze": [
+    "mappa delle funzioni",
+    "valutazioni di criticità o importanza"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "funzion|critic|important|b_06\\.01",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "EBA-DORA-3a6f94c0",
+   "num": "par. 55",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Il campo B_01.02.0050 è obbligatorio anche per i soggetti non finanziari (opzioni 22, 23, 24 in B_01.02.0040), scegliendo un valore dall'elenco e, se più opzioni applicabili, quella di livello più alto (Q&A 140). Se l'entità non ha impresa madre diretta, in B_01.02.0060 va ripetuto il proprio LEI (Q&A 141).",
+   "adempimento": "Compilare correttamente i dati anagrafici dell'entità nel modello B_01.02",
+   "azioni": [
+    "Valorizzare B_01.02.0050 per tutte le entità, scegliendo l'opzione di livello più alto",
+    "Ripetere il proprio LEI in B_01.02.0060 in assenza di impresa madre diretta"
+   ],
+   "processi": [
+    "P137",
+    "P153"
+   ],
+   "uffici": [
+    "Segnalazioni di vigilanza",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "controllo di compilazione del modello B_01.02"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "b_01\\.02|impresa madre|parent",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "EBA-DORA-3a6f94c0",
+   "num": "par. 55",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Sono campi chiave da non lasciare vuoti, da compilare con 'Not Applicable' quando non pertinenti: B_02.02.0130 (paese di prestazione) se il servizio non supporta funzioni critiche o importanti (Q&A 142); B_02.02.0150 (ubicazione dei dati a riposo) se non c'è conservazione di dati (Q&A 143); B_02.02.0160 (ubicazione del trattamento) se non c'è trattamento (Q&A 144); B_04.01.0040 se l'entità non è una succursale (Q&A 145). In B_05.02.0060 per il fornitore diretto (rango 1) va ripetuto il valore di B_05.02.0030 (Q&A 147).",
+   "adempimento": "Valorizzare i campi chiave con 'Not Applicable' o con i valori prescritti",
+   "azioni": [
+    "Configurare regole automatiche per 'Not Applicable' nei campi B_02.02.0130, 0150, 0160 e B_04.01.0040",
+    "Ripetere in B_05.02.0060 l'identificativo del fornitore diretto per il rango 1",
+    "Verificare le Q&A DORA 140-148 nelle istruzioni interne"
+   ],
+   "processi": [
+    "P120",
+    "P160",
+    "P137"
+   ],
+   "uffici": [
+    "IT",
+    "Segnalazioni di vigilanza",
+    "Acquisti/Outsourcing"
+   ],
+   "evidenze": [
+    "regole di compilazione configurate",
+    "report di controllo dei campi chiave"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "not applicable|b_02\\.02\\.01|b_04\\.01\\.0040|b_05\\.02\\.0060",
+   "rischio": "rilievo di qualità o rigetto per chiavi vuote"
+  },
+  {
+   "fonte_id": "EBA-DORA-3a6f94c0",
+   "num": "par. 55",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "B_02.02.0130 indica il paese in cui il servizio TIC è effettivamente prestato/elaborato (non la sede legale né dove sono i clienti, salvo che incidano sull'elaborazione). B_02.02.0150 e B_02.02.0160 indicano l'ubicazione dei dati della banca e del loro trattamento, a prescindere da chi li ospita (fornitore diretto o subappaltatore); la compilazione spetta alla banca, non al fornitore.",
+   "adempimento": "Rilevare per ogni servizio TIC il paese di prestazione e di ubicazione dei dati",
+   "azioni": [
+    "Richiedere ai fornitori, anche contrattualmente, i paesi di elaborazione e conservazione dei dati della banca",
+    "Registrare paese di prestazione, di conservazione e di trattamento per ciascun servizio",
+    "Aggiornare i dati in caso di cambi di data center o subappaltatori"
+   ],
+   "processi": [
+    "P155",
+    "P121",
+    "P159"
+   ],
+   "uffici": [
+    "Acquisti/Outsourcing",
+    "IT",
+    "Legale"
+   ],
+   "evidenze": [
+    "schede fornitore con ubicazione dei dati",
+    "clausole contrattuali sulla localizzazione"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "paese|ubicazion|location|data center|b_02\\.02\\.01",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "EBA-DORA-3a6f94c0",
+   "num": "par. 55",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "La sensibilità dei dati (B_02.02.0170) va definita internamente dalla banca in base al proprio business; la metodologia può essere descritta nel modello B_99.01. Se più entità usano lo stesso contratto vanno aggiunte righe per ciascuna (B_02.02.0020, B_02.02.0060).",
+   "adempimento": "Definire una metodologia interna di valutazione della sensibilità dei dati",
+   "azioni": [
+    "Definire criteri di classificazione della sensibilità dei dati coerenti con la classificazione delle informazioni",
+    "Descrivere la metodologia nel modello B_99.01",
+    "Inserire una riga per ogni entità che usa lo stesso contratto"
+   ],
+   "processi": [
+    "P125",
+    "P160",
+    "P137"
+   ],
+   "uffici": [
+    "Sicurezza informatica",
+    "IT",
+    "Segnalazioni di vigilanza"
+   ],
+   "evidenze": [
+    "metodologia di classificazione della sensibilità",
+    "modello B_99.01 compilato"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "sensibilit|b_02\\.02\\.0170|b_99",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "EBA-DORA-3a6f94c0",
+   "num": "par. 55",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Il registro (art. 28, par. 3, DORA) riguarda tutti gli accordi per servizi TIC: anche i fornitori che non supportano funzioni critiche o importanti vanno identificati in B_05.01. Il modello B_05.02 (catena di fornitura) comprende: tutti i fornitori diretti; tutti i fornitori infragruppo; per i servizi a supporto di funzioni critiche o importanti, tutti i subappaltatori che sostengono effettivamente il servizio; per i fornitori infragruppo che subappaltano, almeno il primo subappaltatore esterno al gruppo, anche se non supporta funzioni critiche.",
+   "adempimento": "Censire tutti i fornitori TIC e ricostruire la catena di subappalto",
+   "azioni": [
+    "Inserire in B_05.01 tutti i fornitori TIC, a prescindere dalla criticità",
+    "Richiedere ai fornitori di servizi a supporto di funzioni critiche l'elenco dei subappaltatori rilevanti",
+    "Per i fornitori infragruppo, rilevare almeno il primo subappaltatore esterno",
+    "Aggiornare la catena di fornitura al variare dei subappalti"
+   ],
+   "processi": [
+    "P155",
+    "P019",
+    "P137"
+   ],
+   "uffici": [
+    "Acquisti/Outsourcing",
+    "Risk management",
+    "Legale"
+   ],
+   "evidenze": [
+    "anagrafe completa dei fornitori TIC",
+    "mappa della catena di subappalto"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "subappalt|subcontract|catena|supply chain|b_05\\.0",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "EBA-DORA-3a6f94c0",
+   "num": "par. 55",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Diritti e obblighi tra entità e fornitore vanno stabiliti per iscritto in un unico documento (art. 30, par. 1, DORA); per ogni contratto vanno riportati le entità firmatarie, il fornitore e le entità che usano i servizi, con righe aggiuntive per relazioni multiple. I servizi dei fornitori infragruppo vanno inclusi: tutti i contratti, anche infragruppo, vanno in B_02.01; in B_02.03 B_02.03.0010 indica il contratto infragruppo principale e B_02.03.0020 il contratto tra il fornitore infragruppo e il suo fornitore esterno, entrambi presenti in B_02.01.",
+   "adempimento": "Registrare tutti gli accordi infragruppo ed esterni e i loro collegamenti",
+   "azioni": [
+    "Formalizzare per iscritto gli accordi di servizio TIC infragruppo",
+    "Inserire tutti i contratti (anche infragruppo) nel modello B_02.01",
+    "Collegare in B_02.03 il contratto infragruppo con quello del fornitore esterno",
+    "Indicare per ogni contratto firmatari, fornitore ed entità utilizzatrici"
+   ],
+   "processi": [
+    "P155",
+    "P150",
+    "P137"
+   ],
+   "uffici": [
+    "Acquisti/Outsourcing",
+    "Legale",
+    "Segnalazioni di vigilanza"
+   ],
+   "evidenze": [
+    "contratti infragruppo scritti",
+    "modelli B_02.01 e B_02.03 compilati"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "infragruppo|intra-group|b_02\\.01|b_02\\.03|contratt",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "EBA-DORA-3a6f94c0",
+   "num": "par. 75",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Le succursali non sono entità finanziarie ma parte della casa madre: vanno riportate nei modelli dedicati alle succursali (v. FAQ 50) e non come entità autonome.",
+   "adempimento": "Registrare le succursali come parte della casa madre",
+   "azioni": [
+    "Censire le succursali nel modello B_01.03 collegandole alla casa madre",
+    "Non trattare le succursali come entità finanziarie autonome in B_01.02"
+   ],
+   "processi": [
+    "P137",
+    "P061"
+   ],
+   "uffici": [
+    "Segnalazioni di vigilanza",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "modello B_01.03 compilato"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "succursal|branch|b_01\\.03",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "EBA-DORA-3a6f94c0",
+   "num": "par. 76",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Se la banca (o il gruppo) non ha succursali il modello B_01.03 non va compilato, ma il modello vuoto va comunque trasmesso. I soggetti del gruppo stabiliti fuori dall'UE che forniscono servizi TIC a entità UE del gruppo sono fornitori infragruppo; la capogruppo che fornisce servizi TIC alle entità del gruppo è fornitore infragruppo e nel registro consolidato vanno riportate righe separate per ogni entità che usa i servizi.",
+   "adempimento": "Trasmettere sempre il modello B_01.03 e registrare correttamente i fornitori infragruppo",
+   "azioni": [
+    "Includere nel pacchetto di invio il modello B_01.03 anche se vuoto",
+    "Censire come fornitori infragruppo le società del gruppo extra-UE e la capogruppo che erogano servizi TIC",
+    "Inserire una riga per ciascuna entità utilizzatrice dei servizi della capogruppo"
+   ],
+   "processi": [
+    "P137",
+    "P155"
+   ],
+   "uffici": [
+    "Segnalazioni di vigilanza",
+    "Acquisti/Outsourcing"
+   ],
+   "evidenze": [
+    "pacchetto di invio completo di tutti i modelli"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "b_01\\.03|infragruppo|succursal",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "EBA-DORA-3a6f94c0",
+   "num": "par. 79",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Vanno riportati non tutti i subappaltatori ma solo quelli che sostengono effettivamente servizi TIC a supporto di funzioni critiche o importanti, cioè quelli la cui interruzione comprometterebbe sicurezza o continuità del servizio (considerando 6 e art. 3, par. 6, ITS); per individuarli la banca valuta aspetti di continuità operativa e TIC e di sicurezza TIC (approccio basato sul rischio).",
+   "adempimento": "Individuare con approccio basato sul rischio i subappaltatori rilevanti",
+   "azioni": [
+    "Definire criteri di rilevanza dei subappaltatori basati su continuità e sicurezza",
+    "Applicare i criteri ai servizi a supporto di funzioni critiche o importanti",
+    "Documentare la valutazione per ciascun subappaltatore"
+   ],
+   "processi": [
+    "P155",
+    "P019",
+    "P126",
+    "P123"
+   ],
+   "uffici": [
+    "Acquisti/Outsourcing",
+    "Risk management",
+    "Sicurezza informatica",
+    "Continuità operativa"
+   ],
+   "evidenze": [
+    "metodologia di selezione dei subappaltatori",
+    "valutazioni documentate"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "subappalt|subcontract|catena",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "EBA-DORA-3a6f94c0",
+   "num": "par. 80",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Non c'è limite teorico al rango di un fornitore nella catena di fornitura dei servizi TIC: la catena va ricostruita fino all'ultimo subappaltatore rilevante.",
+   "adempimento": "Ricostruire la catena di subappalto senza limiti di rango",
+   "azioni": [
+    "Richiedere ai fornitori diretti le informazioni sui subappaltatori di ogni livello rilevante",
+    "Inserire nel modello B_05.02 tutti i ranghi individuati"
+   ],
+   "processi": [
+    "P155",
+    "P137"
+   ],
+   "uffici": [
+    "Acquisti/Outsourcing"
+   ],
+   "evidenze": [
+    "catena di fornitura completa nel registro"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "rango|rank|subappalt",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "EBA-DORA-3a6f94c0",
+   "num": "par. 81",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Nella catena (B_05.02) il destinatario è il fornitore di rango n-1 e il subappaltatore è di rango n; il rango indica la posizione nella catena (non la struttura del gruppo) e i subappaltatori possono essere infra o extra gruppo. La catena è definita dal numero di contratto con il fornitore diretto (rango 1), dal servizio TIC a supporto di funzioni critiche e da tutti i subappaltatori rilevanti; B_05.02.0030 identifica il fornitore, B_05.02.0050 il rango, B_05.02.0060 il destinatario. In caso di joint venture temporanea vanno riportati gli identificativi di tutti i partecipanti in B_05.01. La catena va riportata solo per servizi a supporto di funzioni critiche o importanti.",
+   "adempimento": "Compilare il modello B_05.02 con ranghi e collegamenti della catena",
+   "azioni": [
+    "Assegnare il rango a ciascun fornitore (1 diretto, numeri superiori per i subappaltatori)",
+    "Indicare in B_05.02.0060 il destinatario del servizio di rango n-1",
+    "Censire in B_05.01 tutti i partecipanti delle joint venture temporanee",
+    "Limitare la catena ai servizi che supportano funzioni critiche o importanti"
+   ],
+   "processi": [
+    "P155",
+    "P137",
+    "P160"
+   ],
+   "uffici": [
+    "Acquisti/Outsourcing",
+    "Segnalazioni di vigilanza"
+   ],
+   "evidenze": [
+    "modello B_05.02 compilato e verificato"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "rango|rank|b_05\\.02|joint venture",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "EBA-DORA-3a6f94c0",
+   "num": "par. 81",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "La banca valuta a quale tipologia di servizio TIC (19 tipologie dell'allegato ITS) appartiene ciascun servizio; più servizi nello stesso contratto richiedono righe aggiuntive, mentre due servizi della stessa tipologia possono stare in una riga. Sono servizi TIC solo quelli prestati su base continuativa (art. 3, punto 21, DORA): l'acquisto una tantum senza manutenzione/supporto e il rivenditore che non presta un servizio continuativo non vanno inclusi. Il livello di dettaglio (contratto quadro o singolo ordine; granularità delle funzioni) è scelto dalla banca; i contratti vanno qualificati come autonomi, quadro (overarching) o successivi.",
+   "adempimento": "Classificare i servizi TIC per tipologia e definire la granularità del registro",
+   "azioni": [
+    "Classificare ogni servizio secondo le 19 tipologie dell'allegato ITS",
+    "Escludere acquisti una tantum senza servizio continuativo e i rivenditori",
+    "Definire e documentare la granularità (MSA o ordine) e la qualificazione dei contratti quadro/successivi",
+    "Aggiungere righe per servizi di tipologie diverse nello stesso contratto"
+   ],
+   "processi": [
+    "P155",
+    "P119",
+    "P137"
+   ],
+   "uffici": [
+    "Acquisti/Outsourcing",
+    "IT",
+    "Segnalazioni di vigilanza"
+   ],
+   "evidenze": [
+    "criteri di classificazione e granularità documentati"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "tipologia di servizio|ict service|continuativ|rivendit|quadro",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "EBA-DORA-3a6f94c0",
+   "num": "par. 81",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Continuità operativa e ripristino",
+   "obbligo": "RTO e RPO sono definiti per le funzioni (art. 12, par. 6, DORA): se lo stesso servizio TIC supporta più funzioni deve rispettare l'RTO/RPO più breve tra quelle supportate. La valutazione di criticità o importanza delle funzioni si basa sulla normativa di settore e sul giudizio della banca (art. 3, punto 22): anche un ente piccolo può concludere motivatamente di non avere funzioni critiche.",
+   "adempimento": "Assegnare RTO/RPO alle funzioni e valutare la criticità secondo l'art. 3, punto 22",
+   "azioni": [
+    "Definire RTO e RPO per ciascuna funzione nella business impact analysis",
+    "Verificare che i servizi TIC condivisi rispettino l'RTO/RPO più stringente",
+    "Documentare la valutazione di criticità o importanza delle funzioni e la data dell'ultima valutazione"
+   ],
+   "processi": [
+    "P126",
+    "P019",
+    "P121"
+   ],
+   "uffici": [
+    "Continuità operativa",
+    "Risk management",
+    "IT"
+   ],
+   "evidenze": [
+    "business impact analysis con RTO/RPO",
+    "valutazioni di criticità datate"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "rto|rpo|criticità|business impact",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "EBA-DORA-3a6f94c0",
+   "num": "par. 81",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "In B_07.01.0070 il tipo di audit sul fornitore può essere: audit interno o altro personale qualificato della banca; audit congiunto con altri clienti (pooled audit); terzo incaricato dalla banca.",
+   "adempimento": "Registrare la tipologia di audit svolto su ciascun fornitore TIC",
+   "azioni": [
+    "Pianificare gli audit sui fornitori TIC scegliendo tra audit interno, pooled audit o terzo incaricato",
+    "Riportare nel registro il tipo di audit effettuato"
+   ],
+   "processi": [
+    "P029",
+    "P155"
+   ],
+   "uffici": [
+    "Internal audit",
+    "Acquisti/Outsourcing"
+   ],
+   "evidenze": [
+    "piano di audit sui fornitori",
+    "rapporti di audit"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "audit|pooled|b_07\\.01",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "EBA-DORA-3a6f94c0",
+   "num": "par. 81",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "B_01.02 non può mai essere vuoto: in caso di segnalazione individuale contiene una sola riga per l'entità segnalante (per gruppi extra-UE senza capogruppo UE non vanno riportate le altre entità del gruppo, che se forniscono servizi TIC sono fornitori infragruppo in B_05.01). B_01.02.0050 con più criteri: scegliere il livello più alto. B_01.02.0070 è la data dell'ultima modifica della voce. B_01.02.0110: ogni entità deve determinare il valore del proprio totale attivo. Tutte le entità del gruppo che usano lo stesso contratto vanno elencate in B_04.01 e in B_02.02 (normalmente con contratto). Il registro consolidato è la somma dei registri delle controllate.",
+   "adempimento": "Compilare i modelli anagrafici e di utilizzo con dati completi e aggiornati",
+   "azioni": [
+    "Inserire sempre almeno la riga dell'entità segnalante in B_01.02",
+    "Registrare il totale attivo della banca in B_01.02.0110 e la data di ultima modifica di ogni voce",
+    "Elencare in B_04.01 tutte le entità del gruppo che usano ciascun contratto",
+    "Verificare che il consolidato contenga tutte le informazioni dei registri individuali"
+   ],
+   "processi": [
+    "P137",
+    "P136",
+    "P160"
+   ],
+   "uffici": [
+    "Segnalazioni di vigilanza",
+    "Amministrazione/Bilancio",
+    "Acquisti/Outsourcing"
+   ],
+   "evidenze": [
+    "controlli di quadratura tra registri individuali e consolidato"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "b_01\\.02|b_04\\.01|totale attivo|ultimo aggiornamento",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "EBA-DORA-3a6f94c0",
+   "num": "par. 81",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "In B_05.01: se il fornitore non appartiene a un gruppo, in B_05.01.0110 va ripetuto il suo identificativo; con più imprese madri va indicata la capogruppo ultima (più alta, es. da GLEIF); vanno censiti anche le capogruppo extra-UE (es. USA) dei fornitori. La denominazione legale va riportata come nel registro delle imprese (alfabeto originale) e in alfabeto latino nel campo successivo; il paese della sede è di norma quello di residenza fiscale; la valuta è quella in cui è espresso l'importo. L'attività autorizzata (B_06.01.0020) va indicata con i codici dell'elenco dell'Allegato II dell'ITS.",
+   "adempimento": "Compilare i dati identificativi dei fornitori e delle attività autorizzate",
+   "azioni": [
+    "Ripetere l'identificativo del fornitore in B_05.01.0110 se non appartiene a un gruppo",
+    "Riportare denominazione legale, paese della sede (residenza fiscale) e capogruppo ultima da GLEIF/registro imprese",
+    "Indicare gli importi nella valuta del contratto",
+    "Usare i codici dell'Allegato II per le attività autorizzate"
+   ],
+   "processi": [
+    "P155",
+    "P160",
+    "P137"
+   ],
+   "uffici": [
+    "Acquisti/Outsourcing",
+    "Segnalazioni di vigilanza"
+   ],
+   "evidenze": [
+    "anagrafe fornitori allineata a GLEIF/BRIS"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "b_05\\.01|denominazion|valuta|attività autorizzat",
+   "rischio": "rilievo di qualità per campo vuoto"
+  },
+  {
+   "fonte_id": "EBA-DORA-3a6f94c0",
+   "num": "par. 81",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Se lo stesso contratto e fornitore riguardano più funzioni (o servizi) o più paesi di prestazione va aggiunta una riga per ciascuno, senza duplicare i valori chiave. Per l'ubicazione dei dati (B_02.02.0150) non si possono indicare regioni (es. 'UE'): se il paese non è noto va scelto il paese più pertinente.",
+   "adempimento": "Aggiungere righe per funzioni e paesi multipli e indicare paesi specifici",
+   "azioni": [
+    "Inserire una riga per ogni funzione, servizio e paese di prestazione",
+    "Ottenere dai fornitori il paese specifico di conservazione dei dati o scegliere il più pertinente",
+    "Controllare l'assenza di chiavi duplicate"
+   ],
+   "processi": [
+    "P155",
+    "P160"
+   ],
+   "uffici": [
+    "Acquisti/Outsourcing",
+    "IT"
+   ],
+   "evidenze": [
+    "registro con righe distinte per funzione e paese"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "paese|righe|b_02\\.02\\.0050|b_02\\.02\\.0150",
+   "rischio": "rilievo di integrità referenziale per chiavi duplicate"
+  }
+ ],
+ "esclusi": []
+}

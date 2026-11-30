@@ -1,0 +1,197 @@
+{
+ "fetta": "D12",
+ "voci": [
+  {
+   "fonte_id": "UE-32024R2956",
+   "num": "Allegato I",
+   "comma": "rettifica 19/9/2025",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "La rettifica del 19/9/2025 (GU L, testo inglese) corregge l'Allegato I dell'ITS sul registro: B_05.01.0020 elenca direttamente i tipi di codice CRN, VAT, PNR, NIN (eliminato il formato codice paese + tipo); in B_05.01.0090 il rinvio diventa B_05.01.0100; le colonne di B_06.01 sono rinumerate da 0060-0110 a 0050-0100 (quindi «impatto dell'interruzione della funzione» è B_06.01.0100); in B_07.01.0110 la voce «valutazione non effettuata» diventa la n. 3.",
+   "adempimento": "Allineare tracciato e controlli del registro delle informazioni alla rettifica del 19/9/2025",
+   "azioni": [
+    "Aggiornare il tracciato del registro (colonne B_05.01, B_06.01, B_07.01) secondo la rettifica",
+    "Rivedere i controlli di qualità e le tabelle di decodifica (B_99.01) che usano i vecchi codici di colonna",
+    "Verificare con il fornitore dello strumento di reporting che la tassonomia usata sia quella aggiornata",
+    "Rieseguire la validazione prima dell'invio annuale alla Banca d'Italia"
+   ],
+   "processi": [
+    "P121",
+    "P155",
+    "P007"
+   ],
+   "uffici": [
+    "IT",
+    "Organizzazione",
+    "Acquisti",
+    "Compliance",
+    "Risk Management"
+   ],
+   "evidenze": [
+    "tracciato del registro aggiornato con data",
+    "esito della validazione tecnica prima dell'invio"
+   ],
+   "termini": "prima della trasmissione annuale del registro",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "registro delle informazioni|register of information|B_0",
+   "rischio": "registro respinto in validazione o incompleto; sanzioni d.lgs. 23/2025 art. 10"
+  },
+  {
+   "fonte_id": "UE-32024R2956",
+   "num": "Allegato I",
+   "comma": "B_07.01.0060",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Nell'Allegato I la colonna B_07.01.0060 (motivo della difficile sostituibilità) è obbligatoria se nella sostituibilità del fornitore è indicato «non sostituibile» o «sostituibilità molto complessa»; il testo rinvia a B_07.01.0041, ma la sostituibilità è la colonna B_07.01.0050 (rinvio non corretto dalla rettifica del 19/9/2025).",
+   "adempimento": "Compilare il motivo della difficile sostituibilità quando il fornitore è poco sostituibile",
+   "azioni": [
+    "Impostare nel registro il controllo: se B_07.01.0050 = non sostituibile o molto complessa, B_07.01.0060 è obbligatoria",
+    "Raccogliere dal referente del contratto il motivo (mancanza di alternative, costi o rischi della migrazione, entrambi)",
+    "Annotare nelle note del registro il rinvio errato del testo (0041 invece di 0050) e verificare le regole di validazione dell'EBA"
+   ],
+   "processi": [
+    "P155",
+    "P121"
+   ],
+   "uffici": [
+    "Acquisti",
+    "Organizzazione",
+    "IT",
+    "Risk Management"
+   ],
+   "evidenze": [
+    "registro con B_07.01.0060 compilata per i fornitori poco sostituibili",
+    "regola di controllo documentata"
+   ],
+   "termini": "ad ogni aggiornamento del registro",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "sostituibil|exit|registro delle informazioni",
+   "rischio": "registro incompleto; sanzioni d.lgs. 23/2025 art. 10"
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2025-03-10-23",
+   "num": "6",
+   "comma": "1-3",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Governance e gestione dei rischi TIC",
+   "obbligo": "Dal 1° gennaio 2027 agli intermediari finanziari ex art. 106 TUB si applicano, in quanto compatibili, gli artt. 4, 16 parr. 1-2, 17, 18 parr. 1-2, 19 parr. 1-5, 22 par. 1, 24, 25 par. 1, 28 parr. 1 e 3-8, 29, 30 parr. 1-4, 31 par. 12, 45, 51, 54, 55 e 56 del DORA; le microimprese sono esentate dall'art. 24 e fanno i test con le modalità dell'art. 25 par. 3; la Banca d'Italia può applicare a una categoria il quadro completo invece di quello semplificato (art. 17 per la decorrenza).",
+   "adempimento": "Estendere dal 2027 i presidi DORA agli intermediari ex art. 106 del gruppo",
+   "azioni": [
+    "Censire le società del gruppo iscritte all'albo ex art. 106 TUB",
+    "Fare l'analisi delle differenze tra i loro presidi e gli articoli DORA applicabili (quadro semplificato, incidenti, test, fornitori)",
+    "Inserire le controllate nel registro delle informazioni consolidato e nei processi di gruppo di gestione degli incidenti",
+    "Pianificare l'adeguamento entro il 1° gennaio 2027 e seguire le disposizioni attuative della Banca d'Italia (art. 9)"
+   ],
+   "processi": [
+    "P007",
+    "P119",
+    "P123"
+   ],
+   "uffici": [
+    "Compliance",
+    "Risk Management",
+    "Organizzazione",
+    "IT"
+   ],
+   "evidenze": [
+    "censimento delle società ex art. 106 del gruppo",
+    "gap analysis e piano di adeguamento approvati"
+   ],
+   "termini": "dal 1° gennaio 2027",
+   "destinatari": "gruppi bancari con intermediari finanziari ex art. 106 TUB",
+   "parole": "art\\. 106|intermediari finanziari|gruppo",
+   "rischio": "sanzioni d.lgs. 23/2025 art. 10 a carico dell'intermediario"
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2005-09-07-209",
+   "num": "324",
+   "comma": "7-ter, 7-quater, 7-sexies",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Vigilanza e sanzioni",
+   "obbligo": "Il Codice delle assicurazioni (art. 324, commi 7-ter e 7-quater, introdotti dal d.lgs. 23/2025) punisce gli intermediari assicurativi, inclusi quelli a titolo accessorio, che violano gli articoli DORA indicati: per le società sanzione fino a 5 milioni di euro o al 5% del fatturato (7-ter: artt. 5, 6, 10, 12, 16, 17, 19, 24) oppure da 5.000 euro a 3,5 milioni o al 3,5% del fatturato (7-quater: artt. 7-9, 11, 13, 14, 18, 25-31 par. 12); il comma 7-sexies estende la sanzione a esponenti e personale. Per una banca iscritta nella sezione D del RUI l'IVASS è competente per l'attività di distribuzione assicurativa: obbligo indiretto, da confermare con parere legale.",
+   "adempimento": "Considerare le sanzioni IVASS per DORA nell'attività di distribuzione assicurativa",
+   "azioni": [
+    "Verificare con l'ufficio legale se e per quali attività la banca, iscritta in sezione D del RUI, ricade nell'art. 324 commi 7-ter/7-quater",
+    "Includere la distribuzione assicurativa (sistemi, fornitori e incidenti di bancassicurazione) nel perimetro DORA della banca",
+    "Inserire il rischio sanzionatorio IVASS nella mappa dei rischi di non conformità DORA"
+   ],
+   "processi": [
+    "P007",
+    "P119"
+   ],
+   "uffici": [
+    "Legale",
+    "Compliance",
+    "Bancassicurazione",
+    "Risk Management"
+   ],
+   "evidenze": [
+    "parere legale sul perimetro",
+    "mappa dei rischi DORA con il rischio sanzionatorio IVASS"
+   ],
+   "termini": "",
+   "destinatari": "banche iscritte nella sezione D del RUI",
+   "parole": "bancassicura|ivass|rui|intermediari assicurativi",
+   "rischio": "sanzione fino a 5 milioni di euro o 5% del fatturato (7-ter) o fino a 3,5 milioni o 3,5% (7-quater), anche per esponenti e personale (7-sexies)"
+  },
+  {
+   "fonte_id": "UE-32022R2554",
+   "num": "62",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Sicurezza dei sistemi, dei dati e degli accessi",
+   "obbligo": "L'art. 62 modifica il regolamento MiFIR (UE) n. 600/2014: i dispositivi di pubblicazione autorizzati (APA) e i sistemi di segnalazione autorizzati (ARM) rispettano i requisiti di sicurezza dei sistemi informatici e di rete del DORA. Si applica alla banca solo se opera come APA o ARM.",
+   "adempimento": "Se la banca opera come APA o ARM, applicare il DORA a quei sistemi",
+   "azioni": [
+    "Verificare se la banca è autorizzata come APA o ARM",
+    "In caso positivo, includere i sistemi di pubblicazione e segnalazione nel quadro di gestione dei rischi TIC e nei test"
+   ],
+   "processi": [
+    "P119",
+    "P124"
+   ],
+   "uffici": [
+    "Finanza",
+    "IT",
+    "Compliance"
+   ],
+   "evidenze": [
+    "verifica documentata del ruolo APA/ARM"
+   ],
+   "termini": "",
+   "destinatari": "banche che operano come APA o ARM",
+   "parole": "apa|arm|mifir",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32022R2554",
+   "num": "63",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Governance e gestione dei rischi TIC",
+   "obbligo": "L'art. 63 aggiunge all'art. 6 del regolamento benchmark (UE) 2016/1011 il par. 6: per gli indici di riferimento critici l'amministratore dispone di procedure amministrative e contabili solide, controlli interni, valutazione del rischio e meccanismi di controllo e protezione dei sistemi TIC conformi al DORA. Si applica alla banca solo se amministra un indice critico.",
+   "adempimento": "Se la banca amministra un indice critico, gestirne i sistemi TIC secondo il DORA",
+   "azioni": [
+    "Verificare se la banca amministra indici di riferimento critici",
+    "In caso positivo, estendere a quei processi il quadro di gestione dei rischi TIC e i controlli interni"
+   ],
+   "processi": [
+    "P119",
+    "P007"
+   ],
+   "uffici": [
+    "Finanza",
+    "Risk Management",
+    "IT"
+   ],
+   "evidenze": [
+    "verifica documentata del ruolo di amministratore di indici"
+   ],
+   "termini": "",
+   "destinatari": "banche amministratrici di indici di riferimento critici",
+   "parole": "benchmark|indice di riferimento",
+   "rischio": ""
+  }
+ ],
+ "esclusi": []
+}
