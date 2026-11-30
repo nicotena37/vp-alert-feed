@@ -123,7 +123,8 @@ for amb, L in LIB.items():
     vuoti = [(a["id"], p["rif"]) for a in L["adempimenti"] for p in a["punti"] if not p["estratto"]]
     fonti = sorted({p["norma"] for a in L["adempimenti"] for p in a["punti"]})
     indice["ambiti"].append({"ambito": amb, "file": f, "n": len(L["adempimenti"]), "punti": sum(len(a["punti"]) for a in L["adempimenti"]), "macro": len(L["macro"]), "fonti": fonti, "da_analizzare": L.get("da_analizzare", []) + [f"{p['norma']}, {p['rif']}: testo non in biblioteca" for a in L["adempimenti"] for p in a["punti"] if not p["estratto"]]
-        + [f"{a['id']} «{a['titolo']}»: manca il dettaglio operativo (azioni, processi, uffici, evidenze); da rileggere con il metodo analitico" for a in L["adempimenti"] if a.get("livello") != "analitico"]})
+        + [f"{a['id']} «{a['titolo']}»: manca il dettaglio operativo (azioni, processi, uffici, evidenze); da rileggere con il metodo analitico" for a in L["adempimenti"] if a.get("livello") != "analitico"]
+        + ([f"Perimetri da assegnare: {sum(1 for a in L['adempimenti'] if not a.get('perimetri'))} obblighi su {len(L['adempimenti'])} senza perimetro (oggi si vedono in tutti i perimetri); vedi biblioteca/adempimenti_ambiti/REGOLE_PERIMETRI.md"] if any(not a.get("perimetri") for a in L["adempimenti"]) else [])})
     print(amb, len(L["macro"]), len(L["adempimenti"]), sum(len(a["punti"]) for a in L["adempimenti"]), "senza testo:", vuoti)
 (out / "legal_indice.json").write_text(json.dumps(indice, ensure_ascii=False, indent=1), encoding="utf-8")
 # genera_dora.py (DORA a livello obblighi dal risk assessment) non è più richiamato dal 30/11/2026: DORA è ora analitica

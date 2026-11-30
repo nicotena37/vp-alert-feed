@@ -17,7 +17,7 @@ _MACROD = ["Governance e gestione dei rischi TIC", "Sicurezza dei sistemi, dei d
            "Rischi da fornitori terzi di servizi TIC e registro degli accordi", "Fornitori terzi critici e sorveglianza",
            "Condivisione delle informazioni", "Vigilanza e sanzioni"]
 _VD = []
-for _i in range(1, 15):   # D12: rettifica dell'ITS registro, d.lgs. 23/2025 art. 6, CAP art. 324, DORA artt. 62-63 (30/11/2026)
+for _i in range(1, 16):   # D15 (30/11/2026): parti rivolte ad altri perimetri (CCP, sedi, assicurazioni, SIM/SGR, fondi pensione...)   # D12: rettifica dell'ITS registro, d.lgs. 23/2025 art. 6, CAP art. 324, DORA artt. 62-63 (30/11/2026)
     _d = json.loads((_FD / f"out_D{_i}.json").read_text(encoding="utf-8"))
     _VD += [dict(v, fetta=_d["fetta"]) for v in _d["voci"]]
 _RAD = json.loads((SP / "biblioteca" / "adempimenti_ambiti" / "fonti" / "ra_dora_obblighi.json").read_text(encoding="utf-8"))
@@ -49,6 +49,8 @@ def _raD(v):
     c = str(v.get("comma") or "").split(",")[0].strip()
     m = next((a for cc, a in xs if c and cc == c), None) or (xs[0][1] if xs else None)
     return m
+import importlib.util as _ilu
+_sp = _ilu.spec_from_file_location("perimetri_dora", SP / "perimetri_dora.py"); _PERD = _ilu.module_from_spec(_sp); _sp.loader.exec_module(_PERD)
 _mid = {m: f"DO-M{i+1}" for i, m in enumerate(_MACROD)}
 _adD = []
 for _n, v in enumerate(sorted(_VD, key=lambda v: (_MACROD.index(v["macro"]) if v["macro"] in _MACROD else 99, v["fetta"])), 1):
@@ -59,9 +61,18 @@ for _n, v in enumerate(sorted(_VD, key=lambda v: (_MACROD.index(v["macro"]) if v
               "uffici": v.get("uffici", []), "evidenze": v.get("evidenze", []), "termini": v.get("termini", ""), "destinatari": v.get("destinatari", ""),
               "rischio": v.get("rischio", "") or (r.get("sanz_txt") or "" if r else ""), "livello": "analitico"})
     if r: a["ra"] = f"{_RAD['ra']}/{r['_id']}"; a["sanzione"] = r.get("sanz_txt") or ""
+    _pp, _pe, _pc = _PERD.perimetri(v)   # perimetri DORA (30/11/2026): a chi si applica l'obbligo
+    a.update({"perimetri": _pp, "perimetri_esclusi": _pe, "condizioni": _pc, "art_dora": _PERD.art_dora(v)})
     _adD.append(a)
+# revisione indipendente dei perimetri (30/11/2026): correzioni motivate sul testo, applicate per fonte + riferimento + titolo
+_REVP = {(x["fonte_id"], x["rif"], x["titolo"]): x for x in json.loads((_FD / "perimetri_revisione.json").read_text(encoding="utf-8"))}
+for a in _adD:
+    x = _REVP.get((a["punti"][0]["fonte_id"], a["punti"][0]["rif"], a["titolo"]))
+    if x: a.update({"perimetri": x["perimetri"] or ["tutti"], "perimetri_esclusi": x["esclusi"], "condizioni": x["condizioni"], "perimetri_revisione": x["motivo"]})
 lib(_AMBD, "DORA", [(i, m) for m, i in _mid.items() if any(x["macro"] == i for x in _adD)], _adD)
 LIB[_AMBD]["versione"] = "2026-11-30"
+LIB[_AMBD]["perimetri"] = [{"id": c[0], "nome": c[1], "base": c[2], "regime": c[3], "nota": c[4]} for c in _PERD.CATALOGO]
+LIB[_AMBD]["condizioni"] = _PERD.CONDIZIONI
 LIB[_AMBD]["da_analizzare"] = [
     "Q&A delle autorità europee (database Q&A DORA, domande singole): integrate solo le FAQ ESA sul registro delle informazioni (14/2/2025); le altre Q&A vanno lette dal database EBA/EIOPA/ESMA",
 ]

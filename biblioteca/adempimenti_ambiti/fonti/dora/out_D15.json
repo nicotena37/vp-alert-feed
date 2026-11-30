@@ -1,0 +1,1782 @@
+{
+ "fetta": "D15",
+ "voci": [
+  {
+   "fonte_id": "UE-32022R2554",
+   "num": "10",
+   "comma": "4",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Incidenti TIC: gestione, classificazione e segnalazione",
+   "obbligo": "I fornitori di servizi di comunicazione dati predispongono inoltre sistemi in grado di controllare efficacemente le comunicazioni sulle operazioni per verificarne la completezza, individuare omissioni ed errori palesi e chiederne la ritrasmissione.",
+   "adempimento": "Controllare completezza ed errori delle comunicazioni sulle operazioni e chiederne la ritrasmissione",
+   "azioni": [
+    "Implementare controlli automatici di completezza e coerenza sulle comunicazioni delle operazioni ricevute",
+    "Definire regole di rilevazione di omissioni ed errori palesi con soglie di allarme",
+    "Prevedere una procedura di richiesta di ritrasmissione al soggetto segnalante e di tracciamento dell'esito",
+    "Testare periodicamente i controlli nell'ambito del programma di test (art. 25 DORA)"
+   ],
+   "processi": [
+    "P121",
+    "P128"
+   ],
+   "uffici": [
+    "IT",
+    "Operations",
+    "Sicurezza informatica"
+   ],
+   "evidenze": [
+    "documentazione dei controlli di completezza",
+    "log delle anomalie rilevate e delle richieste di ritrasmissione",
+    "esiti dei test periodici"
+   ],
+   "termini": "",
+   "destinatari": "fornitori di servizi di comunicazione dati (APA, ARM)",
+   "parole": "comunicazion.*operazion|ritrasmission|completezza",
+   "rischio": "",
+   "perimetri": [
+    "drsp"
+   ]
+  },
+  {
+   "fonte_id": "UE-32022R2554",
+   "num": "11",
+   "comma": "9",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Continuità operativa e ripristino",
+   "obbligo": "Le controparti centrali trasmettono alle autorità competenti copie dei risultati dei test di continuità operativa delle TIC o di esercizi analoghi.",
+   "adempimento": "Trasmettere all'autorità competente i risultati dei test di continuità operativa TIC",
+   "azioni": [
+    "Inserire nella procedura dei test di continuità TIC la fase di invio dei risultati all'autorità competente",
+    "Predisporre un rapporto standard con esiti, carenze e azioni correttive di ogni test o esercizio analogo",
+    "Archiviare le trasmissioni e le eventuali richieste di chiarimento dell'autorità"
+   ],
+   "processi": [
+    "P126",
+    "P046"
+   ],
+   "uffici": [
+    "Continuità operativa",
+    "Risk management",
+    "Compliance"
+   ],
+   "evidenze": [
+    "rapporti sui test di continuità TIC",
+    "evidenza dell'invio all'autorità competente"
+   ],
+   "termini": "dopo ogni test di continuità TIC o esercizio analogo",
+   "destinatari": "controparti centrali",
+   "parole": "test.*continuit|business continuity|disaster recovery",
+   "rischio": "Sanzione ex art. 190-bis.3 TUF (art. 10, c. 2, d.lgs. 23/2025): per SIM, SGR, SICAV, SICAF, controparti centrali e gestori di mercati regolamentati da 30.000 euro a 3,5 milioni di euro o fino al 7% del fatturato (art. 11 DORA rientra nel c. 3)",
+   "perimetri": [
+    "ccp_csd"
+   ]
+  },
+  {
+   "fonte_id": "UE-32022R2554",
+   "num": "12",
+   "comma": "3",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Continuità operativa e ripristino",
+   "obbligo": "Per le controparti centrali, i piani di ripristino consentono il ripristino di tutte le operazioni in corso al momento della perturbazione, così da permettere alla controparte centrale di continuare a operare con certezza e di completare la liquidazione alla data programmata.",
+   "adempimento": "Prevedere piani di ripristino che recuperino le operazioni in corso e la liquidazione",
+   "azioni": [
+    "Progettare i piani di ripristino per recuperare tutte le operazioni in corso al momento della perturbazione",
+    "Verificare nei test che la liquidazione possa essere completata alla data programmata",
+    "Allineare RPO e RTO dei sistemi di compensazione e liquidazione a tale obiettivo"
+   ],
+   "processi": [
+    "P126",
+    "P121"
+   ],
+   "uffici": [
+    "Continuità operativa",
+    "IT",
+    "Operations"
+   ],
+   "evidenze": [
+    "piani di ripristino approvati",
+    "esiti dei test di ripristino con evidenza della liquidazione completata"
+   ],
+   "termini": "",
+   "destinatari": "controparti centrali",
+   "parole": "ripristino|liquidazion|regolamento",
+   "rischio": "Sanzione ex art. 190-bis.3 TUF (art. 10, c. 2, d.lgs. 23/2025): per SIM, SGR, SICAV, SICAF, controparti centrali e gestori di mercati regolamentati da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (art. 12 DORA rientra nel c. 1)",
+   "perimetri": [
+    "ccp_csd"
+   ]
+  },
+  {
+   "fonte_id": "UE-32022R2554",
+   "num": "12",
+   "comma": "3",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Continuità operativa e ripristino",
+   "obbligo": "I fornitori di servizi di comunicazione dati mantengono inoltre risorse adeguate e dispongono di attrezzature di back-up e ripristino per offrire e mantenere in ogni momento i loro servizi.",
+   "adempimento": "Mantenere risorse e attrezzature di backup e ripristino per garantire il servizio continuo",
+   "azioni": [
+    "Dimensionare risorse e capacità per assicurare la disponibilità continua del servizio",
+    "Dotarsi di attrezzature e siti di backup e ripristino con test periodici",
+    "Monitorare la disponibilità del servizio e documentare le interruzioni"
+   ],
+   "processi": [
+    "P126",
+    "P121"
+   ],
+   "uffici": [
+    "IT",
+    "Continuità operativa"
+   ],
+   "evidenze": [
+    "inventario delle attrezzature di backup",
+    "esiti dei test di ripristino",
+    "report di disponibilità del servizio"
+   ],
+   "termini": "in ogni momento",
+   "destinatari": "fornitori di servizi di comunicazione dati (APA, ARM)",
+   "parole": "backup|ripristino|disponibilit",
+   "rischio": "",
+   "perimetri": [
+    "drsp"
+   ]
+  },
+  {
+   "fonte_id": "UE-32022R2554",
+   "num": "12",
+   "comma": "5",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Continuità operativa e ripristino",
+   "obbligo": "I depositari centrali di titoli mantengono almeno un sito secondario di trattamento dati con risorse, capacità, funzioni e personale adeguati, che sia: a) geograficamente distante dal sito primario con profilo di rischio distinto; b) in grado di garantire la continuità delle funzioni essenziali o importanti in modo identico al primario o al livello necessario per gli obiettivi di ripristino; c) immediatamente accessibile al personale se il sito primario diventa indisponibile.",
+   "adempimento": "Mantenere un sito secondario di trattamento dati distante, equivalente e subito accessibile",
+   "azioni": [
+    "Individuare e mantenere un sito secondario con profilo di rischio geografico distinto",
+    "Dotare il sito secondario di risorse, capacità, funzioni e personale adeguati",
+    "Garantire l'accesso immediato del personale e testare periodicamente lo switchover",
+    "Documentare la valutazione di distanza e indipendenza dei rischi tra i siti"
+   ],
+   "processi": [
+    "P126",
+    "P121"
+   ],
+   "uffici": [
+    "Continuità operativa",
+    "IT",
+    "Logistica"
+   ],
+   "evidenze": [
+    "documentazione del sito secondario",
+    "analisi del profilo di rischio dei siti",
+    "esiti dei test di switchover"
+   ],
+   "termini": "",
+   "destinatari": "depositari centrali di titoli",
+   "parole": "sito secondario|disaster recovery|switchover",
+   "rischio": "Sanzione ex art. 190-bis.3, c. 1, lett. b), TUF: per i depositari centrali da 30.000 euro a 20 milioni di euro o fino al 10% del fatturato se superiore",
+   "perimetri": [
+    "ccp_csd"
+   ]
+  },
+  {
+   "fonte_id": "UE-32022R2554",
+   "num": "25",
+   "comma": "2",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Test di resilienza operativa digitale e TLPT",
+   "obbligo": "I depositari centrali di titoli e le controparti centrali effettuano valutazioni della vulnerabilità prima di ciascun rilascio o nuovo rilascio di applicazioni e componenti infrastrutturali, nuovi o già esistenti, e servizi TIC a supporto delle funzioni essenziali o importanti.",
+   "adempimento": "Eseguire una valutazione delle vulnerabilità prima di ogni rilascio su funzioni essenziali",
+   "azioni": [
+    "Inserire nel processo di change e release un gate obbligatorio di vulnerability assessment",
+    "Definire il perimetro: applicazioni, componenti infrastrutturali e servizi TIC a supporto di funzioni essenziali o importanti",
+    "Bloccare il rilascio in presenza di vulnerabilità critiche non mitigate",
+    "Conservare i report di valutazione associati a ciascun rilascio"
+   ],
+   "processi": [
+    "P120",
+    "P124",
+    "P128"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza informatica"
+   ],
+   "evidenze": [
+    "report di vulnerability assessment per rilascio",
+    "registro dei rilasci con esito del gate di sicurezza"
+   ],
+   "termini": "prima di ciascun rilascio o nuovo rilascio",
+   "destinatari": "depositari centrali di titoli e controparti centrali",
+   "parole": "rilascio|release|vulnerabilit",
+   "rischio": "Sanzione ex art. 190-bis.3, c. 3, TUF: CCP da 30.000 euro a 3,5 milioni di euro o fino al 7% del fatturato; CSD da 30.000 euro a 14 milioni di euro o fino al 7% del fatturato",
+   "perimetri": [
+    "ccp_csd"
+   ]
+  },
+  {
+   "fonte_id": "UE-32024R1774",
+   "num": "16",
+   "comma": "2",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Test di resilienza operativa digitale e TLPT",
+   "obbligo": "Oltre al test e all'approvazione dei sistemi TIC prima dell'uso: le controparti centrali coinvolgono, se opportuno, nella progettazione e conduzione dei test i partecipanti diretti e i clienti, le controparti centrali interoperabili e altre parti interessate; i depositari centrali di titoli coinvolgono gli utenti, i fornitori di utenze e servizi critici, altri depositari centrali, altre infrastrutture di mercato e ogni altro ente con cui hanno identificato interdipendenze nella politica di continuità operativa.",
+   "adempimento": "Coinvolgere partecipanti, utenti e infrastrutture interconnesse nei test dei nuovi sistemi TIC",
+   "azioni": [
+    "Mappare i soggetti esterni interdipendenti da coinvolgere nei test (partecipanti, clienti, CCP interoperabili, utenti, altre infrastrutture)",
+    "Prevedere nella procedura di sviluppo e collaudo la valutazione di opportunità del coinvolgimento esterno",
+    "Pianificare e documentare sessioni di test congiunte con i soggetti coinvolti"
+   ],
+   "processi": [
+    "P120",
+    "P122"
+   ],
+   "uffici": [
+    "IT",
+    "Operations",
+    "Continuità operativa"
+   ],
+   "evidenze": [
+    "piani di test con elenco dei soggetti esterni coinvolti",
+    "verbali e esiti dei test congiunti"
+   ],
+   "termini": "prima dell'utilizzo e dopo la manutenzione dei sistemi TIC",
+   "destinatari": "controparti centrali e depositari centrali di titoli",
+   "parole": "collaudo|test.*sistem|partecipant",
+   "rischio": "",
+   "perimetri": [
+    "ccp_csd"
+   ]
+  },
+  {
+   "fonte_id": "UE-32024R1774",
+   "num": "17",
+   "comma": "2",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Test di resilienza operativa digitale e TLPT",
+   "obbligo": "Dopo modifiche significative ai sistemi TIC, le controparti centrali e i depositari centrali di titoli sottopongono i sistemi a test rigorosi simulando condizioni di stress; se del caso coinvolgono nella progettazione e conduzione dei test: le CCP i partecipanti diretti e i clienti, le CCP interoperabili e altre parti interessate; i CSD gli utenti, i fornitori di utenze e servizi critici, altri CSD, altre infrastrutture di mercato e gli enti interdipendenti.",
+   "adempimento": "Sottoporre a stress test i sistemi TIC dopo ogni modifica significativa",
+   "azioni": [
+    "Definire i criteri di modifica significativa che attivano lo stress test",
+    "Predisporre scenari di stress (volumi, picchi, guasti) e ambienti di test adeguati",
+    "Valutare il coinvolgimento di partecipanti, utenti e infrastrutture interconnesse",
+    "Documentare esiti e azioni correttive prima del passaggio in produzione"
+   ],
+   "processi": [
+    "P120",
+    "P121"
+   ],
+   "uffici": [
+    "IT",
+    "Operations",
+    "Risk management"
+   ],
+   "evidenze": [
+    "registro delle modifiche significative",
+    "report degli stress test",
+    "evidenza del coinvolgimento dei soggetti esterni"
+   ],
+   "termini": "dopo ogni modifica significativa",
+   "destinatari": "controparti centrali e depositari centrali di titoli",
+   "parole": "modifica significativ|stress test|change",
+   "rischio": "",
+   "perimetri": [
+    "ccp_csd"
+   ]
+  },
+  {
+   "fonte_id": "UE-32024R1774",
+   "num": "24",
+   "comma": "2",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Continuità operativa e ripristino",
+   "obbligo": "La politica di continuità operativa TIC delle controparti centrali: a) prevede un tempo massimo di ripristino delle funzioni essenziali non superiore a due ore (completando procedure e pagamenti di fine giornata all'ora e nel giorno richiesti); b) tiene conto dei collegamenti e interdipendenze con sedi di negoziazione compensate, sistemi di pagamento e regolamento titoli ed enti creditizi utilizzati; c) prevede dispositivi per la continuità in scenari catastrofici, un sito secondario di trattamento dati identico al primario e con profilo di rischio geografico distinto, un sito operativo secondario e la valutazione di ulteriori siti.",
+   "adempimento": "Fissare RTO di due ore e siti secondari nella politica di continuità CCP",
+   "azioni": [
+    "Inserire nella politica di continuità TIC l'RTO massimo di due ore per le funzioni essenziali",
+    "Mappare collegamenti e interdipendenze con sedi, sistemi di pagamento e regolamento ed enti creditizi",
+    "Mantenere un sito secondario di trattamento dati identico al primario e un sito operativo secondario",
+    "Valutare la necessità di siti aggiuntivi e definire i dispositivi per scenari catastrofici (personale, switchover)"
+   ],
+   "processi": [
+    "P126",
+    "P007"
+   ],
+   "uffici": [
+    "Continuità operativa",
+    "IT",
+    "Risk management"
+   ],
+   "evidenze": [
+    "politica di continuità TIC approvata con RTO di due ore",
+    "mappa delle interdipendenze",
+    "documentazione dei siti secondari"
+   ],
+   "termini": "ripristino entro due ore",
+   "destinatari": "controparti centrali",
+   "parole": "continuit|rto|sito secondario",
+   "rischio": "Sanzione ex art. 190-bis.3 TUF (art. 10, c. 2, d.lgs. 23/2025): per SIM, SGR, SICAV, SICAF, controparti centrali e gestori di mercati regolamentati da 30.000 euro a 3,5 milioni di euro o fino al 7% del fatturato (art. 11 DORA rientra nel c. 3)",
+   "perimetri": [
+    "ccp_csd"
+   ]
+  },
+  {
+   "fonte_id": "UE-32024R1774",
+   "num": "24",
+   "comma": "3",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Continuità operativa e ripristino",
+   "obbligo": "La politica di continuità operativa TIC dei depositari centrali di titoli: a) tiene conto di tutti i collegamenti e interdipendenze con utenti, fornitori di utenze e servizi critici, altri depositari centrali e altre infrastrutture di mercato; b) prevede che l'obiettivo di tempo di ripristino delle funzioni essenziali o importanti non sia superiore a due ore.",
+   "adempimento": "Includere interdipendenze e RTO massimo di due ore nella politica di continuità del CSD",
+   "azioni": [
+    "Mappare le interdipendenze con utenti, fornitori critici, altri CSD e infrastrutture di mercato",
+    "Fissare nella politica e negli accordi di continuità un RTO non superiore a due ore",
+    "Verificare nei test il rispetto dell'RTO"
+   ],
+   "processi": [
+    "P126",
+    "P007"
+   ],
+   "uffici": [
+    "Continuità operativa",
+    "IT"
+   ],
+   "evidenze": [
+    "politica di continuità TIC con RTO di due ore",
+    "mappa delle interdipendenze",
+    "esiti dei test"
+   ],
+   "termini": "ripristino entro due ore",
+   "destinatari": "depositari centrali di titoli",
+   "parole": "continuit|rto|interdipendenz",
+   "rischio": "Sanzione ex art. 190-bis.3, c. 3, lett. b), TUF: da 30.000 euro a 14 milioni di euro o fino al 7% del fatturato",
+   "perimetri": [
+    "ccp_csd"
+   ]
+  },
+  {
+   "fonte_id": "UE-32024R1774",
+   "num": "24",
+   "comma": "4",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Continuità operativa e ripristino",
+   "obbligo": "La politica di continuità operativa TIC delle sedi di negoziazione garantisce che: a) la negoziazione possa riprendere entro approssimativamente due ore dall'evento perturbatore; b) la quantità massima di dati che potrebbe essere persa dopo un evento perturbatore sia prossima allo zero.",
+   "adempimento": "Garantire ripresa della negoziazione entro due ore e perdita di dati prossima a zero",
+   "azioni": [
+    "Fissare nella politica di continuità TIC RTO di circa due ore per la ripresa delle negoziazioni",
+    "Fissare un RPO prossimo allo zero con replica sincrona dei dati di negoziazione",
+    "Testare periodicamente il rispetto di RTO e RPO"
+   ],
+   "processi": [
+    "P126",
+    "P121"
+   ],
+   "uffici": [
+    "Continuità operativa",
+    "IT",
+    "Operations di mercato"
+   ],
+   "evidenze": [
+    "politica di continuità con RTO e RPO",
+    "esiti dei test di ripristino"
+   ],
+   "termini": "ripresa entro circa due ore",
+   "destinatari": "sedi di negoziazione (mercati regolamentati, MTF, OTF)",
+   "parole": "continuit|rto|rpo|negoziazion",
+   "rischio": "Per i gestori di mercati regolamentati: sanzione ex art. 190-bis.3, c. 3, lett. a), TUF da 30.000 euro a 3,5 milioni di euro o fino al 7% del fatturato",
+   "perimetri": [
+    "sedi"
+   ]
+  },
+  {
+   "fonte_id": "UE-32024R1774",
+   "num": "25",
+   "comma": "3",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Continuità operativa e ripristino",
+   "obbligo": "Oltre ai requisiti generali sui test, le controparti centrali coinvolgono nei test dei piani di continuità operativa TIC: a) i partecipanti diretti; b) i fornitori esterni; c) i pertinenti enti dell'infrastruttura finanziaria con cui hanno identificato interdipendenze nelle politiche di continuità operativa.",
+   "adempimento": "Coinvolgere partecipanti diretti, fornitori e infrastrutture nei test di continuità della CCP",
+   "azioni": [
+    "Pianificare i test di continuità includendo partecipanti diretti, fornitori esterni e infrastrutture interdipendenti",
+    "Raccogliere riscontri dei soggetti coinvolti e integrarli nel rapporto di test",
+    "Documentare le carenze emerse e riferirle all'organo di gestione"
+   ],
+   "processi": [
+    "P126",
+    "P155"
+   ],
+   "uffici": [
+    "Continuità operativa",
+    "Operations",
+    "Acquisti"
+   ],
+   "evidenze": [
+    "piano dei test con elenco dei soggetti coinvolti",
+    "rapporti dei test congiunti"
+   ],
+   "termini": "",
+   "destinatari": "controparti centrali",
+   "parole": "test.*continuit|partecipant|fornitor",
+   "rischio": "Sanzione ex art. 190-bis.3 TUF (art. 10, c. 2, d.lgs. 23/2025): per SIM, SGR, SICAV, SICAF, controparti centrali e gestori di mercati regolamentati da 30.000 euro a 3,5 milioni di euro o fino al 7% del fatturato (art. 11 DORA rientra nel c. 3)",
+   "perimetri": [
+    "ccp_csd"
+   ]
+  },
+  {
+   "fonte_id": "UE-32024R1774",
+   "num": "25",
+   "comma": "4",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Continuità operativa e ripristino",
+   "obbligo": "Oltre ai requisiti generali sui test, i depositari centrali di titoli coinvolgono nei test dei piani di continuità operativa TIC, a seconda dei casi: a) gli utenti; b) i fornitori di utenze critiche e di servizi critici; c) altri depositari centrali; d) altre infrastrutture di mercato; e) qualsiasi altro ente con cui hanno identificato interdipendenze.",
+   "adempimento": "Coinvolgere utenti, fornitori critici e infrastrutture nei test di continuità del CSD",
+   "azioni": [
+    "Individuare per ogni test i soggetti esterni da coinvolgere sulla base della mappa delle interdipendenze",
+    "Pianificare e condurre test congiunti con utenti, fornitori critici, altri CSD e infrastrutture",
+    "Documentare esiti e carenze e riferirle all'organo di gestione"
+   ],
+   "processi": [
+    "P126",
+    "P155"
+   ],
+   "uffici": [
+    "Continuità operativa",
+    "Operations"
+   ],
+   "evidenze": [
+    "piano dei test con soggetti coinvolti",
+    "rapporti dei test congiunti"
+   ],
+   "termini": "",
+   "destinatari": "depositari centrali di titoli",
+   "parole": "test.*continuit|utent|interdipendenz",
+   "rischio": "Sanzione ex art. 190-bis.3, c. 3, lett. b), TUF: da 30.000 euro a 14 milioni di euro o fino al 7% del fatturato",
+   "perimetri": [
+    "ccp_csd"
+   ]
+  },
+  {
+   "fonte_id": "UE-32025R1190",
+   "num": "2",
+   "comma": "2",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Test di resilienza operativa digitale e TLPT",
+   "obbligo": "L'autorità impone di svolgere TLPT, salvo che la valutazione individuale non lo giustifichi, agli istituti di pagamento che in ciascuno dei due anni civili precedenti hanno superato 150 miliardi di euro di operazioni di pagamento e agli istituti di moneta elettronica che in ciascuno dei due anni hanno superato 150 miliardi di euro di operazioni di pagamento oppure 40 miliardi di euro di moneta elettronica in circolazione.",
+   "adempimento": "Monitorare le soglie di 150 e 40 miliardi che rendono obbligatorio il TLPT",
+   "azioni": [
+    "Calcolare ogni anno il valore complessivo delle operazioni di pagamento e della moneta elettronica in circolazione",
+    "Confrontare i valori con le soglie di 150 miliardi (pagamenti) e 40 miliardi (moneta elettronica) per due anni consecutivi",
+    "Prepararsi organizzativamente al TLPT in caso di superamento e gestire i rapporti con l'autorità"
+   ],
+   "processi": [
+    "P119",
+    "P046"
+   ],
+   "uffici": [
+    "Risk management",
+    "Sicurezza informatica",
+    "Compliance"
+   ],
+   "evidenze": [
+    "calcolo annuale dei valori rispetto alle soglie",
+    "comunicazioni con l'autorità sull'identificazione TLPT"
+   ],
+   "termini": "due anni civili consecutivi precedenti la valutazione",
+   "destinatari": "istituti di pagamento e istituti di moneta elettronica",
+   "parole": "tlpt|soglia|moneta elettronica in circolazione",
+   "rischio": "",
+   "perimetri": [
+    "ip",
+    "imel"
+   ]
+  },
+  {
+   "fonte_id": "UE-32025R1190",
+   "num": "2",
+   "comma": "2",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Test di resilienza operativa digitale e TLPT",
+   "obbligo": "L'autorità impone di svolgere TLPT a tutti i depositari centrali di titoli e a tutte le controparti centrali, salvo che la valutazione individuale (impatto, stabilità finanziaria, profilo dei rischi informatici) non lo giustifichi.",
+   "adempimento": "Predisporsi a svolgere il TLPT come CCP o CSD identificato per legge",
+   "azioni": [
+    "Considerare il TLPT obbligatorio salvo diversa valutazione dell'autorità",
+    "Pianificare risorse, budget e governance per il TLPT almeno triennale",
+    "Attivare i rapporti con l'autorità competente per il TLPT"
+   ],
+   "processi": [
+    "P119",
+    "P123",
+    "P046"
+   ],
+   "uffici": [
+    "Sicurezza informatica",
+    "Risk management",
+    "Compliance"
+   ],
+   "evidenze": [
+    "pianificazione pluriennale dei TLPT",
+    "comunicazioni dell'autorità"
+   ],
+   "termini": "almeno ogni tre anni (art. 26 DORA)",
+   "destinatari": "depositari centrali di titoli e controparti centrali",
+   "parole": "tlpt|threat.led|red team",
+   "rischio": "",
+   "perimetri": [
+    "ccp_csd"
+   ]
+  },
+  {
+   "fonte_id": "UE-32025R1190",
+   "num": "2",
+   "comma": "2",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Test di resilienza operativa digitale e TLPT",
+   "obbligo": "Sono tenute al TLPT, salvo diversa valutazione, le sedi di negoziazione con sistema elettronico di negoziazione che in ciascuno dei due anni civili precedenti detengono la quota di mercato nazionale più elevata per valori mobiliari, derivati, strumenti strutturati o quote di emissioni, oppure una quota UE superiore al 5% per azioni, obbligazioni, derivati, strumenti strutturati o quote di emissioni (per i gruppi che condividono sistemi TIC si sommano i volumi delle sedi del gruppo).",
+   "adempimento": "Verificare le quote di mercato che rendono obbligatorio il TLPT per la sede",
+   "azioni": [
+    "Calcolare ogni anno le quote di mercato nazionali e UE per classe di strumenti",
+    "Sommare i volumi delle sedi del gruppo che condividono sistemi TIC o fornitore intragruppo",
+    "Prepararsi al TLPT in caso di superamento delle soglie"
+   ],
+   "processi": [
+    "P119",
+    "P046"
+   ],
+   "uffici": [
+    "Operations di mercato",
+    "Risk management",
+    "Compliance"
+   ],
+   "evidenze": [
+    "calcolo annuale delle quote di mercato",
+    "comunicazioni con l'autorità"
+   ],
+   "termini": "due anni civili consecutivi precedenti la valutazione",
+   "destinatari": "sedi di negoziazione con sistema elettronico",
+   "parole": "tlpt|quota di mercato",
+   "rischio": "",
+   "perimetri": [
+    "sedi"
+   ]
+  },
+  {
+   "fonte_id": "UE-32025R1190",
+   "num": "2",
+   "comma": "2",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Test di resilienza operativa digitale e TLPT",
+   "obbligo": "Sono tenute al TLPT le imprese di assicurazione e riassicurazione che hanno premi lordi contabilizzati oltre 1,5 miliardi di euro, riserve tecniche oltre 10 miliardi di euro e (vita o miste) attività totali oltre il 3,5% del totale nazionale, e che inoltre superano almeno uno tra: premi oltre 3 miliardi di euro, riserve tecniche oltre 30 miliardi di euro, attività totali oltre il 10% del totale delle imprese dello Stato membro.",
+   "adempimento": "Verificare premi, riserve e attivi rispetto alle soglie TLPT per le assicurazioni",
+   "azioni": [
+    "Calcolare annualmente premi lordi contabilizzati, riserve tecniche e quota di attività totali",
+    "Confrontare con le soglie del sottoinsieme (1,5 mld, 10 mld, 3,5%) e con quelle aggiuntive (3 mld, 30 mld, 10%)",
+    "Prepararsi al TLPT in caso di identificazione e gestire il dialogo con l'IVASS"
+   ],
+   "processi": [
+    "P119",
+    "P046"
+   ],
+   "uffici": [
+    "Risk management",
+    "Attuariato",
+    "Compliance"
+   ],
+   "evidenze": [
+    "calcolo annuale dei parametri",
+    "comunicazioni dell'autorità sull'identificazione TLPT"
+   ],
+   "termini": "",
+   "destinatari": "imprese di assicurazione e di riassicurazione",
+   "parole": "tlpt|premi lordi|riserve tecniche",
+   "rischio": "",
+   "perimetri": [
+    "assicurazione"
+   ]
+  },
+  {
+   "fonte_id": "UE-32025R0301",
+   "num": "5",
+   "comma": "5",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Incidenti TIC: gestione, classificazione e segnalazione",
+   "obbligo": "La proroga alle ore 12:00 del giorno lavorativo successivo per i termini che cadono nel fine settimana o in un festivo non si applica alla notifica iniziale e alla relazione intermedia di controparti centrali, gestori delle sedi di negoziazione e altre entità finanziarie identificate come soggetti essenziali o importanti ai sensi dell'art. 3 della direttiva (UE) 2022/2555 (NIS2).",
+   "adempimento": "Garantire notifiche iniziali e relazioni intermedie anche nei festivi e fine settimana",
+   "azioni": [
+    "Organizzare reperibilità 24/7 del team di gestione e segnalazione incidenti",
+    "Verificare se l'entità è soggetto essenziale o importante NIS2",
+    "Testare la procedura di segnalazione in giorni non lavorativi"
+   ],
+   "processi": [
+    "P128",
+    "P046"
+   ],
+   "uffici": [
+    "Sicurezza informatica",
+    "IT",
+    "Compliance"
+   ],
+   "evidenze": [
+    "turni di reperibilità",
+    "log di invio delle segnalazioni con data e ora"
+   ],
+   "termini": "4 ore / 24 ore / 72 ore anche nei giorni festivi",
+   "destinatari": "controparti centrali, gestori delle sedi di negoziazione, entità essenziali o importanti NIS2",
+   "parole": "segnalazione.*incident|festiv|reperibilit",
+   "rischio": "",
+   "perimetri": [
+    "ccp_csd",
+    "sedi"
+   ]
+  },
+  {
+   "fonte_id": "UE-32025R0302",
+   "num": "7",
+   "comma": "2",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Incidenti TIC: gestione, classificazione e segnalazione",
+   "obbligo": "La segnalazione aggregata da parte del fornitore terzo cui è esternalizzata la segnalazione non si applica ai gestori delle sedi di negoziazione e alle controparti centrali, che usano il modello dell'allegato I solo per notifiche o relazioni individuali sugli incidenti gravi.",
+   "adempimento": "Trasmettere sempre segnalazioni individuali degli incidenti gravi, senza aggregazione",
+   "azioni": [
+    "Escludere nei contratti di esternalizzazione della segnalazione la trasmissione aggregata",
+    "Verificare che ogni notifica o relazione sia riferita alla sola entità"
+   ],
+   "processi": [
+    "P128",
+    "P155"
+   ],
+   "uffici": [
+    "Sicurezza informatica",
+    "Compliance",
+    "Acquisti"
+   ],
+   "evidenze": [
+    "contratti con il fornitore segnalante",
+    "copia delle segnalazioni individuali inviate"
+   ],
+   "termini": "",
+   "destinatari": "gestori delle sedi di negoziazione e controparti centrali",
+   "parole": "segnalazione aggregata|incidente grave",
+   "rischio": "",
+   "perimetri": [
+    "ccp_csd",
+    "sedi"
+   ]
+  },
+  {
+   "fonte_id": "UE-32024R2956",
+   "num": "Allegato II",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Elenco delle attività per tipo di entità da usare per classificare le funzioni nel registro delle informazioni: per istituti di pagamento e IMEL le attività dell'allegato I della direttiva (UE) 2015/2366 (e l'emissione di moneta elettronica); per AISP i servizi di informazione sui conti; per imprese di investimento l'allegato I sez. A e B MiFID II; per CASP ed emittenti ART i servizi del Reg. (UE) 2023/1114; per CSD, CCP, sedi, repertori di dati, GEFIA, società di gestione, DRSP, assicurazioni, intermediari assicurativi, enti pensionistici, agenzie di rating, amministratori di indici critici, crowdfunding e repertori di cartolarizzazioni le attività previste dalle rispettive discipline.",
+   "adempimento": "Classificare le funzioni nel registro secondo le attività del proprio tipo di entità",
+   "azioni": [
+    "Individuare la riga dell'allegato II pertinente al proprio tipo di entità",
+    "Associare ogni funzione del registro all'attività autorizzata corrispondente",
+    "Verificare la coerenza della classificazione a ogni aggiornamento del registro"
+   ],
+   "processi": [
+    "P155",
+    "P119"
+   ],
+   "uffici": [
+    "Acquisti",
+    "Organizzazione",
+    "Compliance"
+   ],
+   "evidenze": [
+    "registro delle informazioni con funzioni classificate",
+    "tabella di raccordo funzioni-attività autorizzate"
+   ],
+   "termini": "a ogni aggiornamento del registro",
+   "destinatari": "entità finanziarie diverse dagli enti creditizi",
+   "parole": "registro delle informazioni|funzion",
+   "rischio": "",
+   "perimetri": [
+    "ip",
+    "aisp",
+    "imel",
+    "sim",
+    "casp",
+    "ccp_csd",
+    "sedi",
+    "tr",
+    "sgr",
+    "drsp",
+    "assicurazione",
+    "int_ass",
+    "fondi_pensione",
+    "cra",
+    "bmk",
+    "crowd"
+   ]
+  },
+  {
+   "fonte_id": "UE-32024R2956",
+   "num": "Allegato IV",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Nel campo B_01.02.0110 del registro il valore delle attività totali si riporta: per le imprese di investimento dal modello Z01.00, colonna 0090, del Reg. (UE) 2018/1624; per i CSD dal bilancio sottoposto a revisione ex art. 41, lett. a), Reg. (UE) 2017/392; per le CCP dal campo 15.2 dei Public quantitative disclosure standards BRI/IOSCO; per le assicurazioni dal modello S02.01, riga 0500, colonna 0010, Reg. (UE) 2023/894; per gli enti pensionistici come somma delle voci dell'attivo, pari al totale del passivo.",
+   "adempimento": "Riportare l'attivo totale nel registro dalla fonte di vigilanza prevista per il settore",
+   "azioni": [
+    "Individuare la fonte prevista per il proprio tipo di entità",
+    "Estrarre il dato dalla segnalazione o dal bilancio indicato e riconciliarlo",
+    "Aggiornare il campo a ogni invio del registro"
+   ],
+   "processi": [
+    "P136",
+    "P137",
+    "P155"
+   ],
+   "uffici": [
+    "Amministrazione",
+    "Segnalazioni di vigilanza",
+    "Acquisti"
+   ],
+   "evidenze": [
+    "riconciliazione tra registro e fonte di vigilanza",
+    "registro inviato"
+   ],
+   "termini": "",
+   "destinatari": "imprese di investimento, CSD, CCP, imprese di assicurazione, enti pensionistici",
+   "parole": "attivit.*total|registro delle informazioni",
+   "rischio": "",
+   "perimetri": [
+    "sim",
+    "ccp_csd",
+    "assicurazione",
+    "fondi_pensione"
+   ]
+  },
+  {
+   "fonte_id": "UE-32024R2956",
+   "num": "Allegato IV",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Per istituti di pagamento, AISP, IMEL, CASP, emittenti di token collegati ad attività, sedi di negoziazione, repertori di dati, GEFIA, società di gestione, DRSP, intermediari assicurativi, agenzie di rating, amministratori di indici critici, fornitori di crowdfunding e repertori di cartolarizzazioni il valore delle attività totali nel campo B_01.02.0110 è quello risultante dalla contabilità obbligatoria.",
+   "adempimento": "Riportare nel registro l'attivo totale risultante dalla contabilità obbligatoria",
+   "azioni": [
+    "Estrarre l'attivo totale dalla contabilità obbligatoria dell'ultimo esercizio",
+    "Riconciliare il dato con il bilancio e aggiornarlo a ogni invio del registro"
+   ],
+   "processi": [
+    "P136",
+    "P155"
+   ],
+   "uffici": [
+    "Amministrazione",
+    "Acquisti"
+   ],
+   "evidenze": [
+    "riconciliazione con la contabilità",
+    "registro inviato"
+   ],
+   "termini": "",
+   "destinatari": "entità finanziarie non bancarie diverse da SIM, CSD, CCP, assicurazioni e fondi pensione",
+   "parole": "attivit.*total|registro delle informazioni",
+   "rischio": "",
+   "perimetri": [
+    "ip",
+    "aisp",
+    "imel",
+    "casp",
+    "sedi",
+    "tr",
+    "sgr",
+    "drsp",
+    "int_ass",
+    "cra",
+    "bmk",
+    "crowd"
+   ]
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2025-03-10-23",
+   "num": "6",
+   "comma": "1",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Governance e gestione dei rischi TIC",
+   "obbligo": "Agli intermediari finanziari (art. 106 TUB) si applicano, in quanto compatibili, gli artt. 4, 16 par. 1-2 (quadro semplificato), 17, 18 par. 1-2, 19 par. 1-5, 22 par. 1, 24, 25 par. 1, 28 par. 1 e 3-8, 29, 30 par. 1-4, 31 par. 12, 45, 51, 54, 55 e 56 del regolamento DORA e le relative norme tecniche; la disposizione si applica dal 1° gennaio 2027 (art. 17).",
+   "adempimento": "Adeguarsi entro il 1° gennaio 2027 al quadro DORA semplificato per gli intermediari 106",
+   "azioni": [
+    "Svolgere una gap analysis rispetto agli articoli DORA richiamati e al quadro semplificato (art. 16 e RTS 2024/1774 artt. 28-41)",
+    "Istituire processo di gestione, classificazione e segnalazione degli incidenti TIC alla Banca d'Italia",
+    "Avviare il programma di test, il registro delle informazioni e l'adeguamento dei contratti TIC",
+    "Pianificare le attività per l'applicazione dal 1° gennaio 2027"
+   ],
+   "processi": [
+    "P119",
+    "P007",
+    "P155"
+   ],
+   "uffici": [
+    "Organizzazione",
+    "IT",
+    "Compliance",
+    "Risk management"
+   ],
+   "evidenze": [
+    "gap analysis DORA",
+    "piano di adeguamento approvato dal CdA",
+    "registro delle informazioni"
+   ],
+   "termini": "dal 1° gennaio 2027",
+   "destinatari": "intermediari finanziari ex art. 106 TUB",
+   "parole": "dora|intermediari finanziari|quadro semplificato",
+   "rischio": "Sanzioni ex art. 144, c. 8-bis e 8-ter, TUB: da 30.000 euro fino al 10% o al 7% del fatturato",
+   "perimetri": [
+    "intermediari",
+    "semplificato"
+   ]
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2025-03-10-23",
+   "num": "6",
+   "comma": "2",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Test di resilienza operativa digitale e TLPT",
+   "obbligo": "Agli intermediari finanziari che sono microimprese (art. 3, punto 60, DORA) non si applica l'art. 24 DORA; essi eseguono i test dell'art. 25, par. 1, con le modalità dell'art. 25, par. 3 (approccio basato sul rischio e pianificazione strategica proporzionata).",
+   "adempimento": "Pianificare test TIC proporzionati se l'intermediario 106 è microimpresa",
+   "azioni": [
+    "Verificare la qualifica di microimpresa (meno di 10 persone e fatturato o bilancio non superiore a 2 milioni di euro)",
+    "Definire un piano di test TIC basato sul rischio e proporzionato alle risorse",
+    "Documentare la scelta delle tipologie di test"
+   ],
+   "processi": [
+    "P119",
+    "P124"
+   ],
+   "uffici": [
+    "IT",
+    "Risk management"
+   ],
+   "evidenze": [
+    "verifica della qualifica di microimpresa",
+    "piano dei test TIC"
+   ],
+   "termini": "dal 1° gennaio 2027",
+   "destinatari": "intermediari finanziari ex art. 106 TUB che sono microimprese",
+   "parole": "test.*tic|microimpres",
+   "rischio": "Sanzioni ex art. 144, c. 8-ter, TUB (art. 25 DORA): da 30.000 euro fino al 7% del fatturato",
+   "perimetri": [
+    "intermediari"
+   ]
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2025-03-10-23",
+   "num": "6",
+   "comma": "3",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Governance e gestione dei rischi TIC",
+   "obbligo": "La Banca d'Italia può individuare, nelle disposizioni attuative, una categoria di intermediari finanziari a cui, in base a dimensioni e attività, si applicano, invece dell'art. 16 par. 1-2, gli artt. 5-10, 11 par. 1-8 e 10, 12 par. 1-4, 6 e 7, 13 e 14 DORA (quadro ordinario) e le relative norme tecniche.",
+   "adempimento": "Verificare se l'intermediario rientra nella categoria soggetta al quadro DORA ordinario",
+   "azioni": [
+    "Monitorare le disposizioni attuative della Banca d'Italia sulla categoria di intermediari",
+    "Valutare dimensioni e attività rispetto ai criteri fissati",
+    "Se rientrante, adottare il quadro completo di gestione dei rischi TIC (artt. 5-14 DORA e RTS 2024/1774 artt. 1-27)"
+   ],
+   "processi": [
+    "P032",
+    "P119",
+    "P007"
+   ],
+   "uffici": [
+    "Compliance",
+    "Organizzazione",
+    "IT"
+   ],
+   "evidenze": [
+    "analisi di applicabilità",
+    "delibera di adeguamento al quadro ordinario"
+   ],
+   "termini": "",
+   "destinatari": "intermediari finanziari ex art. 106 TUB individuati dalla Banca d'Italia",
+   "parole": "intermediari finanziari|quadro.*rischi",
+   "rischio": "Sanzioni ex art. 144, c. 8-bis e 8-ter, TUB",
+   "perimetri": [
+    "intermediari"
+   ]
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2025-03-10-23",
+   "num": "7",
+   "comma": "1",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Governance e gestione dei rischi TIC",
+   "obbligo": "A Bancoposta si applicano, in quanto compatibili, gli artt. 4-10, 11 par. 1-8 e 10, 12 par. 1-4, 6 e 7, 13, 14, 17, 18 par. 1-2, 19 par. 1-5, 22 par. 1, 23, 24, 25 par. 1, 26 par. 1-10, 27, 28 par. 1-8, 29, 30 par. 1-4, 31 par. 12, 45, 51, 54, 55 e 56 del regolamento DORA e le relative norme tecniche.",
+   "adempimento": "Applicare a Bancoposta il quadro DORA richiamato dal d.lgs. 23/2025",
+   "azioni": [
+    "Svolgere la gap analysis rispetto agli articoli DORA richiamati",
+    "Adottare quadro di gestione dei rischi TIC, processo incidenti, programma di test (incluso TLPT se identificato) e gestione dei fornitori TIC",
+    "Tenere il registro delle informazioni e adeguare i contratti TIC",
+    "Riferire al Consiglio sullo stato di conformità"
+   ],
+   "processi": [
+    "P119",
+    "P007",
+    "P155"
+   ],
+   "uffici": [
+    "Organizzazione",
+    "IT",
+    "Compliance",
+    "Risk management"
+   ],
+   "evidenze": [
+    "gap analysis DORA",
+    "piano di adeguamento",
+    "registro delle informazioni"
+   ],
+   "termini": "",
+   "destinatari": "Bancoposta",
+   "parole": "dora|bancoposta",
+   "rischio": "",
+   "perimetri": [
+    "bancoposta"
+   ]
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2025-03-10-23",
+   "num": "8",
+   "comma": "1",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Vigilanza e sanzioni",
+   "obbligo": "Le Autorità competenti DORA dispongono nei confronti degli intermediari finanziari e di Bancoposta dei poteri di vigilanza previsti dagli artt. 42, par. 6, e 50, par. 2, DORA, di quelli della normativa di settore (per gli intermediari 106 art. 108 TUB: segnalazioni, convocazioni, provvedimenti specifici, ispezioni anche presso gli outsourcer) e di quelli dell'art. 8.",
+   "adempimento": "Collaborare con la Banca d'Italia sui poteri di vigilanza DORA come intermediario o Bancoposta",
+   "azioni": [
+    "Definire una procedura per gestire richieste di dati, convocazioni e ispezioni DORA",
+    "Garantire che gli outsourcer TIC forniscano informazioni e accesso all'autorità",
+    "Tracciare le richieste e le risposte all'autorità"
+   ],
+   "processi": [
+    "P046",
+    "P155"
+   ],
+   "uffici": [
+    "Compliance",
+    "Legale",
+    "IT"
+   ],
+   "evidenze": [
+    "registro delle richieste dell'autorità",
+    "clausole contrattuali di accesso"
+   ],
+   "termini": "nei termini fissati dall'autorità",
+   "destinatari": "intermediari finanziari ex art. 106 TUB e Bancoposta",
+   "parole": "vigilanza|ispezion|richiesta.*autorit",
+   "rischio": "Per gli intermediari: sanzioni ex art. 144, c. 8-bis e 8-ter, TUB per omessa collaborazione o mancato seguito (da 30.000 euro fino al 10% o al 7% del fatturato)",
+   "perimetri": [
+    "intermediari",
+    "bancoposta"
+   ]
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2025-03-10-23",
+   "num": "8",
+   "comma": "2",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Vigilanza e sanzioni",
+   "obbligo": "Restano fermi i poteri della Banca d'Italia sugli istituti di moneta elettronica (art. 114-quinquies.2 TUB) e sugli istituti di pagamento (art. 114-quaterdecies TUB): segnalazioni periodiche e ogni dato richiesto, estesi ai soggetti cui sono esternalizzate funzioni essenziali o importanti e al loro personale; convocazioni; provvedimenti specifici; ispezioni presso l'istituto, gli agenti e gli outsourcer di funzioni essenziali o importanti.",
+   "adempimento": "Garantire che IP, IMEL e loro outsourcer collaborino con la Banca d'Italia",
+   "azioni": [
+    "Inserire nei contratti con gli outsourcer di funzioni essenziali obblighi di informazione e accesso ispettivo della Banca d'Italia",
+    "Predisporre procedura per richieste di dati, convocazioni e ispezioni",
+    "Tenere evidenza delle comunicazioni con l'autorità"
+   ],
+   "processi": [
+    "P046",
+    "P155"
+   ],
+   "uffici": [
+    "Compliance",
+    "Legale",
+    "Acquisti"
+   ],
+   "evidenze": [
+    "contratti con clausole di accesso",
+    "registro delle richieste e risposte"
+   ],
+   "termini": "",
+   "destinatari": "istituti di pagamento (inclusi AISP) e istituti di moneta elettronica",
+   "parole": "vigilanza|ispezion|esternalizz",
+   "rischio": "Sanzioni ex art. 144, c. 8-bis e 8-ter, lett. b), TUB per omessa collaborazione o mancato seguito",
+   "perimetri": [
+    "ip",
+    "aisp",
+    "imel"
+   ]
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2025-03-10-23",
+   "num": "8",
+   "comma": "2",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Vigilanza e sanzioni",
+   "obbligo": "Restano fermi i poteri di Banca d'Italia e Consob sui soggetti abilitati TUF (artt. 6-bis, 6-ter e 7 TUF): richiesta di dati e documenti anche al personale e agli outsourcer di funzioni essenziali o importanti, ispezioni presso il soggetto e gli outsourcer, convocazioni e provvedimenti di intervento, incluse rimozione degli esponenti di SIM, SGR, SICAV e SICAF.",
+   "adempimento": "Collaborare con Banca d'Italia e Consob e assicurare la collaborazione degli outsourcer TIC",
+   "azioni": [
+    "Prevedere nei contratti con fornitori di funzioni essenziali obblighi verso Banca d'Italia e Consob",
+    "Definire procedura di gestione delle richieste e delle ispezioni DORA",
+    "Informare tempestivamente il CdA delle richieste e dei provvedimenti"
+   ],
+   "processi": [
+    "P046",
+    "P155"
+   ],
+   "uffici": [
+    "Compliance",
+    "Legale",
+    "IT"
+   ],
+   "evidenze": [
+    "registro delle richieste delle autorità",
+    "contratti con clausole di accesso"
+   ],
+   "termini": "",
+   "destinatari": "SIM, SGR, SICAV, SICAF",
+   "parole": "vigilanza|ispezion|consob",
+   "rischio": "Sanzioni ex art. 190-bis.3 TUF per omessa collaborazione o mancato seguito (da 30.000 euro a 5 milioni o 10% / 3,5 milioni o 7% del fatturato)",
+   "perimetri": [
+    "sim",
+    "sgr"
+   ]
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2025-03-10-23",
+   "num": "8",
+   "comma": "2",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Vigilanza e sanzioni",
+   "obbligo": "Restano fermi i poteri ispettivi di Consob e Banca d'Italia (art. 62-novies TUF) nei confronti dei gestori delle sedi di negoziazione e di coloro ai quali hanno esternalizzato funzioni operative essenziali o importanti e del loro personale.",
+   "adempimento": "Assicurare l'accesso ispettivo di Consob e Banca d'Italia alla sede e agli outsourcer",
+   "azioni": [
+    "Inserire nei contratti di esternalizzazione di funzioni operative essenziali clausole di accesso ispettivo",
+    "Predisporre la procedura interna di gestione delle ispezioni"
+   ],
+   "processi": [
+    "P046",
+    "P155"
+   ],
+   "uffici": [
+    "Compliance",
+    "Legale",
+    "Acquisti"
+   ],
+   "evidenze": [
+    "contratti con clausole ispettive",
+    "verbali delle ispezioni"
+   ],
+   "termini": "",
+   "destinatari": "gestori delle sedi di negoziazione",
+   "parole": "ispezion|esternalizz|sede di negoziazione",
+   "rischio": "Per i gestori di mercati regolamentati: sanzioni ex art. 190-bis.3 TUF per omessa collaborazione o mancato seguito",
+   "perimetri": [
+    "sedi"
+   ]
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2025-03-10-23",
+   "num": "8",
+   "comma": "2",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Vigilanza e sanzioni",
+   "obbligo": "Restano fermi i poteri di Banca d'Italia e Consob (art. 4, c. 4, d.lgs. 129/2024) verso i terzi cui prestatori di servizi per le cripto-attività ed emittenti di token collegati ad attività hanno esternalizzato funzioni aziendali, e verso i terzi che gestiscono, investono o custodiscono le riserve o distribuiscono i token.",
+   "adempimento": "Garantire che gli outsourcer del CASP collaborino con Banca d'Italia e Consob",
+   "azioni": [
+    "Prevedere nei contratti di esternalizzazione obblighi di collaborazione con le autorità",
+    "Mappare i terzi coinvolti (outsourcer, gestori e custodi delle riserve, distributori)",
+    "Gestire con procedura le richieste delle autorità"
+   ],
+   "processi": [
+    "P046",
+    "P155"
+   ],
+   "uffici": [
+    "Compliance",
+    "Legale",
+    "Acquisti"
+   ],
+   "evidenze": [
+    "contratti con clausole di collaborazione",
+    "mappa dei terzi"
+   ],
+   "termini": "",
+   "destinatari": "prestatori di servizi per le cripto-attività ed emittenti di token collegati ad attività",
+   "parole": "cripto|esternalizz|vigilanza",
+   "rischio": "Sanzioni ex art. 37-bis d.lgs. 129/2024 per omessa collaborazione o mancato seguito",
+   "perimetri": [
+    "casp"
+   ]
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2025-03-10-23",
+   "num": "8",
+   "comma": "2",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Vigilanza e sanzioni",
+   "obbligo": "Restano fermi i poteri dell'IVASS (artt. 6, c. 1, lett. c), 30-septies, 188, 189, 190 e 205-bis CAP) verso i soggetti cui sono esternalizzate funzioni: l'impresa resta pienamente responsabile, informa tempestivamente l'IVASS prima di esternalizzare funzioni essenziali o importanti e degli sviluppi significativi, e assicura che il fornitore cooperi con l'IVASS e che IVASS, revisori e impresa abbiano accesso effettivo a dati e locali del fornitore; l'IVASS può chiedere informazioni, convocare e ispezionare imprese, intermediari e fornitori.",
+   "adempimento": "Informare l'IVASS prima di esternalizzare funzioni essenziali e garantirne l'accesso ai fornitori",
+   "azioni": [
+    "Inviare all'IVASS l'informativa preventiva sulle esternalizzazioni di funzioni essenziali o importanti, inclusi i servizi TIC",
+    "Inserire nei contratti obblighi di cooperazione e diritti di accesso di IVASS e revisori a dati e locali",
+    "Gestire con procedura le richieste di informazioni, convocazioni e ispezioni"
+   ],
+   "processi": [
+    "P046",
+    "P155"
+   ],
+   "uffici": [
+    "Compliance",
+    "Legale",
+    "Acquisti"
+   ],
+   "evidenze": [
+    "comunicazioni preventive all'IVASS",
+    "contratti con clausole di accesso",
+    "registro delle richieste dell'IVASS"
+   ],
+   "termini": "prima dell'esternalizzazione di funzioni essenziali o importanti",
+   "destinatari": "imprese di assicurazione e riassicurazione, intermediari assicurativi",
+   "parole": "ivass|esternalizz|ispezion",
+   "rischio": "Sanzioni ex art. 310, c. 1, lett. c-bis) e c. 1-bis, CAP (imprese) e art. 324, c. 7-ter e 7-quater, CAP (intermediari) per omessa collaborazione o mancato seguito",
+   "perimetri": [
+    "assicurazione",
+    "int_ass"
+   ]
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2025-03-10-23",
+   "num": "8",
+   "comma": "2",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Vigilanza e sanzioni",
+   "obbligo": "Restano fermi i poteri della COVIP (artt. 5-septies e 19 d.lgs. 252/2005): la responsabilità finale delle funzioni esternalizzate resta all'organo di amministrazione del fondo; il fondo seleziona il fornitore con procedure idonee, stipula un accordo scritto, monitora le attività, informa tempestivamente la COVIP delle esternalizzazioni (prima che diventino operative se riguardano funzioni fondamentali o la gestione amministrativa o finanziaria); la COVIP può chiedere informazioni e ispezionare i fornitori.",
+   "adempimento": "Informare la COVIP delle esternalizzazioni e garantirne l'accesso ai fornitori",
+   "azioni": [
+    "Adottare procedure di selezione dei fornitori e accordi scritti con diritti e doveri",
+    "Comunicare alla COVIP le esternalizzazioni, preventivamente per funzioni fondamentali e gestione amministrativa o finanziaria",
+    "Monitorare i fornitori e gestire le richieste e le ispezioni COVIP"
+   ],
+   "processi": [
+    "P046",
+    "P155"
+   ],
+   "uffici": [
+    "Compliance",
+    "Legale",
+    "Acquisti"
+   ],
+   "evidenze": [
+    "comunicazioni alla COVIP",
+    "accordi scritti con i fornitori",
+    "report di monitoraggio"
+   ],
+   "termini": "prima che l'esternalizzazione diventi operativa (funzioni fondamentali)",
+   "destinatari": "fondi pensione con soggettività giuridica",
+   "parole": "covip|esternalizz|fondo pensione",
+   "rischio": "Sanzioni ex art. 19-quater, c. 2-bis, d.lgs. 252/2005 a carico di organi e responsabili (da 5.000 a 25.000 euro per omessa collaborazione)",
+   "perimetri": [
+    "fondi_pensione"
+   ]
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2025-03-10-23",
+   "num": "10",
+   "comma": "1",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Vigilanza e sanzioni",
+   "obbligo": "Art. 144, c. 8-bis e 8-ter, lett. b), TUB: per violazioni di artt. 5, 6 par. 1-8, 10, 12, 16 par. 1-2, 17, 19 par. 1, 3 e 4, 24 DORA (o omessa collaborazione) agli istituti di pagamento, agli IMEL e ai loro fornitori TIC si applica una sanzione da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato se superiore; per violazioni di artt. 7, 8, 9, 11, 13, 14, 18, 25-30, 31 par. 12 DORA da 30.000 euro a 3,5 milioni di euro o fino al 7% del fatturato. Per esponenti e personale (art. 144-ter, c. 2-bis) da 5.000 euro a 5 milioni o a 3,5 milioni, con possibile interdizione da 6 mesi a 3 anni.",
+   "adempimento": "Presidiare gli obblighi DORA sanzionati per istituti di pagamento e IMEL",
+   "azioni": [
+    "Mappare gli obblighi DORA rispetto alle due fasce sanzionatorie",
+    "Inserire i controlli DORA nel piano di compliance e audit",
+    "Formare esponenti e personale sulle responsabilità individuali"
+   ],
+   "processi": [
+    "P034",
+    "P035",
+    "P046"
+   ],
+   "uffici": [
+    "Compliance",
+    "Internal audit",
+    "IT"
+   ],
+   "evidenze": [
+    "mappa obblighi-sanzioni",
+    "piano dei controlli DORA",
+    "registro della formazione"
+   ],
+   "termini": "",
+   "destinatari": "istituti di pagamento (inclusi AISP) e istituti di moneta elettronica",
+   "parole": "dora|sanzion",
+   "rischio": "Ente: da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato (c. 8-bis); da 30.000 euro a 3,5 milioni di euro o fino al 7% del fatturato (c. 8-ter). Persone fisiche: da 5.000 euro a 5 milioni (8-bis) o 3,5 milioni (8-ter), fino al doppio del vantaggio; interdizione da 6 mesi a 3 anni.",
+   "perimetri": [
+    "ip",
+    "aisp",
+    "imel"
+   ]
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2025-03-10-23",
+   "num": "10",
+   "comma": "1",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Vigilanza e sanzioni",
+   "obbligo": "Art. 144, c. 8-bis e 8-ter, lett. a), TUB: agli intermediari finanziari (art. 106 TUB) e ai loro fornitori TIC si applica la sanzione da 30.000 euro fino al 10% del fatturato per violazioni di artt. 5, 6, 10, 12, 16 par. 1-2, 17, 19 par. 1, 3 e 4, 24 DORA o omessa collaborazione, e da 30.000 euro fino al 7% del fatturato per violazioni di artt. 7, 8, 9, 11, 13, 14, 18, 25-30, 31 par. 12 DORA; per esponenti e personale da 5.000 euro a 5 milioni o 3,5 milioni di euro e interdizione da 6 mesi a 3 anni.",
+   "adempimento": "Presidiare gli obblighi DORA sanzionati per gli intermediari finanziari 106",
+   "azioni": [
+    "Mappare gli obblighi DORA applicabili (art. 6 d.lgs. 23/2025) rispetto alle fasce sanzionatorie",
+    "Inserire i controlli DORA nei piani di compliance e audit",
+    "Formare esponenti e personale"
+   ],
+   "processi": [
+    "P034",
+    "P035",
+    "P046"
+   ],
+   "uffici": [
+    "Compliance",
+    "Internal audit"
+   ],
+   "evidenze": [
+    "mappa obblighi-sanzioni",
+    "piano dei controlli"
+   ],
+   "termini": "",
+   "destinatari": "intermediari finanziari ex art. 106 TUB",
+   "parole": "dora|sanzion",
+   "rischio": "Ente: da 30.000 euro fino al 10% del fatturato (c. 8-bis) o al 7% (c. 8-ter). Persone fisiche: da 5.000 euro a 5 milioni o 3,5 milioni di euro, fino al doppio del vantaggio; interdizione da 6 mesi a 3 anni.",
+   "perimetri": [
+    "intermediari"
+   ]
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2025-03-10-23",
+   "num": "10",
+   "comma": "2",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Vigilanza e sanzioni",
+   "obbligo": "Art. 190-bis.3, c. 1, lett. a), e c. 3, lett. a), TUF: a SIM, SGR, SICAV, SICAF, controparti centrali, gestori di mercati regolamentati e loro fornitori TIC si applica la sanzione da 30.000 euro a 5 milioni di euro o fino al 10% del fatturato se superiore (violazioni di artt. 5, 6, 10, 12, 16, 17, 19, 24 DORA o omessa collaborazione) e da 30.000 euro a 3,5 milioni di euro o fino al 7% del fatturato (artt. 7, 8, 9, 11, 13, 14, 18, 25-30, 31 par. 12). Persone fisiche: da 5.000 euro a 5 milioni o a 3,5 milioni; interdizione da 6 mesi a 3 anni; irrogazione di Banca d'Italia e Consob con procedura ex art. 195 TUF.",
+   "adempimento": "Presidiare gli obblighi DORA sanzionati dal TUF per SIM, SGR, CCP e mercati",
+   "azioni": [
+    "Mappare gli obblighi DORA rispetto alle due fasce dell'art. 190-bis.3 TUF",
+    "Integrare i controlli DORA nei piani di compliance e audit",
+    "Formare esponenti e personale sulle sanzioni individuali"
+   ],
+   "processi": [
+    "P034",
+    "P035",
+    "P046"
+   ],
+   "uffici": [
+    "Compliance",
+    "Internal audit",
+    "IT"
+   ],
+   "evidenze": [
+    "mappa obblighi-sanzioni",
+    "piano dei controlli DORA"
+   ],
+   "termini": "",
+   "destinatari": "SIM, SGR, SICAV, SICAF, controparti centrali, gestori di mercati regolamentati",
+   "parole": "dora|sanzion",
+   "rischio": "Ente: da 30.000 euro a 5 milioni o fino al 10% del fatturato (c. 1, lett. a); da 30.000 euro a 3,5 milioni o fino al 7% (c. 3, lett. a). Persone fisiche: da 5.000 euro a 5 milioni (c. 2) o a 3,5 milioni (c. 4), fino al doppio del vantaggio; interdizione da 6 mesi a 3 anni.",
+   "perimetri": [
+    "sim",
+    "sgr",
+    "ccp_csd",
+    "sedi"
+   ]
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2025-03-10-23",
+   "num": "10",
+   "comma": "2",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Vigilanza e sanzioni",
+   "obbligo": "Art. 190-bis.3, c. 1, lett. b), e c. 3, lett. b), TUF: ai depositari centrali di titoli e ai loro fornitori TIC si applica la sanzione da 30.000 euro a 20 milioni di euro o fino al 10% del fatturato se superiore (prima fascia di obblighi DORA o omessa collaborazione) e da 30.000 euro a 14 milioni di euro o fino al 7% del fatturato (seconda fascia); persone fisiche da 5.000 euro a 5 milioni o a 3,5 milioni.",
+   "adempimento": "Presidiare gli obblighi DORA sanzionati per i depositari centrali di titoli",
+   "azioni": [
+    "Mappare gli obblighi DORA rispetto alle due fasce sanzionatorie",
+    "Integrare i controlli nel piano di compliance e audit"
+   ],
+   "processi": [
+    "P034",
+    "P035",
+    "P046"
+   ],
+   "uffici": [
+    "Compliance",
+    "Internal audit"
+   ],
+   "evidenze": [
+    "mappa obblighi-sanzioni",
+    "piano dei controlli"
+   ],
+   "termini": "",
+   "destinatari": "depositari centrali di titoli",
+   "parole": "dora|sanzion",
+   "rischio": "Ente: da 30.000 euro a 20 milioni o fino al 10% del fatturato (c. 1, lett. b); da 30.000 euro a 14 milioni o fino al 7% (c. 3, lett. b). Persone fisiche: da 5.000 euro a 5 milioni o 3,5 milioni; interdizione da 6 mesi a 3 anni.",
+   "perimetri": [
+    "ccp_csd"
+   ]
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2025-03-10-23",
+   "num": "10",
+   "comma": "2",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Vigilanza e sanzioni",
+   "obbligo": "Art. 190-bis.3, c. 1, lett. c), e c. 3, lett. c), TUF: ai fornitori di servizi di crowdfunding e ai loro fornitori TIC si applica la sanzione da 500 euro a 500.000 euro o fino al 5% del fatturato (prima fascia o omessa collaborazione) e da 500 euro a 350.000 euro o fino al 3,5% del fatturato (seconda fascia); persone fisiche da 500 euro a 500.000 euro o a 350.000 euro.",
+   "adempimento": "Presidiare gli obblighi DORA sanzionati per i fornitori di crowdfunding",
+   "azioni": [
+    "Mappare gli obblighi DORA applicabili e le relative fasce sanzionatorie",
+    "Integrare i controlli DORA nel piano dei controlli interni"
+   ],
+   "processi": [
+    "P034",
+    "P035",
+    "P046"
+   ],
+   "uffici": [
+    "Compliance"
+   ],
+   "evidenze": [
+    "mappa obblighi-sanzioni",
+    "piano dei controlli"
+   ],
+   "termini": "",
+   "destinatari": "fornitori di servizi di crowdfunding",
+   "parole": "dora|sanzion",
+   "rischio": "Ente: da 500 euro a 500.000 euro o fino al 5% del fatturato (c. 1, lett. c); da 500 euro a 350.000 euro o fino al 3,5% (c. 3, lett. c). Persone fisiche: da 500 a 500.000 euro (c. 2) o da 500 a 350.000 euro (c. 4); interdizione da 6 mesi a 3 anni.",
+   "perimetri": [
+    "crowd"
+   ]
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2025-03-10-23",
+   "num": "10",
+   "comma": "2",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Vigilanza e sanzioni",
+   "obbligo": "Art. 190-bis.3, c. 1, lett. d), e c. 3, lett. d), TUF: agli amministratori di indici di riferimento critici e ai loro fornitori TIC si applica la sanzione da 10.000 euro a 1 milione di euro o fino al 10% del fatturato totale annuo (prima fascia o omessa collaborazione) e da 10.000 euro a 700.000 euro o fino al 7% (seconda fascia); persone fisiche da 5.000 euro a 500.000 euro o a 350.000 euro.",
+   "adempimento": "Presidiare gli obblighi DORA sanzionati per gli amministratori di indici critici",
+   "azioni": [
+    "Mappare gli obblighi DORA applicabili e le fasce sanzionatorie",
+    "Integrare i controlli DORA nel piano dei controlli interni"
+   ],
+   "processi": [
+    "P034",
+    "P035",
+    "P046"
+   ],
+   "uffici": [
+    "Compliance"
+   ],
+   "evidenze": [
+    "mappa obblighi-sanzioni",
+    "piano dei controlli"
+   ],
+   "termini": "",
+   "destinatari": "amministratori di indici di riferimento critici",
+   "parole": "dora|sanzion|benchmark",
+   "rischio": "Ente: da 10.000 euro a 1 milione o fino al 10% del fatturato totale annuo (c. 1, lett. d); da 10.000 euro a 700.000 euro o fino al 7% (c. 3, lett. d). Persone fisiche: da 5.000 a 500.000 euro (c. 2) o a 350.000 euro (c. 4); interdizione da 6 mesi a 3 anni.",
+   "perimetri": [
+    "bmk"
+   ]
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2025-03-10-23",
+   "num": "10",
+   "comma": "3",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Vigilanza e sanzioni",
+   "obbligo": "Art. 310, c. 1, lett. c-bis), e c. 1-bis, CAP: alle imprese di assicurazione e riassicurazione e ai loro fornitori TIC si applica la sanzione da 30.000 euro al 10% del fatturato (violazioni di artt. 5, 6, 10, 12, 16, 17, 19, 24 DORA o omessa collaborazione) e da 30.000 euro al 7% del fatturato (artt. 7, 8, 9, 11, 13, 14, 18, 25-30, 31 par. 12); se il vantaggio supera il massimo, fino al doppio del vantaggio. Persone fisiche (art. 311-sexies, c. 2-bis): da 5.000 euro a 5 milioni o a 3,5 milioni, con interdizione da 6 mesi a 3 anni.",
+   "adempimento": "Presidiare gli obblighi DORA sanzionati dal CAP per le imprese di assicurazione",
+   "azioni": [
+    "Mappare gli obblighi DORA rispetto alle fasce dell'art. 310 CAP",
+    "Integrare i controlli DORA nei piani delle funzioni fondamentali",
+    "Formare esponenti, titolari di funzioni fondamentali e personale"
+   ],
+   "processi": [
+    "P034",
+    "P035",
+    "P046"
+   ],
+   "uffici": [
+    "Compliance",
+    "Internal audit",
+    "Risk management"
+   ],
+   "evidenze": [
+    "mappa obblighi-sanzioni",
+    "piano dei controlli DORA"
+   ],
+   "termini": "",
+   "destinatari": "imprese di assicurazione e di riassicurazione",
+   "parole": "dora|sanzion",
+   "rischio": "Ente: da 30.000 euro al 10% del fatturato (c. 1, lett. c-bis); da 30.000 euro al 7% del fatturato (c. 1-bis); fino al doppio del vantaggio. Persone fisiche: da 5.000 euro a 5 milioni o a 3,5 milioni; interdizione da 6 mesi a 3 anni.",
+   "perimetri": [
+    "assicurazione"
+   ]
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2025-03-10-23",
+   "num": "10",
+   "comma": "3",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Vigilanza e sanzioni",
+   "obbligo": "Art. 324, c. 7-ter - 7-octies, CAP: agli intermediari assicurativi, riassicurativi e a titolo accessorio e ai loro fornitori TIC si applica, per le società, la sanzione da 5.000 euro a 5 milioni di euro o, se superiore, il 5% del fatturato (prima fascia DORA o omessa collaborazione) e da 5.000 euro a 3,5 milioni di euro o, se superiore, il 3,50% del fatturato complessivo annuo (seconda fascia); persone fisiche da 1.000 euro a 700.000 euro o da 1.000 euro a 500.000 euro; fino al doppio del vantaggio; interdizione da 6 mesi a 3 anni.",
+   "adempimento": "Presidiare gli obblighi DORA sanzionati dal CAP per gli intermediari assicurativi",
+   "azioni": [
+    "Mappare gli obblighi DORA applicabili rispetto alle fasce sanzionatorie",
+    "Integrare i controlli DORA nel sistema dei controlli interni",
+    "Formare amministratori e personale"
+   ],
+   "processi": [
+    "P034",
+    "P035",
+    "P046"
+   ],
+   "uffici": [
+    "Compliance"
+   ],
+   "evidenze": [
+    "mappa obblighi-sanzioni",
+    "piano dei controlli"
+   ],
+   "termini": "",
+   "destinatari": "intermediari assicurativi, riassicurativi e a titolo accessorio",
+   "parole": "dora|sanzion",
+   "rischio": "Società: da 5.000 euro a 5 milioni o 5% del fatturato (c. 7-ter); da 5.000 euro a 3,5 milioni o 3,50% del fatturato (c. 7-quater). Persone fisiche: da 1.000 a 700.000 euro o da 1.000 a 500.000 euro (c. 7-quinquies); fino al doppio del vantaggio; interdizione da 6 mesi a 3 anni.",
+   "perimetri": [
+    "int_ass"
+   ]
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2025-03-10-23",
+   "num": "10",
+   "comma": "4",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Vigilanza e sanzioni",
+   "obbligo": "Art. 19-quater, c. 2-bis e 2-ter, d.lgs. 252/2005: i componenti degli organi di amministrazione e controllo, i direttori generali, i titolari delle funzioni fondamentali e i responsabili delle forme pensionistiche che non osservano le disposizioni DORA richiamate (artt. 5-14, 16-19, 24-30, 31 par. 12) sono puniti con la sanzione da 500 a 25.000 euro (c. 2, lett. b); se omettono di collaborare o dare seguito a indagini, ispezioni o richieste ex art. 8 la sanzione è da 5.000 a 25.000 euro (c. 2, lett. a).",
+   "adempimento": "Presidiare gli obblighi DORA dei fondi pensione e le responsabilità individuali",
+   "azioni": [
+    "Attribuire formalmente a organi e titolari di funzioni fondamentali le responsabilità DORA",
+    "Inserire i controlli DORA nel sistema di controllo interno del fondo",
+    "Gestire tempestivamente le richieste della COVIP"
+   ],
+   "processi": [
+    "P034",
+    "P035",
+    "P046"
+   ],
+   "uffici": [
+    "Compliance",
+    "Direzione generale"
+   ],
+   "evidenze": [
+    "delibere di attribuzione delle responsabilità",
+    "piano dei controlli DORA",
+    "registro delle richieste COVIP"
+   ],
+   "termini": "",
+   "destinatari": "fondi pensione (organi, direttori generali, titolari di funzioni fondamentali, responsabili)",
+   "parole": "dora|sanzion|covip",
+   "rischio": "Sanzioni personali da 500 a 25.000 euro per inosservanza DORA; da 5.000 a 25.000 euro per omessa collaborazione con la COVIP",
+   "perimetri": [
+    "fondi_pensione"
+   ]
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2025-03-10-23",
+   "num": "10",
+   "comma": "5",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Vigilanza e sanzioni",
+   "obbligo": "Art. 37-bis d.lgs. 129/2024: ai prestatori di servizi per le cripto-attività e ai loro fornitori TIC si applica la sanzione da 30.000 euro a 5 milioni di euro o, se superiore, fino al 5% del fatturato totale annuo (prima fascia DORA o omessa collaborazione) e da 30.000 euro a 3,5 milioni di euro o fino al 3,50% (seconda fascia); agli emittenti di token collegati ad attività da 30.000 euro a 5 milioni o fino al 12,5% e da 30.000 euro a 3,5 milioni o fino al 9%. Persone fisiche da 5.000 a 700.000 euro o da 5.000 a 500.000 euro; interdizione da 6 mesi a 3 anni.",
+   "adempimento": "Presidiare gli obblighi DORA sanzionati per i prestatori di servizi cripto",
+   "azioni": [
+    "Mappare gli obblighi DORA rispetto alle fasce dell'art. 37-bis",
+    "Integrare i controlli DORA nel piano di compliance",
+    "Formare esponenti e personale"
+   ],
+   "processi": [
+    "P034",
+    "P035",
+    "P046"
+   ],
+   "uffici": [
+    "Compliance",
+    "IT"
+   ],
+   "evidenze": [
+    "mappa obblighi-sanzioni",
+    "piano dei controlli DORA"
+   ],
+   "termini": "",
+   "destinatari": "prestatori di servizi per le cripto-attività ed emittenti di token collegati ad attività",
+   "parole": "dora|sanzion|cripto",
+   "rischio": "CASP: da 30.000 euro a 5 milioni o fino al 5% del fatturato (c. 1); da 30.000 euro a 3,5 milioni o fino al 3,50% (c. 2). Emittenti ART: fino al 12,5% o al 9%. Persone fisiche: da 5.000 a 700.000 euro o a 500.000 euro; fino al doppio del vantaggio; interdizione da 6 mesi a 3 anni.",
+   "perimetri": [
+    "casp"
+   ]
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2025-03-10-23",
+   "num": "10",
+   "comma": "6-9",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Vigilanza e sanzioni",
+   "obbligo": "Per violazioni di scarsa offensività le Autorità DORA possono applicare, in alternativa alla sanzione, l'ordine di cessazione o la dichiarazione pubblica (art. 50, par. 4, lett. a) ed e), DORA); possono chiedere la cessazione di pratiche contrarie al regolamento e prevenirne la reiterazione; graduano le sanzioni in base a gravità, durata, responsabilità, solidità finanziaria, utili o perdite, danni a terzi, cooperazione e precedenti; pubblicano per estratto i provvedimenti sanzionatori sul proprio sito.",
+   "adempimento": "Gestire misure alternative, ordini di cessazione e pubblicazione delle sanzioni DORA",
+   "azioni": [
+    "Prevedere una procedura per dare seguito a ordini di cessazione e misure alternative",
+    "Documentare cooperazione, rimedi adottati e assenza di recidiva",
+    "Gestire gli effetti reputazionali della pubblicazione dei provvedimenti"
+   ],
+   "processi": [
+    "P046",
+    "P035"
+   ],
+   "uffici": [
+    "Compliance",
+    "Legale",
+    "Comunicazione"
+   ],
+   "evidenze": [
+    "registro delle misure ricevute e delle azioni di rimedio",
+    "evidenze della cooperazione con l'autorità"
+   ],
+   "termini": "",
+   "destinatari": "entità finanziarie non bancarie vigilate da Banca d'Italia, Consob, IVASS e COVIP",
+   "parole": "sanzion|ordine di cessazione|pubblicazion",
+   "rischio": "Misure ex art. 50, par. 4, DORA; graduazione delle sanzioni (c. 8); pubblicazione per estratto del provvedimento (c. 9)",
+   "perimetri": [
+    "ip",
+    "aisp",
+    "imel",
+    "sim",
+    "casp",
+    "ccp_csd",
+    "sedi",
+    "sgr",
+    "assicurazione",
+    "int_ass",
+    "fondi_pensione",
+    "crowd",
+    "bmk",
+    "intermediari"
+   ]
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2025-03-10-23",
+   "num": "11",
+   "comma": "1",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Governance e gestione dei rischi TIC",
+   "obbligo": "Art. 65, c. 1, lett. b), TUF (lett. a): il mercato regolamentato dispone di procedure per gestire i rischi ai quali è esposto, compresi i rischi informatici ai sensi del capo II del regolamento DORA, di dispositivi e sistemi adeguati a identificare i rischi che possono comprometterne il funzionamento e di misure efficaci per attenuarli (abrogata la lett. c).",
+   "adempimento": "Integrare i rischi informatici DORA nelle procedure di gestione dei rischi del mercato",
+   "azioni": [
+    "Aggiornare le procedure di gestione dei rischi del mercato regolamentato con il quadro DORA (capo II)",
+    "Allineare sistemi di identificazione e misure di attenuazione dei rischi TIC",
+    "Riferire al CdA sull'adeguamento"
+   ],
+   "processi": [
+    "P007",
+    "P119",
+    "P019"
+   ],
+   "uffici": [
+    "Risk management",
+    "IT",
+    "Compliance"
+   ],
+   "evidenze": [
+    "procedure di gestione dei rischi aggiornate",
+    "delibera del CdA"
+   ],
+   "termini": "",
+   "destinatari": "gestori di mercati regolamentati",
+   "parole": "mercato regolamentato|rischi informatici",
+   "rischio": "Sanzioni ex art. 190-bis.3 TUF per i gestori di mercati regolamentati",
+   "perimetri": [
+    "sedi"
+   ]
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2025-03-10-23",
+   "num": "11",
+   "comma": "1",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Continuità operativa e ripristino",
+   "obbligo": "Art. 65-sexies, c. 1, TUF (lett. b): mercati regolamentati e gestori di MTF o OTF istituiscono e mantengono la resilienza operativa conformemente al capo II DORA, perché i sistemi di negoziazione siano resilienti e con capacità sufficiente per i picchi di ordini e messaggi, garantiscano negoziazioni ordinate in condizioni critiche, siano pienamente testati e siano soggetti a efficaci disposizioni di continuità operativa, compresi politica e piani di continuità TIC e piani di risposta e ripristino ex art. 11 DORA.",
+   "adempimento": "Garantire capacità, test e continuità TIC dei sistemi di negoziazione",
+   "azioni": [
+    "Dimensionare la capacità dei sistemi per i picchi di volume di ordini e messaggi",
+    "Testare pienamente i sistemi di negoziazione, anche in condizioni di mercato critiche",
+    "Includere i sistemi di negoziazione nella politica e nei piani di continuità e ripristino TIC"
+   ],
+   "processi": [
+    "P121",
+    "P126",
+    "P120"
+   ],
+   "uffici": [
+    "IT",
+    "Operations di mercato",
+    "Continuità operativa"
+   ],
+   "evidenze": [
+    "capacity plan dei sistemi di negoziazione",
+    "esiti dei test",
+    "piani di continuità e ripristino"
+   ],
+   "termini": "",
+   "destinatari": "mercati regolamentati e gestori di MTF/OTF (incluse SIM)",
+   "parole": "negoziazion|capacit|continuit",
+   "rischio": "Sanzioni ex art. 190-bis.3 TUF (gestori di mercati regolamentati e SIM): da 30.000 euro a 3,5 milioni o fino al 7% del fatturato per violazioni dell'art. 11 DORA",
+   "perimetri": [
+    "sedi",
+    "sim"
+   ]
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2025-03-10-23",
+   "num": "12",
+   "comma": "1",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Continuità operativa e ripristino",
+   "obbligo": "Art. 30, c. 4, CAP: l'impresa adotta misure ragionevoli per garantire la continuità e la regolarità dell'attività, inclusa l'elaborazione di piani di emergenza; a tal fine usa sistemi, risorse e procedure interne adeguati e proporzionati e, in particolare, istituisce e gestisce sistemi informatici e di rete conformemente al regolamento DORA.",
+   "adempimento": "Gestire continuità e sistemi informatici dell'impresa conformemente al DORA",
+   "azioni": [
+    "Allineare piani di emergenza e continuità operativa ai requisiti DORA",
+    "Aggiornare le politiche scritte del sistema di governo societario con i requisiti TIC DORA",
+    "Far approvare e riesaminare annualmente le politiche dal CdA"
+   ],
+   "processi": [
+    "P126",
+    "P007",
+    "P119"
+   ],
+   "uffici": [
+    "Risk management",
+    "IT",
+    "Continuità operativa"
+   ],
+   "evidenze": [
+    "piani di emergenza aggiornati",
+    "politiche approvate dal CdA"
+   ],
+   "termini": "riesame almeno annuale del sistema di governo (art. 30, c. 3 e 6, CAP)",
+   "destinatari": "imprese di assicurazione e di riassicurazione",
+   "parole": "continuit|piano di emergenza|sistemi informatici",
+   "rischio": "Sanzioni ex art. 310 CAP (da 30.000 euro al 10% o al 7% del fatturato per violazioni DORA)",
+   "perimetri": [
+    "assicurazione"
+   ]
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2025-03-10-23",
+   "num": "13",
+   "comma": "1",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Continuità operativa e ripristino",
+   "obbligo": "Art. 4-bis, c. 6, d.lgs. 252/2005: i fondi pensione con soggettività giuridica adottano misure ragionevoli per garantire continuità e regolarità delle attività, inclusi piani di emergenza; a tal fine usano sistemi, risorse e procedure adeguati e proporzionati e istituiscono e gestiscono sistemi informatici e di rete conformemente al regolamento DORA, ove applicabile.",
+   "adempimento": "Gestire continuità e sistemi informatici del fondo pensione conformemente al DORA",
+   "azioni": [
+    "Verificare l'applicabilità del DORA al fondo (inclusi piccoli fondi in quadro semplificato)",
+    "Predisporre piani di emergenza e di continuità e gestire i sistemi informatici secondo DORA",
+    "Inserire i presidi nel documento sul sistema di governo e nelle politiche scritte"
+   ],
+   "processi": [
+    "P126",
+    "P007",
+    "P119"
+   ],
+   "uffici": [
+    "Direzione generale",
+    "IT",
+    "Risk management"
+   ],
+   "evidenze": [
+    "piani di emergenza",
+    "documento sul sistema di governo aggiornato"
+   ],
+   "termini": "",
+   "destinatari": "fondi pensione con soggettività giuridica",
+   "parole": "continuit|piano di emergenza|sistemi informatici",
+   "rischio": "Sanzioni ex art. 19-quater, c. 2-bis, d.lgs. 252/2005",
+   "perimetri": [
+    "fondi_pensione"
+   ]
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2025-03-10-23",
+   "num": "14",
+   "comma": "1",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Continuità operativa e ripristino",
+   "obbligo": "D.lgs. 180/2015 artt. 102 e 104: il piano di risoluzione deve dimostrare come le funzioni essenziali possano essere separate garantendone la continuità e la resilienza operativa digitale e descrivere i sistemi essenziali, compresi i sistemi informatici e di rete DORA; nella valutazione di risolvibilità si esamina l'efficacia in risoluzione dei contratti di servizio, compresi gli accordi per servizi TIC (art. 3, punto 21, DORA), e le procedure per trasferirli a terzi.",
+   "adempimento": "Rendere resilienti alla risoluzione i sistemi e gli accordi TIC della SIM",
+   "azioni": [
+    "Fornire all'autorità di risoluzione le informazioni su sistemi informatici e accordi TIC",
+    "Inserire negli accordi TIC clausole di continuità in risoluzione e di trasferibilità a terzi",
+    "Mappare sistemi e accordi TIC a supporto delle funzioni essenziali"
+   ],
+   "processi": [
+    "P027",
+    "P155",
+    "P119"
+   ],
+   "uffici": [
+    "Risk management",
+    "Legale",
+    "IT"
+   ],
+   "evidenze": [
+    "mappa dei sistemi e accordi TIC critici",
+    "clausole contrattuali resolution-resilient"
+   ],
+   "termini": "",
+   "destinatari": "SIM soggette al d.lgs. 180/2015",
+   "parole": "risoluzione|resolution|accordi tic",
+   "rischio": "",
+   "perimetri": [
+    "sim"
+   ]
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2025-03-10-23",
+   "num": "15",
+   "comma": "1",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Governance e gestione dei rischi TIC",
+   "obbligo": "A Bancoposta, se identificato come soggetto essenziale o importante dei settori 3 o 4 dell'allegato I al d.lgs. 138/2024 (NIS2), non si applicano l'art. 17 e i capi IV e V di tale decreto, perché soggetto in base al d.lgs. 23/2025 a obblighi equivalenti di diritto UE (DORA).",
+   "adempimento": "Coordinare gli obblighi NIS2 di Bancoposta con il regime DORA equivalente",
+   "azioni": [
+    "Verificare l'identificazione di Bancoposta come soggetto essenziale o importante NIS2",
+    "Applicare DORA in luogo dei capi IV e V e dell'art. 17 del d.lgs. 138/2024",
+    "Documentare l'analisi di coordinamento tra i due regimi"
+   ],
+   "processi": [
+    "P032",
+    "P119"
+   ],
+   "uffici": [
+    "Compliance",
+    "Sicurezza informatica"
+   ],
+   "evidenze": [
+    "analisi di coordinamento NIS2-DORA"
+   ],
+   "termini": "",
+   "destinatari": "Bancoposta",
+   "parole": "nis2|138/2024|bancoposta",
+   "rischio": "",
+   "perimetri": [
+    "bancoposta"
+   ]
+  }
+ ],
+ "esclusi": []
+}

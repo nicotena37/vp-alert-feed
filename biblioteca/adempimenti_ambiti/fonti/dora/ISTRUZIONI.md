@@ -26,6 +26,9 @@ Ogni elemento di `voci` è **un obbligo distinto** (un articolo o paragrafo può
  "termini": "scadenze/tempi previsti dalla norma (es. 'almeno annuale', 'preavviso 2 mesi'), oppure ''",
  "destinatari": "a chi si applica: 'tutte le entità finanziarie' | 'enti creditizi' | 'enti significativi / identificati per i TLPT' | 'entità con quadro semplificato' | altro",
  "parole": "espressione regolare semplice (minuscole, alternative con |) per riconoscere le attività di processo collegate, es. 'foglio informativo|pubblicit'",
+ "perimetri": ["id dei perimetri a cui si applica l'obbligo (vedi biblioteca/adempimenti_ambiti/REGOLE_PERIMETRI.md), oppure 'tutti'"],
+ "perimetri_esclusi": ["id esclusi, se l'obbligo vale per tutti tranne alcuni"],
+ "condizioni": ["es. 'non_micro', 'tlpt', 'capogruppo', se l'obbligo vale solo in certe situazioni"],
  "rischio": "conseguenza dell'inosservanza se la norma la indica (es. nullità del contratto, sanzione), altrimenti ''"
 }
 ```
@@ -57,3 +60,5 @@ illeggibili, norme rivolte solo ad altri soggetti come i confidi o la Banca d'It
 - Scrivi il JSON valido (UTF-8, virgolette doppie). Verifica alla fine con `python3 -c "import json;json.load(open('out_SX.json'))"`
   e controlla che tutti i NUM siano coperti con uno script che confronta le chiavi del file fonte con voci+esclusi.
 - Non modificare altri file. Rispondi alla fine con una riga: numero di voci, numero di esclusi, eventuali dubbi.
+
+- Perimetri: leggi anche le parti rivolte solo a soggetti diversi dalla banca e assegnale al loro perimetro; non saltarle.
