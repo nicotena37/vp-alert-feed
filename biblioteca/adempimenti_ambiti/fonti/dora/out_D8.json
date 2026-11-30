@@ -1,0 +1,980 @@
+{
+ "fetta": "D8",
+ "voci": [
+  {
+   "fonte_id": "UE-32024R2956",
+   "num": "2",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Le entità finanziarie assegnano una posizione (numero naturale ≥1) a ciascun fornitore terzo di servizi TIC nella catena di approvvigionamento: il fornitore terzo diretto ha sempre posizione «1», i subappaltatori sempre posizione superiore a «1»; più è basso il numero, più l'accordo è vicino all'entità.",
+   "adempimento": "Assegnare a ogni fornitore TIC la posizione nella catena di approvvigionamento",
+   "azioni": [
+    "Mappare per ogni servizio TIC il fornitore diretto e i subappaltatori",
+    "Assegnare posizione 1 al fornitore diretto e posizioni >1 ai subappaltatori in ordine di distanza",
+    "Richiedere ai fornitori diretti l'elenco aggiornato dei subappaltatori",
+    "Controllare la coerenza delle posizioni nel registro"
+   ],
+   "processi": [
+    "P155",
+    "P019",
+    "P159"
+   ],
+   "uffici": [
+    "Acquisti",
+    "IT",
+    "Risk management"
+   ],
+   "evidenze": [
+    "mappa della catena di subfornitura per servizio TIC",
+    "registro con campo posizione compilato"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "subappalt|subfornit|catena di approvvigionamento|fornitore tic",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32024R2956",
+   "num": "3",
+   "comma": "1",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Le entità finanziarie utilizzano i modelli degli allegati da I a IV per mantenere e aggiornare il registro delle informazioni previsto dall'art. 28, par. 3, del regolamento (UE) 2022/2554, a livello di entità o su base subconsolidata e consolidata.",
+   "adempimento": "Tenere e aggiornare il registro delle informazioni usando i modelli degli allegati I-IV",
+   "azioni": [
+    "Adottare uno strumento/applicativo del registro strutturato secondo i modelli B_01-B_99",
+    "Nominare un responsabile del registro e definire la procedura di aggiornamento",
+    "Collegare il registro al processo acquisti e di gestione dei contratti TIC",
+    "Formare il personale che alimenta il registro"
+   ],
+   "processi": [
+    "P155",
+    "P119",
+    "P116",
+    "P137"
+   ],
+   "uffici": [
+    "Acquisti",
+    "IT",
+    "Organizzazione",
+    "Risk management",
+    "Compliance"
+   ],
+   "evidenze": [
+    "procedura interna sul registro delle informazioni",
+    "registro compilato e storicizzato"
+   ],
+   "termini": "aggiornamento continuo",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "registro delle informazioni|registro dei fornitori|registro accordi tic|register of information",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32024R2956",
+   "num": "3",
+   "comma": "2",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "I modelli devono comprendere: a) le informazioni su tutti i servizi TIC prestati da fornitori terzi diretti; b) le informazioni su tutti i subappaltatori che svolgono un ruolo effettivo nei servizi TIC a supporto di funzioni essenziali o importanti o di loro parti significative.",
+   "adempimento": "Includere nel registro tutti i servizi TIC diretti e i subappaltatori rilevanti",
+   "azioni": [
+    "Censire tutti i contratti con fornitori TIC diretti, anche intragruppo",
+    "Identificare i subappaltatori con ruolo effettivo nei servizi a supporto di funzioni essenziali o importanti",
+    "Inserire clausole contrattuali che obblighino il fornitore a comunicare i subappaltatori",
+    "Riconciliare periodicamente registro e anagrafe contratti"
+   ],
+   "processi": [
+    "P155",
+    "P019",
+    "P150"
+   ],
+   "uffici": [
+    "Acquisti",
+    "IT",
+    "Legale",
+    "Risk management"
+   ],
+   "evidenze": [
+    "inventario completo dei contratti TIC",
+    "elenco subappaltatori per servizi a supporto di FEI"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "subappalt|fornitore tic|funzion[ei] essenzial|contratt",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32024R2956",
+   "num": "3",
+   "comma": "3",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Le informazioni nei modelli devono essere accurate e coerenti; le entità le riesaminano periodicamente e correggono tempestivamente errori o discrepanze. Nei gruppi, l'entità responsabile del registro consolidato/subconsolidato garantisce che i dati a livello di entità siano corretti e coerenti con quelli consolidati.",
+   "adempimento": "Riesaminare periodicamente il registro e correggere tempestivamente errori e discrepanze",
+   "azioni": [
+    "Pianificare un riesame periodico del registro con checklist di controllo",
+    "Definire controlli di riconciliazione tra registro individuale e consolidato",
+    "Registrare e tracciare la correzione degli errori rilevati",
+    "Riportare gli esiti del riesame alle funzioni di controllo"
+   ],
+   "processi": [
+    "P160",
+    "P021",
+    "P035"
+   ],
+   "uffici": [
+    "Risk management",
+    "Compliance",
+    "IT",
+    "Acquisti"
+   ],
+   "evidenze": [
+    "verbali di riesame periodico",
+    "log delle correzioni",
+    "report di riconciliazione individuale/consolidato"
+   ],
+   "termini": "riesame periodico; correzione tempestiva",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "riesame registro|qualit[aà] dei dati|riconciliaz",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32024R2956",
+   "num": "3",
+   "comma": "4",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Le informazioni contenute nei modelli devono rispettare i principi di qualità dei dati: accuratezza, completezza, coerenza, integrità, omogeneità e validità.",
+   "adempimento": "Applicare al registro controlli di qualità dei dati sui sei principi previsti",
+   "azioni": [
+    "Definire regole di validazione automatica (formati, campi obbligatori, codici)",
+    "Eseguire controlli di completezza e coerenza prima di ogni invio",
+    "Assegnare un data owner per il registro",
+    "Documentare gli esiti dei controlli di qualità"
+   ],
+   "processi": [
+    "P160",
+    "P159",
+    "P010"
+   ],
+   "uffici": [
+    "IT",
+    "Risk management",
+    "Data governance"
+   ],
+   "evidenze": [
+    "regole di validazione documentate",
+    "report dei controlli di qualità dati"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "qualit[aà] dei dati|data quality|validazion",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32024R2956",
+   "num": "3",
+   "comma": "5",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Le entità identificano tutti i fornitori terzi di servizi TIC che sono persone giuridiche con un LEI valido e attivo o con l'EUID (art. 16 direttiva (UE) 2017/1132) e, se disponibili, con entrambi; fanno eccezione le persone fisiche che agiscono a titolo professionale.",
+   "adempimento": "Identificare ogni fornitore TIC persona giuridica con LEI valido e attivo o EUID",
+   "azioni": [
+    "Richiedere LEI/EUID ai fornitori in fase di qualifica e contrattualizzazione",
+    "Verificare periodicamente lo stato attivo del LEI (GLEIF)",
+    "Bloccare l'inserimento in anagrafe fornitori senza identificativo valido",
+    "Registrare entrambi gli identificativi quando disponibili"
+   ],
+   "processi": [
+    "P155",
+    "P159"
+   ],
+   "uffici": [
+    "Acquisti",
+    "IT"
+   ],
+   "evidenze": [
+    "anagrafe fornitori con LEI/EUID",
+    "esiti delle verifiche di validità LEI"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "\\blei\\b|euid|anagrafe fornitori",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32024R2956",
+   "num": "3",
+   "comma": "6",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Se un servizio TIC di un fornitore diretto supporta una funzione essenziale o importante, l'entità garantisce, tramite il fornitore diretto, che tutti i subappaltatori iscritti nel registro con ruolo effettivo usino un LEI valido e attivo o forniscano l'EUID (entrambi se disponibili), salvo persone fisiche che agiscono a titolo professionale.",
+   "adempimento": "Ottenere tramite il fornitore diretto LEI o EUID dei subappaltatori rilevanti",
+   "azioni": [
+    "Inserire nei contratti per FEI l'obbligo del fornitore di fornire LEI/EUID dei subappaltatori",
+    "Raccogliere e verificare gli identificativi dei subappaltatori",
+    "Sollecitare e tracciare i casi mancanti"
+   ],
+   "processi": [
+    "P155",
+    "P150",
+    "P159"
+   ],
+   "uffici": [
+    "Acquisti",
+    "Legale",
+    "IT"
+   ],
+   "evidenze": [
+    "clausole contrattuali sui subappaltatori",
+    "elenco subappaltatori con LEI/EUID verificati"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "subappalt|\\blei\\b|euid",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32024R2956",
+   "num": "4",
+   "comma": "1-3",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Ogni modello è una tabella con colonne predefinite e righe indefinite; ogni elemento di dati va compilato con un solo valore (se ci sono più valori validi si aggiunge una riga per ciascuno); tutti gli elementi di dati vanno compilati a livello di entità, subconsolidato e consolidato, a seconda dei casi.",
+   "adempimento": "Compilare il registro con un valore per campo e righe aggiuntive per valori multipli",
+   "azioni": [
+    "Configurare lo strumento del registro con la struttura tabellare dei modelli",
+    "Gestire i valori multipli con righe supplementari",
+    "Verificare la compilazione di tutti i campi ai livelli di applicazione pertinenti"
+   ],
+   "processi": [
+    "P159",
+    "P160",
+    "P137"
+   ],
+   "uffici": [
+    "IT",
+    "Risk management"
+   ],
+   "evidenze": [
+    "struttura tabellare del registro conforme",
+    "controlli di compilazione completa"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "registro delle informazioni|registro dei fornitori|registro accordi tic|register of information",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32024R2956",
+   "num": "5",
+   "comma": "1",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Il registro deve contenere, secondo le istruzioni dell'allegato I, le informazioni dei modelli B_01.01, B_01.02, B_01.03, B_02.01, B_02.02, B_02.03, B_03.01, B_03.02, B_03.03, B_04.01, B_05.01, B_05.02, B_06.01, B_07.01 e B_99.01 (entità, succursali, accordi contrattuali, firmatari, utilizzatori, fornitori e subappaltatori, catena di approvvigionamento, funzioni, valutazione dei servizi TIC per funzioni essenziali o importanti, terminologia).",
+   "adempimento": "Includere nel registro tutti i contenuti previsti dai modelli dell'allegato I",
+   "azioni": [
+    "Verificare che il registro copra tutti i 15 modelli previsti",
+    "Assegnare per ogni modello un owner dei dati",
+    "Pianificare le fonti informative per ciascun modello (anagrafe, contratti, BIA, bilancio)"
+   ],
+   "processi": [
+    "P155",
+    "P159",
+    "P119"
+   ],
+   "uffici": [
+    "Acquisti",
+    "IT",
+    "Risk management",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "matrice modelli/fonti/owner",
+    "registro completo dei modelli B_01-B_99"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "registro delle informazioni|registro dei fornitori|registro accordi tic|register of information",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32024R2956",
+   "num": "5",
+   "comma": "2",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Se pertinente per la gestione dei rischi o dei contratti, le entità possono inserire nel registro informazioni supplementari nel formato più appropriato.",
+   "adempimento": "Valutare l'inserimento di informazioni supplementari utili alla gestione rischi e contratti",
+   "azioni": [
+    "Definire eventuali campi aggiuntivi (es. SLA, esiti due diligence)",
+    "Mantenere i campi aggiuntivi separati dai modelli standard per la messa a disposizione"
+   ],
+   "processi": [
+    "P155",
+    "P021"
+   ],
+   "uffici": [
+    "Acquisti",
+    "Risk management"
+   ],
+   "evidenze": [
+    "specifica dei campi aggiuntivi del registro"
+   ],
+   "termini": "facoltativo",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "registro delle informazioni|registro dei fornitori|registro accordi tic|register of information",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32024R2956",
+   "num": "6",
+   "comma": "1-2",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Nei gruppi le imprese madri tengono conto della normativa settoriale UE per determinare le entità da inserire nel registro; il registro subconsolidato e consolidato comprende tutte le entità finanziarie e i fornitori intragruppo di servizi TIC del sottogruppo e del gruppo.",
+   "adempimento": "Definire il perimetro del registro consolidato includendo entità finanziarie e fornitori intragruppo",
+   "azioni": [
+    "Determinare il perimetro di consolidamento secondo la normativa settoriale (CRR)",
+    "Includere tutte le entità finanziarie e i fornitori intragruppo di servizi TIC",
+    "Raccogliere i dati dalle controllate con flussi informativi periodici",
+    "Aggiornare il perimetro a ogni variazione del gruppo"
+   ],
+   "processi": [
+    "P153",
+    "P159",
+    "P137"
+   ],
+   "uffici": [
+    "Risk management",
+    "Bilancio",
+    "Organizzazione",
+    "IT"
+   ],
+   "evidenze": [
+    "delibera/documento sul perimetro del registro consolidato",
+    "flussi informativi dalle controllate"
+   ],
+   "termini": "",
+   "destinatari": "entità finanziarie che mantengono il registro su base subconsolidata e consolidata (capogruppo)",
+   "parole": "consolidat|intragruppo|perimetro",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32024R2956",
+   "num": "Allegato I",
+   "comma": "Parte 1",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Nel mantenere e aggiornare il registro a livello di entità, subconsolidato e consolidato, le entità inseriscono i dati nei modelli usando i formati indicati nella parte 2, facendo riferimento agli allegati II, III e IV o ad altre fonti esterne dove indicato.",
+   "adempimento": "Compilare i modelli del registro nei formati prescritti dalla parte 2 dell'allegato I",
+   "azioni": [
+    "Adottare formati standard (ISO 17442 LEI, ISO 3166 paesi, ISO 4217 valute, ISO 8601 date)",
+    "Usare gli elenchi chiusi e le tabelle degli allegati II-IV",
+    "Documentare le istruzioni operative interne di compilazione"
+   ],
+   "processi": [
+    "P159",
+    "P160",
+    "P116"
+   ],
+   "uffici": [
+    "IT",
+    "Risk management",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "manuale interno di compilazione del registro",
+    "controlli di formato"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "registro delle informazioni|registro dei fornitori|registro accordi tic|register of information",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32024R2956",
+   "num": "Allegato I",
+   "comma": "B_01.01",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Modello dell'entità che mantiene il registro: LEI (ISO 17442), denominazione legale, paese di autorizzazione (ISO 3166-1 alpha-2), tipo di entità finanziaria da elenco chiuso (1. enti creditizi … 22. altra entità finanziaria, da usare per capogruppo non soggetta a DORA), autorità competente (art. 46 DORA) e data di messa a disposizione (ISO 8601), obbligatorie in caso di messa a disposizione.",
+   "adempimento": "Compilare il modello B_01.01 con i dati identificativi della banca che tiene il registro",
+   "azioni": [
+    "Inserire LEI, denominazione, paese e tipo «ente creditizio»",
+    "Indicare l'autorità competente (Banca d'Italia/BCE) e la data di messa a disposizione",
+    "Verificare l'allineamento con l'anagrafe societaria"
+   ],
+   "processi": [
+    "P137",
+    "P046",
+    "P159"
+   ],
+   "uffici": [
+    "Risk management",
+    "Compliance",
+    "IT"
+   ],
+   "evidenze": [
+    "modello B_01.01 compilato",
+    "ricevuta di trasmissione all'autorità"
+   ],
+   "termini": "alla messa a disposizione dell'autorità",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "registro delle informazioni|registro dei fornitori|registro accordi tic|register of information",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32024R2956",
+   "num": "Allegato I",
+   "comma": "B_01.02",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Elenco delle entità nel perimetro del registro (solo la banca se non appartiene a un gruppo): LEI, nome, paese, tipo di entità (elenco 1-24, inclusi fornitori intragruppo non finanziari), gerarchia nel gruppo (capogruppo, madre di subconsolidato, figlia, non in gruppo, fornitore cui sono esternalizzate tutte le attività), LEI dell'impresa madre diretta, date di ultimo aggiornamento, integrazione e cancellazione (9999-12-31 se non cancellata), valuta di bilancio (ISO 4217) e valore delle attività totali dell'esercizio precedente (in unità, secondo allegato IV).",
+   "adempimento": "Compilare il modello B_01.02 con le entità del perimetro e il loro attivo totale",
+   "azioni": [
+    "Elencare tutte le entità del gruppo con LEI, tipo e gerarchia",
+    "Aggiornare date di integrazione, cancellazione e ultimo aggiornamento",
+    "Recuperare dal bilancio dell'esercizio precedente valuta e attivo totale",
+    "Riconciliare con il perimetro di consolidamento"
+   ],
+   "processi": [
+    "P136",
+    "P153",
+    "P159"
+   ],
+   "uffici": [
+    "Bilancio",
+    "Risk management",
+    "IT"
+   ],
+   "evidenze": [
+    "modello B_01.02 compilato",
+    "riconciliazione attivo totale con bilancio/FINREP"
+   ],
+   "termini": "aggiornamento a ogni variazione; attivo dell'esercizio precedente",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "registro delle informazioni|registro dei fornitori|registro accordi tic|register of information",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32024R2956",
+   "num": "Allegato I",
+   "comma": "B_01.03",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Elenco delle succursali situate fuori dal paese d'origine: codice identificativo univoco della succursale (LEI se univoco, altrimenti codice interno), LEI della sede centrale, nome e paese della succursale (ISO 3166-1 alpha-2).",
+   "adempimento": "Compilare il modello B_01.03 con le succursali estere della banca",
+   "azioni": [
+    "Censire le succursali fuori dall'Italia",
+    "Assegnare un codice identificativo univoco a ciascuna",
+    "Collegare ogni succursale al LEI della sede centrale"
+   ],
+   "processi": [
+    "P114",
+    "P159"
+   ],
+   "uffici": [
+    "Organizzazione",
+    "Risk management"
+   ],
+   "evidenze": [
+    "modello B_01.03 compilato",
+    "elenco succursali estere"
+   ],
+   "termini": "",
+   "destinatari": "entità finanziarie con succursali all'estero",
+   "parole": "succursal|branch",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32024R2956",
+   "num": "Allegato I",
+   "comma": "B_02.01",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Accordi contrattuali - informazioni generali: per ogni accordo con fornitore terzo diretto (autonomo, generale/master, successivo o associato; esclusi gli SLA subordinati) assegnare un numero di riferimento interno univoco, coerente nel tempo e usato in tutti i modelli; tipo di accordo, numero dell'accordo generale collegato, valuta e spese o costi stimati annuali dell'anno passato (in unità, senza duplicazioni tra accordo generale e accordi successivi). Per i fornitori intragruppo si include anche l'accordo tra questi e i loro fornitori.",
+   "adempimento": "Censire ogni accordo TIC nel modello B_02.01 con numero univoco e costo annuo",
+   "azioni": [
+    "Assegnare un numero di riferimento univoco e stabile a ogni contratto TIC",
+    "Classificare il tipo di accordo e collegare gli accordi successivi al master",
+    "Rilevare dalla contabilità i costi annuali stimati dell'anno precedente evitando duplicazioni",
+    "Allineare i numeri di riferimento in tutti i modelli del registro"
+   ],
+   "processi": [
+    "P155",
+    "P135",
+    "P150"
+   ],
+   "uffici": [
+    "Acquisti",
+    "Contabilità",
+    "Legale"
+   ],
+   "evidenze": [
+    "modello B_02.01 compilato",
+    "anagrafe contratti con numero di riferimento",
+    "estrazione costi per contratto"
+   ],
+   "termini": "costi riferiti all'anno precedente",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "contratt[io] tic|accordo quadro|master agreement|numero di riferimento",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32024R2956",
+   "num": "Allegato I",
+   "comma": "B_02.02",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Accordi contrattuali - informazioni specifiche, con massima granularità (una riga per combinazione servizio TIC/funzione): numero dell'accordo, LEI dell'entità utilizzatrice, codice e tipo di codice del fornitore, identificativo della funzione, tipo di servizio TIC (allegato III), date di inizio e fine (9999-12-31 se indeterminata; data di rinnovo o risoluzione), motivo della risoluzione (elenco 1-6), e per i servizi a supporto di funzioni essenziali o importanti: termini di preavviso per l'entità e per il fornitore (giorni di calendario), paese del diritto applicabile, paese di prestazione, conservazione dei dati (sì/no), ubicazione dei dati at rest e del trattamento, sensibilità dei dati (basso/medio/alto) e livello di dipendenza (irrilevante, modesta, significativa, totale).",
+   "adempimento": "Compilare il modello B_02.02 per ogni combinazione di servizio TIC e funzione supportata",
+   "azioni": [
+    "Estrarre dai contratti date, preavvisi, diritto applicabile e paesi di prestazione",
+    "Rilevare con il fornitore ubicazione di conservazione e trattamento dei dati",
+    "Classificare sensibilità dei dati e livello di dipendenza con il risk management",
+    "Registrare motivo e data in caso di risoluzione del contratto"
+   ],
+   "processi": [
+    "P155",
+    "P150",
+    "P019",
+    "P126"
+   ],
+   "uffici": [
+    "Acquisti",
+    "Legale",
+    "IT",
+    "Risk management",
+    "DPO"
+   ],
+   "evidenze": [
+    "modello B_02.02 compilato",
+    "schede contratto con preavvisi e ubicazione dati",
+    "valutazioni di dipendenza e sensibilità"
+   ],
+   "termini": "preavvisi in giorni di calendario",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "contratt[io] tic|preavviso|ubicazione dei dati|localizzazione dati|risoluzione",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32024R2956",
+   "num": "Allegato I",
+   "comma": "B_02.03",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Elenco degli accordi contrattuali intragruppo: quando nella catena di approvvigionamento c'è un fornitore intragruppo, collegare il numero di riferimento dell'accordo tra entità utilizzatrice e fornitore intragruppo (univoco e coerente in tutto il gruppo) con il numero dell'accordo tra il fornitore intragruppo e il suo fornitore terzo diretto.",
+   "adempimento": "Compilare il modello B_02.03 collegando accordi intragruppo e accordi con fornitori esterni",
+   "azioni": [
+    "Censire gli accordi con fornitori intragruppo di servizi TIC",
+    "Collegare ciascuno all'accordo del fornitore intragruppo con il fornitore esterno",
+    "Garantire numeri univoci a livello di gruppo"
+   ],
+   "processi": [
+    "P155",
+    "P153",
+    "P159"
+   ],
+   "uffici": [
+    "Acquisti",
+    "IT",
+    "Legale"
+   ],
+   "evidenze": [
+    "modello B_02.03 compilato",
+    "mappa accordi intragruppo/esterni"
+   ],
+   "termini": "",
+   "destinatari": "entità finanziarie che usano fornitori intragruppo di servizi TIC",
+   "parole": "intragruppo|infragruppo|outsourcing di gruppo",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32024R2956",
+   "num": "Allegato I",
+   "comma": "B_03.01",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Entità che firmano gli accordi per ricevere i servizi TIC (anche per conto delle entità utilizzatrici): numero di riferimento dell'accordo e LEI (o EUID) dell'entità firmataria; a livello individuale coincide con l'entità che tiene il registro.",
+   "adempimento": "Compilare il modello B_03.01 con le entità firmatarie degli accordi TIC",
+   "azioni": [
+    "Indicare per ogni accordo l'entità che lo ha firmato",
+    "Verificare i casi in cui firma una società del gruppo per conto della banca"
+   ],
+   "processi": [
+    "P155",
+    "P150"
+   ],
+   "uffici": [
+    "Acquisti",
+    "Legale"
+   ],
+   "evidenze": [
+    "modello B_03.01 compilato",
+    "copie dei contratti firmati"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "registro delle informazioni|registro dei fornitori|registro accordi tic|register of information",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32024R2956",
+   "num": "Allegato I",
+   "comma": "B_03.02",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Fornitori terzi di servizi TIC che firmano gli accordi: numero di riferimento dell'accordo, codice identificativo del fornitore e tipo di codice, come indicati in B_05.01.",
+   "adempimento": "Compilare il modello B_03.02 con i fornitori firmatari di ciascun accordo",
+   "azioni": [
+    "Associare a ogni accordo il fornitore firmatario",
+    "Usare gli stessi codici del modello B_05.01"
+   ],
+   "processi": [
+    "P155",
+    "P159"
+   ],
+   "uffici": [
+    "Acquisti",
+    "IT"
+   ],
+   "evidenze": [
+    "modello B_03.02 compilato"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "registro delle informazioni|registro dei fornitori|registro accordi tic|register of information",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32024R2956",
+   "num": "Allegato I",
+   "comma": "B_03.03",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Entità del perimetro (B_01.02) che firmano accordi per prestare servizi TIC ad altre entità del consolidamento: numero di riferimento dell'accordo e LEI dell'entità che fornisce i servizi TIC.",
+   "adempimento": "Compilare il modello B_03.03 con le entità del gruppo che prestano servizi TIC",
+   "azioni": [
+    "Individuare le società del gruppo che prestano servizi TIC ad altre entità",
+    "Registrare accordi e LEI della società prestatrice"
+   ],
+   "processi": [
+    "P153",
+    "P155"
+   ],
+   "uffici": [
+    "Acquisti",
+    "Organizzazione",
+    "IT"
+   ],
+   "evidenze": [
+    "modello B_03.03 compilato"
+   ],
+   "termini": "",
+   "destinatari": "entità finanziarie che mantengono il registro su base subconsolidata e consolidata (capogruppo)",
+   "parole": "intragruppo|infragruppo|servizi di gruppo",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32024R2956",
+   "num": "Allegato I",
+   "comma": "B_04.01",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Entità che si avvalgono dei servizi TIC (entità del B_01.02 e succursali del B_01.03): numero di riferimento dell'accordo, LEI dell'entità utilizzatrice, natura (succursale o no) e codice della succursale se utilizzatrice.",
+   "adempimento": "Compilare il modello B_04.01 con le entità e succursali che usano ciascun servizio TIC",
+   "azioni": [
+    "Associare a ogni accordo le entità e succursali utilizzatrici",
+    "Indicare il codice succursale quando l'utilizzatore è una succursale"
+   ],
+   "processi": [
+    "P155",
+    "P159"
+   ],
+   "uffici": [
+    "Acquisti",
+    "IT",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "modello B_04.01 compilato"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "registro delle informazioni|registro dei fornitori|registro accordi tic|register of information",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32024R2956",
+   "num": "Allegato I",
+   "comma": "B_05.01",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Anagrafe dei fornitori terzi di servizi TIC (diretti, intragruppo, subappaltatori della catena e capogruppo dei fornitori): codice identificativo e tipo (LEI o EUID per persone giuridiche; solo LEI per quelle extra UE; CRN, IVA, passaporto o identità nazionale solo per persone fisiche professionali), codice aggiuntivo facoltativo, denominazione legale e nome in alfabeto latino, tipologia di persona, paese della sede centrale, valuta e spese o costi annuali stimati totali (obbligatori per i fornitori diretti), codice e tipo di codice della capogruppo del fornitore.",
+   "adempimento": "Compilare il modello B_05.01 con l'anagrafe di fornitori, subappaltatori e loro capogruppo",
+   "azioni": [
+    "Raccogliere dati identificativi e capogruppo di ogni fornitore e subappaltatore",
+    "Verificare l'uso esclusivo di LEI per persone giuridiche extra UE",
+    "Calcolare il costo annuo totale per fornitore diretto",
+    "Mantenere aggiornata l'anagrafe fornitori"
+   ],
+   "processi": [
+    "P155",
+    "P135",
+    "P159"
+   ],
+   "uffici": [
+    "Acquisti",
+    "Contabilità",
+    "IT"
+   ],
+   "evidenze": [
+    "modello B_05.01 compilato",
+    "anagrafe fornitori TIC",
+    "report costi annui per fornitore"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "registro delle informazioni|registro dei fornitori|registro accordi tic|register of information",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32024R2956",
+   "num": "Allegato I",
+   "comma": "B_05.02",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Catena di approvvigionamento dei servizi TIC per ogni combinazione numero di accordo/tipo di servizio: tutti i fornitori diretti e intragruppo, i subappaltatori con ruolo effettivo per servizi a supporto di funzioni essenziali o importanti e, per i fornitori intragruppo, almeno il primo subappaltatore extra-gruppo; per ciascuno codice, tipo di codice, posizione (1 = diretto, 2 = subappaltatore del diretto, ecc.) e, per posizioni >1, codice e tipo di codice del destinatario dei servizi subappaltati (posizione n-1).",
+   "adempimento": "Compilare il modello B_05.02 ricostruendo la catena di subappalto per ogni servizio",
+   "azioni": [
+    "Ottenere dai fornitori la catena di subappalto per i servizi a supporto di FEI",
+    "Assegnare le posizioni e collegare ogni subappaltatore al suo committente",
+    "Includere il primo subappaltatore extra-gruppo dei fornitori intragruppo",
+    "Aggiornare la catena a ogni notifica di modifica dei subappalti"
+   ],
+   "processi": [
+    "P155",
+    "P019",
+    "P021"
+   ],
+   "uffici": [
+    "Acquisti",
+    "IT",
+    "Risk management"
+   ],
+   "evidenze": [
+    "modello B_05.02 compilato",
+    "comunicazioni dei fornitori sui subappalti"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "subappalt|catena di approvvigionamento|subfornit",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32024R2956",
+   "num": "Allegato I",
+   "comma": "B_06.01",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Identificazione delle funzioni supportate da servizi TIC di terzi, sulla base dell'organizzazione interna: identificativo univoco «F»+numero per ogni combinazione LEI/attività autorizzata (allegato II o «funzioni di supporto»)/nome funzione, valutazione dell'essenzialità o importanza (sì/no/non effettuata), motivi (max 300 caratteri, facoltativi), data dell'ultima valutazione (9999-12-31 se non effettuata), RTO e RPO in ore (1 se meno di un'ora, 0 se non definiti) e impatto dell'interruzione (basso/medio/alto/non effettuata).",
+   "adempimento": "Compilare il modello B_06.01 con funzioni, criticità, RTO/RPO e impatto",
+   "azioni": [
+    "Censire le funzioni aziendali supportate da servizi TIC di terzi",
+    "Assegnare gli identificativi F1…Fn per LEI/attività/funzione",
+    "Riportare l'esito della valutazione di essenzialità e la sua data",
+    "Riprendere RTO, RPO e impatto dalla business impact analysis"
+   ],
+   "processi": [
+    "P126",
+    "P019",
+    "P115"
+   ],
+   "uffici": [
+    "Organizzazione",
+    "Risk management",
+    "Business continuity",
+    "IT"
+   ],
+   "evidenze": [
+    "modello B_06.01 compilato",
+    "valutazione di essenzialità/importanza delle funzioni",
+    "BIA con RTO e RPO"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "funzion[ei] essenzial|funzioni importanti|\\brto\\b|\\brpo\\b|business impact",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32024R2956",
+   "num": "Allegato I",
+   "comma": "B_07.01",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Valutazione dei servizi TIC a supporto di funzioni essenziali o importanti (incluso il primo subappaltatore extra-gruppo dopo fornitori intragruppo): numero dell'accordo, codice fornitore, tipo di servizio, sostituibilità (non sostituibile, molto complessa, media, facile) e motivo se difficile (mancanza di alternative, difficoltà di migrazione, entrambi), data dell'ultimo audit sul servizio svolto da audit interno, audit congiunto o terzo incaricato (9999-12-31 se nessuno; escluse certificazioni del fornitore), esistenza di un piano di uscita, possibilità di reintegrazione (facile, difficile, molto complessa), impatto dell'interruzione e individuazione di fornitori alternativi (valutazione obbligatoria per ogni fornitore che supporta una funzione essenziale o importante).",
+   "adempimento": "Compilare il modello B_07.01 con sostituibilità, audit, piano di uscita e alternative",
+   "azioni": [
+    "Valutare sostituibilità e reintegrabilità di ogni servizio a supporto di FEI",
+    "Registrare la data dell'ultimo audit diretto, congiunto o tramite terzi",
+    "Verificare l'esistenza di un piano di uscita per ogni servizio critico",
+    "Effettuare la ricerca di fornitori alternativi e documentarne l'esito"
+   ],
+   "processi": [
+    "P021",
+    "P029",
+    "P155",
+    "P126"
+   ],
+   "uffici": [
+    "Risk management",
+    "Internal audit",
+    "Acquisti",
+    "IT"
+   ],
+   "evidenze": [
+    "modello B_07.01 compilato",
+    "piani di uscita",
+    "rapporti di audit sui fornitori",
+    "analisi di sostituibilità e fornitori alternativi"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "piano di uscita|exit plan|sostituibilit|audit fornitor|fornitori alternativi",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32024R2956",
+   "num": "Allegato I",
+   "comma": "B_99.01",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Terminologia: per gli elenchi chiusi usati nel registro (tipo di accordo, sensibilità dei dati, impatto dell'interruzione della funzione, sostituibilità, reintegrazione, impatto dell'interruzione dei servizi TIC) l'entità fornisce le spiegazioni e definizioni interne di ciascuna opzione.",
+   "adempimento": "Compilare il modello B_99.01 con le definizioni interne delle opzioni usate",
+   "azioni": [
+    "Definire i criteri interni per basso/medio/alto e per i gradi di sostituibilità e reintegrazione",
+    "Allineare le definizioni alla metodologia di risk assessment",
+    "Approvare e versionare le definizioni"
+   ],
+   "processi": [
+    "P020",
+    "P116",
+    "P007"
+   ],
+   "uffici": [
+    "Risk management",
+    "Organizzazione",
+    "Compliance"
+   ],
+   "evidenze": [
+    "modello B_99.01 compilato",
+    "metodologia di classificazione approvata"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "metodologia|criteri di classificazione|registro delle informazioni|registro dei fornitori|registro accordi tic|register of information",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32024R2956",
+   "num": "Allegato II",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Elenco delle attività autorizzate per tipo di entità da usare nella colonna B_06.01.0020: per gli enti creditizi le attività dell'allegato I della direttiva 2013/36/UE e dell'allegato I, sezioni A e B, della direttiva 2014/65/UE; non applicabile alle entità non finanziarie (fornitori intragruppo, altre entità intragruppo, fornitori terzi).",
+   "adempimento": "Classificare le funzioni per attività autorizzata secondo l'elenco dell'allegato II",
+   "azioni": [
+    "Mappare le funzioni aziendali sulle attività CRD (all. I) e MiFID II (all. I sez. A e B)",
+    "Usare «funzioni di supporto» per funzioni non legate ad attività autorizzate",
+    "Mantenere la tabella di raccordo funzioni/attività"
+   ],
+   "processi": [
+    "P115",
+    "P159"
+   ],
+   "uffici": [
+    "Organizzazione",
+    "Compliance",
+    "Risk management"
+   ],
+   "evidenze": [
+    "tabella di raccordo funzioni/attività autorizzate"
+   ],
+   "termini": "",
+   "destinatari": "enti creditizi",
+   "parole": "attivit[aà] autorizzat|funzion[ei]",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32024R2956",
+   "num": "Allegato III",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Tipologie di servizi TIC da indicare nei modelli solo con l'identificativo S01-S19: gestione progetti TIC, sviluppo, helpdesk, sicurezza, trasmissione dati, analisi dati, infrastrutture e hosting non cloud (incluse utenze e infrastrutture di pagamento), calcolo, conservazione dati non cloud, telecomunicazioni (esclusi servizi telefonici analogici), reti, hardware come servizio, licenze software (esclusi SaaS), gestione del funzionamento TIC/MSP, consulenza TIC, gestione dei rischi informatici (art. 6 par. 10 DORA), cloud IaaS, PaaS, SaaS.",
+   "adempimento": "Classificare ogni servizio TIC contrattualizzato con i codici S01-S19",
+   "azioni": [
+    "Classificare ogni servizio dei contratti TIC secondo la tassonomia S01-S19",
+    "Inserire il codice nell'anagrafe contratti al momento dell'acquisto",
+    "Rivedere la classificazione in caso di modifiche del servizio"
+   ],
+   "processi": [
+    "P155",
+    "P119"
+   ],
+   "uffici": [
+    "Acquisti",
+    "IT"
+   ],
+   "evidenze": [
+    "anagrafe contratti con tipo di servizio S01-S19"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "servizi tic|cloud|saas|iaas|paas|hosting",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32024R2956",
+   "num": "Allegato IV",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Istruzioni per il valore delle attività totali in B_01.02.0110: per gli enti creditizi si usa il dato dell'allegato X, modello C40.00, riga 0410, colonna 0010, del regolamento di esecuzione (UE) 2021/451; per altri tipi di entità il valore della contabilità obbligatoria o dei rispettivi modelli indicati; non applicabile alle entità non finanziarie.",
+   "adempimento": "Riportare l'attivo totale dal modello C40.00 riga 0410 colonna 0010",
+   "azioni": [
+    "Estrarre il valore dal modello COREP C40.00 (leva finanziaria) dell'esercizio precedente",
+    "Riconciliare il dato con la segnalazione di vigilanza inviata",
+    "Ripetere l'estrazione per ogni entità finanziaria del gruppo secondo il proprio tipo"
+   ],
+   "processi": [
+    "P137",
+    "P136"
+   ],
+   "uffici": [
+    "Segnalazioni di vigilanza",
+    "Bilancio"
+   ],
+   "evidenze": [
+    "estrazione C40.00 riga 0410 col. 0010",
+    "riconciliazione con B_01.02.0110"
+   ],
+   "termini": "esercizio precedente all'ultimo aggiornamento",
+   "destinatari": "enti creditizi",
+   "parole": "attivit[aà] totali|c40|leva finanziaria",
+   "rischio": ""
+  }
+ ],
+ "esclusi": [
+  {
+   "num": "1",
+   "motivo": "Definizioni"
+  },
+  {
+   "num": "7",
+   "motivo": "Entrata in vigore"
+  }
+ ]
+}

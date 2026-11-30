@@ -1,0 +1,824 @@
+{
+ "fetta": "D3",
+ "voci": [
+  {
+   "fonte_id": "UE-32022R2554",
+   "num": "31",
+   "comma": "5",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Fornitori terzi critici e sorveglianza",
+   "obbligo": "Obbligo indiretto: il fornitore terzo di servizi TIC designato come critico notifica la designazione alle entità finanziarie a cui presta servizi; la sorveglianza decorre da una data fissata a non più di un mese dalla notifica della designazione.",
+   "adempimento": "Recepire la designazione come critico dei propri fornitori TIC e aggiornarne la valutazione",
+   "azioni": [
+    "Prevedere nella procedura di gestione dei fornitori TIC la ricezione e la registrazione delle notifiche di designazione come critico",
+    "Aggiornare il registro delle informazioni e la classificazione del fornitore",
+    "Rivalutare il rischio di concentrazione e la strategia di uscita del fornitore designato",
+    "Informare l'organo di gestione delle designazioni ricevute"
+   ],
+   "processi": [
+    "P155",
+    "P019",
+    "P119"
+   ],
+   "uffici": [
+    "IT",
+    "Acquisti/Esternalizzazioni",
+    "Risk Management",
+    "Compliance"
+   ],
+   "evidenze": [
+    "notifiche di designazione archiviate",
+    "registro delle informazioni aggiornato",
+    "valutazione del rischio del fornitore aggiornata"
+   ],
+   "termini": "inizio sorveglianza entro 1 mese dalla notifica della designazione",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "fornitor.*critic|designazion|ctpp|outsourcing ict",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32022R2554",
+   "num": "31",
+   "comma": "9",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Fornitori terzi critici e sorveglianza",
+   "obbligo": "Obbligo indiretto: le AEV, tramite il comitato congiunto, redigono, pubblicano e aggiornano ogni anno l'elenco dei fornitori terzi critici di servizi TIC a livello di Unione; l'elenco serve alla banca per individuare i propri fornitori critici.",
+   "adempimento": "Confrontare annualmente l'elenco UE dei fornitori TIC critici con i propri fornitori",
+   "azioni": [
+    "Monitorare la pubblicazione annuale dell'elenco UE dei fornitori terzi critici",
+    "Confrontare l'elenco con il registro delle informazioni",
+    "Segnalare nel registro e nella valutazione dei rischi i fornitori presenti nell'elenco",
+    "Riportare l'esito alla funzione di controllo dei rischi TIC"
+   ],
+   "processi": [
+    "P032",
+    "P155",
+    "P019"
+   ],
+   "uffici": [
+    "Compliance",
+    "Acquisti/Esternalizzazioni",
+    "Risk Management"
+   ],
+   "evidenze": [
+    "verbale di confronto tra elenco UE e registro delle informazioni",
+    "registro aggiornato con indicazione dei fornitori critici"
+   ],
+   "termini": "annuale (aggiornamento dell'elenco)",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "elenco.*fornitor|fornitor.*critic|registro delle informazioni",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32022R2554",
+   "num": "31",
+   "comma": "12",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Fornitori terzi critici e sorveglianza",
+   "obbligo": "Le entità finanziarie ricorrono ai servizi di un fornitore terzo di servizi TIC stabilito in un paese terzo e designato come critico soltanto se tale fornitore ha istituito un'impresa figlia nell'Unione entro 12 mesi dalla designazione.",
+   "adempimento": "Usare fornitori critici di paesi terzi solo se hanno un'impresa figlia nell'UE",
+   "azioni": [
+    "Inserire nella due diligence e nel monitoraggio dei fornitori la verifica dell'impresa figlia UE per i fornitori critici di paesi terzi",
+    "Monitorare la scadenza dei 12 mesi dalla designazione",
+    "Prevedere nei contratti clausole di risoluzione o subentro dell'impresa figlia UE",
+    "Attivare la strategia di uscita se l'impresa figlia UE non è istituita"
+   ],
+   "processi": [
+    "P155",
+    "P019",
+    "P150"
+   ],
+   "uffici": [
+    "Acquisti/Esternalizzazioni",
+    "Legale",
+    "IT",
+    "Compliance"
+   ],
+   "evidenze": [
+    "check-list di due diligence con verifica della sede UE",
+    "evidenza dell'impresa figlia UE del fornitore",
+    "piano di uscita per i fornitori non conformi"
+   ],
+   "termini": "entro 12 mesi dalla designazione del fornitore come critico",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "paese terzo|impresa figlia|fornitor.*critic|extra ue",
+   "rischio": "Divieto di ricorso al fornitore; violazione sanzionabile ex art. 50 DORA e d.lgs. 23/2025 art. 10"
+  },
+  {
+   "fonte_id": "UE-32022R2554",
+   "num": "33",
+   "comma": "3",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Fornitori terzi critici e sorveglianza",
+   "obbligo": "Obbligo indiretto: la sorveglianza sui fornitori critici valuta tra l'altro la tempestiva segnalazione alle entità finanziarie degli incidenti significativi connessi alle TIC (lett. e) e i meccanismi di portabilità dei dati e interoperabilità delle applicazioni per l'effettivo esercizio dei diritti di risoluzione delle entità finanziarie (lett. f).",
+   "adempimento": "Assicurare dai fornitori critici notifica degli incidenti e portabilità dei dati per l'uscita",
+   "azioni": [
+    "Verificare che i contratti con i fornitori critici prevedano la segnalazione tempestiva degli incidenti significativi",
+    "Verificare clausole di portabilità dei dati e interoperabilità a supporto dei diritti di risoluzione",
+    "Collegare le notifiche di incidente del fornitore alla procedura interna di gestione degli incidenti TIC"
+   ],
+   "processi": [
+    "P155",
+    "P128",
+    "P126"
+   ],
+   "uffici": [
+    "Acquisti/Esternalizzazioni",
+    "Legale",
+    "IT",
+    "Sicurezza informatica"
+   ],
+   "evidenze": [
+    "clausole contrattuali su notifica incidenti e portabilità",
+    "registro delle notifiche ricevute dai fornitori"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "portabilit|interoperabilit|incident.*fornitor|risoluzione del contratto",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32022R2554",
+   "num": "35",
+   "comma": "1",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Fornitori terzi critici e sorveglianza",
+   "obbligo": "Obbligo indiretto: l'autorità di sorveglianza capofila può formulare raccomandazioni ai fornitori critici su requisiti di sicurezza e qualità TIC, sui termini e condizioni con cui prestano servizi alle entità finanziarie, sui subappalti previsti (anche in paesi terzi) e chiedere la rinuncia a subappalti per funzioni essenziali o importanti che presentino un rischio grave; le relazioni sui rimedi adottati sono trasmesse alle autorità competenti delle entità finanziarie (par. 4).",
+   "adempimento": "Adeguare contratti e subappalti dei fornitori critici alle raccomandazioni di sorveglianza",
+   "azioni": [
+    "Monitorare le raccomandazioni e le relazioni di seguito rivolte ai propri fornitori critici",
+    "Valutare l'impatto sulle condizioni contrattuali e sulla catena di subappalto per funzioni essenziali o importanti",
+    "Rinegoziare termini e condizioni o accettare le modifiche contrattuali conseguenti",
+    "Aggiornare il registro delle informazioni per i subappaltatori"
+   ],
+   "processi": [
+    "P155",
+    "P019",
+    "P150"
+   ],
+   "uffici": [
+    "Acquisti/Esternalizzazioni",
+    "Legale",
+    "Risk Management",
+    "IT"
+   ],
+   "evidenze": [
+    "analisi d'impatto delle raccomandazioni",
+    "addendum contrattuali",
+    "registro delle informazioni aggiornato sui subappalti"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "raccomandazion|subappalt|fornitor.*critic|termini e condizioni",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32022R2554",
+   "num": "39",
+   "comma": "7",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Fornitori terzi critici e sorveglianza",
+   "obbligo": "Obbligo indiretto: se il fornitore critico si oppone all'ispezione ordinata, una delle conseguenze è la possibilità per le autorità competenti delle entità finanziarie interessate di imporre alle entità finanziarie di risolvere gli accordi contrattuali con il fornitore.",
+   "adempimento": "Mantenere pronte strategie di uscita per l'eventuale risoluzione imposta con fornitori critici",
+   "azioni": [
+    "Mantenere aggiornati e testati i piani di uscita e di transizione per i fornitori critici",
+    "Prevedere nei contratti il diritto di risoluzione su richiesta dell'autorità",
+    "Individuare fornitori alternativi o soluzioni interne per le funzioni essenziali o importanti"
+   ],
+   "processi": [
+    "P155",
+    "P126",
+    "P019"
+   ],
+   "uffici": [
+    "Acquisti/Esternalizzazioni",
+    "IT",
+    "Legale",
+    "Continuità operativa"
+   ],
+   "evidenze": [
+    "piani di uscita documentati e testati",
+    "clausola di risoluzione per richiesta dell'autorità"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "strategi.*uscita|exit|risoluzione.*contratt|fornitor.*critic",
+   "rischio": "Risoluzione degli accordi contrattuali imposta dall'autorità competente"
+  },
+  {
+   "fonte_id": "UE-32022R2554",
+   "num": "40",
+   "comma": "4",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Fornitori terzi critici e sorveglianza",
+   "obbligo": "Obbligo indiretto: le raccomandazioni adottate entro tre mesi dal completamento dell'indagine o ispezione sono comunicate immediatamente al fornitore critico e alle autorità competenti delle entità finanziarie cui il fornitore presta servizi; l'autorità può tener conto delle certificazioni e delle relazioni di audit messe a disposizione dal fornitore.",
+   "adempimento": "Presidiare i flussi con l'autorità sulle raccomandazioni ai propri fornitori critici",
+   "azioni": [
+    "Individuare un referente per le comunicazioni con l'autorità sui fornitori critici",
+    "Raccogliere dal fornitore certificazioni e relazioni di audit TIC",
+    "Registrare e analizzare le informazioni ricevute sulle raccomandazioni nella valutazione dei rischi"
+   ],
+   "processi": [
+    "P046",
+    "P155",
+    "P019"
+   ],
+   "uffici": [
+    "Compliance",
+    "Acquisti/Esternalizzazioni",
+    "Risk Management",
+    "IT"
+   ],
+   "evidenze": [
+    "registro delle comunicazioni con l'autorità",
+    "certificazioni e report di audit dei fornitori archiviati"
+   ],
+   "termini": "raccomandazioni entro 3 mesi dalla fine di indagine o ispezione",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "raccomandazion|certificazion|audit.*fornitor|fornitor.*critic",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32022R2554",
+   "num": "42",
+   "comma": "2",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Fornitori terzi critici e sorveglianza",
+   "obbligo": "Obbligo indiretto: entro 60 giorni dalle raccomandazioni il fornitore critico comunica se vi si atterrà o perché non lo farà; l'autorità di sorveglianza capofila rende pubblici i casi di mancata notifica o di spiegazione insufficiente, con l'identità del fornitore e la natura dell'inosservanza.",
+   "adempimento": "Monitorare le comunicazioni pubbliche sulle inosservanze dei fornitori critici",
+   "azioni": [
+    "Monitorare le pubblicazioni dell'autorità di sorveglianza capofila sulle inosservanze",
+    "Valutare l'impatto sui propri accordi con il fornitore interessato",
+    "Informare l'organo di gestione e il risk management"
+   ],
+   "processi": [
+    "P032",
+    "P155",
+    "P019"
+   ],
+   "uffici": [
+    "Compliance",
+    "Acquisti/Esternalizzazioni",
+    "Risk Management"
+   ],
+   "evidenze": [
+    "evidenza del monitoraggio delle pubblicazioni",
+    "valutazioni d'impatto sul fornitore"
+   ],
+   "termini": "risposta del fornitore entro 60 giorni dalle raccomandazioni",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "inosservanz|raccomandazion|fornitor.*critic",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32022R2554",
+   "num": "42",
+   "comma": "3",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Fornitori terzi critici e sorveglianza",
+   "obbligo": "Le autorità competenti informano le entità finanziarie dei rischi individuati nelle raccomandazioni inviate ai fornitori critici; nella gestione dei rischi informatici derivanti da terzi le entità finanziarie tengono conto di tali rischi.",
+   "adempimento": "Integrare i rischi delle raccomandazioni ai fornitori critici nella gestione dei rischi da terzi",
+   "azioni": [
+    "Registrare le comunicazioni dell'autorità sui rischi individuati",
+    "Aggiornare la valutazione dei rischi del fornitore e del rischio di concentrazione",
+    "Definire misure di mitigazione, anche contrattuali, approvate dall'organo di gestione",
+    "Monitorare l'attuazione delle misure"
+   ],
+   "processi": [
+    "P019",
+    "P020",
+    "P022",
+    "P155"
+   ],
+   "uffici": [
+    "Risk Management",
+    "IT",
+    "Acquisti/Esternalizzazioni",
+    "Compliance"
+   ],
+   "evidenze": [
+    "valutazione del rischio del fornitore aggiornata",
+    "piano di mitigazione approvato"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "rischi.*terzi|raccomandazion|fornitor.*critic|rischio di concentrazione",
+   "rischio": "Notifica dell'autorità e possibile sospensione o risoluzione (art. 42 parr. 4-6)"
+  },
+  {
+   "fonte_id": "UE-32022R2554",
+   "num": "42",
+   "comma": "4",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Fornitori terzi critici e sorveglianza",
+   "obbligo": "Se l'autorità competente ritiene che l'entità finanziaria non tenga conto o non affronti in misura sufficiente i rischi individuati nelle raccomandazioni, le notifica la possibilità di adottare, entro 60 giorni di calendario dal ricevimento della notifica, una decisione di sospensione o risoluzione, in assenza di adeguati accordi contrattuali volti a far fronte a tali rischi.",
+   "adempimento": "Rispondere entro 60 giorni alla notifica dell'autorità con adeguati accordi contrattuali",
+   "azioni": [
+    "Attivare una procedura di risposta alla notifica con responsabili e tempi",
+    "Negoziare con il fornitore accordi contrattuali che affrontino i rischi individuati",
+    "Trasmettere all'autorità le evidenze delle misure adottate entro i 60 giorni",
+    "Predisporre in parallelo il piano di sospensione o uscita"
+   ],
+   "processi": [
+    "P046",
+    "P155",
+    "P150",
+    "P022"
+   ],
+   "uffici": [
+    "Compliance",
+    "Legale",
+    "Acquisti/Esternalizzazioni",
+    "Risk Management"
+   ],
+   "evidenze": [
+    "risposta all'autorità protocollata",
+    "accordi contrattuali modificati",
+    "piano di azione con scadenze"
+   ],
+   "termini": "60 giorni di calendario dal ricevimento della notifica",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "notifica.*autorit|accord.*contrattual|fornitor.*critic",
+   "rischio": "Decisione di sospensione o risoluzione ex art. 42 par. 6"
+  },
+  {
+   "fonte_id": "UE-32022R2554",
+   "num": "42",
+   "comma": "6",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Fornitori terzi critici e sorveglianza",
+   "obbligo": "Come misura di ultima istanza, le autorità competenti possono imporre alle entità finanziarie di sospendere temporaneamente, in tutto o in parte, l'utilizzo o l'introduzione di un servizio del fornitore critico finché i rischi non siano affrontati e, se necessario, di risolvere in tutto o in parte gli accordi contrattuali pertinenti.",
+   "adempimento": "Eseguire le decisioni di sospensione o risoluzione dei servizi di fornitori critici",
+   "azioni": [
+    "Prevedere nei contratti la sospensione e la risoluzione su decisione dell'autorità",
+    "Attivare i piani di transizione e di uscita e la continuità operativa",
+    "Gestire la migrazione di dati e carichi di lavoro",
+    "Documentare l'esecuzione della decisione verso l'autorità"
+   ],
+   "processi": [
+    "P155",
+    "P126",
+    "P121",
+    "P150"
+   ],
+   "uffici": [
+    "Acquisti/Esternalizzazioni",
+    "IT",
+    "Continuità operativa",
+    "Legale"
+   ],
+   "evidenze": [
+    "evidenze di esecuzione della decisione",
+    "report di avanzamento del piano di uscita"
+   ],
+   "termini": "secondo i tempi fissati dall'autorità",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "sospension|risoluzione.*contratt|strategi.*uscita|migrazion",
+   "rischio": "Inosservanza della decisione sanzionabile ex art. 50 DORA e d.lgs. 23/2025 art. 10"
+  },
+  {
+   "fonte_id": "UE-32022R2554",
+   "num": "42",
+   "comma": "8",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Fornitori terzi critici e sorveglianza",
+   "obbligo": "Nel decidere, le autorità valutano tra l'altro se la sospensione o risoluzione comporti un rischio per la continuità operativa dell'entità malgrado i suoi sforzi; concedono alle entità finanziarie il tempo necessario per adeguare gli accordi contrattuali e attuare le strategie di uscita e i piani di transizione di cui all'articolo 28.",
+   "adempimento": "Attuare strategie di uscita e piani di transizione nei tempi concessi dall'autorità",
+   "azioni": [
+    "Documentare gli sforzi per evitare perturbazioni nella fornitura dei servizi",
+    "Rappresentare all'autorità i rischi per la continuità e il tempo necessario",
+    "Attuare la strategia di uscita e il piano di transizione ex art. 28 entro il periodo concesso"
+   ],
+   "processi": [
+    "P155",
+    "P126",
+    "P046"
+   ],
+   "uffici": [
+    "Acquisti/Esternalizzazioni",
+    "Continuità operativa",
+    "IT",
+    "Compliance"
+   ],
+   "evidenze": [
+    "piano di transizione con cronoprogramma",
+    "corrispondenza con l'autorità sui tempi"
+   ],
+   "termini": "periodo di adeguamento fissato dall'autorità",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "piano di transizione|strategi.*uscita|continuit",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32022R2554",
+   "num": "42",
+   "comma": "9",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Fornitori terzi critici e sorveglianza",
+   "obbligo": "Obbligo indiretto: la decisione è notificata al forum di sorveglianza e alla rete di sorveglianza comune; i fornitori critici interessati cooperano pienamente con le entità finanziarie colpite, in particolare nel processo di sospensione o risoluzione dei contratti.",
+   "adempimento": "Coordinare con il fornitore critico la sospensione o risoluzione esigendone la piena cooperazione",
+   "azioni": [
+    "Richiedere formalmente al fornitore la cooperazione per l'uscita (dati, assistenza, tempi)",
+    "Prevedere clausole contrattuali di assistenza all'uscita",
+    "Tracciare e segnalare all'autorità eventuali mancate cooperazioni"
+   ],
+   "processi": [
+    "P155",
+    "P150",
+    "P121"
+   ],
+   "uffici": [
+    "Acquisti/Esternalizzazioni",
+    "Legale",
+    "IT"
+   ],
+   "evidenze": [
+    "richieste formali al fornitore",
+    "verbali del piano di uscita condiviso"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "cooperazion.*fornitor|assistenza all.uscita|risoluzione.*contratt",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32022R2554",
+   "num": "42",
+   "comma": "10",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Fornitori terzi critici e sorveglianza",
+   "obbligo": "Obbligo indiretto: le autorità competenti informano l'autorità di sorveglianza capofila sulle misure adottate verso le entità finanziarie e sugli accordi contrattuali conclusi da queste quando i fornitori critici hanno disatteso le raccomandazioni.",
+   "adempimento": "Fornire all'autorità informazioni sugli accordi con fornitori critici inadempienti alle raccomandazioni",
+   "azioni": [
+    "Tenere aggiornata la documentazione contrattuale con i fornitori critici",
+    "Rispondere tempestivamente alle richieste dell'autorità sui contratti e sulle misure adottate"
+   ],
+   "processi": [
+    "P046",
+    "P155"
+   ],
+   "uffici": [
+    "Compliance",
+    "Acquisti/Esternalizzazioni",
+    "Legale"
+   ],
+   "evidenze": [
+    "fascicolo contrattuale del fornitore",
+    "risposte inviate all'autorità"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "accord.*contrattual|fornitor.*critic|richiesta.*autorit",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32022R2554",
+   "num": "45",
+   "comma": "1",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Condivisione delle informazioni",
+   "obbligo": "Le entità finanziarie possono scambiarsi informazioni e analisi delle minacce informatiche (indicatori di compromissione, tattiche, tecniche e procedure, segnali di allarme, strumenti di configurazione) se lo scambio mira a potenziare la resilienza, avviene entro comunità fidate e mediante meccanismi che tutelano la riservatezza, i dati personali (GDPR) e la concorrenza; tali meccanismi definiscono condizioni di partecipazione e elementi operativi (par. 2).",
+   "adempimento": "Partecipare alla condivisione di minacce informatiche solo in comunità fidate e tutelate",
+   "azioni": [
+    "Valutare l'adesione a comunità fidate di condivisione (es. CERTFin)",
+    "Verificare regole di condotta su riservatezza, protezione dei dati e concorrenza",
+    "Definire una procedura interna di classificazione e condivisione delle informazioni sulle minacce",
+    "Coinvolgere DPO e Legale prima dell'adesione"
+   ],
+   "processi": [
+    "P128",
+    "P123",
+    "P150"
+   ],
+   "uffici": [
+    "Sicurezza informatica",
+    "IT",
+    "Legale",
+    "DPO"
+   ],
+   "evidenze": [
+    "accordo di adesione e regole di condotta",
+    "procedura di condivisione delle informazioni",
+    "parere DPO"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "condivisione.*minacc|threat intelligence|indicatori di compromissione|ioc",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32022R2554",
+   "num": "45",
+   "comma": "3",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Condivisione delle informazioni",
+   "obbligo": "Le entità finanziarie notificano alle autorità competenti la propria partecipazione ai meccanismi di condivisione delle informazioni al momento della convalida dell'adesione o, se del caso, della cessazione quando questa abbia effetto.",
+   "adempimento": "Notificare all'autorità l'adesione e la cessazione dai meccanismi di condivisione",
+   "azioni": [
+    "Inserire nella procedura di adesione la notifica all'autorità competente",
+    "Notificare la cessazione quando ha effetto",
+    "Tenere un registro delle adesioni e delle notifiche"
+   ],
+   "processi": [
+    "P046",
+    "P128"
+   ],
+   "uffici": [
+    "Compliance",
+    "Sicurezza informatica"
+   ],
+   "evidenze": [
+    "notifiche di adesione e cessazione inviate",
+    "registro delle adesioni"
+   ],
+   "termini": "alla convalida dell'adesione o quando la cessazione ha effetto",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "condivisione.*informazion|adesion|notifica.*autorit",
+   "rischio": "Sanzioni ex art. 50 DORA e d.lgs. 23/2025 art. 10"
+  },
+  {
+   "fonte_id": "UE-32022R2554",
+   "num": "46",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Vigilanza e sanzioni",
+   "obbligo": "Il rispetto del DORA è assicurato per gli enti creditizi dall'autorità competente designata ai sensi dell'art. 4 della direttiva 2013/36/UE (in Italia Banca d'Italia) e, per gli enti significativi ai sensi dell'art. 6 par. 4 del regolamento (UE) 1024/2013, dalla BCE.",
+   "adempimento": "Individuare l'autorità competente DORA della banca e i relativi canali",
+   "azioni": [
+    "Individuare l'autorità competente (Banca d'Italia o BCE) per comunicazioni e segnalazioni DORA",
+    "Aggiornare la normativa interna con i referenti e i canali di comunicazione"
+   ],
+   "processi": [
+    "P046",
+    "P116"
+   ],
+   "uffici": [
+    "Compliance",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "normativa interna con indicazione dell'autorità competente"
+   ],
+   "termini": "",
+   "destinatari": "enti creditizi",
+   "parole": "autorit.*competent|banca d.italia|bce",
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32022R2554",
+   "num": "50",
+   "comma": "2",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Vigilanza e sanzioni",
+   "obbligo": "Le autorità competenti hanno poteri di accesso a qualsiasi documento o dato, di ispezioni o indagini in loco con convocazione di rappresentanti delle entità finanziarie per spiegazioni scritte od orali registrate, e di richiedere misure correttive e di riparazione per le violazioni.",
+   "adempimento": "Collaborare con l'autorità garantendo accesso ai dati e attuando le misure correttive",
+   "azioni": [
+    "Definire una procedura per richieste documentali e ispezioni dell'autorità",
+    "Mantenere la documentazione DORA ordinata e reperibile",
+    "Preparare i rappresentanti alle audizioni",
+    "Pianificare e monitorare le misure correttive richieste"
+   ],
+   "processi": [
+    "P046",
+    "P035",
+    "P029"
+   ],
+   "uffici": [
+    "Compliance",
+    "Internal Audit",
+    "IT",
+    "Legale"
+   ],
+   "evidenze": [
+    "registro delle richieste dell'autorità",
+    "piano delle misure correttive e stato di avanzamento"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "ispezion|richiesta.*autorit|misure correttive|vigilanza",
+   "rischio": "Sanzioni amministrative e misure di riparazione ex art. 50 DORA e d.lgs. 23/2025 art. 10"
+  },
+  {
+   "fonte_id": "UE-32022R2554",
+   "num": "50",
+   "comma": "4",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Vigilanza e sanzioni",
+   "obbligo": "Gli Stati membri conferiscono alle autorità il potere di applicare almeno: ordini di porre termine alla violazione, cessazione temporanea o permanente di pratiche, misure anche pecuniarie, richiesta di registrazioni del traffico dati agli operatori di telecomunicazioni, comunicazioni pubbliche con l'identità del responsabile e la natura della violazione; le sanzioni sono efficaci, proporzionate e dissuasive (par. 3).",
+   "adempimento": "Prevenire le violazioni DORA che espongono a sanzioni e misure di riparazione",
+   "azioni": [
+    "Mappare gli obblighi DORA e le sanzioni del d.lgs. 23/2025 art. 10",
+    "Inserire i controlli DORA nel piano di compliance",
+    "Riportare all'organo di gestione i rischi sanzionatori"
+   ],
+   "processi": [
+    "P033",
+    "P034",
+    "P035"
+   ],
+   "uffici": [
+    "Compliance",
+    "Risk Management",
+    "Legale"
+   ],
+   "evidenze": [
+    "mappatura obblighi-sanzioni",
+    "piano dei controlli di compliance"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "sanzion|violazion|misure di riparazione",
+   "rischio": "Sanzioni amministrative e misure di riparazione ex art. 50 DORA e d.lgs. 23/2025 art. 10"
+  },
+  {
+   "fonte_id": "UE-32022R2554",
+   "num": "50",
+   "comma": "5",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Vigilanza e sanzioni",
+   "obbligo": "Quando le sanzioni si applicano a persone giuridiche, le autorità possono imporre sanzioni amministrative e misure di riparazione anche ai membri dell'organo di gestione e alle altre persone responsabili della violazione secondo il diritto nazionale; le decisioni sono motivate e impugnabili (par. 6).",
+   "adempimento": "Informare l'organo di gestione della responsabilità personale per le violazioni DORA",
+   "azioni": [
+    "Informare e formare l'organo di gestione sulla responsabilità personale",
+    "Formalizzare ruoli e responsabilità DORA nel modello organizzativo",
+    "Verificare le coperture assicurative per gli esponenti"
+   ],
+   "processi": [
+    "P151",
+    "P131",
+    "P114"
+   ],
+   "uffici": [
+    "Segreteria societaria",
+    "Compliance",
+    "Risorse umane",
+    "Legale"
+   ],
+   "evidenze": [
+    "verbali di informativa all'organo di gestione",
+    "organigramma e mansionari con responsabilità DORA"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "organo di gestione|esponent|responsabilit",
+   "rischio": "Sanzioni amministrative e misure di riparazione ex art. 50 DORA e d.lgs. 23/2025 art. 10 anche agli esponenti"
+  },
+  {
+   "fonte_id": "UE-32022R2554",
+   "num": "51",
+   "comma": "2",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Vigilanza e sanzioni",
+   "obbligo": "Obbligo indiretto: nel determinare tipo e livello della sanzione le autorità considerano intenzionalità o negligenza, gravità e durata, grado di responsabilità, solidità finanziaria, utili o perdite evitate, perdite di terzi, livello di cooperazione con l'autorità e precedenti violazioni.",
+   "adempimento": "Documentare cooperazione e rimedi per mitigare le eventuali sanzioni DORA",
+   "azioni": [
+    "Tracciare le violazioni rilevate e i rimedi adottati",
+    "Documentare la cooperazione con l'autorità",
+    "Valutare le perdite per terzi e le azioni di ristoro"
+   ],
+   "processi": [
+    "P035",
+    "P046",
+    "P147"
+   ],
+   "uffici": [
+    "Compliance",
+    "Legale"
+   ],
+   "evidenze": [
+    "registro delle violazioni e dei rimedi",
+    "evidenze di cooperazione con l'autorità"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "sanzion|cooperazion|violazion",
+   "rischio": "Sanzioni amministrative e misure di riparazione ex art. 50 DORA e d.lgs. 23/2025 art. 10"
+  },
+  {
+   "fonte_id": "UE-32022R2554",
+   "num": "54",
+   "comma": "1",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Vigilanza e sanzioni",
+   "obbligo": "Obbligo indiretto: le autorità pubblicano senza indebito ritardo sul proprio sito le decisioni sanzionatorie non impugnabili con tipo e natura della violazione e identità dei responsabili (salvo rinvio, anonimato o non pubblicazione ai sensi del par. 3); in caso di ricorso pubblicano anche l'esito; le informazioni restano online al massimo cinque anni.",
+   "adempimento": "Gestire il rischio reputazionale della pubblicazione delle sanzioni DORA",
+   "azioni": [
+    "Prevedere nel processo sanzionatorio la valutazione del rischio reputazionale",
+    "Valutare la richiesta di pubblicazione anonima o differita ove ricorrano i presupposti",
+    "Predisporre la comunicazione esterna e monitorare la pubblicazione dell'esito di eventuali ricorsi"
+   ],
+   "processi": [
+    "P048",
+    "P147",
+    "P046"
+   ],
+   "uffici": [
+    "Comunicazione",
+    "Legale",
+    "Compliance"
+   ],
+   "evidenze": [
+    "piano di comunicazione",
+    "monitoraggio delle pubblicazioni dell'autorità"
+   ],
+   "termini": "pubblicazione per massimo 5 anni",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "pubblicazion.*sanzion|reputazion",
+   "rischio": "Pubblicazione della sanzione con danno reputazionale"
+  }
+ ],
+ "esclusi": [
+  {
+   "num": "32",
+   "motivo": "struttura del forum di sorveglianza: norma rivolta alle AEV e alle autorità"
+  },
+  {
+   "num": "34",
+   "motivo": "coordinamento tra autorità di sorveglianza capofila: nessun obbligo per la banca"
+  },
+  {
+   "num": "36",
+   "motivo": "poteri dell'autorità capofila fuori dall'UE e accordi con paesi terzi: rivolto ad autorità"
+  },
+  {
+   "num": "37",
+   "motivo": "richieste di informazioni ai fornitori critici: obblighi per fornitori e autorità, non per la banca"
+  },
+  {
+   "num": "38",
+   "motivo": "indagini generali sui fornitori critici: obblighi per fornitori e autorità"
+  },
+  {
+   "num": "41",
+   "motivo": "mandato alle AEV per norme tecniche di regolamentazione: rinvio a RTS"
+  },
+  {
+   "num": "43",
+   "motivo": "commissioni di sorveglianza a carico dei fornitori critici"
+  },
+  {
+   "num": "44",
+   "motivo": "cooperazione internazionale tra AEV e autorità di paesi terzi"
+  },
+  {
+   "num": "47",
+   "motivo": "cooperazione tra autorità DORA e autorità NIS2"
+  },
+  {
+   "num": "48",
+   "motivo": "cooperazione tra autorità competenti e autorità capofila"
+  },
+  {
+   "num": "49",
+   "motivo": "cooperazione intersettoriale ed esercitazioni promosse dalle AEV: nessun obbligo per la banca"
+  },
+  {
+   "num": "52",
+   "motivo": "facoltà degli Stati membri sulle sanzioni penali"
+  },
+  {
+   "num": "53",
+   "motivo": "obblighi di notifica degli Stati membri alla Commissione e alle AEV"
+  },
+  {
+   "num": "55",
+   "motivo": "segreto professionale delle autorità e dei soggetti delegati"
+  },
+  {
+   "num": "56",
+   "motivo": "trattamento dei dati personali da parte delle AEV e delle autorità"
+  },
+  {
+   "num": "57",
+   "motivo": "esercizio della delega alla Commissione"
+  },
+  {
+   "num": "58",
+   "motivo": "clausola di riesame della Commissione"
+  },
+  {
+   "num": "59",
+   "motivo": "modifiche al regolamento sulle agenzie di rating del credito: non rivolte alla banca"
+  },
+  {
+   "num": "60",
+   "motivo": "modifiche a EMIR per CCP e repertori di dati: non rivolte alla banca"
+  },
+  {
+   "num": "61",
+   "motivo": "modifiche al CSDR per i depositari centrali di titoli: non rivolte alla banca"
+  },
+  {
+   "num": "62",
+   "motivo": "modifiche a MiFIR per APA, CTP e ARM: non rivolte alla banca salvo che operi come tali"
+  },
+  {
+   "num": "63",
+   "motivo": "modifiche al regolamento benchmark per gli amministratori di indici critici: non rivolte alla banca"
+  },
+  {
+   "num": "64",
+   "motivo": "entrata in vigore e applicazione dal 17 gennaio 2025: nessun obbligo autonomo"
+  }
+ ]
+}

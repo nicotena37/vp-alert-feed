@@ -1,0 +1,1851 @@
+{
+ "fetta": "D6",
+ "voci": [
+  {
+   "fonte_id": "UE-32024R1772",
+   "num": "1",
+   "comma": "1",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Incidenti TIC: gestione, classificazione e segnalazione",
+   "obbligo": "Il numero di clienti interessati comprende tutti i clienti (persone fisiche o giuridiche) che non hanno potuto usufruire del servizio durante l'incidente o ne hanno subito un impatto negativo, inclusi i terzi beneficiari del servizio espressamente coperti dal contratto con il cliente.",
+   "adempimento": "Contare tutti i clienti colpiti dall'incidente, inclusi i terzi beneficiari contrattuali",
+   "azioni": [
+    "Definire nella procedura di classificazione degli incidenti la regola di conteggio dei clienti colpiti",
+    "Predisporre estrazioni dai sistemi (anagrafe, log di accesso ai canali) per individuare i clienti impossibilitati a usare il servizio",
+    "Includere nel conteggio i terzi beneficiari previsti dai contratti"
+   ],
+   "processi": [
+    "P128",
+    "P069",
+    "P121"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza ICT",
+    "Risk Management",
+    "Compliance"
+   ],
+   "evidenze": [
+    "scheda di classificazione dell'incidente con numero clienti e metodo di calcolo",
+    "estrazioni dati archiviate"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "incident|client|classificaz",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "UE-32024R1772",
+   "num": "1",
+   "comma": "2",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Incidenti TIC: gestione, classificazione e segnalazione",
+   "obbligo": "Il numero di controparti finanziarie interessate comprende tutte le controparti finanziarie colpite che hanno concluso un accordo contrattuale con l'entità finanziaria.",
+   "adempimento": "Contare le controparti finanziarie contrattualizzate colpite dall'incidente",
+   "azioni": [
+    "Mantenere un elenco aggiornato delle controparti finanziarie contrattualizzate per servizio",
+    "Inserire il conteggio delle controparti nella scheda di classificazione"
+   ],
+   "processi": [
+    "P128",
+    "P146",
+    "P121"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza ICT",
+    "Risk Management",
+    "Compliance",
+    "Tesoreria"
+   ],
+   "evidenze": [
+    "elenco controparti per servizio",
+    "scheda di classificazione compilata"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "incident|controparti",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "UE-32024R1772",
+   "num": "1",
+   "comma": "3",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Incidenti TIC: gestione, classificazione e segnalazione",
+   "obbligo": "Per valutare la rilevanza dei clienti e controparti colpiti la banca considera quanto l'impatto su di essi inciderà sui propri obiettivi commerciali e il potenziale impatto dell'incidente sull'efficienza del mercato.",
+   "adempimento": "Individuare e valutare i clienti e le controparti rilevanti colpiti dall'incidente",
+   "azioni": [
+    "Definire criteri per identificare clienti e controparti rilevanti (es. grandi clienti, infrastrutture di mercato)",
+    "Mantenere l'elenco dei soggetti rilevanti e verificarne il coinvolgimento a ogni incidente",
+    "Documentare la valutazione nella scheda dell'incidente"
+   ],
+   "processi": [
+    "P128",
+    "P020",
+    "P069"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza ICT",
+    "Risk Management",
+    "Compliance",
+    "Rete commerciale"
+   ],
+   "evidenze": [
+    "criteri e elenco clienti/controparti rilevanti approvati",
+    "valutazione documentata per incidente"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "incident|client rilevant|controparti",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "UE-32024R1772",
+   "num": "1",
+   "comma": "4",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Incidenti TIC: gestione, classificazione e segnalazione",
+   "obbligo": "Per il numero o la quantità di transazioni interessate si considerano tutte le transazioni colpite che implicano un importo monetario quando almeno una parte della transazione è effettuata nell'Unione.",
+   "adempimento": "Rilevare numero e valore delle transazioni colpite con componente UE",
+   "azioni": [
+    "Predisporre report dai sistemi di pagamento e di negoziazione su numero e valore delle transazioni colpite",
+    "Filtrare le transazioni con almeno una parte nell'Unione"
+   ],
+   "processi": [
+    "P128",
+    "P102",
+    "P112",
+    "P121"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza ICT",
+    "Risk Management",
+    "Compliance",
+    "Sistemi di pagamento"
+   ],
+   "evidenze": [
+    "report transazioni colpite per incidente"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "incident|transazion|pagament",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "UE-32024R1772",
+   "num": "1",
+   "comma": "5",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Incidenti TIC: gestione, classificazione e segnalazione",
+   "obbligo": "Se non è possibile determinare il numero effettivo di clienti, controparti o transazioni colpiti, la banca li stima sulla base dei dati disponibili relativi a periodi di riferimento comparabili.",
+   "adempimento": "Stimare clienti, controparti e transazioni colpiti con dati di periodi comparabili",
+   "azioni": [
+    "Definire una metodologia di stima basata su periodi di riferimento comparabili",
+    "Conservare i dati storici di utilizzo dei servizi necessari alla stima",
+    "Indicare nella scheda se il dato è effettivo o stimato"
+   ],
+   "processi": [
+    "P128",
+    "P160",
+    "P020"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza ICT",
+    "Risk Management",
+    "Compliance"
+   ],
+   "evidenze": [
+    "metodologia di stima approvata",
+    "scheda incidente con indicazione dato stimato"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "incident|stima",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "UE-32024R1772",
+   "num": "2",
+   "comma": "1",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Incidenti TIC: gestione, classificazione e segnalazione",
+   "obbligo": "Si ha impatto reputazionale se almeno uno dei criteri è soddisfatto: a) incidente riportato dai media; b) ripetuti reclami di diversi clienti o controparti su servizi a contatto con i clienti o relazioni commerciali critiche; c) la banca non è o potrebbe non essere in grado di soddisfare i requisiti normativi; d) la banca perderà o potrebbe perdere clienti o controparti con impatto significativo sull'attività.",
+   "adempimento": "Valutare l'impatto reputazionale degli incidenti secondo i quattro criteri previsti",
+   "azioni": [
+    "Attivare il monitoraggio media e social durante gli incidenti",
+    "Collegare la gestione reclami alla gestione incidenti per rilevare reclami ripetuti",
+    "Coinvolgere Compliance per valutare il rischio di mancato rispetto dei requisiti normativi",
+    "Registrare l'esito della valutazione nella scheda di classificazione"
+   ],
+   "processi": [
+    "P128",
+    "P048",
+    "P071",
+    "P033"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza ICT",
+    "Risk Management",
+    "Compliance",
+    "Comunicazione",
+    "Reclami"
+   ],
+   "evidenze": [
+    "rassegna stampa/monitoraggio media per incidente",
+    "report reclami collegati all'incidente",
+    "scheda di classificazione"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "incident|reputaz|reclam|media",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "UE-32024R1772",
+   "num": "2",
+   "comma": "2",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Incidenti TIC: gestione, classificazione e segnalazione",
+   "obbligo": "Nel valutare l'impatto reputazionale la banca tiene conto del livello di visibilità che l'incidente ha acquisito o potrebbe acquisire rispetto a ciascun criterio.",
+   "adempimento": "Considerare la visibilità, attuale e potenziale, dell'incidente nella valutazione reputazionale",
+   "azioni": [
+    "Prevedere nella scheda di classificazione un campo sul livello di visibilità per ciascun criterio",
+    "Aggiornare la valutazione al variare della copertura mediatica o dei reclami"
+   ],
+   "processi": [
+    "P128",
+    "P048"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza ICT",
+    "Risk Management",
+    "Compliance",
+    "Comunicazione"
+   ],
+   "evidenze": [
+    "scheda di classificazione con valutazione della visibilità"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "incident|reputaz|visibilit",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "UE-32024R1772",
+   "num": "3",
+   "comma": "1",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Incidenti TIC: gestione, classificazione e segnalazione",
+   "obbligo": "La durata dell'incidente si misura dal momento in cui si verifica a quello in cui è risolto; se il momento di inizio non è noto, dal momento dell'individuazione o, se emerge che era iniziato prima, dalla registrazione nei log di rete o di sistema; se la risoluzione non è nota o i log non sono verificabili si applicano stime.",
+   "adempimento": "Misurare la durata degli incidenti dall'insorgenza alla risoluzione, usando i log",
+   "azioni": [
+    "Registrare nel sistema di ticketing gli orari di insorgenza, individuazione e risoluzione",
+    "Garantire la conservazione e sincronizzazione temporale dei log di rete e di sistema",
+    "Documentare le stime quando i dati non sono disponibili"
+   ],
+   "processi": [
+    "P128",
+    "P121",
+    "P122"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza ICT"
+   ],
+   "evidenze": [
+    "ticket dell'incidente con marcature temporali",
+    "estratti dei log a supporto"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "incident|durata|log",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "UE-32024R1772",
+   "num": "3",
+   "comma": "2",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Incidenti TIC: gestione, classificazione e segnalazione",
+   "obbligo": "Il periodo di inattività del servizio si misura da quando il servizio è totalmente o parzialmente indisponibile per clienti, controparti o utenti interni/esterni fino al ripristino delle regolari attività al livello precedente; se l'indisponibilità causa ritardi nella fornitura, fino alla fornitura integrale del servizio ritardato; se l'inizio non è noto, dal momento dell'individuazione.",
+   "adempimento": "Misurare il periodo di inattività dei servizi colpiti fino al pieno ripristino",
+   "azioni": [
+    "Monitorare la disponibilità dei servizi con strumenti di service monitoring",
+    "Registrare inizio e fine dell'indisponibilità e l'eventuale smaltimento degli arretrati",
+    "Riportare il periodo di inattività nella scheda di classificazione"
+   ],
+   "processi": [
+    "P128",
+    "P121",
+    "P126"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza ICT",
+    "Continuità operativa"
+   ],
+   "evidenze": [
+    "report di disponibilità dei servizi",
+    "scheda di classificazione con downtime"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "incident|inattivit|indisponibil|downtime",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "UE-32024R1772",
+   "num": "4",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Incidenti TIC: gestione, classificazione e segnalazione",
+   "obbligo": "Per l'estensione geografica la banca valuta se l'incidente ha avuto impatto in altri Stati membri e la rilevanza dell'impatto su: a) clienti e controparti di altri Stati membri; b) succursali o altre entità del gruppo operanti in altri Stati membri; c) infrastrutture dei mercati finanziari o fornitori terzi che potrebbero incidere su entità di altri Stati membri, nella misura in cui le informazioni sono disponibili.",
+   "adempimento": "Valutare l'impatto dell'incidente in altri Stati membri",
+   "azioni": [
+    "Mappare clienti, controparti, succursali e fornitori per Stato membro",
+    "Inserire nella scheda di classificazione la verifica degli Stati membri colpiti",
+    "Raccogliere informazioni da entità del gruppo e fornitori terzi"
+   ],
+   "processi": [
+    "P128",
+    "P020",
+    "P046"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza ICT",
+    "Risk Management",
+    "Compliance"
+   ],
+   "evidenze": [
+    "mappatura per Stato membro",
+    "scheda di classificazione con Stati membri interessati"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "incident|stati membri|estensione geografica",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "UE-32024R1772",
+   "num": "5",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Incidenti TIC: gestione, classificazione e segnalazione",
+   "obbligo": "Per le perdite di dati la banca considera se l'incidente ha inciso su: a) disponibilità (dati resi inaccessibili o inutilizzabili); b) autenticità (affidabilità della fonte compromessa); c) integrità (modifica non autorizzata che li rende inesatti o incompleti); d) riservatezza (accesso o divulgazione a soggetti o sistemi non autorizzati).",
+   "adempimento": "Valutare l'impatto dell'incidente su disponibilità, autenticità, integrità e riservatezza dei dati",
+   "azioni": [
+    "Prevedere nella scheda incidente la valutazione delle quattro dimensioni dei dati",
+    "Coinvolgere il DPO in caso di dati personali per il coordinamento con il data breach GDPR",
+    "Usare strumenti di DLP e log di accesso per accertare accessi e divulgazioni"
+   ],
+   "processi": [
+    "P128",
+    "P124",
+    "P160"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza ICT",
+    "Risk Management",
+    "Compliance",
+    "DPO"
+   ],
+   "evidenze": [
+    "scheda incidente con valutazione CIA dei dati",
+    "evidenze forensi/log"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "incident|perdit.* dati|riservatezz|integrit",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "UE-32024R1772",
+   "num": "6",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Incidenti TIC: gestione, classificazione e segnalazione",
+   "obbligo": "Per la criticità dei servizi colpiti la banca valuta se l'incidente: a) interessa servizi TIC o sistemi a supporto di funzioni essenziali o importanti; b) interessa servizi finanziari soggetti ad autorizzazione, registrazione o vigilanza; c) costituisce un accesso non autorizzato, doloso e riuscito ai sistemi informatici e di rete.",
+   "adempimento": "Verificare se l'incidente colpisce servizi critici, servizi autorizzati o costituisce accesso doloso",
+   "azioni": [
+    "Collegare il registro incidenti all'inventario dei servizi TIC a supporto di funzioni essenziali o importanti",
+    "Mantenere l'elenco dei servizi finanziari autorizzati/vigilati",
+    "Classificare gli accessi non autorizzati dolosi riusciti come criterio di criticità"
+   ],
+   "processi": [
+    "P128",
+    "P121",
+    "P119"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza ICT",
+    "Risk Management",
+    "Compliance"
+   ],
+   "evidenze": [
+    "inventario funzioni essenziali o importanti e servizi TIC collegati",
+    "scheda di classificazione"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "incident|funzioni essenziali|servizi critic|accesso non autorizzato",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "UE-32024R1772",
+   "num": "7",
+   "comma": "1",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Incidenti TIC: gestione, classificazione e segnalazione",
+   "obbligo": "Per l'impatto economico la banca considera, senza tener conto dei recuperi finanziari, i costi e le perdite diretti e indiretti: a) fondi o attività espropriati, anche per furto; b) sostituzione o trasferimento di software, hardware o infrastrutture; c) costi del personale (sostituzione, personale aggiuntivo, straordinari, recupero competenze); d) spese per inosservanza di obblighi contrattuali; e) risarcimenti e indennizzi ai clienti; f) mancati introiti; g) comunicazione interna ed esterna; h) consulenza, incluse legale, forense e rimedio.",
+   "adempimento": "Rilevare per ogni incidente i costi e le perdite lordi per le otto categorie",
+   "azioni": [
+    "Creare codici contabili/di perdita operativa dedicati agli incidenti TIC",
+    "Raccogliere da Amministrazione, HR, Legale e IT i costi per ciascuna categoria",
+    "Collegare il registro incidenti al database delle perdite operative"
+   ],
+   "processi": [
+    "P128",
+    "P135",
+    "P020"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza ICT",
+    "Risk Management",
+    "Compliance",
+    "Amministrazione",
+    "Legale",
+    "Risorse umane"
+   ],
+   "evidenze": [
+    "prospetto costi e perdite per incidente",
+    "registrazioni contabili collegate"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "incident|costi|perdit|impatto economico",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "UE-32024R1772",
+   "num": "7",
+   "comma": "2",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Incidenti TIC: gestione, classificazione e segnalazione",
+   "obbligo": "Non rientrano nei costi e perdite i costi per il funzionamento quotidiano: a) manutenzione generale di infrastrutture, hardware e software e aggiornamento delle competenze del personale; b) costi per migliorare l'attività dopo l'incidente (aggiornamenti, miglioramenti, valutazioni del rischio); c) premi assicurativi.",
+   "adempimento": "Escludere dal calcolo dell'impatto economico i costi ordinari, migliorativi e assicurativi",
+   "azioni": [
+    "Inserire nella metodologia di calcolo l'elenco dei costi esclusi",
+    "Prevedere un controllo di secondo livello sui costi imputati agli incidenti"
+   ],
+   "processi": [
+    "P128",
+    "P135"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza ICT",
+    "Risk Management",
+    "Compliance",
+    "Amministrazione"
+   ],
+   "evidenze": [
+    "metodologia di calcolo dei costi",
+    "verbali dei controlli sui costi imputati"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "incident|costi|perdit",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "UE-32024R1772",
+   "num": "7",
+   "comma": "3",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Incidenti TIC: gestione, classificazione e segnalazione",
+   "obbligo": "Gli importi di costi e perdite si calcolano sui dati disponibili al momento della segnalazione; se gli importi effettivi non sono determinabili, la banca li stima.",
+   "adempimento": "Calcolare o stimare costi e perdite con i dati disponibili alla segnalazione",
+   "azioni": [
+    "Definire criteri di stima dei costi non ancora consuntivati",
+    "Aggiornare gli importi nelle relazioni successive"
+   ],
+   "processi": [
+    "P128",
+    "P135",
+    "P020"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza ICT",
+    "Risk Management",
+    "Compliance",
+    "Amministrazione"
+   ],
+   "evidenze": [
+    "fogli di calcolo/stime archiviati per incidente"
+   ],
+   "termini": "al momento della segnalazione",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "incident|costi|stima",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "UE-32024R1772",
+   "num": "7",
+   "comma": "4",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Incidenti TIC: gestione, classificazione e segnalazione",
+   "obbligo": "Nel valutare l'impatto economico la banca somma i costi e le perdite di cui al paragrafo 1.",
+   "adempimento": "Sommare i costi e le perdite per determinare l'impatto economico dell'incidente",
+   "azioni": [
+    "Automatizzare nel registro incidenti la somma delle categorie di costo",
+    "Confrontare il totale con la soglia di 100 000 EUR"
+   ],
+   "processi": [
+    "P128",
+    "P020"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza ICT",
+    "Risk Management",
+    "Compliance"
+   ],
+   "evidenze": [
+    "scheda incidente con impatto economico totale"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "incident|impatto economico",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "UE-32024R1772",
+   "num": "8",
+   "comma": "1",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Incidenti TIC: gestione, classificazione e segnalazione",
+   "obbligo": "Un incidente è grave se ha interessato servizi critici (art. 6) e: a) è raggiunta la soglia sulle perdite di dati per accesso non autorizzato doloso riuscito (art. 9, par. 5, lett. b); oppure b) sono raggiunte due o più delle altre soglie di rilevanza dell'art. 9, par. da 1 a 6.",
+   "adempimento": "Classificare come gravi gli incidenti secondo la regola criticità più soglie",
+   "azioni": [
+    "Implementare nella procedura e nello strumento di ticketing l'algoritmo di classificazione",
+    "Formare il personale del team di gestione incidenti sulla regola",
+    "Registrare data e ora della classificazione come grave"
+   ],
+   "processi": [
+    "P128",
+    "P121",
+    "P131"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza ICT",
+    "Risk Management",
+    "Compliance"
+   ],
+   "evidenze": [
+    "procedura di classificazione approvata",
+    "log di classificazione con data e ora"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "incident|grave|classificaz",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "UE-32024R1772",
+   "num": "8",
+   "comma": "2",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Incidenti TIC: gestione, classificazione e segnalazione",
+   "obbligo": "Incidenti ricorrenti non gravi singolarmente sono considerati un unico grave incidente se: a) si sono verificati almeno due volte in sei mesi; b) hanno la stessa apparente causa di fondo; c) soddisfano collettivamente i criteri di gravità. La valutazione degli incidenti ricorrenti è mensile; non si applica a microimprese e entità del quadro semplificato (art. 16 DORA).",
+   "adempimento": "Valutare ogni mese gli incidenti ricorrenti con stessa causa di fondo in sei mesi",
+   "azioni": [
+    "Registrare la causa di fondo di ogni incidente",
+    "Eseguire un'analisi mensile degli incidenti ricorrenti su finestra di sei mesi",
+    "Classificare come grave l'aggregato che supera collettivamente le soglie"
+   ],
+   "processi": [
+    "P128",
+    "P020",
+    "P021"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza ICT",
+    "Risk Management",
+    "Compliance"
+   ],
+   "evidenze": [
+    "report mensile incidenti ricorrenti",
+    "registro cause di fondo"
+   ],
+   "termini": "mensile; finestra di 6 mesi",
+   "destinatari": "tutte le entità finanziarie esclusi microimprese e entità con quadro semplificato",
+   "parole": "incident|ricorrent|causa di fondo",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "UE-32024R1772",
+   "num": "9",
+   "comma": "1",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Incidenti TIC: gestione, classificazione e segnalazione",
+   "obbligo": "Soglia «clienti, controparti e transazioni» raggiunta se: a) clienti colpiti > 10% dei clienti del servizio; b) clienti colpiti > 100 000; c) controparti colpite > 30% di quelle del servizio; d) transazioni colpite > 10% del numero medio giornaliero; e) valore transazioni colpite > 10% del valore medio giornaliero; f) colpiti clienti o controparti rilevanti. Se i numeri effettivi non sono determinabili si stimano su periodi comparabili.",
+   "adempimento": "Applicare le soglie del 10%, 100 000 clienti, 30% e clienti rilevanti",
+   "azioni": [
+    "Calcolare e aggiornare per ogni servizio il numero di clienti, controparti e le medie giornaliere di transazioni",
+    "Parametrizzare le soglie nello strumento di classificazione",
+    "Documentare il confronto con le soglie per ogni incidente"
+   ],
+   "processi": [
+    "P128",
+    "P020",
+    "P160"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza ICT",
+    "Risk Management",
+    "Compliance"
+   ],
+   "evidenze": [
+    "tabella dei denominatori per servizio",
+    "scheda di classificazione con confronto soglie"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "incident|soglia|client|transazion",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "UE-32024R1772",
+   "num": "9",
+   "comma": "2",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Incidenti TIC: gestione, classificazione e segnalazione",
+   "obbligo": "La soglia «impatto reputazionale» è raggiunta quando è soddisfatta una qualsiasi delle condizioni dell'art. 2, lettere da a) a d).",
+   "adempimento": "Considerare raggiunta la soglia reputazionale al verificarsi di un criterio dell'art. 2",
+   "azioni": [
+    "Prevedere nello strumento di classificazione il flag reputazionale",
+    "Verificare la coerenza con la valutazione dell'art. 2"
+   ],
+   "processi": [
+    "P128",
+    "P048"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza ICT",
+    "Risk Management",
+    "Compliance",
+    "Comunicazione"
+   ],
+   "evidenze": [
+    "scheda di classificazione"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "incident|reputaz|soglia",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "UE-32024R1772",
+   "num": "9",
+   "comma": "3",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Incidenti TIC: gestione, classificazione e segnalazione",
+   "obbligo": "La soglia «durata e inattività» è raggiunta se: a) la durata dell'incidente è superiore a 24 ore; b) il periodo di inattività è superiore a due ore per i servizi TIC a supporto di funzioni essenziali o importanti.",
+   "adempimento": "Applicare le soglie di 24 ore di durata e 2 ore di inattività",
+   "azioni": [
+    "Impostare allarmi automatici al superamento di 2 ore di indisponibilità dei servizi critici e 24 ore di durata",
+    "Allineare gli obiettivi di ripristino (RTO) dei servizi critici alla soglia di 2 ore"
+   ],
+   "processi": [
+    "P128",
+    "P121",
+    "P126"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza ICT",
+    "Continuità operativa"
+   ],
+   "evidenze": [
+    "log allarmi di superamento soglia",
+    "scheda di classificazione"
+   ],
+   "termini": "durata > 24 ore; inattività > 2 ore",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "incident|durata|inattivit|soglia",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "UE-32024R1772",
+   "num": "9",
+   "comma": "4",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Incidenti TIC: gestione, classificazione e segnalazione",
+   "obbligo": "La soglia «estensione geografica» è raggiunta quando l'incidente ha un impatto in due o più Stati membri, secondo l'art. 4.",
+   "adempimento": "Applicare la soglia dell'impatto in due o più Stati membri",
+   "azioni": [
+    "Verificare per ogni incidente il numero di Stati membri colpiti",
+    "Registrare l'esito nella scheda"
+   ],
+   "processi": [
+    "P128",
+    "P020"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza ICT",
+    "Risk Management",
+    "Compliance"
+   ],
+   "evidenze": [
+    "scheda di classificazione"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "incident|stati membri|soglia",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "UE-32024R1772",
+   "num": "9",
+   "comma": "5",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Incidenti TIC: gestione, classificazione e segnalazione",
+   "obbligo": "La soglia «perdite di dati» è raggiunta se: a) l'impatto su disponibilità, autenticità, integrità o riservatezza dei dati incide negativamente sugli obiettivi commerciali o sulla capacità di rispettare i requisiti normativi; b) i sistemi sono oggetto di accessi non autorizzati, dolosi e riusciti che possono comportare perdite di dati.",
+   "adempimento": "Applicare la soglia sulle perdite di dati e sugli accessi dolosi riusciti",
+   "azioni": [
+    "Valutare con business e Compliance l'impatto delle perdite di dati su obiettivi e requisiti normativi",
+    "Trattare ogni accesso doloso riuscito come soglia raggiunta (lett. b), sufficiente da sola con servizi critici"
+   ],
+   "processi": [
+    "P128",
+    "P124",
+    "P033"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza ICT",
+    "Risk Management",
+    "Compliance",
+    "DPO"
+   ],
+   "evidenze": [
+    "scheda di classificazione",
+    "report forense sugli accessi"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "incident|perdit.* dati|accesso non autorizzato",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "UE-32024R1772",
+   "num": "9",
+   "comma": "6",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Incidenti TIC: gestione, classificazione e segnalazione",
+   "obbligo": "La soglia «impatto economico» è raggiunta quando costi e perdite dovuti all'incidente hanno superato o potrebbero superare 100 000 EUR.",
+   "adempimento": "Applicare la soglia di impatto economico di 100 000 EUR",
+   "azioni": [
+    "Stimare tempestivamente i costi attesi per verificare il potenziale superamento",
+    "Parametrizzare la soglia nello strumento di classificazione"
+   ],
+   "processi": [
+    "P128",
+    "P020",
+    "P135"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza ICT",
+    "Risk Management",
+    "Compliance",
+    "Amministrazione"
+   ],
+   "evidenze": [
+    "scheda incidente con stima costi e confronto soglia"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "incident|impatto economico|100 000|soglia",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "UE-32024R1772",
+   "num": "10",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Incidenti TIC: gestione, classificazione e segnalazione",
+   "obbligo": "Una minaccia informatica è significativa se: a) potrebbe interessare funzioni essenziali o importanti della banca, altre entità, fornitori, clienti o controparti; b) ha elevata probabilità di concretizzarsi (considerando vulnerabilità, capacità e intenzioni degli attori, persistenza della minaccia); c) se concretizzata potrebbe soddisfare il criterio di criticità dei servizi o le soglie dell'art. 9 par. 1 o 4 (possono considerarsi anche le soglie dei par. 2, 3, 5 e 6).",
+   "adempimento": "Valutare le minacce informatiche significative secondo i criteri cumulativi previsti",
+   "azioni": [
+    "Definire nella procedura di threat intelligence i criteri di significatività",
+    "Valutare vulnerabilità esposte e informazioni sugli attori della minaccia",
+    "Documentare la valutazione e la decisione sulla notifica volontaria"
+   ],
+   "processi": [
+    "P128",
+    "P124",
+    "P019"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza ICT",
+    "Risk Management",
+    "Compliance"
+   ],
+   "evidenze": [
+    "registro delle minacce valutate",
+    "report di threat intelligence"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "minacc|threat|vulnerabil",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "UE-32024R1772",
+   "num": "11",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Incidenti TIC: gestione, classificazione e segnalazione",
+   "obbligo": "Obbligo indiretto: la pertinenza del grave incidente per le autorità di altri Stati membri si valuta in base al fatto che la causa di fondo abbia origine in un altro Stato membro o che l'incidente abbia impatto significativo in un altro Stato membro su clienti o controparti, succursali o entità del gruppo, infrastrutture di mercato o fornitori terzi. La banca deve quindi fornire tali informazioni nelle segnalazioni.",
+   "adempimento": "Indicare nelle segnalazioni l'origine della causa e gli impatti in altri Stati membri",
+   "azioni": [
+    "Rilevare lo Stato membro di origine della causa di fondo",
+    "Riportare nella segnalazione gli impatti su soggetti di altri Stati membri"
+   ],
+   "processi": [
+    "P128",
+    "P046"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza ICT",
+    "Risk Management",
+    "Compliance"
+   ],
+   "evidenze": [
+    "segnalazioni con Stati membri interessati"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "incident|stati membri|segnalaz",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "UE-32025R0301",
+   "num": "1",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Incidenti TIC: gestione, classificazione e segnalazione",
+   "obbligo": "Notifica iniziale, relazione intermedia e finale contengono le informazioni generali: a) tipo di segnalazione; b) denominazione, codice LEI e tipo di entità; c) denominazione e codice dell'entità che trasmette; d) se del caso, denominazioni e LEI delle entità incluse nella segnalazione aggregata; e) contatti dei responsabili della comunicazione con l'autorità; f) se del caso, l'impresa madre del gruppo; g) in caso di impatto monetario, la valuta degli importi.",
+   "adempimento": "Compilare le informazioni generali in ogni notifica e relazione di incidente grave",
+   "azioni": [
+    "Predisporre l'anagrafica di segnalazione (LEI, tipo entità, impresa madre, contatti)",
+    "Nominare e mantenere aggiornati i referenti per la comunicazione con l'autorità",
+    "Gestire i casi di segnalazione delegata o aggregata"
+   ],
+   "processi": [
+    "P128",
+    "P046",
+    "P137"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza ICT",
+    "Compliance",
+    "Risk Management"
+   ],
+   "evidenze": [
+    "modello di segnalazione con anagrafica",
+    "nomina dei referenti"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "incident|segnalaz|notifica|lei",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "UE-32025R0301",
+   "num": "2",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Incidenti TIC: gestione, classificazione e segnalazione",
+   "obbligo": "La notifica iniziale contiene almeno: a) codice di riferimento dell'incidente assegnato dalla banca; b) data e ora di individuazione e classificazione; c) descrizione; d) criteri di classificazione come grave (artt. 1-8 Reg. 2024/1772); e) Stati membri interessati; f) modalità di constatazione; g) se disponibile, origine; h) attivazione del piano di continuità operativa; i) se del caso, riclassificazione da grave a non grave; j) ogni altra informazione pertinente.",
+   "adempimento": "Inviare la notifica iniziale con i contenuti minimi previsti",
+   "azioni": [
+    "Predisporre il modello di notifica iniziale con i campi obbligatori",
+    "Assegnare un codice univoco di riferimento interno a ogni incidente",
+    "Registrare data e ora di individuazione e classificazione",
+    "Raccordare la notifica con l'eventuale attivazione del piano di continuità"
+   ],
+   "processi": [
+    "P128",
+    "P046",
+    "P126"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza ICT",
+    "Compliance",
+    "Risk Management",
+    "Continuità operativa"
+   ],
+   "evidenze": [
+    "notifiche iniziali inviate e ricevute di trasmissione"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "incident|notifica iniziale|segnalaz",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "UE-32025R0301",
+   "num": "3",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Incidenti TIC: gestione, classificazione e segnalazione",
+   "obbligo": "La relazione intermedia contiene almeno: a) codice di riferimento dell'autorità, se presente; b) data e ora di verificazione; c) data e ora di ripresa delle regolari attività; d) come sono stati soddisfatti i criteri di classificazione; e) tipo di incidente; f) minacce e tecniche dell'attore; g) aree funzionali e processi interessati; h) componenti infrastrutturali interessate; i) impatto sugli interessi finanziari dei clienti; j) segnalazioni ad altre autorità; k) azioni o misure temporanee di ripristino; l) indicatori di compromissione.",
+   "adempimento": "Inviare la relazione intermedia con i contenuti minimi previsti",
+   "azioni": [
+    "Predisporre il modello di relazione intermedia",
+    "Raccogliere da IT e Sicurezza le informazioni tecniche (tecniche d'attacco, IoC, componenti colpite)",
+    "Valutare con il business l'impatto sui clienti e le misure di ripristino"
+   ],
+   "processi": [
+    "P128",
+    "P046",
+    "P121"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza ICT",
+    "Compliance",
+    "Risk Management"
+   ],
+   "evidenze": [
+    "relazioni intermedie inviate"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "incident|relazione intermedia|segnalaz",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "UE-32025R0301",
+   "num": "4",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Incidenti TIC: gestione, classificazione e segnalazione",
+   "obbligo": "La relazione finale contiene: a) cause di fondo; b) data e ora di risoluzione dell'incidente e di rimozione delle cause; c) informazioni sulla risoluzione; d) se del caso, informazioni per le autorità di risoluzione; e) costi diretti e indiretti, perdite e recuperi finanziari; f) se del caso, incidenti ricorrenti.",
+   "adempimento": "Inviare la relazione finale con cause di fondo, costi, perdite e recuperi",
+   "azioni": [
+    "Svolgere l'analisi delle cause di fondo (root cause analysis)",
+    "Quantificare costi, perdite e recuperi con Amministrazione",
+    "Predisporre il modello di relazione finale"
+   ],
+   "processi": [
+    "P128",
+    "P046",
+    "P135"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza ICT",
+    "Compliance",
+    "Risk Management",
+    "Amministrazione"
+   ],
+   "evidenze": [
+    "relazioni finali inviate",
+    "report di root cause analysis"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "incident|relazione finale|causa di fondo",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "UE-32025R0301",
+   "num": "5",
+   "comma": "1",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Incidenti TIC: gestione, classificazione e segnalazione",
+   "obbligo": "Termini: notifica iniziale quanto prima e comunque entro 4 ore dalla classificazione come grave ed entro 24 ore da quando la banca è venuta a conoscenza dell'incidente; relazione intermedia entro 72 ore dalla notifica iniziale, anche se nulla è cambiato, con relazione aggiornata senza indebito ritardo e comunque alla ripresa delle regolari attività; relazione finale entro 1 mese dalla relazione intermedia o dall'ultima relazione intermedia aggiornata.",
+   "adempimento": "Rispettare i termini di 4 ore, 24 ore, 72 ore e 1 mese",
+   "azioni": [
+    "Inserire i termini nella procedura di segnalazione e nello strumento di ticketing con scadenzario automatico",
+    "Garantire reperibilità H24 dei referenti per la segnalazione",
+    "Monitorare il rispetto dei termini con un registro delle segnalazioni"
+   ],
+   "processi": [
+    "P128",
+    "P046",
+    "P137"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza ICT",
+    "Compliance",
+    "Risk Management"
+   ],
+   "evidenze": [
+    "registro segnalazioni con date e ore di invio",
+    "ricevute di trasmissione all'autorità"
+   ],
+   "termini": "notifica iniziale: entro 4 ore dalla classificazione e 24 ore dalla conoscenza; intermedia: entro 72 ore dalla notifica iniziale e aggiornata alla ripresa delle attività; finale: entro 1 mese dall'ultima intermedia",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "incident|notifica|relazione|segnalaz",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "UE-32025R0301",
+   "num": "5",
+   "comma": "2",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Incidenti TIC: gestione, classificazione e segnalazione",
+   "obbligo": "Se l'incidente non è stato classificato grave entro 24 ore dalla conoscenza ma lo è successivamente, la notifica iniziale è trasmessa entro 4 ore dalla classificazione come grave.",
+   "adempimento": "Notificare entro 4 ore gli incidenti classificati gravi dopo le prime 24 ore",
+   "azioni": [
+    "Prevedere la rivalutazione periodica della classificazione degli incidenti aperti",
+    "Registrare il momento della riclassificazione e avviare lo scadenzario di 4 ore"
+   ],
+   "processi": [
+    "P128",
+    "P046"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza ICT",
+    "Compliance",
+    "Risk Management"
+   ],
+   "evidenze": [
+    "log di riclassificazione",
+    "notifica iniziale con orario"
+   ],
+   "termini": "entro 4 ore dalla classificazione come grave",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "incident|notifica iniziale|riclassific",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "UE-32025R0301",
+   "num": "5",
+   "comma": "3",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Incidenti TIC: gestione, classificazione e segnalazione",
+   "obbligo": "La banca che non è in grado di rispettare i termini ne informa l'autorità competente senza indebito ritardo e comunque entro i rispettivi termini, spiegando i motivi del ritardo.",
+   "adempimento": "Informare l'autorità entro i termini dei ritardi nella segnalazione, motivandoli",
+   "azioni": [
+    "Predisporre un modello di comunicazione di ritardo",
+    "Prevedere l'escalation interna quando un termine rischia di non essere rispettato"
+   ],
+   "processi": [
+    "P128",
+    "P046"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza ICT",
+    "Compliance",
+    "Risk Management"
+   ],
+   "evidenze": [
+    "comunicazioni di ritardo inviate"
+   ],
+   "termini": "senza indebito ritardo ed entro il termine previsto",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "incident|ritardo|segnalaz",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "UE-32025R0301",
+   "num": "5",
+   "comma": "4",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Incidenti TIC: gestione, classificazione e segnalazione",
+   "obbligo": "Se il termine cade nel fine settimana o in un festivo nello Stato membro dell'entità, notifica e relazioni possono essere trasmesse entro le ore 12:00 del giorno lavorativo successivo (salvo par. 5 e 6).",
+   "adempimento": "Applicare la proroga festiva solo alla relazione finale, per le banche",
+   "azioni": [
+    "Configurare lo scadenzario tenendo conto che per gli enti creditizi la proroga vale solo per la relazione finale",
+    "Mantenere il calendario delle festività nazionali"
+   ],
+   "processi": [
+    "P128",
+    "P046"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza ICT",
+    "Compliance",
+    "Risk Management"
+   ],
+   "evidenze": [
+    "procedura di segnalazione con regole sulle festività"
+   ],
+   "termini": "entro le ore 12:00 del giorno lavorativo successivo (solo relazione finale per gli enti creditizi)",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "incident|festiv|segnalaz",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "UE-32025R0301",
+   "num": "5",
+   "comma": "5",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Incidenti TIC: gestione, classificazione e segnalazione",
+   "obbligo": "La proroga per fine settimana e festivi non si applica alla notifica iniziale e alla relazione intermedia degli enti creditizi, controparti centrali, gestori di sedi di negoziazione e altre entità essenziali o importanti ai sensi della direttiva NIS2.",
+   "adempimento": "Garantire l'invio di notifiche iniziali e intermedie anche nei festivi",
+   "azioni": [
+    "Organizzare turni di reperibilità nei fine settimana e festivi per la segnalazione",
+    "Testare la capacità di invio fuori orario"
+   ],
+   "processi": [
+    "P128",
+    "P046",
+    "P133"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza ICT",
+    "Compliance",
+    "Risk Management",
+    "Risorse umane"
+   ],
+   "evidenze": [
+    "calendario di reperibilità",
+    "notifiche inviate in giorni festivi"
+   ],
+   "termini": "termini di 4/24/72 ore validi anche nei giorni festivi",
+   "destinatari": "enti creditizi",
+   "parole": "incident|reperibilit|festiv|segnalaz",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "UE-32025R0301",
+   "num": "5",
+   "comma": "6",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Incidenti TIC: gestione, classificazione e segnalazione",
+   "obbligo": "Obbligo indiretto: le autorità possono escludere la proroga festiva per entità significative o sistemiche diverse da quelle del par. 5, notificando la decisione, che vale per gli incidenti segnalati dopo la notifica.",
+   "adempimento": "Recepire eventuali decisioni dell'autorità sull'esclusione della proroga festiva",
+   "azioni": [
+    "Monitorare le comunicazioni dell'autorità e aggiornare la procedura"
+   ],
+   "processi": [
+    "P032",
+    "P046"
+   ],
+   "uffici": [
+    "Compliance"
+   ],
+   "evidenze": [
+    "registro comunicazioni dell'autorità"
+   ],
+   "termini": "dalla data di notifica della decisione",
+   "destinatari": "entità significative o sistemiche diverse dal par. 5",
+   "parole": "segnalaz|festiv",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "UE-32025R0301",
+   "num": "6",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Incidenti TIC: gestione, classificazione e segnalazione",
+   "obbligo": "La notifica volontaria di minacce informatiche significative comprende: a) informazioni generali sull'entità; b) data e ora di individuazione; c) descrizione; d) potenziale impatto su entità, clienti o controparti; e) criteri di classificazione che avrebbero comportato un incidente grave; f) stato della minaccia e cambiamenti; g) azioni adottate per prevenirla; h) notifiche ad altre entità o autorità; i) indicatori di compromissione; j) ogni altra informazione pertinente.",
+   "adempimento": "Predisporre la notifica volontaria delle minacce significative con i contenuti previsti",
+   "azioni": [
+    "Predisporre il modello di notifica volontaria",
+    "Definire chi decide la notifica volontaria e con quali criteri",
+    "Raccogliere IoC e azioni di prevenzione"
+   ],
+   "processi": [
+    "P128",
+    "P046",
+    "P124"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza ICT",
+    "Compliance",
+    "Risk Management"
+   ],
+   "evidenze": [
+    "notifiche volontarie inviate",
+    "registro decisioni di notifica"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "minacc|notifica volontaria|threat",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "UE-32025R0532",
+   "num": "1",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Nell'applicare le regole sul subappalto la banca tiene conto di dimensioni e profilo di rischio e della complessità, tra cui: tipo di servizi TIC a supporto di funzioni essenziali o importanti nel contratto e nei subappalti; sede del subappaltatore o della capogruppo; lunghezza e complessità della catena; natura dei dati condivisi; prestazione in UE o paese terzo e luogo di trattamento e conservazione dei dati; appartenenza al gruppo; vigilanza o sorveglianza del subappaltatore o fornitore; concentrazione su pochi subappaltatori; impatto sulla trasferibilità; impatto di perturbazioni su continuità e disponibilità.",
+   "adempimento": "Valutare proporzionalmente i rischi del subappalto secondo gli elementi previsti",
+   "azioni": [
+    "Integrare gli elementi nella metodologia di valutazione dei fornitori TIC",
+    "Mappare la catena di subappalto e la localizzazione dei dati per i servizi critici",
+    "Valutare concentrazione e trasferibilità"
+   ],
+   "processi": [
+    "P155",
+    "P020",
+    "P119"
+   ],
+   "uffici": [
+    "Acquisti/Outsourcing",
+    "IT",
+    "Risk Management",
+    "Legale",
+    "Compliance"
+   ],
+   "evidenze": [
+    "metodologia di valutazione fornitori",
+    "mappatura della catena di subappalto"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "subappalt|fornitor|outsourc",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "UE-32025R0532",
+   "num": "2",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Su base consolidata o subconsolidata, l'impresa madre garantisce che le condizioni per subappaltare servizi TIC a supporto di funzioni essenziali o importanti siano attuate in modo coerente in tutte le entità del gruppo.",
+   "adempimento": "Assicurare l'applicazione coerente delle condizioni di subappalto in tutto il gruppo",
+   "azioni": [
+    "Emanare una policy di gruppo sul subappalto TIC",
+    "Verificare periodicamente l'applicazione nelle controllate"
+   ],
+   "processi": [
+    "P007",
+    "P155"
+   ],
+   "uffici": [
+    "Acquisti/Outsourcing",
+    "IT",
+    "Risk Management",
+    "Legale",
+    "Compliance",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "policy di gruppo",
+    "report di verifica sulle controllate"
+   ],
+   "termini": "",
+   "destinatari": "impresa madre del gruppo bancario",
+   "parole": "subappalt|gruppo",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "UE-32025R0532",
+   "num": "3",
+   "comma": "1",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Prima di stipulare il contratto la banca decide se il fornitore può subappaltare servizi TIC a supporto di funzioni essenziali o importanti e stipula solo dopo aver accertato che: il fornitore sa selezionare e valutare i subappaltatori (anche partecipando ai test di resilienza se richiesto); sa individuarli e informarne la banca; i subcontratti consentono alla banca di rispettare i propri obblighi; il subappaltatore concede alla banca e alle autorità gli stessi diritti di accesso e ispezione; fornitore e banca hanno capacità e risorse per monitorare i rischi; la banca ha valutato impatto dell'inadempimento del subappaltatore, rischi di località, rischi di concentrazione (art. 29 DORA) e ostacoli ai diritti di audit e accesso.",
+   "adempimento": "Svolgere la due diligence sul subappalto prima di firmare i contratti TIC critici",
+   "azioni": [
+    "Inserire nella procedura acquisti la decisione preventiva sull'ammissibilità del subappalto",
+    "Predisporre una checklist di due diligence con le condizioni a)-j)",
+    "Valutare impatto di inadempimento, località, concentrazione e ostacoli all'audit",
+    "Far approvare l'esito prima della firma del contratto"
+   ],
+   "processi": [
+    "P155",
+    "P020",
+    "P148"
+   ],
+   "uffici": [
+    "Acquisti/Outsourcing",
+    "IT",
+    "Risk Management",
+    "Legale",
+    "Compliance"
+   ],
+   "evidenze": [
+    "checklist di due diligence firmata",
+    "valutazione dei rischi di subappalto"
+   ],
+   "termini": "prima della stipula del contratto",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "subappalt|due diligence|fornitor",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "UE-32025R0532",
+   "num": "3",
+   "comma": "2",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "La banca ripete periodicamente la valutazione dei rischi di cui al par. 1, lettere da f) a j), a fronte di cambiamenti del contesto aziendale, delle funzioni supportate, delle minacce TIC, dei rischi di concentrazione e geopolitici.",
+   "adempimento": "Aggiornare periodicamente la valutazione dei rischi dei subappalti TIC critici",
+   "azioni": [
+    "Pianificare il riesame periodico dei rischi di subappalto",
+    "Attivare riesami straordinari al variare di funzioni, minacce o rischi geopolitici"
+   ],
+   "processi": [
+    "P155",
+    "P021"
+   ],
+   "uffici": [
+    "Acquisti/Outsourcing",
+    "IT",
+    "Risk Management",
+    "Legale",
+    "Compliance"
+   ],
+   "evidenze": [
+    "piano e verbali dei riesami periodici"
+   ],
+   "termini": "periodica e in caso di cambiamenti",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "subappalt|riesame|fornitor",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "UE-32025R0532",
+   "num": "3",
+   "comma": "3",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Affidarsi alle valutazioni dei rischi svolte dal fornitore sui propri subappaltatori non limita la responsabilità finale della banca.",
+   "adempimento": "Mantenere la responsabilità finale sulle valutazioni dei subappaltatori svolte dal fornitore",
+   "azioni": [
+    "Verificare criticamente le valutazioni ricevute dai fornitori",
+    "Documentare le verifiche svolte"
+   ],
+   "processi": [
+    "P155",
+    "P021"
+   ],
+   "uffici": [
+    "Acquisti/Outsourcing",
+    "IT",
+    "Risk Management",
+    "Legale",
+    "Compliance"
+   ],
+   "evidenze": [
+    "evidenze di verifica delle valutazioni dei fornitori"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "subappalt|fornitor",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "UE-32025R0532",
+   "num": "4",
+   "comma": "1",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Il contratto con il fornitore individua i servizi TIC a supporto di funzioni essenziali o importanti subappaltabili e le condizioni, specificando tra l'altro: responsabilità del fornitore per i servizi subappaltati; obblighi di monitoraggio e comunicazione; valutazione dei rischi di località; luogo di trattamento dei dati; continuità lungo la catena; piani di emergenza e livelli di servizio; norme di sicurezza; diritti di accesso, ispezione e audit per banca e autorità; notifica delle modifiche sostanziali; diritto di risoluzione (art. 6 e art. 28, par. 7 DORA).",
+   "adempimento": "Inserire nei contratti TIC critici le clausole obbligatorie sul subappalto",
+   "azioni": [
+    "Aggiornare i modelli contrattuali con le clausole a)-l)",
+    "Verificare con l'ufficio Legale i contratti in essere",
+    "Aggiornare il registro delle informazioni con i subappaltatori"
+   ],
+   "processi": [
+    "P155",
+    "P148",
+    "P150"
+   ],
+   "uffici": [
+    "Acquisti/Outsourcing",
+    "IT",
+    "Risk Management",
+    "Legale",
+    "Compliance"
+   ],
+   "evidenze": [
+    "modello contrattuale aggiornato",
+    "checklist clausole per contratto"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "subappalt|contratt|clausol",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "UE-32025R0532",
+   "num": "4",
+   "comma": "2",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Le modifiche ai contratti esistenti necessarie per conformarsi sono attuate tempestivamente e non appena possibile; la banca documenta la tempistica prevista.",
+   "adempimento": "Adeguare tempestivamente i contratti in essere e documentarne la tempistica",
+   "azioni": [
+    "Censire i contratti da rinegoziare",
+    "Predisporre un piano di adeguamento con date previste"
+   ],
+   "processi": [
+    "P155",
+    "P148"
+   ],
+   "uffici": [
+    "Acquisti/Outsourcing",
+    "IT",
+    "Risk Management",
+    "Legale",
+    "Compliance"
+   ],
+   "evidenze": [
+    "piano di rinegoziazione con tempistiche"
+   ],
+   "termini": "tempestivamente e non appena possibile",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "subappalt|contratt|rinegozi",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "UE-32025R0532",
+   "num": "5",
+   "comma": "1",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Il contratto prevede che il fornitore informi la banca delle modifiche sostanziali ai subappalti in tempo utile per valutarne l'impatto sui rischi e sulla capacità del fornitore di adempiere.",
+   "adempimento": "Prevedere l'informativa preventiva del fornitore sulle modifiche sostanziali dei subappalti",
+   "azioni": [
+    "Inserire la clausola di informativa preventiva",
+    "Valutare ogni modifica comunicata"
+   ],
+   "processi": [
+    "P155",
+    "P021"
+   ],
+   "uffici": [
+    "Acquisti/Outsourcing",
+    "IT",
+    "Risk Management",
+    "Legale",
+    "Compliance"
+   ],
+   "evidenze": [
+    "comunicazioni dei fornitori e valutazioni"
+   ],
+   "termini": "in tempo utile",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "subappalt|modific",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "UE-32025R0532",
+   "num": "5",
+   "comma": "2",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Il contratto prevede un ragionevole termine di preavviso entro il quale la banca approva o si oppone alle modifiche.",
+   "adempimento": "Fissare nel contratto un termine di preavviso per approvare o opporsi",
+   "azioni": [
+    "Definire il termine di preavviso nei contratti",
+    "Tracciare le scadenze dei preavvisi"
+   ],
+   "processi": [
+    "P155",
+    "P148"
+   ],
+   "uffici": [
+    "Acquisti/Outsourcing",
+    "IT",
+    "Risk Management",
+    "Legale",
+    "Compliance"
+   ],
+   "evidenze": [
+    "contratti con termine di preavviso"
+   ],
+   "termini": "ragionevole termine di preavviso",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "subappalt|preavviso",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "UE-32025R0532",
+   "num": "5",
+   "comma": "3",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Obbligo indiretto: il fornitore attua le modifiche sostanziali solo dopo approvazione o mancata opposizione della banca entro il preavviso.",
+   "adempimento": "Prevedere nel contratto il divieto di attuare modifiche prima dell'approvazione",
+   "azioni": [
+    "Inserire la clausola contrattuale",
+    "Monitorare che le modifiche non siano anticipate"
+   ],
+   "processi": [
+    "P155"
+   ],
+   "uffici": [
+    "Acquisti/Outsourcing",
+    "IT",
+    "Risk Management",
+    "Legale",
+    "Compliance"
+   ],
+   "evidenze": [
+    "clausole contrattuali",
+    "verifiche di monitoraggio"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "subappalt|modific",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "UE-32025R0532",
+   "num": "5",
+   "comma": "4",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "Se le modifiche superano la propria tolleranza al rischio, prima della scadenza del preavviso la banca ne informa il fornitore e si oppone chiedendo variazioni prima dell'attuazione.",
+   "adempimento": "Opporsi entro il preavviso alle modifiche che superano la tolleranza al rischio",
+   "azioni": [
+    "Confrontare le modifiche con la tolleranza al rischio approvata",
+    "Inviare formale opposizione con richiesta di variazioni entro il preavviso"
+   ],
+   "processi": [
+    "P155",
+    "P021",
+    "P005"
+   ],
+   "uffici": [
+    "Acquisti/Outsourcing",
+    "IT",
+    "Risk Management",
+    "Legale",
+    "Compliance"
+   ],
+   "evidenze": [
+    "lettere di opposizione",
+    "valutazioni rispetto alla tolleranza al rischio"
+   ],
+   "termini": "prima della scadenza del termine di preavviso",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "subappalt|opposizion|toller",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "UE-32025R0532",
+   "num": "6",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Rischi da fornitori terzi di servizi TIC e registro degli accordi",
+   "obbligo": "La banca può prevedere nel contratto la risoluzione se: a) il fornitore attua modifiche sostanziali nonostante l'opposizione; b) le attua prima del preavviso senza approvazione; c) subappalta servizi non esplicitamente ammessi al subappalto.",
+   "adempimento": "Inserire nei contratti TIC critici le cause di risoluzione per subappalto non autorizzato",
+   "azioni": [
+    "Prevedere le tre cause di risoluzione",
+    "Collegarle alle strategie di uscita"
+   ],
+   "processi": [
+    "P155",
+    "P148",
+    "P126"
+   ],
+   "uffici": [
+    "Acquisti/Outsourcing",
+    "IT",
+    "Risk Management",
+    "Legale",
+    "Compliance"
+   ],
+   "evidenze": [
+    "contratti con clausole di risoluzione",
+    "strategie di uscita"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie",
+   "parole": "subappalt|risoluzion|exit",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "EBA-8edbe0bc94",
+   "num": "par. 3",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Incidenti TIC: gestione, classificazione e segnalazione",
+   "obbligo": "Le banche stimano i costi e le perdite annui aggregati dei gravi incidenti TIC per l'anno di riferimento richiesto dall'autorità; scelgono come anno di riferimento l'anno solare concluso o l'esercizio contabile concluso con bilancio finalizzato e mantengono la scelta per il futuro; possono cambiarla notificandolo all'autorità, che può opporsi entro 2 mesi; non includono incidenti fuori dall'anno di riferimento (par. 5). Gli orientamenti si applicano dal 19.05.2025 e le istituzioni devono fare ogni sforzo per conformarvisi.",
+   "adempimento": "Scegliere e mantenere l'anno di riferimento per la stima dei costi annui",
+   "azioni": [
+    "Deliberare la scelta tra anno solare e esercizio contabile",
+    "Documentare la scelta e notificare all'autorità eventuali cambi",
+    "Predisporre il processo per rispondere alle richieste dell'autorità"
+   ],
+   "processi": [
+    "P020",
+    "P046",
+    "P137"
+   ],
+   "uffici": [
+    "Risk Management",
+    "Amministrazione",
+    "IT",
+    "Compliance"
+   ],
+   "evidenze": [
+    "delibera/documento di scelta dell'anno di riferimento",
+    "notifiche di cambio"
+   ],
+   "termini": "dal 19.05.2025; opposizione autorità entro 2 mesi dalla notifica del cambio",
+   "destinatari": "tutte le entità finanziarie diverse dalle microimprese (su richiesta dell'autorità)",
+   "parole": "costi.*perdit|incident|anno di riferimento",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "EBA-8edbe0bc94",
+   "num": "par. 3",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Incidenti TIC: gestione, classificazione e segnalazione",
+   "obbligo": "Nella stima si includono tutti gli incidenti classificati gravi (Reg. 2024/1772), qualunque sia il motivo, per i quali: a) la relazione finale è stata inviata nell'anno di riferimento; oppure b) la relazione finale è stata inviata in anni precedenti ma l'incidente ha avuto un impatto finanziario quantificabile nell'anno di riferimento (par. 6).",
+   "adempimento": "Individuare gli incidenti gravi da includere nella stima annuale",
+   "azioni": [
+    "Estrarre dal registro incidenti quelli con relazione finale nell'anno",
+    "Tracciare negli anni successivi gli impatti finanziari degli incidenti già chiusi"
+   ],
+   "processi": [
+    "P128",
+    "P020"
+   ],
+   "uffici": [
+    "Risk Management",
+    "Amministrazione",
+    "IT",
+    "Compliance"
+   ],
+   "evidenze": [
+    "elenco incidenti inclusi nella stima"
+   ],
+   "termini": "anno di riferimento",
+   "destinatari": "tutte le entità finanziarie diverse dalle microimprese (su richiesta dell'autorità)",
+   "parole": "incident|grave|relazione finale",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "EBA-8edbe0bc94",
+   "num": "par. 3",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Incidenti TIC: gestione, classificazione e segnalazione",
+   "obbligo": "La stima segue fasi sequenziali: a) stima dei costi e perdite lordi per singolo incidente secondo l'art. 7, par. 1 e 2, Reg. 2024/1772; b) stima dei recuperi finanziari per incidente secondo l'Allegato II del Reg. di esecuzione 2025/302; c) aggregazione di costi e perdite lordi e recuperi (par. 7).",
+   "adempimento": "Stimare costi lordi e recuperi per incidente e aggregarli",
+   "azioni": [
+    "Applicare le categorie di costo dell'art. 7 Reg. 2024/1772 a ogni incidente",
+    "Registrare i recuperi finanziari (assicurazioni, rimborsi)",
+    "Aggregare i valori per l'anno di riferimento"
+   ],
+   "processi": [
+    "P020",
+    "P135"
+   ],
+   "uffici": [
+    "Risk Management",
+    "Amministrazione",
+    "IT",
+    "Compliance"
+   ],
+   "evidenze": [
+    "prospetto di calcolo per incidente e aggregato"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie diverse dalle microimprese (su richiesta dell'autorità)",
+   "parole": "costi.*perdit|recuper",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "EBA-8edbe0bc94",
+   "num": "par. 3",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Incidenti TIC: gestione, classificazione e segnalazione",
+   "obbligo": "Base della stima: costi, perdite e recuperi riflessi nel bilancio (es. conto economico) o, se applicabile, nelle segnalazioni di vigilanza dell'anno di riferimento, inclusi gli accantonamenti contabili; se mancano dati accurati, si usano altri dati e informazioni disponibili (par. 8).",
+   "adempimento": "Basare la stima su dati di bilancio o di segnalazione di vigilanza",
+   "azioni": [
+    "Riconciliare i costi degli incidenti con il conto economico o le segnalazioni sulle perdite operative",
+    "Includere gli accantonamenti",
+    "Documentare le stime alternative quando mancano dati"
+   ],
+   "processi": [
+    "P135",
+    "P136",
+    "P137"
+   ],
+   "uffici": [
+    "Risk Management",
+    "Amministrazione",
+    "IT",
+    "Compliance"
+   ],
+   "evidenze": [
+    "riconciliazione con bilancio/segnalazioni"
+   ],
+   "termini": "",
+   "destinatari": "tutte le entità finanziarie diverse dalle microimprese (su richiesta dell'autorità)",
+   "parole": "costi.*perdit|bilancio|accantonament",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "EBA-8edbe0bc94",
+   "num": "par. 3",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Incidenti TIC: gestione, classificazione e segnalazione",
+   "obbligo": "Le rettifiche ai costi e alle perdite di stime presentate per anni precedenti si includono nella stima dell'anno in cui le rettifiche sono effettuate (par. 9).",
+   "adempimento": "Includere le rettifiche di anni precedenti nella stima dell'anno in cui avvengono",
+   "azioni": [
+    "Tracciare le rettifiche per codice incidente",
+    "Riportarle nell'anno di competenza della rettifica"
+   ],
+   "processi": [
+    "P020",
+    "P135"
+   ],
+   "uffici": [
+    "Risk Management",
+    "Amministrazione",
+    "IT",
+    "Compliance"
+   ],
+   "evidenze": [
+    "registro rettifiche per incidente"
+   ],
+   "termini": "anno in cui la rettifica è effettuata",
+   "destinatari": "tutte le entità finanziarie diverse dalle microimprese (su richiesta dell'autorità)",
+   "parole": "costi.*perdit|rettific",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  },
+  {
+   "fonte_id": "EBA-8edbe0bc94",
+   "num": "par. 3",
+   "comma": "",
+   "ambito": "Resilienza operativa digitale (DORA)",
+   "macro": "Incidenti TIC: gestione, classificazione e segnalazione",
+   "obbligo": "La relazione con la stima aggregata riporta anche il dettaglio dei costi e perdite lordi e dei recuperi per ciascun grave incidente incluso (par. 10) e si trasmette con il modello allegato, usando gli stessi codici di riferimento degli incidenti della relazione finale (par. 11). Il modello riporta: denominazione, LEI, date di inizio e fine dell'anno di riferimento, valuta, e per incidente data di invio della relazione finale, codice di riferimento, costi e perdite lordi e recuperi nell'anno (in migliaia di unità), con il totale.",
+   "adempimento": "Compilare il modello allegato con dettaglio per incidente e totale annuo",
+   "azioni": [
+    "Predisporre il modello di rendicontazione con i campi previsti",
+    "Usare i codici incidente della relazione finale",
+    "Esprimere gli importi in migliaia di unità della valuta",
+    "Far validare il report prima dell'invio all'autorità"
+   ],
+   "processi": [
+    "P137",
+    "P046",
+    "P020"
+   ],
+   "uffici": [
+    "Risk Management",
+    "Amministrazione",
+    "IT",
+    "Compliance"
+   ],
+   "evidenze": [
+    "modello compilato e inviato",
+    "evidenza di validazione interna"
+   ],
+   "termini": "su richiesta dell'autorità competente",
+   "destinatari": "tutte le entità finanziarie diverse dalle microimprese (su richiesta dell'autorità)",
+   "parole": "costi.*perdit|modello|template|incident",
+   "rischio": "sanzioni amministrative per violazione degli obblighi DORA (d.lgs. 23/2025 art. 10)"
+  }
+ ],
+ "esclusi": [
+  {
+   "fonte_id": "UE-32024R1772",
+   "num": "12",
+   "motivo": "norma rivolta alle autorità competenti e alle ESA (condivisione dettagli incidenti)"
+  },
+  {
+   "fonte_id": "UE-32024R1772",
+   "num": "13",
+   "motivo": "entrata in vigore"
+  },
+  {
+   "fonte_id": "UE-32025R0301",
+   "num": "7",
+   "motivo": "entrata in vigore"
+  },
+  {
+   "fonte_id": "UE-32025R0532",
+   "num": "7",
+   "motivo": "entrata in vigore"
+  },
+  {
+   "fonte_id": "EBA-8edbe0bc94",
+   "num": "Premessa",
+   "motivo": "frontespizio"
+  },
+  {
+   "fonte_id": "EBA-8edbe0bc94",
+   "num": "par. 5",
+   "motivo": "frontespizio e indice"
+  },
+  {
+   "fonte_id": "EBA-8edbe0bc94",
+   "num": "par. 2",
+   "motivo": "indice"
+  },
+  {
+   "fonte_id": "EBA-8edbe0bc94",
+   "num": "par. 4.1",
+   "motivo": "indice"
+  },
+  {
+   "fonte_id": "EBA-8edbe0bc94",
+   "num": "par. 4.2",
+   "motivo": "indice"
+  },
+  {
+   "fonte_id": "EBA-8edbe0bc94",
+   "num": "par. 1",
+   "motivo": "sintesi introduttiva; obblighi ripresi in par. 3"
+  },
+  {
+   "fonte_id": "EBA-8edbe0bc94",
+   "num": "par. 2 (2)",
+   "motivo": "contesto e motivazioni; obblighi ripresi in par. 3"
+  },
+  {
+   "fonte_id": "EBA-8edbe0bc94",
+   "num": "par. 4.1 (2)",
+   "motivo": "analisi costi-benefici, nessun obbligo"
+  },
+  {
+   "fonte_id": "EBA-8edbe0bc94",
+   "num": "par. 4.2 (2)",
+   "motivo": "tabella di feedback alla consultazione; chiarimenti già recepiti in par. 3"
+  },
+  {
+   "fonte_id": "EBA-8edbe0bc94",
+   "num": "Art. 11",
+   "motivo": "frammento della tabella di feedback alla consultazione"
+  }
+ ]
+}
