@@ -1,0 +1,36 @@
+name: Decisioni ABF
+
+on:
+  workflow_dispatch:
+    inputs:
+      gruppo:
+        description: "gruppo (pagamenti, conti, credito, segnalazioni, bfp, procedura)"
+        required: true
+  push:
+    paths: ["abf/avvia.txt"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: abf
+  cancel-in-progress: false
+
+jobs:
+  scarica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get install -y -qq poppler-utils >/dev/null
+      - run: pip install --quiet requests==2.32.3
+      - run: python abf/scarica_abf.py "${{ github.event.inputs.gruppo || '' }}$(test -z '${{ github.event.inputs.gruppo }}' && head -1 abf/avvia.txt)" 330
+      - run: |
+          git config user.name "vp-alert-feed"
+          git config user.email "vp-alert-feed@users.noreply.github.com"
+          git add abf
+          git diff --cached --quiet || git commit -q -m "Decisioni ABF: testi $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs --quiet && git push --quiet && break; sleep 10; done
