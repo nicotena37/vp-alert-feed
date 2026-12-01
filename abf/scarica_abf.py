@@ -8,7 +8,7 @@ import requests
 sys.path.insert(0, str(Path(__file__).parent)); from gruppi_abf import gruppo
 G = sys.argv[1]; fine = time.time() + float(sys.argv[2] if len(sys.argv) > 2 else 330) * 60
 D = json.loads(Path("abf/decisioni_abf.json").read_text(encoding="utf-8"))["decisioni"]
-OUT = Path(f"abf/testi/{G}.jsonl"); fatti = set()
+OUT = Path(f"abf/testi/{G}.jsonl"); OUT.parent.mkdir(parents=True, exist_ok=True); fatti = set()
 if OUT.exists(): fatti = {(r["numero"], r["anno"]) for r in map(json.loads, OUT.read_text(encoding="utf-8").splitlines())}
 UA = {"User-Agent": "compliaince-biblioteca/1.0 (lettura decisioni ABF; contatto via GitHub)"}
 rp = robotparser.RobotFileParser(); rp.parse(requests.get("https://www.arbitrobancariofinanziario.it/robots.txt", headers=UA, timeout=30).text.splitlines())
