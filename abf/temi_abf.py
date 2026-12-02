@@ -24,7 +24,9 @@ TEMI = {
 def temi_di(dec):
     mat = " | ".join(dec.get("materie", [])); mot = (dec.get("motivo_cod") or "") + " " + (dec.get("motivo_std") or "").lower()
     if re.search(r"cessa", dec.get("motivo_cod") or "") and not re.search(r"documentaz|segnalaz", mot): return []
-    return [k for k, (_, rm, rc, _) in TEMI.items() if re.search(rm, mat, re.I) and re.search(rc, mot, re.I)]
+    ts = [k for k, (_, rm, rc, _) in TEMI.items() if re.search(rm, mat, re.I) and re.search(rc, mot, re.I)]
+    if "preavviso_sic" in ts and "esattezza_segnalazioni" in ts: ts.remove("esattezza_segnalazioni")   # verifica del 2/12/2026: erano casi di preavviso
+    return ts
 def indicatori(decisioni):
     """KPI per tema e per obbligo, solo sulle decisioni che rispettano i due criteri."""
     out_t, out_o = {}, {}
@@ -37,11 +39,19 @@ def indicatori(decisioni):
         t = {"tema": k, "nome": nome, "decisioni": len(xs), "nel_merito": n, "accolte": len(acc), "tasso": round(len(acc) / n, 3) if n else None,
              "importo_medio": round(sum(imp) / len(imp)) if imp else 0, "attendibilita": att,
              "esempi": [f'{d["numero"]}/{d["anno"]}' for d in acc[:3]] + [f'{d["numero"]}/{d["anno"]}' for d in mer if d["esito"] == "respinto"][:2]}
+        t["precisione_verificata"] = precisione(k)
         out_t[k] = t
         for o in obb: out_o.setdefault(o, []).append(t)
     return out_t, out_o
+import json as _json
+from pathlib import Path as _P
+_VAL = _json.loads((_P(__file__).parent / "validazione_abf.json").read_text(encoding="utf-8")) if (_P(__file__).parent / "validazione_abf.json").exists() else {"temi": {}}
+def precisione(tema): return _VAL["temi"].get(tema)
 def probabilita(t):
-    """Probabilità suggerita (1-4) per il rischio di non conformità dell'obbligo, solo se il dato è almeno indicativo."""
+    """Probabilità suggerita (1-4) per il rischio di non conformità dell'obbligo: solo se il campione è almeno indicativo
+    e, quando il tema è stato verificato a campione, solo se l'assegnazione è corretta almeno nel 90% dei casi."""
     if not t or t["attendibilita"] == "insufficiente" or t["tasso"] is None: return None
+    pr = precisione(t["tema"])
+    if pr is not None and pr < 0.9: return None
     p = 4 if t["tasso"] >= 0.6 else 3 if t["tasso"] >= 0.35 else 2 if t["tasso"] >= 0.15 else 1
     return p

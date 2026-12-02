@@ -139,6 +139,10 @@ if _LABF.exists():   # indicatori ABF per obbligo (2/12/2026): solo decisioni co
     _tot = len(json.loads((SP / "abf" / "decisioni_abf.json").read_text(encoding="utf-8"))["decisioni"])
     _ABF_SUM = {"lette": _LD["n"], "totale": _tot, "temi": len(_TT), "temi_attendibili": sum(1 for t in _TT.values() if t["attendibilita"] == "attendibile"),
                 "temi_indicativi": sum(1 for t in _TT.values() if t["attendibilita"] == "indicativo"), "temi_insufficienti": [t["nome"] for t in _TT.values() if t["attendibilita"] == "insufficiente"],
+                "verifica": {"data": _TA._VAL.get("data", ""), "esito": _TA._VAL.get("esito_corretto"), "lato": _TA._VAL.get("lato_corretto"),
+                             "temi_ok": [t["nome"] for t in _TT.values() if (t.get("precisione_verificata") or 0) >= 0.9],
+                             "temi_ko": [t["nome"] for t in _TT.values() if t.get("precisione_verificata") is not None and t["precisione_verificata"] < 0.9],
+                             "non_verificati": [t["nome"] for t in _TT.values() if t.get("precisione_verificata") is None]},
                 "aggiornato": _LD.get("aggiornato", "")}
 indice = {"aggiornato": "2026-11-27", "ambiti": []}
 for amb, L in LIB.items():
