@@ -1,80 +1,78 @@
 {
- "bce_discorsi_scaricato": "2026-11-29",
- "ultimo_giro": "2026-11-30T17:34:33+00:00",
+ "bce_discorsi_scaricato": "2026-12-02",
+ "ultimo_giro": "2026-12-02T00:26:46+00:00",
  "dal": "2026-11-16",
- "voci_nuove": 325,
- "voci_in_archivio": 21143,
+ "voci_nuove": 429,
+ "voci_in_archivio": 21572,
  "fonti": {
   "Parlamento UE - interrogazioni": {
    "ok": true,
-   "voci": 464,
-   "con_tema": 16,
+   "voci": 490,
+   "con_tema": 17,
    "secondi": 4
   },
   "Camera - interrogazioni": {
-   "ok": true,
-   "voci": 1759,
-   "con_tema": 22,
-   "secondi": 6
+   "ok": false,
+   "errore": "RuntimeError: HTTP 404"
   },
   "Senato - disegni di legge": {
    "ok": true,
-   "voci": 139,
-   "con_tema": 6,
+   "voci": 134,
+   "con_tema": 4,
    "secondi": 6
   },
   "EUR-Lex": {
    "ok": true,
-   "voci": 675,
-   "con_tema": 50,
-   "secondi": 13
+   "voci": 797,
+   "con_tema": 52,
+   "secondi": 14
   },
   "BCE - discorsi": {
    "ok": true,
-   "voci": 0,
-   "con_tema": 0,
-   "secondi": 0
+   "voci": 7,
+   "con_tema": 7,
+   "secondi": 6
   },
   "BIS - discorsi": {
    "ok": true,
    "voci": 50,
-   "con_tema": 22,
-   "secondi": 4
+   "con_tema": 24,
+   "secondi": 5
   },
   "ANSA Economia": {
    "ok": true,
-   "voci": 48,
-   "con_tema": 13,
-   "secondi": 4
+   "voci": 54,
+   "con_tema": 10,
+   "secondi": 5
   },
   "Sole 24 Ore Finanza": {
    "ok": true,
    "voci": 9,
-   "con_tema": 0,
-   "secondi": 3
+   "con_tema": 1,
+   "secondi": 4
   },
   "Il Sole 24 Ore - Economia": {
    "ok": true,
-   "voci": 12,
+   "voci": 11,
    "con_tema": 1,
    "secondi": 3
   },
   "Il Sole 24 Ore - Norme e tributi": {
    "ok": true,
-   "voci": 7,
-   "con_tema": 0,
+   "voci": 5,
+   "con_tema": 1,
    "secondi": 3
   },
   "Corriere della Sera - Economia": {
    "ok": true,
    "voci": 23,
    "con_tema": 1,
-   "secondi": 3
+   "secondi": 4
   },
   "la Repubblica - Economia": {
    "ok": true,
    "voci": 25,
-   "con_tema": 2,
+   "con_tema": 4,
    "secondi": 4
   },
   "ANSA - Europa": {
@@ -86,34 +84,34 @@
   "Agenda Digitale": {
    "ok": true,
    "voci": 10,
-   "con_tema": 5,
+   "con_tema": 6,
    "secondi": 3
   },
   "DirittoBancario": {
    "ok": true,
    "voci": 10,
-   "con_tema": 7,
+   "con_tema": 6,
    "secondi": 6
   },
   "Politico Europe - Servizi finanziari": {
    "ok": true,
    "voci": 31,
-   "con_tema": 4,
+   "con_tema": 5,
    "secondi": 3
   },
   "Autorità (giro VP Alert)": {
    "ok": true,
-   "voci": 2097,
-   "con_tema": 562,
+   "voci": 2136,
+   "con_tema": 556,
    "secondi": 1
   },
   "Media Cloud": {
    "ok": false,
-   "errore": "ReadTimeout: HTTPSConnectionPool(host='search.mediacloud.org', port=443): Read timed out. (read timeout=60)"
+   "errore": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
   },
   "OpenAlex": {
    "ok": true,
-   "righe": 50
+   "righe": 0
   }
  }
 }
