@@ -1,0 +1,47 @@
+"""Collegamento decisione ABF -> obbligo senza contaminazione (2/12/2026).
+Una decisione conta per un obbligo SOLO se rispetta due criteri insieme: la materia del ricorso (dall'elenco ABF) e il motivo
+della decisione (dalla lettura della parte finale) devono riguardare proprio il tema di quell'obbligo. Le decisioni che non
+rispettano entrambi i criteri non entrano nei numeri dell'obbligo, anche se sono dello stesso gruppo.
+I criteri sul motivo sono NEUTRI rispetto all'esito: ogni tema comprende sia i motivi per cui la banca perde sia quelli per cui
+vince (es. «SCA non provata» e «colpa grave del cliente» stanno nello stesso tema), altrimenti il tasso di accoglimento sarebbe
+falsato dalla scelta stessa delle decisioni.
+Attendibilità del dato per obbligo: >= 30 decisioni nel merito attendibile; 10-29 indicativo; < 10 insufficiente (non usato)."""
+import re
+FRODE = r"Bonifico|Bancomat|Carte di credito|Carte prepagate|Operazioni non autorizzate|Utilizzo fraudolento|Disconoscimento|Phishing"
+TEMI = {
+ "estinzione_costi": ("Estinzione anticipata: rimborso di costi e commissioni", r"Estinzione anticipata", r"estinz|up-?front|costi|commission|ricalcol|rimbors|quote", ["TUC-215", "TUC-080", "TUC-227"]),
+ "estinzione_indennizzo": ("Estinzione anticipata: indennizzo e penali", r"Mutuo|Credito ai consumatori|Estinzione anticipata", r"indennizz|penal", ["TUC-216", "TUC-145"]),
+ "frodi_credenziali": ("Frodi: autenticazione forte e custodia delle credenziali", FRODE, r"sca|autentic|colpa-grave|pin|custodia|credenzial|codici|log", ["PAG-013", "PAG-017", "PAG-018", "PAG-023", "PAG-024", "PAG-132"]),
+ "frodi_raggiro_presidi": ("Frodi con raggiro del cliente: presidi antifrode, alert e recupero fondi", FRODE, r"autorizzat|truffa|raggir|spoofing|canali-estranei|alert|anomal|indic|monitor|presidi|blocco|dm-112|concorso|colpa-concorrente|recall|recuper", ["PAG-020", "PAG-051", "PAG-055", "PAG-127", "PAG-128"]),
+ "preavviso_sic": ("Preavviso della segnalazione nei SIC e in Centrale rischi", r"informazione creditizia|Centrale dei rischi|SIC", r"preavviso", ["TUC-198", "TUC-108", "PRS-001"]),
+ "esattezza_segnalazioni": ("Esattezza e rettifica delle segnalazioni", r"informazione creditizia|Centrale dei rischi|SIC", r"segnalaz|illegittim|rettific|cancell|sofferenz|centrale", ["TUC-199"]),
+ "bfp_informazione": ("Buoni fruttiferi postali: informazione e prescrizione", r"BFP", r"prescri|informaz|foglio|omess", ["TUC-005", "TRO-003"]),
+ "documentazione_90": ("Copia della documentazione entro 90 giorni", r".", r"documentaz|copia|119|estratti", ["TUC-042", "TUC-143"]),
+ "recesso_conto": ("Recesso e chiusura del conto senza oneri", r"Conto corrente", r"chiusur|recesso", ["TUC-024", "TUC-144"]),
+ "mutui_valuta": ("Mutui in valuta: clausole e conversione", r"Mutuo|Operazioni in valuta", r"valuta|conversion|franchi", ["TUC-168", "TUC-112"]),
+ "erogazione_sal": ("Erogazione delle tranche del mutuo", r"Mutuo", r"tranche|sal|erogaz", ["TUC-177"]),
+}
+def temi_di(dec):
+    mat = " | ".join(dec.get("materie", [])); mot = (dec.get("motivo_cod") or "") + " " + (dec.get("motivo_std") or "").lower()
+    if re.search(r"cessa", dec.get("motivo_cod") or "") and not re.search(r"documentaz|segnalaz", mot): return []
+    return [k for k, (_, rm, rc, _) in TEMI.items() if re.search(rm, mat, re.I) and re.search(rc, mot, re.I)]
+def indicatori(decisioni):
+    """KPI per tema e per obbligo, solo sulle decisioni che rispettano i due criteri."""
+    out_t, out_o = {}, {}
+    for k, (nome, _, _, obb) in TEMI.items():
+        xs = [d for d in decisioni if k in temi_di(d)]
+        mer = [d for d in xs if d["esito"] in ("accolto", "accolto in parte", "respinto")]
+        acc = [d for d in mer if d["esito"] != "respinto"]
+        imp = [d["importo_riconosciuto"] for d in acc if d.get("importo_riconosciuto")]
+        n = len(mer); att = "attendibile" if n >= 30 else "indicativo" if n >= 10 else "insufficiente"
+        t = {"tema": k, "nome": nome, "decisioni": len(xs), "nel_merito": n, "accolte": len(acc), "tasso": round(len(acc) / n, 3) if n else None,
+             "importo_medio": round(sum(imp) / len(imp)) if imp else 0, "attendibilita": att,
+             "esempi": [f'{d["numero"]}/{d["anno"]}' for d in acc[:3]] + [f'{d["numero"]}/{d["anno"]}' for d in mer if d["esito"] == "respinto"][:2]}
+        out_t[k] = t
+        for o in obb: out_o.setdefault(o, []).append(t)
+    return out_t, out_o
+def probabilita(t):
+    """Probabilità suggerita (1-4) per il rischio di non conformità dell'obbligo, solo se il dato è almeno indicativo."""
+    if not t or t["attendibilita"] == "insufficiente" or t["tasso"] is None: return None
+    p = 4 if t["tasso"] >= 0.6 else 3 if t["tasso"] >= 0.35 else 2 if t["tasso"] >= 0.15 else 1
+    return p

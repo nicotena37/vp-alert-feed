@@ -125,6 +125,21 @@ if _RABF.exists():
         for _r in _rs:
             for _id in _r.get("obblighi", []):
                 if _id in _ix: _ix[_id].setdefault("abf", []).append({"gruppo": _g, **{k: _r[k] for k in ("regola", "controllo", "motivo", "frequenza", "lato") if k in _r}})
+_LABF = SP / "abf" / "letture_abf.json"
+_ABF_SUM = None
+if _LABF.exists():   # indicatori ABF per obbligo (2/12/2026): solo decisioni con materia E motivo del tema (abf/temi_abf.py)
+    import importlib.util as _ilu2
+    _s2 = _ilu2.spec_from_file_location("temi_abf", SP / "abf" / "temi_abf.py"); _TA = _ilu2.module_from_spec(_s2); _s2.loader.exec_module(_TA)
+    _LD = json.loads(_LABF.read_text(encoding="utf-8")); _TT, _TO = _TA.indicatori(_LD["decisioni"])
+    _ix = {a["id"]: a for L in LIB.values() for a in L["adempimenti"]}
+    for _id, _ts in _TO.items():
+        if _id in _ix:
+            _best = max(_ts, key=lambda t: t["nel_merito"])
+            _ix[_id]["abf_indicatore"] = {**_best, "probabilita_suggerita": _TA.probabilita(_best), "base": _LD["n"]}
+    _tot = len(json.loads((SP / "abf" / "decisioni_abf.json").read_text(encoding="utf-8"))["decisioni"])
+    _ABF_SUM = {"lette": _LD["n"], "totale": _tot, "temi": len(_TT), "temi_attendibili": sum(1 for t in _TT.values() if t["attendibilita"] == "attendibile"),
+                "temi_indicativi": sum(1 for t in _TT.values() if t["attendibilita"] == "indicativo"), "temi_insufficienti": [t["nome"] for t in _TT.values() if t["attendibilita"] == "insufficiente"],
+                "aggiornato": _LD.get("aggiornato", "")}
 indice = {"aggiornato": "2026-11-27", "ambiti": []}
 for amb, L in LIB.items():
     f = f"legal_{L['sigla'].lower()}.json"; (out / f).write_text(json.dumps(L, ensure_ascii=False), encoding="utf-8")
@@ -134,5 +149,6 @@ for amb, L in LIB.items():
         + [f"{a['id']} «{a['titolo']}»: manca il dettaglio operativo (azioni, processi, uffici, evidenze); da rileggere con il metodo analitico" for a in L["adempimenti"] if a.get("livello") != "analitico"]
         + ([f"Perimetri da assegnare: {sum(1 for a in L['adempimenti'] if not a.get('perimetri'))} obblighi su {len(L['adempimenti'])} senza perimetro (oggi si vedono in tutti i perimetri); vedi biblioteca/adempimenti_ambiti/REGOLE_PERIMETRI.md"] if any(not a.get("perimetri") for a in L["adempimenti"]) else [])})
     print(amb, len(L["macro"]), len(L["adempimenti"]), sum(len(a["punti"]) for a in L["adempimenti"]), "senza testo:", vuoti)
+if _ABF_SUM: indice["abf"] = _ABF_SUM
 (out / "legal_indice.json").write_text(json.dumps(indice, ensure_ascii=False, indent=1), encoding="utf-8")
 # genera_dora.py (DORA a livello obblighi dal risk assessment) non è più richiamato dal 30/11/2026: DORA è ora analitica
