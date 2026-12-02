@@ -117,6 +117,14 @@ _SINT = json.loads((out / "sintesi.json").read_text(encoding="utf-8")) if (out /
 for _L in LIB.values():
     for _a in _L["adempimenti"]:
         if _a["id"] in _SINT: _a["sintesi"] = _SINT[_a["id"]]
+# orientamenti ABF (2/12/2026): regole interpretative ricavate dalle decisioni 2026, collegate agli obblighi (abf/regole_abf.json)
+_RABF = SP / "abf" / "regole_abf.json"
+if _RABF.exists():
+    _ix = {a["id"]: a for L in LIB.values() for a in L["adempimenti"]}
+    for _g, _rs in json.loads(_RABF.read_text(encoding="utf-8")).items():
+        for _r in _rs:
+            for _id in _r.get("obblighi", []):
+                if _id in _ix: _ix[_id].setdefault("abf", []).append({"gruppo": _g, **{k: _r[k] for k in ("regola", "controllo", "motivo", "frequenza", "lato") if k in _r}})
 indice = {"aggiornato": "2026-11-27", "ambiti": []}
 for amb, L in LIB.items():
     f = f"legal_{L['sigla'].lower()}.json"; (out / f).write_text(json.dumps(L, ensure_ascii=False), encoding="utf-8")

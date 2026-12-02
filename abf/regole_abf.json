@@ -1,0 +1,485 @@
+{
+ "pagamenti": [
+  {
+   "regola": "L'operazione eseguita personalmente dal cliente, anche se indotto con raggiro (truffa, spoofing), è autorizzata e fuori dal regime di tutela per le operazioni non autorizzate; la banca deve solo eseguire l'ordine e non risponde, salvo profili propri distinti.",
+   "motivo": "Operazione autorizzata dal cliente raggirato (truffa, spoofing)",
+   "frequenza": 48,
+   "obblighi": [
+    "PAG-020",
+    "PAG-024"
+   ],
+   "controllo": "Documentare che l'ordine è stato disposto dal cliente con autenticazione corretta e conservare le evidenze di esecuzione.",
+   "lato": "cliente"
+  },
+  {
+   "regola": "Il recall non garantisce il riaccredito (dipende dal consenso del beneficiario): la banca che si attiva senza ritardo per il recupero non risponde, mentre un recall tardivo può fondare un concorso di responsabilità.",
+   "motivo": "Operazione autorizzata dal cliente raggirato (truffa, spoofing)",
+   "frequenza": 48,
+   "obblighi": [
+    "PAG-051",
+    "PAG-055"
+   ],
+   "controllo": "Tracciare data e ora della segnalazione del cliente e dell'invio del recall al PSP del beneficiario, con solleciti.",
+   "lato": "banca"
+  },
+  {
+   "regola": "Con autenticazione forte provata, la colpa grave del cliente (cessione di codici/OTP/PIN, risposta a phishing, vishing o chat esterne, custodia insieme di device e PIN) esclude il rimborso; per i prelievi ATM resta la franchigia di 50 euro.",
+   "motivo": "Colpa grave del cliente (codici, PIN, credenziali ceduti)",
+   "frequenza": 126,
+   "obblighi": [
+    "PAG-024",
+    "PAG-023",
+    "PAG-013"
+   ],
+   "controllo": "Raccogliere e allegare log SCA, SMS/OTP con riepilogo dell'operazione e ogni elemento sulla condotta negligente del cliente.",
+   "lato": "cliente"
+  },
+  {
+   "regola": "La banca deve provare l'autenticazione e la SCA in tutte le fasi (accesso, enrollment del device, wallet, pagamento): la mancanza anche parziale della prova è dirimente e precede l'esame della colpa grave del cliente.",
+   "motivo": "Prova insufficiente (danno o inadempimento non provati)",
+   "frequenza": 52,
+   "obblighi": [
+    "PAG-017",
+    "PAG-018",
+    "PAG-132"
+   ],
+   "controllo": "Conservare per ogni operazione i log di autenticazione e SCA di tutte le fasi, compreso l'enrollment, e non limitarsi a richiamare genericamente il doppio fattore.",
+   "lato": "banca"
+  },
+  {
+   "regola": "Il danno non è in re ipsa: senza prova concreta di esistenza e di quantum (costi, pregiudizio) la domanda risarcitoria è respinta e la liquidazione equitativa non supplisce alla prova; il cliente che richiama clausole non prodotte non ottiene l'accertamento.",
+   "motivo": "Prova insufficiente (danno o inadempimento non provati)",
+   "frequenza": 52,
+   "obblighi": [],
+   "controllo": "Nelle difese contestare l'assenza di allegazioni e documenti del ricorrente sul danno e sul contenuto contrattuale invocato.",
+   "lato": "cliente"
+  },
+  {
+   "regola": "La mancata attivazione effettiva dello SMS alert è una carenza organizzativa imputabile alla banca, rilevabile anche d'ufficio; la banca adempie se prova invio di alert e OTP con indicazione chiara dell'operazione.",
+   "motivo": "Presidi antifrode o alert della banca insufficienti",
+   "frequenza": 31,
+   "obblighi": [
+    "PAG-127",
+    "PAG-128"
+   ],
+   "controllo": "Verificare e documentare l'attivazione dell'alert sull'utenza registrata e conservare la prova di invio dei messaggi con i dettagli dell'operazione.",
+   "lato": "banca"
+  },
+  {
+   "regola": "Non esiste un obbligo generale di monitoraggio preventivo delle operazioni ordinate dal cliente; il d.m. 112/2007 rileva solo se ricorrono indici di frode, come la pluralità di richieste sulla stessa carta nelle 24 ore, e la normativa antiriciclaggio non fonda pretese individuali.",
+   "motivo": "Presidi antifrode o alert della banca insufficienti",
+   "frequenza": 31,
+   "obblighi": [
+    "PAG-127"
+   ],
+   "controllo": "Mantenere regole di monitoraggio sugli indici del d.m. 112/2007 e provare che nel caso concreto non ricorrevano.",
+   "lato": "cliente"
+  },
+  {
+   "regola": "Operazioni anomale ripetute (più autorizzazioni sulla stessa carta o stesso esercente in 24 ore, anomalie per importo o beneficiario) fanno concorrere la banca; il danno è ripartito caso per caso ex art. 1227 c.c., anche in presenza di colpa del cliente.",
+   "motivo": "Concorso di colpa tra banca e cliente",
+   "frequenza": 29,
+   "obblighi": [
+    "PAG-127",
+    "PAG-128"
+   ],
+   "controllo": "Attivare blocchi o alert automatici sulle ripetizioni ravvicinate e sulle operazioni fuori profilo storico, e conservare le evidenze degli interventi.",
+   "lato": "banca"
+  },
+  {
+   "regola": "Il ricorso è inammissibile senza reclamo preventivo (la denuncia penale non lo sostituisce) o se riguarda operazioni anteriori al sesto anno, ricorsi collegati superano la soglia, il ricorrente non è cliente, o si chiede una valutazione consulenziale; il ritardo causale nel blocco della carta esclude la responsabilità della banca.",
+   "motivo": "Procedura: incompetenza, ricorso tardivo o senza reclamo, legittimazione",
+   "frequenza": 27,
+   "obblighi": [],
+   "controllo": "Verificare in fase di istruttoria data e contenuto del reclamo, legittimazione, soglie di valore e ritardi del cliente nel bloccare lo strumento.",
+   "lato": "cliente"
+  },
+  {
+   "regola": "Il chargeback è dovuto solo se previsto dal contratto o dalle regole del circuito e sulla documentazione del cliente; le controversie con l'esercente sulla merce o sul servizio vanno rivolte al merchant, ma la banca che omette il chargeback pur avendo elementi per farlo è negligente.",
+   "motivo": "Chargeback e rapporti con l'esercente",
+   "frequenza": 9,
+   "obblighi": [],
+   "controllo": "Attivare il chargeback quando la documentazione e le regole del circuito lo consentono e verificare le condizioni contrattuali applicabili.",
+   "lato": "cliente"
+  }
+ ],
+ "credito": [
+  {
+   "regola": "L'indennizzo per estinzione anticipata è dovuto se previsto dal contratto entro le soglie di legge ed è calcolato sul capitale residuo al netto della riduzione del costo totale del credito; salva prova concreta della sua ingiustificatezza.",
+   "motivo": "Estinzione anticipata: costi non rimborsati o rimborsati male",
+   "frequenza": 83,
+   "obblighi": [
+    "TUC-216",
+    "TUC-145"
+   ],
+   "controllo": "Verificare che la penale applicata sia prevista in contratto e rispetti i limiti dell'1% e 0,5% (e il divieto per mutui immobiliari a persone fisiche).",
+   "lato": "cliente"
+  },
+  {
+   "regola": "All'estinzione anticipata il rimborso pro quota di commissioni e costi è dovuto una sola volta e va calcolato sulla curva degli interessi; se già corrisposto non spetta altro.",
+   "motivo": "Estinzione anticipata: costi non rimborsati o rimborsati male",
+   "frequenza": 83,
+   "obblighi": [
+    "TUC-215",
+    "TUC-080",
+    "TUC-227"
+   ],
+   "controllo": "Applicare e documentare la riduzione proporzionale di tutti i costi (recurring e up-front) con il criterio contrattuale e conservare il conteggio estintivo.",
+   "lato": "banca"
+  },
+  {
+   "regola": "Le quote in eccedenza non si restituiscono e la ripetizione non è accolta senza documentazione di contratto, condizioni e versamenti; il costo di un servizio resta dovuto se previsto da contratti validamente sottoscritti.",
+   "motivo": "Estinzione anticipata: costi non rimborsati o rimborsati male",
+   "frequenza": 83,
+   "obblighi": [
+    "TUC-215"
+   ],
+   "controllo": "Produrre contratto sottoscritto, conteggio estintivo e prova dei pagamenti per dimostrare che nulla è dovuto in restituzione.",
+   "lato": "cliente"
+  },
+  {
+   "regola": "Le spese legali si riconoscono solo se il comportamento dell'intermediario è gravemente scorretto o ostruzionistico o la controversia è complessa; non spettano nelle controversie seriali e prive di complessità (resta il contributo ABF).",
+   "motivo": "Spese legali e risarcimenti accessori",
+   "frequenza": 6,
+   "obblighi": [],
+   "controllo": "Rispondere al reclamo nel merito e nei termini per evitare di essere qualificati come ostruzionistici.",
+   "lato": "cliente"
+  },
+  {
+   "regola": "Il danno (da responsabilità precontrattuale, ritardo, mancata erogazione) non è in re ipsa e va allegato e provato; la domanda restitutoria senza prova documentale e le censure non supportate sono respinte.",
+   "motivo": "Prova insufficiente (danno o inadempimento non provati)",
+   "frequenza": 35,
+   "obblighi": [],
+   "controllo": "Contestare nelle difese l'assenza di riscontri documentali e di prova del danno.",
+   "lato": "cliente"
+  },
+  {
+   "regola": "Il ricorso è inammissibile senza reclamo valido (una semplice richiesta o un esposto a Banca d'Italia non basta), prima del termine dilatorio di 60 giorni, se la domanda non è nel reclamo o è nuova in replica, o se è consulenziale/fiscale o rivolta a un soggetto non titolare del rapporto.",
+   "motivo": "Procedura: incompetenza, ricorso tardivo o senza reclamo, legittimazione",
+   "frequenza": 28,
+   "obblighi": [],
+   "controllo": "Verificare data, contenuto e destinatario del reclamo e la corrispondenza con le domande del ricorso.",
+   "lato": "cliente"
+  },
+  {
+   "regola": "La cessazione della materia del contendere è subordinata al rimborso del contributo ABF e non si applica la soccombenza virtuale; se l'intermediario ha già documentato il rimborso o la consegna documentale, il Collegio dichiara cessata la materia.",
+   "motivo": "Cessata materia (la banca cede dopo il ricorso)",
+   "frequenza": 13,
+   "obblighi": [
+    "TUC-143",
+    "TUC-042"
+   ],
+   "controllo": "Se si decide di rimediare dopo il ricorso, rimborsare anche il contributo di 20 euro e documentare l'avvenuto pagamento.",
+   "lato": "banca"
+  },
+  {
+   "regola": "Le clausole poco comprensibili (doppia conversione nel mutuo in valuta) o con penali eccessive sganciate dall'inadempimento sono nulle, mentre una clausola economica chiara non è censurabile senza prova di squilibrio significativo.",
+   "motivo": "Clausole o contratto nulli, collocamento irregolare",
+   "frequenza": 5,
+   "obblighi": [
+    "TUC-168",
+    "TUC-112"
+   ],
+   "controllo": "Rivedere i testi contrattuali dei mutui in valuta e delle clausole risolutive per chiarezza e proporzionalità.",
+   "lato": "banca"
+  },
+  {
+   "regola": "L'intermediario deve erogare le tranche residue del mutuo a SAL e non può ritardare ingiustificatamente l'escussione di garanzie, con oneri successivi illegittimi; restano a carico del cliente la prova dei danni e gli obblighi non previsti dal contratto.",
+   "motivo": "Altro",
+   "frequenza": 55,
+   "obblighi": [
+    "TUC-177"
+   ],
+   "controllo": "Presidiare i tempi di erogazione e di escussione delle garanzie e motivare per iscritto ogni ritardo.",
+   "lato": "banca"
+  },
+  {
+   "regola": "Per la segnalazione, la decadenza dal beneficio del termine dichiarata per ciascun rapporto con evidenza documentale la rende legittima, ma la violazione del solo preavviso fonda la cancellazione, senza risarcimento se manca la prova del danno.",
+   "motivo": "Segnalazione SIC o Centrale rischi legittima",
+   "frequenza": 2,
+   "obblighi": [],
+   "controllo": "Conservare la dichiarazione di decadenza per ogni rapporto e la prova del preavviso prima della segnalazione.",
+   "lato": "banca"
+  }
+ ],
+ "conti": [
+  {
+   "regola": "L'intermediario deve provare la SCA in ogni fase, incluso l'enrollment del device: senza prova la domanda di rimborso va accolta e resta assorbita la colpa grave del cliente.",
+   "motivo": "Prova insufficiente (danno o inadempimento non provati)",
+   "frequenza": 38,
+   "obblighi": [],
+   "controllo": "Conservare i log di enrollment e di ogni operazione per dimostrare la SCA completa.",
+   "lato": "banca"
+  },
+  {
+   "regola": "Il danno patrimoniale e non patrimoniale non è in re ipsa e va provato nell'an e nel quantum; la liquidazione equitativa presuppone la prova dell'esistenza del danno, e chi contesta addebiti deve produrre estratti ed evidenze analitiche.",
+   "motivo": "Prova insufficiente (danno o inadempimento non provati)",
+   "frequenza": 38,
+   "obblighi": [],
+   "controllo": "Nelle difese evidenziare l'assenza di allegazioni e prove sul danno e sugli addebiti contestati.",
+   "lato": "cliente"
+  },
+  {
+   "regola": "Se l'alert non copre l'utenza telefonica registrata o la mancata attivazione dello SMS alert è imputabile alla banca, le operazioni evitabili sono rimborsabili; il blocco ingiustificato del conto per più giorni fonda un danno liquidabile in via equitativa.",
+   "motivo": "Presidi antifrode o alert della banca insufficienti",
+   "frequenza": 19,
+   "obblighi": [],
+   "controllo": "Verificare che alert e blocchi operino sull'utenza registrata e motivare e limitare nel tempo ogni blocco del conto.",
+   "lato": "banca"
+  },
+  {
+   "regola": "La colpa grave del cliente (OTP comunicato a interlocutori non verificati, SMS alert chiaro ignorato, conferma di operazione segnalata come anomala, messaggi non riconducibili alla banca) assorbe la responsabilità della banca.",
+   "motivo": "Colpa grave del cliente (codici, PIN, credenziali ceduti)",
+   "frequenza": 24,
+   "obblighi": [],
+   "controllo": "Conservare gli SMS di alert, le avvertenze antifrode inviate e la conferma del cliente.",
+   "lato": "cliente"
+  },
+  {
+   "regola": "Il bonifico disposto dal cliente sotto inganno, con corretta autenticazione e senza anomalie, non è operazione non autorizzata e non fonda responsabilità della banca; la banca risponde solo se mancano presidi informativi o antifrode.",
+   "motivo": "Operazione autorizzata dal cliente raggirato (truffa, spoofing)",
+   "frequenza": 11,
+   "obblighi": [],
+   "controllo": "Documentare l'avviso antifrode, la conferma del cliente (anche tramite questionario) e l'assenza di anomalie.",
+   "lato": "cliente"
+  },
+  {
+   "regola": "L'operatività anomala rispetto allo storico (importo, beneficiario, tempi), le operazioni ripetute in rapida sequenza sullo stesso esercente e un enrollment inadeguato fanno concorrere la banca, ripartendo il danno con la colpa del cliente.",
+   "motivo": "Concorso di colpa tra banca e cliente",
+   "frequenza": 8,
+   "obblighi": [],
+   "controllo": "Calibrare il monitoraggio su storico e ripetizioni e conservare le evidenze di enrollment e di adeguata verifica.",
+   "lato": "banca"
+  },
+  {
+   "regola": "Per le successioni ogni coerede può chiedere la propria quota senza quietanza di tutti gli altri, salvo opposizione documentata, e il saldo, anche di libretti cointestati, si liquida pro quota con interessi dal reclamo; per la quota serve adeguata verifica con presenza o procura notarile.",
+   "motivo": "Successioni ed eredi",
+   "frequenza": 6,
+   "obblighi": [],
+   "controllo": "Liquidare pro quota ai singoli coeredi richiedenti, curando l'adeguata verifica dell'identità.",
+   "lato": "banca"
+  },
+  {
+   "regola": "Il ricorso è inammissibile senza reclamo valido o prima dei 60 giorni (un riscontro interlocutorio non sana), se la domanda differisce dal reclamo o se riguarda pignoramenti, provvedimenti giudiziari, servizi di investimento (ACF), materia tributaria o intermediari estranei alle operazioni.",
+   "motivo": "Procedura: incompetenza, ricorso tardivo o senza reclamo, legittimazione",
+   "frequenza": 25,
+   "obblighi": [],
+   "controllo": "Verificare data e contenuto del reclamo, competenza per materia e legittimazione passiva prima di difendersi nel merito.",
+   "lato": "cliente"
+  },
+  {
+   "regola": "Dopo la richiesta di chiusura il conto va chiuso e gli oneri successivi restituiti; il PSP deve collaborare fornendo informazioni, e la mancata risposta a contestazioni documentali viola il dovere di collaborazione.",
+   "motivo": "Altro",
+   "frequenza": 39,
+   "obblighi": [
+    "TUC-144",
+    "TUC-024"
+   ],
+   "controllo": "Chiudere i conti entro tempi certi dopo la richiesta senza addebiti successivi e rispondere puntualmente alle contestazioni documentate.",
+   "lato": "banca"
+  },
+  {
+   "regola": "La cessazione della materia del contendere si dichiara quando la banca ha rimediato, fornito spiegazioni adeguate o assolto l'obbligo informativo ex art. 119 TUB con documentazione; il rimborso dopo il ricorso comporta la restituzione del contributo.",
+   "motivo": "Cessata materia (la banca cede dopo il ricorso)",
+   "frequenza": 12,
+   "obblighi": [
+    "TUC-143"
+   ],
+   "controllo": "Dopo il rimedio documentare la consegna o il pagamento e rimborsare il contributo ABF.",
+   "lato": "banca"
+  }
+ ],
+ "segnalazioni": [
+  {
+   "regola": "Il preavviso di segnalazione SIC è requisito di legittimità e la prova della comunicazione e del suo momento grava sull'intermediario; l'avviso di ricevimento firmato o la raccomandata con ricevuta di consegna bastano.",
+   "motivo": "Segnalazione SIC o Centrale rischi senza preavviso o illegittima",
+   "frequenza": 18,
+   "obblighi": [
+    "TUC-198",
+    "TUC-108",
+    "PRS-001"
+   ],
+   "controllo": "Inviare il preavviso con mezzo tracciato e conservare avviso di ricevimento o ricevuta di consegna con data e contratto.",
+   "lato": "banca"
+  },
+  {
+   "regola": "Le segnalazioni anteriori al preavviso, o a meno di 15 giorni da esso, sono illegittime e vanno cancellate; quelle successive alla ricezione sono legittime se il ritardo è provato.",
+   "motivo": "Segnalazione SIC o Centrale rischi senza preavviso o illegittima",
+   "frequenza": 18,
+   "obblighi": [
+    "TUC-198",
+    "PRS-001"
+   ],
+   "controllo": "Bloccare tecnicamente la segnalazione fino alla scadenza del termine dal preavviso e verificare la sequenza date.",
+   "lato": "banca"
+  },
+  {
+   "regola": "Il preavviso deve essere specifico e idoneo a informare il cliente: un SMS generico non lo integra; dopo una regolarizzazione seguita a preavviso ne serve uno nuovo prima della segnalazione.",
+   "motivo": "Segnalazione SIC o Centrale rischi senza preavviso o illegittima",
+   "frequenza": 18,
+   "obblighi": [
+    "TUC-198",
+    "TUC-108"
+   ],
+   "controllo": "Indicare nel preavviso contratto, importo e conseguenze, e inviarne uno nuovo se il debito è stato regolarizzato.",
+   "lato": "banca"
+  },
+  {
+   "regola": "La segnalazione in Centrale dei Rischi richiede una valutazione della situazione finanziaria complessiva e un presupposto sostanziale; la sola morosità non basta e la segnalazione illegittima dà danno non patrimoniale liquidabile in via equitativa.",
+   "motivo": "Segnalazione SIC o Centrale rischi senza preavviso o illegittima",
+   "frequenza": 18,
+   "obblighi": [
+    "TUC-199",
+    "PRS-001"
+   ],
+   "controllo": "Documentare la valutazione complessiva della posizione prima di segnalare a sofferenza in Centrale dei Rischi.",
+   "lato": "banca"
+  },
+  {
+   "regola": "Il preavviso si presume ricevuto all'indirizzo del destinatario o se pubblicato in area riservata e notificato via SMS come concordato; numerosi solleciti non contestati e la mancata comunicazione del cambio indirizzo rendono la segnalazione legittima.",
+   "motivo": "Segnalazione SIC o Centrale rischi legittima",
+   "frequenza": 29,
+   "obblighi": [
+    "TUC-198",
+    "PRS-001"
+   ],
+   "controllo": "Usare i canali e gli indirizzi concordati e conservare solleciti e prove di pubblicazione e notifica.",
+   "lato": "cliente"
+  },
+  {
+   "regola": "Il preavviso si considera assolto se la spedizione tracciata è coerente per data, numero di contratto e recapito con la documentazione del vettore; per i SIC basta l'inadempimento, la valutazione complessiva serve solo in Centrale dei Rischi.",
+   "motivo": "Operazione regolare: nessuna anomalia, banca diligente",
+   "frequenza": 5,
+   "obblighi": [
+    "TUC-198",
+    "TUC-108"
+   ],
+   "controllo": "Allegare la documentazione del vettore con i dati del contratto coerenti con il preavviso.",
+   "lato": "cliente"
+  },
+  {
+   "regola": "Il danno da segnalazione illegittima, anche solo procedurale, non è in re ipsa: va provato nell'an e nel quantum, per il periodo di visibilità effettiva; senza prova della segnalazione non c'è né cancellazione né risarcimento.",
+   "motivo": "Prova insufficiente (danno o inadempimento non provati)",
+   "frequenza": 16,
+   "obblighi": [],
+   "controllo": "Verificare l'effettiva visibilità della segnalazione e contestare l'assenza di prova del pregiudizio.",
+   "lato": "cliente"
+  },
+  {
+   "regola": "Il ricorso è inammissibile senza reclamo preventivo provato, oltre sei anni dai fatti o se il convenuto non è titolare della segnalazione (servicer senza titolarità, società veicolo, entità distinte); il preavviso ricevuto nello stesso mese della segnalazione fa presumere l'illegittimità.",
+   "motivo": "Procedura: incompetenza, ricorso tardivo o senza reclamo, legittimazione",
+   "frequenza": 12,
+   "obblighi": [],
+   "controllo": "Verificare titolarità del credito e della segnalazione, data del reclamo e termini di competenza temporale.",
+   "lato": "cliente"
+  },
+  {
+   "regola": "La modifica volontaria della segnalazione o il riconoscimento vincolante della pretesa fanno cessare la materia del contendere, ma il danno resta da provare e le segnalazioni non più visibili non fondano interesse ad agire.",
+   "motivo": "Cessata materia (la banca cede dopo il ricorso)",
+   "frequenza": 5,
+   "obblighi": [
+    "TUC-199"
+   ],
+   "controllo": "Rettificare tempestivamente le segnalazioni errate e documentare l'avvenuta modifica nelle banche dati.",
+   "lato": "banca"
+  },
+  {
+   "regola": "Il rimborso forfetario di 300 euro per assistenza professionale presuppone una responsabilità accertata dell'intermediario; in sua assenza è respinto.",
+   "motivo": "Spese legali e risarcimenti accessori",
+   "frequenza": 1,
+   "obblighi": [],
+   "controllo": "Evitare errori di segnalazione che attribuiscano responsabilità e rendano dovuto il rimborso.",
+   "lato": "cliente"
+  }
+ ],
+ "bfp": [
+  {
+   "regola": "Per i buoni fruttiferi postali la prescrizione del rimborso decorre dalla scadenza del titolo e il mancato foglio informativo non la sposta né impedisce di eccepirla, salvi atti interruttivi.",
+   "motivo": "Buoni fruttiferi postali prescritti",
+   "frequenza": 35,
+   "obblighi": [
+    "TUC-005",
+    "TRO-003"
+   ],
+   "controllo": "Verificare la data di scadenza, eventuali atti interruttivi e il momento in cui è stato eccepito il termine.",
+   "lato": "cliente"
+  },
+  {
+   "regola": "La perdita del credito per prescrizione non è danno risarcibile per mancata consegna del foglio informativo: manca il nesso concreto con la scelta del consumatore e non è configurabile una pretesa pari al valore del credito estinto.",
+   "motivo": "Buoni fruttiferi postali prescritti",
+   "frequenza": 35,
+   "obblighi": [
+    "TUC-005"
+   ],
+   "controllo": "Contestare il nesso causale tra l'omessa informativa e la perdita del credito.",
+   "lato": "cliente"
+  },
+  {
+   "regola": "La minore età di un cointestatario non impedisce la prescrizione se l'altro cointestatario poteva agire autonomamente.",
+   "motivo": "Buoni fruttiferi postali prescritti",
+   "frequenza": 35,
+   "obblighi": [],
+   "controllo": "Verificare l'intestazione del buono e la facoltà di disposizione disgiunta.",
+   "lato": "cliente"
+  },
+  {
+   "regola": "I rendimenti dei buoni (serie Q e altre) sono dovuti al netto della ritenuta fiscale del 12,5%, anche dal 21° al 30° anno e se maturati ma non corrisposti; le questioni di merito tributario sono fuori dalla competenza ABF.",
+   "motivo": "Buoni fruttiferi postali: interessi e rendimenti",
+   "frequenza": 9,
+   "obblighi": [],
+   "controllo": "Applicare la ritenuta secondo la normativa ratione temporis e indicarla nel conteggio.",
+   "lato": "cliente"
+  },
+  {
+   "regola": "La ritenuta fiscale sugli interessi dei BFP incide sul rendimento negoziale: se il contratto non la pone a carico dell'emittente, la domanda al lordo è infondata, anche per il periodo dal 21° anno.",
+   "motivo": "Autenticazione forte (SCA) non provata dalla banca",
+   "frequenza": 2,
+   "obblighi": [],
+   "controllo": "Verificare il testo del titolo sulla ripartizione dell'onere fiscale.",
+   "lato": "cliente"
+  },
+  {
+   "regola": "Una quietanza di uso interno redatta dalla parte che la invoca non prova l'estinzione del buono, e il negativo delle ricerche d'archivio non prova l'insussistenza del diritto se deriva da probabile riscossione: va avviata la procedura di duplicazione.",
+   "motivo": "Buoni fruttiferi postali: interessi e rendimenti",
+   "frequenza": 9,
+   "obblighi": [],
+   "controllo": "Conservare prove di pagamento originali e avviare la duplicazione quando l'archivio non è dirimente.",
+   "lato": "banca"
+  },
+  {
+   "regola": "L'ABF non ha competenza temporale oltre sei anni dalla violazione (consegna del foglio informativo, vizio alla sottoscrizione, maturazione del rimborso); sono escluse le condotte anteriori al 1° gennaio 2009.",
+   "motivo": "Procedura: incompetenza, ricorso tardivo o senza reclamo, legittimazione",
+   "frequenza": 9,
+   "obblighi": [],
+   "controllo": "Verificare la data della presunta violazione rispetto al limite dei sei anni dal ricorso.",
+   "lato": "cliente"
+  },
+  {
+   "regola": "L'omessa informazione sul BFP obbliga a risarcire la ridotta probabilità di interrompere la prescrizione, ma non se l'obbligo informativo non era ancora in vigore alla sottoscrizione.",
+   "motivo": "Altro",
+   "frequenza": 1,
+   "obblighi": [
+    "TUC-005",
+    "TRO-003"
+   ],
+   "controllo": "Verificare la data di sottoscrizione e che il foglio informativo sia stato consegnato quando l'obbligo vigeva.",
+   "lato": "banca"
+  },
+  {
+   "regola": "Ogni coerede può agire per la propria quota del credito ereditario senza che il debitore possa opporre il mancato consenso degli altri.",
+   "motivo": "Successioni ed eredi",
+   "frequenza": 1,
+   "obblighi": [],
+   "controllo": "Non subordinare il rimborso ai coeredi alla quietanza di tutti.",
+   "lato": "banca"
+  },
+  {
+   "regola": "Chi non prova i fatti costitutivi della domanda non vince, e disagi o fastidi generici non sono risarcibili senza un danno specifico causalmente collegato.",
+   "motivo": "Prova insufficiente (danno o inadempimento non provati)",
+   "frequenza": 3,
+   "obblighi": [],
+   "controllo": "Contestare nelle difese l'assenza di prova del danno specifico.",
+   "lato": "cliente"
+  }
+ ]
+}
