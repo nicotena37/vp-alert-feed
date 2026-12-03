@@ -1,0 +1,127 @@
+[
+ {
+  "gruppo": "fornitore_inadempiente",
+  "rischio_nuovo": true,
+  "nome": "Responsabilità del finanziatore per inadempimento del fornitore (credito collegato)",
+  "regola": "Il consumatore può risolvere il credito finalizzato (art. 125-quinquies TUB) dopo messa in mora del fornitore e inadempimento di non scarsa importanza; deve provarli lui (Coll. Coord. 12645/21), salvo erogazione legata allo stato di avanzamento. Il finanziatore restituisce le rate; è ammessa risoluzione parziale se la prestazione è frazionabile; il rimedio è precluso a finanziamento estinto o azione prescritta.",
+  "controllo": "Nei finanziamenti finalizzati erogare al fornitore solo dopo evidenza di consegna/avanzamento e gestire i reclami con messa in mora verificando collegamento, inadempimento e prescrizione, rimborsando le rate dove dovuto.",
+  "obblighi": [
+   "TUC-212",
+   "TUC-123"
+  ],
+  "obbligo_mancante": "",
+  "criteri": {
+   "materia": "Inadempimento del fornitore|Contratti collegati",
+   "motivo": "125-quinquies|fornitore|messa in mora|collegat|risoluzione del (contratto|finanziamento)|non scarsa importanza"
+  },
+  "note": "Le 5 decisioni sono omogenee (3 accolte in parte, 2 respinte per vizi formali/prescrizione). TUC-212 copre direttamente art. 125-quinquies."
+ },
+ {
+  "gruppo": "pignoramento_blocco",
+  "rischio_nuovo": true,
+  "nome": "Blocco o limitazione del conto non giustificata o protratta oltre la causa",
+  "regola": "La banca può limitare l'operatività del conto solo per ragioni specifiche e provate (antiriciclaggio, provvedimenti giudiziari, gravi inadempimenti) e comunicandole; cessata la causa (es. rinuncia al pignoramento) deve sbloccare senza ritardo. L'indisponibilità ingiustificata comporta risarcimento equitativo (di norma circa 300 euro).",
+  "controllo": "Definire tempi massimi di sblocco dopo rinuncia al pignoramento e blocchi di sicurezza, motivare per iscritto ogni restrizione e garantire un canale di reclamo diverso dalla sola app.",
+  "obblighi": [
+   "PAG-010"
+  ],
+  "obbligo_mancante": "Svincolare il conto alla cessazione del pignoramento e limitare il vincolo alle somme dovute (artt. 543 e 546 c.p.c.; art. 164-ter disp. att. c.p.c.)",
+  "criteri": {
+   "materia": "Pignoramento/blocco/sequestro",
+   "motivo": "blocc|pignoramento|sblocc|rinuncia|antiriciclaggio|operatività del conto|indisponibilità"
+  },
+  "note": "PAG-010 copre solo il blocco di strumenti di pagamento (art. 6 d.lgs. 11/2010); la parte pignoramento/AML non ha obbligo candidato. 4742 è un disservizio home banking, non un blocco. 4695 è un respinto (AML legittimo)."
+ },
+ {
+  "gruppo": "precontrattuale",
+  "rischio_nuovo": true,
+  "nome": "Credito irresponsabile e responsabilità precontrattuale della banca",
+  "regola": "Il merito creditizio è discrezionale ma sindacabile per violazione di buona fede (art. 1337 c.c.): è negligente concedere credito con rata incompatibile con il reddito disponibile; non c'è obbligo generale di evitare il sovraindebitamento. Trattative inutili o affidamento ingenerato danno diritto solo all'interesse negativo, da provare.",
+  "controllo": "Documentare la valutazione del merito creditizio (reste à vivre, impegni in CRIF) e gestire le istruttorie con tempi ragionevoli e diniego motivato per iscritto, senza ingenerare affidamento.",
+  "obblighi": [
+   "TUC-073"
+  ],
+  "obbligo_mancante": "",
+  "criteri": {
+   "materia": "Responsabilità precontrattuale",
+   "motivo": "merito creditizio|1337|buona fede|affidamento|trattative|interesse negativo|adeguata verifica"
+  },
+  "note": "Gruppo eterogeneo: solo 5783/6214 riguardano il merito creditizio; 4986 surroga, 5565 identità rubata (tema esistente esattezza_segnalazioni), 4781 mancata apertura conto."
+ },
+ {
+  "gruppo": "atm_difettoso",
+  "rischio_nuovo": true,
+  "nome": "Prova del corretto funzionamento dell'ATM nei prelievi e versamenti contestati",
+  "regola": "Ex art. 10 d.lgs. 11/2010 il cliente deve solo allegare e segnalare tempestivamente il malfunzionamento; la banca deve provare il corretto funzionamento con giornale di fondo dell'intera giornata e quadratura di cassa/verbale delle materialità sottoscritto. Senza firma o con documenti incompleti la banca soccombe.",
+  "controllo": "Conservare per ogni ATM giornale di fondo completo e verbali di quadratura sottoscritti da chi verifica le materialità, recuperabili entro i termini del procedimento ABF.",
+  "obblighi": [],
+  "obbligo_mancante": "Provare il corretto funzionamento dell'ATM conservando giornale di fondo e quadratura di cassa firmata (art. 10 d.lgs. 11/2010)",
+  "criteri": {
+   "materia": "Funzionamento difettoso ATM",
+   "motivo": "giornale di fondo|quadratura|ATM|banconote|malfunzionamento|materialità|prelievo"
+  },
+  "note": "Nessun candidato pertinente: PAG-046 riguarda solo valuta dei versamenti. Esito: 2 accolti per carenza di prova, 3 respinti per prova fornita."
+ },
+ {
+  "gruppo": "successioni",
+  "rischio_nuovo": true,
+  "nome": "Liquidazione di rapporti in successione: legittimazione, documenti e tempi",
+  "regola": "Il singolo coerede può ottenere la propria quota senza consenso degli altri; la banca liquida dopo dichiarazione di successione e quietanza, ma senza ritardi ingiustificati (danno equitativo). Il legatario di genere non ha azione verso la banca; l'accesso ai dati del defunto spetta anche al rinunciatario con interesse proprio (art. 2-terdecies Codice privacy).",
+  "controllo": "Procedura successioni con elenco documenti, tempi interni di liquidazione dopo quietanza, e riconoscimento della legittimazione del singolo coerede e del diritto di accesso iure proprio.",
+  "obblighi": [
+   "TUC-143"
+  ],
+  "obbligo_mancante": "Liquidare ai successori i saldi del defunto nei termini dopo dichiarazione di successione e quietanza (artt. 1175 e 1375 c.c.; artt. 48 e 53 d.lgs. 346/1990)",
+  "criteri": {
+   "materia": "Successione ereditaria|Decesso dell'intestatario",
+   "motivo": "success|erede|coerede|legat|quietanza|de cuius|deced"
+  },
+  "note": "TUC-143 copre solo la consegna documenti ai successori (art. 119 c.4). Il riferimento agli artt. 48/53 d.lgs. 346/1990 va verificato: nei testi compare solo il richiamo alle sanzioni \"art. 53 t.u.\" (Coll. Coord. 5305/2013). 4904 rientra anche in documentazione_90."
+ },
+ {
+  "gruppo": "chargeback",
+  "rischio_nuovo": true,
+  "nome": "Gestione del chargeback e limiti di responsabilità per l'inadempimento dell'esercente",
+  "regola": "Il pagamento autorizzato è irrevocabile (art. 17 d.lgs. 11/2010): la banca non risponde dell'inadempimento dell'esercente né garantisce l'esito del chargeback, salvo clausola contrattuale. Se la procedura è prevista, va gestita con diligenza: l'acquirer che non oppone elementi disponibili risponde verso l'esercente.",
+  "controllo": "Regolamento chiaro su chargeback ed esclusione di responsabilità, e istruttoria documentata delle contestazioni dell'esercente con opposizione degli elementi utili al circuito.",
+  "obblighi": [],
+  "obbligo_mancante": "Gestire con diligenza le procedure di chargeback previste dal contratto e dai circuiti (art. 17 d.lgs. 11/2010; artt. 1175 e 1375 c.c.)",
+  "criteri": {
+   "materia": "Charge back",
+   "motivo": "chargeback|esercente|irrevocabilità|regolamento|beneficiario|storno|riaddebit"
+  },
+  "note": "Nessun candidato pertinente (PAG-016 riguarda operazioni non autorizzate). Rischio di impatto basso: 4 respinti su 5; l'unico accolto è lato acquirer/esercente. Gruppo di 5 sufficiente solo come tema di conformità contrattuale."
+ },
+ {
+  "gruppo": "frodi_residue",
+  "rischio_nuovo": false,
+  "nome": "Frodi su carte e bonifici già coperte da frodi_credenziali",
+  "regola": "Se il cliente disconosce, la banca deve provare autenticazione, SCA e colpa grave (art. 10 d.lgs. 11/2010); senza prova di autenticazione in ogni fase risponde, anche in caso di phishing o raggiro. La colpa grave non esclude il concorso della banca se non rileva indici di frode (D.M. 112/2007) o non blocca dopo la comunicazione.",
+  "controllo": "Conservare i log di autenticazione per ogni fase, bloccare subito dopo la segnalazione e monitorare indici di frode (autorizzazioni ripetute sullo stesso esercente).",
+  "obblighi": [
+   "PAG-017",
+   "PAG-132",
+   "PAG-127"
+  ],
+  "obbligo_mancante": "",
+  "criteri": {
+   "materia": "Utilizzo fraudolento|Disconoscimento",
+   "motivo": "furto|colpa grave|\\bPIN\\b|SCA|autenticazione|3D ?secure|log|alert|indice di frode|blocc|franchigia|phishing|accesso remoto|non autorizzat"
+  },
+  "note": "Quasi tutti rientrano in frodi_credenziali (5351, 5207, 5999, 5948): non catturati perché il motivo non contiene parole come furto, colpa grave, PIN, 3D Secure, SCA non provata, log, accesso remoto. 5360 (indici di frode non rilevati) rientra in frodi_raggiro_presidi: mancano le parole indice di frode, monitoraggio, anomalia, concorso di colpa."
+ },
+ {
+  "gruppo": "conto_generico",
+  "rischio_nuovo": false,
+  "nome": "Disservizi e addebiti del conto senza tema unico",
+  "regola": "Gruppo eterogeneo: disservizi dei canali, errori di censimento o addebiti senza base contrattuale provata danno diritto a restituzione o a risarcimento equitativo (importi bassi); la banca deve provare la fonte contrattuale dei canoni.",
+  "controllo": "Conservare la prova contrattuale (foglio informativo e adesione) di ogni canone e monitorare i disservizi dei canali digitali.",
+  "obblighi": [],
+  "obbligo_mancante": "",
+  "criteri": {
+   "materia": "Conto corrente bancario e postale$",
+   "motivo": "disservizio|home banking|internet banking|canone|censimento|equitativ"
+  },
+  "note": "Nessun rischio distinto e ricorrente: casi diversi (canone non provato, SDD, home banking, errore censimento, asta). Sottogruppo possibile ma 3 casi su 5 sui canali digitali (4742, 5858, 5799 parzialmente). 4742 duplicato con pignoramento_blocco."
+ }
+]

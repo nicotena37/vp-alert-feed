@@ -125,6 +125,22 @@ if _RABF.exists():
         for _r in _rs:
             for _id in _r.get("obblighi", []):
                 if _id in _ix: _ix[_id].setdefault("abf", []).append({"gruppo": _g, **{k: _r[k] for k in ("regola", "controllo", "motivo", "frequenza", "lato") if k in _r}})
+# obblighi mancanti emersi dalle decisioni ABF (3/12/2026): da completare con la lettura analitica della norma
+_NABF = SP / "abf" / "nuovi_temi_lettura.json"
+if _NABF.exists():
+    _G = {g["gruppo"]: g for g in json.loads(_NABF.read_text(encoding="utf-8"))}
+    _MANC = [("ABF-SEC-01", "pignoramento_blocco", "Trasparenza e tutela del consumatore||Servizi al consumatore"), ("ABF-SEC-02", "successioni", "Trasparenza e tutela del consumatore||Servizi al consumatore"),
+             ("ABF-PAG-01", "atm_difettoso", "Incassi e pagamenti||Sistemi e mezzi di pagamento"), ("ABF-PAG-02", "chargeback", "Incassi e pagamenti||Sistemi e mezzi di pagamento")]
+    for _id, _g, _amb in _MANC:
+        if _amb not in LIB or _g not in _G or not _G[_g].get("obbligo_mancante"): continue
+        _L = LIB[_amb]
+        if not any(m["id"] == "ABF-M" for m in _L["macro"]): _L["macro"].append({"id": "ABF-M", "titolo": "Obblighi emersi dalle decisioni ABF (da completare)"})
+        _t = _G[_g]["obbligo_mancante"]; _tit = re.split(r"\s*\(", _t)[0].strip(); _nor = (re.search(r"\(([^)]*)\)", _t) or [None, ""])[1]
+        _L["adempimenti"].append({"id": _id, "macro": "ABF-M", "titolo": _tit, "testo": "", "norma": _nor, "articolo": _nor, "parole": _G[_g]["criteri"].get("motivo", ""), "sostituisce": [],
+            "punti": [{"norma": _nor or "Orientamento ABF", "rif": _nor, "testo": _G[_g].get("regola", ""), "estratto": "", "url": "", "fonte_id": ""}],
+            "sintesi": _G[_g].get("regola", ""), "azioni": [_G[_g].get("controllo", "")], "uffici": [], "evidenze": [], "termini": "", "destinatari": "clienti",
+            "rischio": "ricorsi ABF persi, restituzioni e risarcimenti", "perimetri": ["banca", "ip", "imel", "intermediari", "bancoposta"], "origine": "decisioni ABF 2026"})
+        _L.setdefault("da_analizzare", []).append(f"{_id} «{_tit}»: obbligo emerso dalle decisioni ABF, da completare leggendo la norma ({_nor or 'norma da individuare'})")
 _LABF = SP / "abf" / "letture_abf.json"
 _ABF_SUM = None
 if _LABF.exists():   # indicatori ABF per obbligo (2/12/2026): solo decisioni con materia E motivo del tema (abf/temi_abf.py)
