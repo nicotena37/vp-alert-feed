@@ -166,7 +166,8 @@
    "ente": "Ragioneria Generale dello Stato (MEF)",
    "affidabilita": "Affidabile",
    "nota_affidabilita": "Feed ufficiale; contenuti soprattutto di finanza pubblica (poco bancari)",
-   "frequenza": "settimanale"
+   "frequenza": "ogni giro",
+   "frequenza_precedente": "settimanale"
   },
   {
    "sito": "MEF - Dipartimento Finanze",
@@ -181,7 +182,8 @@
    "ente": "Dipartimento delle Finanze (MEF)",
    "affidabilita": "Affidabile",
    "nota_affidabilita": "Feed ufficiale sul sito dell'ente, risponde, notizie datate e aggiornate",
-   "frequenza": "settimanale"
+   "frequenza": "ogni giro",
+   "frequenza_precedente": "settimanale"
   },
   {
    "sito": "MEF - Dipartimento del Tesoro",
@@ -288,7 +290,8 @@
    "ente": "Presidenza del Consiglio dei Ministri",
    "affidabilita": "Affidabile",
    "nota_affidabilita": "Feed ufficiale sul sito dell'ente, risponde, notizie datate e aggiornate",
-   "frequenza": "settimanale"
+   "frequenza": "ogni giro",
+   "frequenza_precedente": "settimanale"
   },
   {
    "sito": "Camera dei deputati (documenti)",
@@ -308,7 +311,8 @@
    "ente": "Camera dei deputati",
    "affidabilita": "Parziale",
    "nota_affidabilita": "Feed ufficiali; i 'temi' della Commissione Finanze si aggiornano di rado, i progetti di legge ogni giorno",
-   "frequenza": "settimanale"
+   "frequenza": "ogni giro",
+   "frequenza_precedente": "settimanale"
   },
   {
    "sito": "Garante privacy",
@@ -375,7 +379,8 @@
    "ente": "Autorità Garante della Concorrenza e del Mercato (AGCM)",
    "affidabilita": "Affidabile",
    "nota_affidabilita": "Feed ufficiale sul sito dell'ente, risponde, notizie datate e aggiornate",
-   "frequenza": "settimanale"
+   "frequenza": "ogni giro",
+   "frequenza_precedente": "settimanale"
   },
   {
    "sito": "COVIP",
@@ -406,7 +411,8 @@
    "ente": "Ministero delle Imprese e del Made in Italy",
    "affidabilita": "Affidabile",
    "nota_affidabilita": "Feed ufficiale sul sito dell'ente, risponde, notizie datate e aggiornate",
-   "frequenza": "settimanale"
+   "frequenza": "ogni giro",
+   "frequenza_precedente": "settimanale"
   },
   {
    "sito": "EBA",
@@ -580,7 +586,8 @@
    "ente": "Banca Centrale Europea",
    "affidabilita": "Affidabile",
    "nota_affidabilita": "Feed ufficiale sul sito dell'ente, risponde, notizie datate e aggiornate Letti tutti i feed generali BCE (esclusi i cambi): il filtro tiene solo ciò che serve.",
-   "frequenza": "settimanale"
+   "frequenza": "ogni giro",
+   "frequenza_precedente": "settimanale"
   },
   {
    "sito": "ESRB",
@@ -600,7 +607,8 @@
    "ente": "Comitato europeo per il rischio sistemico (ESRB)",
    "affidabilita": "Affidabile",
    "nota_affidabilita": "Feed ufficiale sul sito dell'ente, risponde, notizie datate e aggiornate",
-   "frequenza": "settimanale"
+   "frequenza": "ogni giro",
+   "frequenza_precedente": "settimanale"
   },
   {
    "sito": "EDPB",
@@ -630,7 +638,8 @@
    "ente": "Comitato europeo per la protezione dei dati (EDPB)",
    "affidabilita": "Affidabile",
    "nota_affidabilita": "Feed ufficiale sul sito dell'ente, risponde, notizie datate e aggiornate",
-   "frequenza": "settimanale"
+   "frequenza": "ogni giro",
+   "frequenza_precedente": "settimanale"
   },
   {
    "sito": "Parlamento europeo",
@@ -710,7 +719,8 @@
    "ente": "Banca dei Regolamenti Internazionali (BIS)",
    "affidabilita": "Affidabile",
    "nota_affidabilita": "Feed ufficiale sul sito dell'ente, risponde, notizie datate e aggiornate",
-   "frequenza": "settimanale"
+   "frequenza": "ogni giro",
+   "frequenza_precedente": "settimanale"
   },
   {
    "sito": "FSB",
@@ -725,7 +735,8 @@
    "ente": "Financial Stability Board (FSB)",
    "affidabilita": "Affidabile",
    "nota_affidabilita": "Feed ufficiale sul sito dell'ente, risponde, notizie datate e aggiornate",
-   "frequenza": "settimanale"
+   "frequenza": "ogni giro",
+   "frequenza_precedente": "settimanale"
   },
   {
    "sito": "Teleborsa",
@@ -740,7 +751,8 @@
      "categoria": "Notizie"
     }
    ],
-   "frequenza": "settimanale"
+   "frequenza": "ogni giro",
+   "frequenza_precedente": "settimanale"
   },
   {
    "sito": "AMLA",
@@ -798,6 +810,11 @@
     {
      "nome": "ABI - novità",
      "url": "https://www.abi.it/feed/",
+     "categoria": "Notizie"
+    },
+    {
+     "nome": "ABI - comunicati",
+     "url": "https://www.abi.it/category/comunicati/feed/",
      "categoria": "Notizie"
     }
    ]
@@ -970,6 +987,14 @@
      "categoria": "Iter",
      "tipo": "senato_sparql",
      "giorni": 21
+    },
+    {
+     "nome": "Senato - Commissione d'inchiesta sul sistema bancario, finanziario e assicurativo",
+     "url": "https://www.senato.it/30525?seduta_anno=2026",
+     "categoria": "Normativa",
+     "tipo": "elenco_link",
+     "schema": "(PDFServer/(BGT|DF)/\\d+\\.pdf|/CLS/pub/sfs/view/|showdoc)",
+     "nota": "aggiunta il 03/12/2026 (mancava nel confronto con il caricamento manuale della settimana 48); pagina sedute della commissione bicamerale: schema dei link da verificare al primo giro (foglio Stato fonti RSS)"
     }
    ],
    "ente": "Senato della Repubblica",
@@ -1164,6 +1189,22 @@
      "schema": "/[a-z0-9-]{25,}-[a-z0-9]{8}$"
     }
    ]
+  },
+  {
+   "sito": "CIPA",
+   "ente": "CIPA - Convenzione interbancaria per l'automazione",
+   "pagina_apertura": "https://www.cipa.it/attivita/notizie-eventi/index.html",
+   "affidabilita": "Affidabile",
+   "nota_affidabilita": "feed RSS ufficiale (piattaforma della Banca d'Italia): rilevazioni sull'IT nel settore bancario; aggiunta il 03/12/2026 (mancava nel confronto con il caricamento manuale della settimana 48)",
+   "frequenza": "ogni giro",
+   "feed": [
+    {
+     "nome": "CIPA - novità",
+     "url": "https://www.cipa.it/util/index.rss.html",
+     "categoria": "Vigilanza",
+     "prefisso": "CIPA - "
+    }
+   ]
   }
  ],
  "senza_rss": [
@@ -1192,5 +1233,5 @@
    "cosa_fare": "aggiunta il 14/11: Consiglio nazionale dei commercialisti (schemi di parere, principi); feed non verificato; leggere la pagina news dal browser"
   }
  ],
- "nota_frequenza": "Giro leggero (predefinito): solo i siti 'ogni giro'. Giro completo (una volta a settimana o su richiesta): tutti. I siti settimanali tengono le ultime 10-50 notizie, quindi una lettura a settimana non perde nulla (lo verifica il foglio Stato fonti RSS)."
+ "nota_frequenza": "Dal 03/12/2026 tutti i siti si leggono a ogni giro (indicazione dell'utente: non saltare fonti per risparmiare token)."
 }
