@@ -2047,46 +2047,4 @@ body.prdragging .prcanvas{outline:2px dashed var(--pr-sel);outline-offset:-2px}
 .prgrkpi>div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
 .prgrkpi small{font-size:11.5px;color:var(--muted)}.prgrkpi b{font-size:20px}.prgrkpi span{font-size:12px;color:var(--muted)}.prgrkpi .ko b{color:var(--pr-ko)}
 .prgrside tr.ko td{background:color-mix(in srgb,var(--pr-ko) 9%,transparent)}.prgrdet{margin:8px 0 12px}.prgrdet summary{cursor:pointer;font-weight:600}
-
-/* ---- id="studio-v1" ---- */
-
-/* ===== Stile scelto nello Studio di stile (29/11/2026): 55 valori. Base 15.5px; proporzioni = multipli della base ===== */
-:root{
-  --f-display:"Geist",system-ui,sans-serif; --f-body:"Inter",system-ui,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,monospace;
-  --st-base:15.5px;
-  --r:0px; --shadow:none; --shadow-sm:none;
-  --surface:#ffffff; --sunk:#48e5b6; --ink:#000000; --muted:#000000; --line:rgba(0,0,0,.13); --accent:#000000; --accent-soft:#48e5b6;
-  --sb-bg:#48e5b6; --sb-ink:#000000; --sb-muted:#000000; --sb-hover:#ffffff; --sb-active:#ffffff;
-  --st-ess-bg:#ff0026; --st-imp-bg:#fbcf23; --st-inf-bg:#318756; --st-lab-ink:#ffffff;
-}
-html body{font-family:var(--f-body);font-size:15.5px;line-height:1.5}
-/* titoli */
-html body #app h1{font-family:var(--f-display);font-size:calc(var(--st-base)*3.6875);font-weight:700;line-height:1.08;letter-spacing:-.06em}
-html body #app .homehero h1{font-size:calc(var(--st-base)*2.6875)}
-html body #app .lede{font-size:calc(var(--st-base)*.90625)}
-html body #app .eyebrow{font-size:calc(var(--st-base)*1.1)}
-html body #app h2.sect{font-size:var(--st-base);letter-spacing:.3em}
-html body #app .tabs button{font-size:calc(var(--st-base)*1.1375)}
-html body .top nav button,html body #nav button{font-size:calc(var(--st-base)*.825)}
-html body #app thead th{font-size:calc(var(--st-base)*.8625);letter-spacing:.03em;padding:14px 12px}
-html body #app tbody td{font-size:calc(var(--st-base)*.8125);padding:14px 12px}
-html body #app .btn{font-size:calc(var(--st-base)*.9625);font-weight:550;padding:0 10px;border-width:2px}
-html body #app .imp,html body #app .tipo{font-size:calc(var(--st-base)*.875)}
-html body #app .campi .v{font-size:calc(var(--st-base)*.96875)}
-html body #app .campi .k{font-size:calc(var(--st-base)*.975)}
-html body #app .stat .n{font-size:calc(var(--st-base)*1.625);font-weight:700}
-html body #app .stat .l{font-size:calc(var(--st-base)*.8125)}
-/* forme: angoli vivi, bordi da 2px, niente ombre, pulsanti a pillola */
-html body #app .stat,html body #app .card,html body #app .panel,html body #app .riep,html body #app .radio,html body #app .kpi,html body #app .fase4,html body #app .tbl,html body .drawer,html body #app .prcard,html body #app .prfblk{border-radius:0;box-shadow:none;border-width:2px}
-html body #app .stat{padding:8px 11px}
-html body #app .card .body,html body #app .panel,html body #app .prcard{padding:29px}
-html body #app .stats{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-html body #app .riepbar{height:8px}
-html body .logo,html body #app .ralogo,html body #app .riepu{border-radius:0}
-html body .wrap{max-width:1240px}
-html body #app>section+section{margin-top:29px}
-html body .top nav svg,html body #nav svg{width:32px;height:32px;stroke-width:1.1}
-/* etichette di importanza: testo bianco su fondo pieno */
-html body #app .imp[data-i="Essenziale"]{background:var(--st-ess-bg);color:var(--st-lab-ink)}
-html body #app .imp[data-i="Importante"]{background:var(--st-imp-bg);color:var(--st-lab-ink)}
-html body #app .imp[data-i="Informativa"]{background:var(--st-inf-bg);color:var(--st-lab-ink)}
+/* 07/12/2026: lo strato «studio-v1» è stato sostituito da lamina.css (stile Lamina, A5) */

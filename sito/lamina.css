@@ -1,0 +1,208 @@
+/* =====================================================================
+   LAMINA · stile unico del sito (A5, 07/12/2026)
+   Decisione di Nicola: sfondo nero, Onest + Spline Sans Mono, grigi a gradini, primario bianco,
+   colore solo per gli stati. Valori da docs/design.md (proposta 2 · Lamina).
+   Questo foglio si carica DOPO app.css e vince sui vecchi strati (nuovo-stile, caratteri-v3, perla-v4…).
+   ===================================================================== */
+
+/* ---------- 1. token: un solo tema, scuro, qualunque sia la preferenza del browser ---------- */
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"],:root[data-theme="light"]{
+  color-scheme:dark;
+  --l0:#000000; --l1:#0A0A0A; --l2:#141414; --l3:#1C1C1C;
+  --l-line:#1F1F1F; --l-line2:#333333; --l-ink:#EDEDED; --l-mut:#A1A1A1; --l-dim:#8A8A8A;
+  --l-hi:#FF6369; --l-mid:#F2C94C; --l-ok:#45D483;
+  --bg:var(--l0); --surface:var(--l1); --sunk:var(--l2); --panel:var(--l1);
+  --ink:var(--l-ink); --muted:var(--l-mut); --line:var(--l-line);
+  --accent:var(--l-ink); --accent-ink:#0A0A0A; --accent-soft:var(--l2); --accent-2:var(--l-mut); --accent-weak:var(--l2);
+  --fill:var(--l-ink); --fill-ink:#0A0A0A; --gold:var(--l-ink); --gold-soft:var(--l2);
+  --hi:var(--l-hi); --mid:var(--l-mid); --lo:var(--l-ok); --info:var(--l-mut); --bad:var(--l-hi);
+  --hi-soft:#2A1214; --mid-soft:#2A2410; --lo-soft:#0F2619;
+  --team:var(--l-ink); --team-soft:var(--l2);
+  --t-norm:var(--l-mut); --t-gu:var(--l-mut); --t-art:var(--l-mut); --t-puma:var(--l-mut);
+  --sb-bg:var(--l1); --sb-ink:var(--l-ink); --sb-muted:var(--l-mut); --sb-hover:var(--l2); --sb-active:var(--l2); --sb-line:var(--l-line);
+  --hero-bg:var(--l1); --hero-ink:var(--l-ink); --hero-mut:var(--l-mut); --hero-kpi:var(--l2); --hero-kpi-h:var(--l3); --hero-line:var(--l-line);
+  --sel-bg:var(--l3); --sel-ink:var(--l-ink); --focus:var(--l-ink);
+  --shadow:none; --shadow-sm:none; --r:12px;
+  --f-body:"Onest",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-display:"Onest",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-title:"Onest",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"Spline Sans Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+
+/* ---------- 2. base ---------- */
+html{background:var(--l0)}
+html body{background:var(--l0);color:var(--l-ink);font-family:var(--f-body);font-size:15px;line-height:1.5;letter-spacing:0;padding-left:0!important;-webkit-font-smoothing:antialiased}
+html body h1,html body h2,html body h3,html body h4{font-family:var(--f-display);color:var(--l-ink);letter-spacing:-.01em}
+html body h1{font-size:28px;line-height:1.15;font-weight:600;letter-spacing:-.02em}
+html body h2{font-size:18px;font-weight:600}
+html body h3{font-size:15px;font-weight:600}
+html body .lede,html body .sub,html body p.sub{color:var(--l-mut)}
+html body a{color:var(--l-ink);text-decoration-color:var(--l-line2);text-underline-offset:3px}
+html body a:hover{text-decoration-color:var(--l-ink)}
+html body ::selection{background:#EDEDED;color:#0A0A0A}
+html body :focus-visible{outline:2px solid var(--l-ink);outline-offset:2px}
+html body code,html body kbd,html body .mono,html body .num{font-family:var(--f-mono)}
+html body .eyebrow{font-family:var(--f-mono);font-size:12px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--l-mut)}
+html body .eyebrow span{color:var(--l-mut)}
+html body .bcsep{color:var(--l-line2)}
+html body .upd{font-family:var(--f-mono);font-size:12px;color:var(--l-mut)}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- 3. barra in alto e tendine (menu E) ---------- */
+html body .lam-top{position:sticky;top:0;z-index:60;background:#000;border-bottom:1px solid var(--l-line);
+  padding-top:env(safe-area-inset-top,0px)}
+/* niente backdrop-filter: renderebbe la barra il riferimento dei pannelli fissi su telefono */
+.lm-bar{display:flex;align-items:center;gap:6px;max-width:1440px;margin:0 auto;height:52px;
+  padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.lm-brand{display:flex;align-items:center;gap:9px;background:none;border:0;color:var(--l-ink);font:600 15px/1 var(--f-body);letter-spacing:-.01em;padding:6px 8px 6px 0;margin-right:10px;cursor:pointer;white-space:nowrap}
+.lm-brand i{font-style:normal;color:var(--l-mut)}
+.lm-logo{width:22px;height:22px;color:var(--l-ink)}
+.lm-menu{display:flex;align-items:center;gap:2px;flex:1;min-width:0}
+.lm-g{position:relative}
+.lm-gb{display:flex;align-items:center;gap:6px;height:32px;padding:0 10px;border-radius:8px;border:0;background:none;color:var(--l-mut);
+  font:500 14px/1 var(--f-body);cursor:pointer;white-space:nowrap}
+.lm-gb:hover,.lm-gb[aria-expanded="true"]{color:var(--l-ink);background:var(--l2)}
+.lm-g.on>.lm-gb{color:var(--l-ink)}
+.lm-g.on>.lm-gb::after{content:"";position:absolute;left:10px;right:10px;bottom:-10px;height:1px;background:var(--l-ink)}
+.lm-gb svg{opacity:.7;flex:none}
+.lm-p{position:absolute;top:calc(100% + 10px);left:0;min-width:300px;max-width:min(380px,calc(100vw - 32px));background:var(--l1);border:1px solid var(--l-line2);
+  border-radius:12px;padding:6px;z-index:70;display:grid;gap:2px}
+.lm-p[hidden]{display:none!important}
+.lm-i{display:grid;gap:2px;text-align:left;width:100%;background:none;border:0;border-radius:8px;padding:9px 10px;color:var(--l-ink);cursor:pointer;font-family:var(--f-body)}
+.lm-i b{font-size:14px;font-weight:500;display:flex;align-items:center;gap:8px}
+.lm-i span{font-size:12.5px;color:var(--l-mut);line-height:1.35}
+.lm-i:hover,.lm-i:focus-visible{background:var(--l2)}
+.lm-i[aria-current="true"]{background:var(--l2)}
+.lm-i[aria-current="true"] b::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--l-ink);flex:none}
+.navbadge{font:500 11px/1 var(--f-mono);padding:3px 6px;border-radius:99px;background:var(--hi-soft);color:var(--l-hi)}
+.lm-tools{display:flex;align-items:center;gap:4px;margin-left:auto}
+.lm-tools .lm-p{left:auto;right:0}
+.lm-cerca .lm-gb{border:1px solid var(--l-line2);color:var(--l-mut);padding:0 8px 0 10px}
+.lm-cerca kbd{font:400 11px/1 var(--f-mono);border:1px solid var(--l-line2);border-radius:4px;padding:2px 5px;color:var(--l-mut)}
+.lm-pcerca{width:min(520px,calc(100vw - 32px));max-width:none;padding:8px}
+.lm-qwrap input{width:100%;height:38px;border-radius:8px;border:1px solid var(--l-line2);background:var(--l0);color:var(--l-ink);padding:0 12px;font:16px var(--f-body)}
+#lm-ris{max-height:min(60vh,520px);overflow:auto;margin-top:6px}
+.lm-rs h3{font:400 11.5px/1 var(--f-mono);color:var(--l-mut);margin:10px 10px 4px;letter-spacing:0}
+.lm-vuoto{font-size:13px;color:var(--l-mut);margin:10px}
+.lm-utente .lm-gb{padding:0 8px}
+.lm-utente .role,html body .lam-top .role{font-family:var(--f-mono)!important;font-size:12px!important;letter-spacing:0!important;text-transform:none!important;background:none!important;border:0!important;padding:0!important;color:var(--l-mut)!important;font:400 12px/1 var(--f-mono);color:var(--l-mut);background:none;border:0;padding:0;text-transform:none;letter-spacing:0}
+.lm-pu{min-width:280px;padding:10px}
+.lm-pu .modosel{display:grid;gap:6px;color:var(--l-mut);font-size:12.5px;margin:2px 4px 8px}
+.lm-pu .modosel select{width:100%;height:36px;border-radius:8px;background:var(--l0);border:1px solid var(--l-line2);color:var(--l-ink);padding:0 10px;font:14px var(--f-body)}
+.lm-pu .sidefoot{border-top:1px solid var(--l-line);margin-top:8px;padding:10px 4px 2px;font-size:12px;color:var(--l-mut);line-height:1.5}
+.lm-pu .sidefoot b{color:var(--l-ink);font-weight:500}
+.lm-burger{display:none;margin-left:auto;height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--l-line2);background:none;color:var(--l-ink);font:500 14px var(--f-body);cursor:pointer}
+.lm-sub{border-bottom:1px solid var(--l-line);background:var(--l0)}
+.lm-subin{display:flex;gap:4px;align-items:center;overflow-x:auto;padding-block:8px}
+.lm-subt{font:400 12px var(--f-mono);color:var(--l-mut);margin-right:8px;white-space:nowrap}
+.lm-sub button{height:30px;padding:0 10px;border-radius:8px;border:0;background:none;color:var(--l-mut);font:500 13.5px var(--f-body);white-space:nowrap;cursor:pointer}
+.lm-sub button[aria-current="true"]{background:var(--l2);color:var(--l-ink)}
+@media (max-width:1180px){ .lm-cerca .lm-gb span,.lm-cerca kbd{display:none} .lm-gb{padding:0 8px;font-size:13.5px} }
+@media (max-width:980px){
+  .lm-burger{display:block}
+  .lm-menu{display:none}
+  .lm-tools{margin-left:0}
+  body.lm-aperto .lm-menu{display:grid;position:fixed;left:0;right:0;top:calc(52px + env(safe-area-inset-top,0px));bottom:0;overflow:auto;background:var(--l0);
+    padding:10px max(16px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px));align-content:start;gap:14px;z-index:65}
+  body.lm-aperto #menu .lm-g>.lm-gb{pointer-events:none;height:auto;padding:4px 10px;font:400 12px var(--f-mono);color:var(--l-mut);background:none}
+  body.lm-aperto #menu .lm-g>.lm-gb svg,body.lm-aperto #menu .lm-g.on>.lm-gb::after{display:none}
+  body.lm-aperto .lm-menu .lm-p{position:static;max-width:none;min-width:0;border:0;padding:0;background:none}
+  body.lm-aperto{overflow:hidden}
+  .lm-tools .lm-p{position:fixed;left:16px;right:16px;top:calc(60px + env(safe-area-inset-top,0px));width:auto;max-width:none;min-width:0}
+}
+@media (max-width:520px){ .lm-brand span{display:none} .lm-bar{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))} }
+
+/* ---------- 4. contenitori e intestazioni delle pagine ---------- */
+html body .wrap{max-width:1440px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+html body .head{padding-top:28px;padding-bottom:8px}
+html body .banner{background:var(--l1);color:var(--l-mut);border-bottom:1px solid var(--l-line);font-size:13px}
+html body .banner .wrap{padding-left:max(20px,env(safe-area-inset-left,0px))}
+html body #vp-prog{background:var(--l-ink)}
+
+/* superfici: niente ombre, niente sfumature, bordo da 1 px */
+html body .card,html body .panel,html body .box,html body .empty,html body .fwpanel,html body .tile,html body .hm,html body .dx-card,html body .vcard,html body article.v{
+  background:var(--l1);border:1px solid var(--l-line);box-shadow:none;border-radius:12px}
+html body .empty{color:var(--l-mut)}
+html body .empty strong{color:var(--l-ink)}
+
+/* ---------- 5. pulsanti, campi, pillole ---------- */
+html body .btn{background:var(--l1);color:var(--l-ink);border:1px solid var(--l-line2);border-radius:8px;box-shadow:none;font-family:var(--f-body);font-weight:500}
+html body .btn:hover{background:var(--l2);border-color:#4a4a4a}
+html body .btn.primary,html body .btn.pri,html body .btn.dark,html body .btn.acc,html body .btn-primary,html body button.primary{background:var(--l-ink);color:#0A0A0A;border-color:var(--l-ink)}
+html body .btn.primary:hover,html body .btn.pri:hover,html body .btn.dark:hover,html body .btn.acc:hover,html body .btn-primary:hover{background:#ffffff;color:#000}
+html body .btn.danger,html body .btn.bad{color:var(--l-hi);border-color:#5a2427}
+html body .linkbtn{color:var(--l-ink)}
+html body input:not([type=checkbox]):not([type=radio]):not([type=range]),html body select,html body textarea{background:var(--l0);color:var(--l-ink);border:1px solid var(--l-line2);border-radius:8px;font-family:var(--f-body)}
+html body input::placeholder,html body textarea::placeholder{color:var(--l-dim)}
+html body input:focus,html body select:focus,html body textarea:focus{border-color:var(--l-ink);outline:none}
+html body .search{background:var(--l0);border:1px solid var(--l-line2);border-radius:8px;color:var(--l-mut)}
+html body .search input{border:0!important;background:transparent!important}
+html body input[type=checkbox],html body input[type=radio],html body input[type=range]{accent-color:#EDEDED}
+html body .chip,html body .pill,html body .tag,html body .badge{border-radius:99px;font-family:var(--f-body)}
+
+/* ---------- 6. tabelle ---------- */
+html body table{border-color:var(--l-line)}
+html body thead th,html body th{background:var(--l1);color:var(--l-mut);font-weight:500;border-color:var(--l-line)}
+html body td{border-color:var(--l-line)}
+html body tbody tr:hover>td{background:rgba(255,255,255,.02)}
+
+/* ---------- 7. pannello di dettaglio, notifiche, barra indietro ---------- */
+html body #drawer{color:var(--l-ink)}
+html body #drawer>*,html body .drawer,html body .dpanel{background:var(--l1);border-color:var(--l-line2);box-shadow:none}
+html body .toast{background:var(--l-ink);color:#0A0A0A;border:0;box-shadow:none;border-radius:10px}
+html body .vpback{background:var(--l1);color:var(--l-ink);border:1px solid var(--l-line2);box-shadow:none}
+
+@media (prefers-reduced-motion:reduce){ html body *{animation-duration:.01ms!important;transition-duration:.01ms!important} }
+
+/* ---------- 8. pulsante «schermo intero»: in basso a destra, solo icona ---------- */
+html body #vpfullfix{top:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 16px)!important;right:calc(env(safe-area-inset-right,0px) + 16px)!important}
+html body #vpfullfix .vpback{width:36px;height:36px;padding:0;justify-content:center;border-radius:10px;background:var(--l1)!important;color:var(--l-mut)!important;border:1px solid var(--l-line2)!important;box-shadow:none!important}
+html body #vpfullfix .vpback span{display:none}
+
+/* ---------- 9. scala tipografica Lamina (sostituisce lo strato studio-v1) ---------- */
+html body #app h1{font-family:var(--f-display);font-size:28px;font-weight:600;line-height:1.15;letter-spacing:-.02em}
+html body #app .homehero h1{font-size:28px}
+html body #app .lede{font-size:15px;color:var(--l-mut);max-width:72ch}
+html body #app .eyebrow{font-size:12px}
+html body #app h2{font-size:18px;font-weight:600;letter-spacing:-.01em}
+html body #app h2.sect{font:600 16px/1.3 var(--f-display);letter-spacing:-.01em;text-transform:none;color:var(--l-ink)}
+html body #app h2.sect span,html body #app h2.sect small{font:400 13px/1.4 var(--f-body);letter-spacing:0;text-transform:none;color:var(--l-mut)}
+html body #app .tabs button{font-size:14px;font-weight:500}
+html body #app thead th{font:500 12.5px/1.3 var(--f-body);letter-spacing:0;text-transform:none;padding:10px 12px;color:var(--l-mut);background:var(--l1)}
+html body #app tbody td{font-size:13.5px;padding:9px 12px}
+html body #app .btn{font-size:13.5px;font-weight:500;border-width:1px;min-height:32px}
+html body #app .btn.sm{min-height:28px;font-size:13px}
+html body #app .campi .k{font-size:13px;color:var(--l-mut)}
+html body #app .campi .v{font-size:14.5px}
+html body #app .stat .n{font:500 24px/1.1 var(--f-mono);letter-spacing:-.02em}
+html body #app .stat .l{font-size:12.5px;color:var(--l-mut)}
+html body #app .stat,html body #app .card,html body #app .panel,html body #app .riep,html body #app .radio,html body #app .kpi,html body #app .fase4,html body #app .tbl,html body .drawer,html body #app .prcard,html body #app .prfblk{border-radius:12px;box-shadow:none;border-width:1px;border-color:var(--l-line);background:var(--l1)}
+html body #app .stat{padding:12px 14px}
+html body #app .card .body,html body #app .panel,html body #app .prcard{padding:18px 20px}
+html body #app .stats{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+html body #app>section+section{margin-top:24px}
+/* importanza: pillola con pallino, colore solo per lo stato */
+html body #app .imp{border-radius:99px;padding:2px 9px 2px 8px;font:500 12px/1.5 var(--f-body);display:inline-flex;align-items:center;gap:6px;background:var(--l2);color:var(--l-ink);border:1px solid var(--l-line2)}
+html body #app .imp::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--l-mut);flex:none}
+html body #app .imp[data-i="Essenziale"]{background:var(--hi-soft);border-color:#4a1d20;color:#ffb3b6}
+html body #app .imp[data-i="Essenziale"]::before{background:var(--l-hi)}
+html body #app .imp[data-i="Importante"]{background:var(--mid-soft);border-color:#4a3f17;color:#f7dc8a}
+html body #app .imp[data-i="Importante"]::before{background:var(--l-mid)}
+html body #app .imp[data-i="Informativa"]{background:var(--l2);color:var(--l-mut)}
+/* sezioni apribili: titolo normale, niente maiuscole spaziate */
+html body #app .acc-h,html body #app h2.sect.acc-h{font:600 16px/1.3 var(--f-display);letter-spacing:-.01em;text-transform:none;color:var(--l-ink)}
+html body #app .acc-h small,html body #app .acc-h .sub,html body #app .acc-h span:not(.acc-car){letter-spacing:0;text-transform:none}
+
+/* ---------- 10. home: niente riquadro decorativo ---------- */
+html body .homehero{background:var(--l0)!important;background-image:none!important;color:var(--l-ink)!important;border:0!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important}
+html body .homehero::before,html body .homehero::after{display:none!important}
+
+/* ---------- 11. telefono: niente sbordi nelle intestazioni apribili ---------- */
+html body #app .acc-h,html body #app .fwhmhead{min-width:0;flex-wrap:wrap}
+html body #app .fwhmhead>div,html body #app .acc-h>div{min-width:0;max-width:100%}
+html body #app .esvista{display:flex;flex-wrap:wrap;align-items:center;gap:6px;max-width:100%}
+html body #app .esvista select{max-width:100%;min-width:0}
+
+/* ---------- 12. mappe di calore: scala scura, dal grigio al rosso ---------- */
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"],:root[data-theme="light"]{
+  --hm0:#0E0E0E; --hm1:#1A1A1A; --hm2:#3A3115; --hm3:#4D2619; --hm4:#62202A }

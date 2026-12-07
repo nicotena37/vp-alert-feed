@@ -1,9 +1,10 @@
-<!doctype html><html lang="it"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="it"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#000;color:#ededed}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Compliance dyAInamic</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;550;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script><script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="lamina.css">
 
 <!-- 05/12/2026: tolte le migrazioni una tantum della settimana 45 (già eseguite: config/import_alert_45b e config/utilita_v2_45) -->
 
@@ -12,14 +13,24 @@
 
 
 
-<header class="top">
-  <div class="wrap">
-    <div class="brand"><button type="button" class="brandbtn" data-home="1" aria-label="Compliance dyAInamic, torna alla home"><span class="logo"><svg class="logomark" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#21508f"/><stop offset="1" stop-color="#0c2550"/></linearGradient><linearGradient id="lgO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1d995"/><stop offset="1" stop-color="#c39a43"/></linearGradient></defs><rect x="1" y="1" width="38" height="38" rx="10" fill="url(#lgG)" stroke="rgba(229,201,131,.55)"/><path d="M9.5 21.5l6.2 6.2L27 15.8" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 15.8l4.6-5.4M27 15.8l5.6 3.2M31.6 10.4l1 9" fill="none" stroke="url(#lgO)" stroke-width="1.3" stroke-linecap="round"/><circle cx="27" cy="15.8" r="2.9" fill="url(#lgO)"/><circle cx="31.6" cy="10.4" r="1.9" fill="url(#lgO)"/><circle cx="32.6" cy="19" r="1.7" fill="url(#lgO)"/></svg><span class="logotxt"><span class="logoword">Compliance dy<span class="logoai">AI</span>namic</span></span></span></button><span class="role" id="role" hidden></span></div>
-    <label class="modosel" id="modowrap" hidden><span>Ambiente</span><select id="modo" aria-label="Ambiente di visualizzazione"><option value="team">Team (redazione)</option><option value="cliente">Cliente (vista del cliente)</option></select></label>
-    <nav class="nav" id="nav" aria-label="Sezioni"></nav>
-    <div class="sidefoot" id="sidefoot"></div>
+<header class="lam-top" id="lamtop">
+  <div class="lm-bar">
+    <button type="button" class="lm-brand" data-home="1" aria-label="Compliance dyAInamic, torna alla home"><svg class="lm-logo" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 12.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Compliance dy<i>AI</i>namic</span></button>
+    <button type="button" class="lm-burger" data-menu="tutto" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="lm-menu" id="menu" aria-label="Sezioni"></nav>
+    <div class="lm-tools">
+      <div class="lm-g lm-cerca"><button type="button" id="lm-cerca" class="lm-gb" data-menu="cerca" aria-expanded="false" aria-controls="lm-cerca-p"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Cerca</span><kbd>/</kbd></button>
+        <div class="lm-p lm-pcerca" id="lm-cerca-p" hidden><label class="lm-qwrap"><span class="vh">Cerca nel sito</span><input id="lm-q" type="search" autocomplete="off" placeholder="Cerca pagine, alert, iter…"></label><div id="lm-ris" aria-live="polite"></div></div></div>
+      <div class="lm-g lm-utente"><button type="button" class="lm-gb" data-menu="utente" aria-expanded="false" aria-controls="lm-u-p"><span class="role" id="role" hidden></span><span id="lm-u-lbl" class="vh">Area utente</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span class="vh">Area utente</span></button>
+        <div class="lm-p lm-pu" id="lm-u-p" hidden>
+          <label class="modosel" id="modowrap" hidden><span>Ambiente</span><select id="modo" aria-label="Ambiente di visualizzazione"><option value="team">Team (redazione)</option><option value="cliente">Cliente (vista del cliente)</option></select></label>
+          <button type="button" class="lm-i" data-door="guida"><b>Guida operativa</b><span>Come si usa il sito</span></button>
+          <div class="sidefoot" id="sidefoot"></div>
+        </div></div>
+    </div>
   </div>
 </header>
+<div id="subnav" class="lm-sub" hidden></div>
 <div id="vp-prog" aria-hidden="true"></div>
 <div class="banner" id="banner" hidden></div>
 <div id="app"><div class="wrap loading">Caricamento dell'alert…</div></div>

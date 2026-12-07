@@ -252,7 +252,7 @@ const sortData = (a,b)=> (b.campi.Data||"").localeCompare(a.campi.Data||"") || s
 
 /* ===================== Render: struttura ===================== */
 function render(){
-  const role=$("#role"), nav=$("#nav"), banner=$("#banner");
+  const role=$("#role"), nav=$("#menu"), banner=$("#banner");
   if(!S.ready && !S.stale){ return; }
   if(!S.dbOk){
     role.hidden=true; nav.innerHTML=""; banner.hidden=true;
@@ -437,7 +437,7 @@ function homeDash(){
   const mx=Math.max(1,...Object.values(perT)), righe=rel.slice(0,8);
   const bar=(v,cl)=>`<span class="crubar"><i style="width:${Math.max(2,Math.min(100,v))}%;background:${cl}"></i></span>`;
   const colImp=v=>v>=80?RED:v>=65?YEL:"var(--ink)";
-  const map=righe.length?`<div class="crum"><div class="crumh"><h3>Risk heatmap</h3><span>prime 8 tematiche per priorità · clicca per il dettaglio in Statistiche</span></div>
+  const map=righe.length?`<div class="crum"><div class="crumh"><h3>Mappa del rischio</h3><span>prime 8 tematiche per priorità · clicca per il dettaglio in Statistiche</span></div>
     <div class="crumscroll"><table class="crut"><thead><tr><th>Tematica</th><th>Priorità</th><th>Rischio assoluto</th><th class="n">Prob. sanzione 12 mesi</th><th>Peso notizie 30 gg</th><th class="n">Sanzioni 3 anni</th><th>Prossima scadenza</th></tr></thead><tbody>
     ${righe.map((r,i)=>{ const a=ass[r.nome]||{}, pn=perT[r.nome]||0, px=prossima[r.nome];
       return `<tr data-door="statistiche" tabindex="0"><td><span class="crurk">${i+1}</span>${esc(r.nome)}${r.allerta?' <span class="crual">allerta</span>':""}</td>
@@ -461,7 +461,7 @@ function homeCal(){
   for(let g=1;g<=giorni;g++){ const dd=`${ym}-${String(g).padStart(2,"0")}`, xs=ev.filter(x=>x.data===dd);
     celle.push(`<div class="hcd ${dd===o?"oggi":""} ${dd<o?"pass":""}"><span class="hcn">${g}</span>${xs.map(x=>`<button type="button" class="hce ${x.tipo} ${hmScaduto(x)?"late":x.stato==="fatto"?"done":""} ${S.homeSel===x.id?"on":""}" data-hsel="${esc(x.id)}" title="${esc(x.titolo+" · "+(x.chi||""))}"><b>${esc(x.titolo)}</b><small>${esc(x.chi||"")}</small></button>`).join("")}</div>`); }
   const nome=d0.toLocaleDateString("it-IT",{month:"long",year:"numeric"});
-  return `<section class="wrap hcal" aria-labelledby="hct"><div class="hchead"><h2 id="hct" class="sect">Compliance team calendar <span>attività e scadenze, chi le fa${S.dati.attivita?.prova?" · dati di prova":""}</span></h2>
+  return `<section class="wrap hcal" aria-labelledby="hct"><div class="hchead"><h2 id="hct" class="sect">Calendario del team compliance <span>attività e scadenze, chi le fa${S.dati.attivita?.prova?" · dati di prova":""}</span></h2>
     <div class="hcnav"><button type="button" class="btn sm" data-hmese="-1" aria-label="Mese precedente">‹</button><b>${esc(nome)}</b><button type="button" class="btn sm" data-hmese="1" aria-label="Mese successivo">›</button>${off?`<button type="button" class="linkbtn" data-hmese="0">oggi</button>`:""}</div></div>
     <div class="hcgrid" role="grid">${["lun","mar","mer","gio","ven","sab","dom"].map(x=>`<div class="hcw">${x}</div>`).join("")}${celle.join("")}</div>
     <p class="sub hcleg"><i class="task"></i> attività del team <i class="legge"></i> scadenza di legge o di vigilanza <i class="late"></i> scaduta</p>
@@ -473,7 +473,7 @@ function homeTimeline(){
   const X=d=>((new Date(d)-t0)/(t1-t0)*100).toFixed(2), xo=X(o), fz=[...new Set(F.map(x=>x.funzione))];
   const mesi=[]; const c=new Date(t0); c.setDate(1); c.setMonth(c.getMonth()+1); while(c<t1){ mesi.push(`<span style="left:${X(isoLocale(c))}%">${c.toLocaleDateString("it-IT",{month:"short"})}${c.getMonth()===0?" "+c.getFullYear():""}</span>`); c.setMonth(c.getMonth()+1); }
   const sel=S.homeSel&&F.find(x=>x.id===S.homeSel);
-  return `<section class="wrap htl" aria-labelledby="htt"><h2 id="htt" class="sect">Action plan per funzione <span>linea del tempo${S.dati.attivita?.prova?" · dati di prova":""}; clicca un'attività per la descrizione</span></h2>
+  return `<section class="wrap htl" aria-labelledby="htt"><h2 id="htt" class="sect">Piano d'azione per funzione <span>linea del tempo${S.dati.attivita?.prova?" · dati di prova":""}; clicca un'attività per la descrizione</span></h2>
     <div class="htlscroll"><div class="htlin"><div class="htlmesi">${mesi.join("")}</div><div class="htloggi" style="left:${xo}%"><span>oggi</span></div>
     ${fz.map(f=>{ const xs=F.filter(x=>x.funzione===f).sort((a,b)=>a.data.localeCompare(b.data)), late=xs.filter(hmScaduto), xr=late.length?X(late[late.length-1].data):null;
       return `<div class="htlane"><span class="htlf">${esc(f)}</span><div class="htlrail"><i class="htline"></i>${xr!=null?`<i class="htline late" style="width:${Math.max(0,xo-0)}%"></i>`:""}
@@ -485,10 +485,10 @@ function homeTimeline(){
 /* renderHome: la versione valida è più in basso (copia vecchia tolta il 07/12/2026) */
 
 /* ===================== Pagine di lavoro ===================== */
-const PAGINE={alert:"Alert normativo",framework:"Framework e tematiche",iter:"Iter normativo",statistiche:"Statistiche e previsioni",sanzioni:"Sanzioni",processi:"Mappa dei processi",policy:"Gestione delle policy",guida:"Guida operativa"};
+const PAGINE={alert:"Alert della settimana",framework:"Temi e framework",iter:"Iter normativi",statistiche:"Indicatori e previsioni",sanzioni:"Sanzioni del settore",processi:"Libreria dei processi",policy:"Policy interne",guida:"Guida operativa"};
 const ICONE={dora:'<path d="M12 3l8 4v5c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V7z"/><path d="M8.5 12.5h7M12 9v7"/>',processi:'<rect x="2" y="3" width="6" height="5" rx="1"/><rect x="16" y="3" width="6" height="5" rx="1"/><rect x="9" y="16" width="6" height="5" rx="1"/><path d="M8 5.5h8M5 8v4h14V8M12 12v4"/>',home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',alert:'<path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',framework:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',statistiche:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',iter:'<circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12h3M14 12h3"/>',policy:'<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8 13h8M8 17h5"/>',sanzioni:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',guida:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6M9 11h6"/>',qualita:'<path d="M4 19h16"/><path d="M7 16V10M12 16V6M17 16v-4"/>',strumenti:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>'};
 const ico=k=>ICONE[k]?`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONE[k]}</svg>`:"";
-const ALTRE={notizie:"Notizie normative",scadenzario:"Scadenzario"};       // raggiungibili dal link, non più nel menu
+const ALTRE={notizie:"Notizie dalle autorità",scadenzario:"Scadenzario"};       // raggiungibili dal link, non più nel menu
 const ALERTT={lavoro:{nome:"Alert lavoro",desc:"L'alert redatto dal team: ogni voce è controllata e classificata prima della pubblicazione.",team:"Le voci del FILTRO LAVORO: controlla importanza, funzioni e segnalazioni, poi pubblica."},
   auto:{nome:"Alert automatico",desc:"L'alert prodotto dal filtro automatico su Gazzette e fonti, con impatto e uffici proposti.",team:"Le voci dell'alert automatico, con impatto, uffici e motivo proposti dal filtro."}};
 const tipoA=x=>x.alert==="auto"?"auto":"lavoro";
@@ -513,14 +513,6 @@ const addDays=(iso,n)=>{ const d=new Date(iso+"T12:00:00"); d.setDate(d.getDate(
 const fmtEuro=v=>v>=1e6?(v/1e6).toLocaleString("it-IT",{maximumFractionDigits:1})+" mln €":v.toLocaleString("it-IT",{maximumFractionDigits:0})+" €";
 const norm=s=>String(s||"").toLowerCase();
 function statoFw(f){ const o=oggiISO(); if(f.applicazione&&f.applicazione>o) return {k:"arrivo",t:"In arrivo",c:"mid"}; if(f.prossima) return {k:"cambia",t:"In applicazione, con novità",c:"acc"}; return {k:"vigore",t:"In applicazione",c:"lo"}; }
-function pageNav(cur){
-  const T=S.modo==="team";
-  $("#role").hidden=false; $("#role").className="role"+(T?" team":""); $("#role").textContent=T?"Team":"Vista cliente";
-  const nome=k=>k==="home"?"Home":k==="strumenti"?"Strumenti":k==="qualita"?(()=>{ const n=qlProblemi().length; return `Qualità dei dati${n?`<span class="navbadge" title="${n} dati da controllare">${n}</span>`:""}`; })():PAGINE[k];
-  $("#nav").innerHTML=GRUPPI.filter(([g])=>g!=="Redazione"||teamMode()).map(([g,ks])=>`${g?`<div class="navgrp" aria-hidden="true">${g==="Redazione"?"Back office":g}</div>`:""}`+ks.map(k=>k==="home"?`<button type="button" data-home="1" aria-current="${cur==="home"}">${ico("home")}Home</button>`:`<button type="button" data-door="${k}" aria-current="${k===cur}">${ico(k)}${nome(k)}</button>`).join("")+(g.startsWith("3")?`<button type="button" data-raapri="1" aria-current="${cur==="ra"}">${ico("ra")}Risk assessment</button>`:"")).join("")+doraNavHTML(cur);
-  if(S.doraMenu&&!DORA_D&&!DORA_ERR) doraCarica();
-  sideFoot();
-}
 function pagehead(k,titolo,lede,dato){
   const u=dato?.aggiornato;
   return `<section class="wrap head"><div class="headrow"><div><div class="eyebrow ${S.modo==="team"?"team":""}">${gruppoDi(k)?`<span>${esc(gruppoDi(k))}</span><span class="bcsep">/</span>`:""}<span>${esc(PAGINE[k]||ALTRE[k]||"")}</span></div><h1>${titolo}</h1><p class="lede">${lede}</p></div>${u?`<span class="upd">Dati dell'alert al ${fmtD(u)}</span>`:""}</div>`;
@@ -625,9 +617,6 @@ const dxAddY=(s,n)=>{ if(!s) return ""; const d=new Date(s+"T12:00:00"); d.setFu
 const dxId=()=>Math.random().toString(36).slice(2,9);
 function dxHash(s){ let h=0; for(const c of String(s)) h=(h*31+c.charCodeAt(0))|0; return "h"+(h>>>0).toString(36); }
 
-function doraNavHTML(cur){
-  return `<div class="navgrp" aria-hidden="true">Ambienti</div><button type="button" data-dxgo="panoramica" aria-current="${cur==="dora"}">${ico("dora")}DORA</button>`;
-}
 
 function renderDora(){
   pageNav("dora");
@@ -637,7 +626,7 @@ function renderDora(){
   if(!DX.st){ $("#app").innerHTML=`<div class="wrap loading">Carico il vostro profilo DORA…</div>`; return; }
   const st=DX.st, profilo=!st.per||DX.tab==="profilo";
   const P=(DORA_D.perimetri||[]).find(p=>p.id===st.per);
-  const head=`<section class="wrap head dx-head"><div class="headrow"><div><div class="eyebrow"><span>Ambienti</span><span class="bcsep">/</span><span>DORA · Consulenza</span></div>
+  const head=`<section class="wrap head dx-head"><div class="headrow"><div><div class="eyebrow"><span>Consulenza</span><span class="bcsep">/</span><span>DORA</span></div>
     <h1>DORA, passo per passo</h1><p class="lede">Strumenti per svolgere gli obblighi del Regolamento (UE) 2022/2554 e degli atti attuativi: autovalutazione, piano, incidenti, fornitori, test, documenti e un consulente a cui fare domande.</p></div>
     ${st.per?`<div class="dx-headside"><button type="button" class="dx-sos" data-dxgo="incidente">Ho un incidente TIC</button></div>`:""}</div>
     ${st.per?`<div class="dx-prof"><span><b>${dxE(P?P.nome:st.per)}</b> · ${P&&P.regime==="semplificato"?"quadro semplificato (art. 16)":"quadro completo (artt. 5-15)"}${st.micro?" · microimpresa":""}${st.tlpt==="si"?" · identificata per il TLPT":""}</span><button type="button" class="btn sm" data-dxgo="profilo">Cambia profilo</button></div>`:""}
@@ -1042,14 +1031,14 @@ function timeline(it,pts,sel,da,a){
 }
 function pgIter(){
   const D=S.dati.iter; const o=oggiISO();
-  if(!D||D.vuoto||!D.iter) return pagehead("iter","Iter normativo","Ogni norma dalla proposta agli aggiornamenti dopo la pubblicazione.")+`</section><div class="wrap work">${vuotoDati("Gli iter")}</div>`;
+  if(!D||D.vuoto||!D.iter) return pagehead("iter","Iter normativi","Ogni norma dalla proposta agli aggiornamenti dopo la pubblicazione.")+`</section><div class="wrap work">${vuotoDati("Gli iter")}</div>`;
   const it=S.pg.open&&D.iter.find(i=>i.nome===S.pg.open);
   if(it) return iterDettaglio(it,D);
   const q=norm(S.pg.q);
   const list=D.iter.filter(it=>!q||norm(it.nome+" "+it.norma+" "+(it.sintesi||"")+" "+it.eventi.map(e=>e.evento+" "+e.atto).join(" ")).includes(q)).sort((a,b)=>(a.ordine??99)-(b.ordine??99));
-  return pagehead("iter","Iter normativo","Ogni norma dall'inizio (proposta, negoziato, pubblicazione) fino agli aggiornamenti dopo la pubblicazione: entrata in vigore, recepimento in Italia, atti delegati, modifiche e possibili sviluppi.",D)+`
+  return pagehead("iter","Iter normativi","Ogni norma dall'inizio (proposta, negoziato, pubblicazione) fino agli aggiornamenti dopo la pubblicazione: entrata in vigore, recepimento in Italia, atti delegati, modifiche e possibili sviluppi.",D)+`
     <div class="pagebar">${pgSearch("Cerca norma, atto, evento…")}</div></section>
-    <div class="wrap work">${q?"":scadenzeTop()}<h2 class="sect">All pipelines</h2><div class="iterlist">${list.length?list.map(it=>{ const pts=puntiIter(it), nx=pts.find(e=>e.data>=o&&!e.agg), [da]=finestra(pts,false), ult=[...pts].reverse().find(p=>p.data<o&&!p.agg);
+    <div class="wrap work">${q?"":scadenzeTop()}<h2 class="sect">Tutti gli iter</h2><div class="iterlist">${list.length?list.map(it=>{ const pts=puntiIter(it), nx=pts.find(e=>e.data>=o&&!e.agg), [da]=finestra(pts,false), ult=[...pts].reverse().find(p=>p.data<o&&!p.agg);
       return `<button type="button" class="iterpick" data-iterapri="${esc(it.nome)}"><span class="k">${esc(it.norma)}</span><b>${esc(it.nome)}</b>${timeline(it,pts,null,da,pts.length-1)}
         <span class="iterfoot"><span><small>Ultimo</small>${ult?`${fmtD(ult.data)} · ${esc(ult.evento.slice(0,60))}`:"—"}</span><span><small>Prossimo</small>${nx?`${fmtD(nx.data)} · ${esc(nx.evento.slice(0,60))}`:"Nessuna tappa futura nota"}</span></span></button>`; }).join("")
       :`<div class="empty"><strong>Nessun iter con questa ricerca</strong>Cambia la ricerca.</div>`}</div></div>`;
@@ -1070,7 +1059,7 @@ function scadenzeTop(){
   const o=oggiISO(), L=listaScadenze();
   if(!L.length) return "";
   const aperta=L.find(x=>x.id===S.pg.scad);
-  return `<section class="scadtop" aria-labelledby="scadh"><div class="scadhead"><h2 id="scadh" class="sect" style="margin:0">Key deadlines</h2><span class="sub">${L.filter(x=>x.data>=o).length} nei prossimi mesi · ${L.filter(x=>x.data<o).length} scadute nell'ultimo mese · clicca una scadenza per documento, iter, commento e risk assessment</span></div>
+  return `<section class="scadtop" aria-labelledby="scadh"><div class="scadhead"><h2 id="scadh" class="sect" style="margin:0">Scadenze principali</h2><span class="sub">${L.filter(x=>x.data>=o).length} nei prossimi mesi · ${L.filter(x=>x.data<o).length} scadute nell'ultimo mese · clicca una scadenza per documento, iter, commento e risk assessment</span></div>
     <div class="scadgrid">${L.map(x=>{ const n=giorniA(x.data); return `<button type="button" class="scadc ${x.id===S.pg.scad?"on":""} ${n<=30?"vicina":""} ${n<0?"scaduta":""}" data-scad="${esc(x.id)}" aria-expanded="${x.id===S.pg.scad}">
       <span class="sd"><b>${fmtD(x.data)}</b><span>${quandoTxt(n)}</span></span>
       <span class="si">${esc(x.iter)}</span><span class="st" title="${esc(x.titolo)}">${esc(x.titolo)}</span><span class="sb" title="${esc(x.breve)}">${esc(x.breve)}</span></button>`; }).join("")}</div>${L.length>3?`<div class="vp3n">${L.length} in tutto · scorri per le altre</div>`:""}
@@ -1422,7 +1411,7 @@ function esContesto(E){
   const live=[{nome:"Sanzioni al settore nel "+y,valore:String(n1),delta:`${fwEuro(e1)} (${y-1}: ${n0} e ${fwEuro(e0)})`,nota:"Banca d'Italia, Consob, BCE e Garante; le delibere Consob non hanno importo",fonte:"Pagina Sanzioni del sito",url:"https://www.bancaditalia.it/compiti/vigilanza/provvedimenti-sanzionatori/",uso:"Ritmo complessivo delle sanzioni"},
     ...(ST?.totali?[{nome:"Atti UE pubblicati",valore:ua.toLocaleString("it-IT"),delta:"ultimi 6 mesi",nota:pc(ua,ub),fonte:"EUR-Lex SPARQL",url:"https://publications.europa.eu/webapi/rdf/sparql",uso:"Volume normativo totale, comprese le misure restrittive"},
       {nome:"Articoli dei giornali italiani",valore:(ma/1e6).toFixed(1).replace(".",",")+" mln",delta:"ultimi 6 mesi, tutti i temi",nota:pc(ma,mb),fonte:"Media Cloud",url:"https://search.mediacloud.org/",uso:"Base per leggere la colonna Giornali italiani"}]:[])];
-  return `<section class="escont" aria-labelledby="escontt"><h2 id="escontt" class="sect">Market context <span>non si possono attribuire a una tematica: servono a leggere il quadro generale</span></h2>
+  return `<section class="escont" aria-labelledby="escontt"><h2 id="escontt" class="sect">Contesto di mercato <span>non si possono attribuire a una tematica: servono a leggere il quadro generale</span></h2>
     <div class="escgrid">${[...live,...(E.contesto||[])].map(c=>`<article class="esc"><small>${esc(c.nome)}</small><b>${esc(c.valore)}</b><em title="${esc(c.delta)}">${esc(c.delta)}</em><p title="${esc(c.nota)}">${esc(c.nota)}</p><p class="uso">${esc(c.uso)}</p><a href="${linkSicuro(c.url)}" target="_blank" rel="noopener">${esc(c.fonte)}</a></article>`).join("")}</div>${[...live,...(E.contesto||[])].length>3?`<div class="vp3n">${[...live,...(E.contesto||[])].length} dati · scorri per gli altri</div>`:""}</section>`;
 }
 function esInfo(E){
@@ -1494,14 +1483,14 @@ function esAssTabella(E,tem,righe,sel){
 
 function pgStatistiche(){
   const E=esD(), f=S.pg.f, P=S.dati.ra_prova?.ambiti?S.dati.ra_prova:null;
-  const head=pagehead("statistiche","Statistiche e previsioni","Quanto pesano su ogni tematica i dati esterni, con più peso ai cambiamenti normativi e alle sanzioni. Impatto da 1 a 100; sotto, i dati di contesto che valgono per tutto il settore.",E);
+  const head=pagehead("statistiche","Indicatori e previsioni","Quanto pesano su ogni tematica i dati esterni, con più peso ai cambiamenti normativi e alle sanzioni. Impatto da 1 a 100; sotto, i dati di contesto che valgono per tutto il settore.",E);
   if(!E||!P) return head+`</section><div class="wrap work">${vuotoDati("I dati esterni")}</div>`;
   const tem=f.estem&&esAmbiti()[f.estem]?f.estem:"", vista=f.esvista||"rel", righe=vista==="ass"?esAssRighe(E,tem):esRighe(E,tem), cols=E.colonne;
   const gruppi=[]; cols.forEach(c=>{ const g=gruppi[gruppi.length-1]; if(g&&g[0]===c.gruppo) g[1]++; else gruppi.push([c.gruppo,1]); });
   const sel=tem&&f.esamb?righe.find(r=>r.id===f.esamb):null;
   return head+`</section><div class="wrap work fwv2 esv2">
     <section class="fwhm" aria-labelledby="eshmh">
-      <div class="fwhmhead"><div><h2 id="eshmh">${tem?`<button type="button" class="linkbtn esback" data-estem="">Tutte le tematiche</button> <span aria-hidden="true">›</span> ${esc(tem)}`:"External data impact per tematica"}</h2>
+      <div class="fwhmhead"><div><h2 id="eshmh">${tem?`<button type="button" class="linkbtn esback" data-estem="">Tutte le tematiche</button> <span aria-hidden="true">›</span> ${esc(tem)}`:"Impatto dei dati esterni per tematica"}</h2>
         <label class="esvista">Tabella <select data-esvista aria-label="Tabella da vedere"><option value="rel" ${vista==="rel"?"selected":""}>Ordine di priorità (confronto tra tematiche)</option><option value="ass" ${vista==="ass"?"selected":""}>Rischio assoluto e probabilità di sanzione</option></select></label>
         <p class="sub">${tem?`Gli ambiti della tematica, con i suoi pesi. Le colonne con i dati del sito sono confrontate con tutti i ${Object.keys(P.ambiti).length} ambiti. Clicca un ambito per vedere da dove viene ogni numero.`:`Ogni casella dice quanto quel dato pesa sulla tematica, da 1 a 100; «–» vuol dire che il dato non è pertinente e non entra nel calcolo. L'impatto unisce la media pesata (cambiamenti e sanzioni valgono il 70% dei pesi) e il segnale di evento più forte. Clicca una tematica per vederne gli ambiti e i pesi.`}</p></div></div>
       ${teamMode()?(()=>{ const q=qlProblemi(); return q.length?`<div class="esqual"><span><b>${q.length}</b> dati da controllare: ${q.slice(0,3).map(r=>esc(r.nome)).join(", ")}${q.length>3?"…":""}</span><button type="button" class="btn sm" data-door="qualita">Apri Qualità dei dati</button></div>`:""; })():""}
@@ -1607,60 +1596,10 @@ function renderQualita(){
         <td>${chip(r.f[0])}<small>${esc(r.f[1])}</small></td><td>${chip(r.a[0])}<small>${esc(r.a[1])}</small></td><td>${chip(r.v[0])}<small>${esc(r.v[1])}</small></td><td>${chip(r.stato)}${r.stato!=="ok"?`<small>${esc(r.az)}</small>`:""}</td></tr>`).join("")}
       </tbody></table></div></section>`).join("")}
     ${esD()?`<section class="qlgrp"><h2 class="sect">External data sources & methodology <span>provenienza, pesi e verifica delle fonti usate in Analytics</span></h2>${esInfo(esD()).replace(/<h2 id="esinfoh">[^<]*<\/h2>/, "")}</section>`:""}
-    ${(esD()?.test_sens||[]).length?`<section class="qlgrp"><h2 class="sect">Score reliability test <span>sensibilità e stabilità, provate sui dati veri il ${fmtD(esD().verificato)}</span></h2><div class="tbl flat"><table class="estab qltab"><thead><tr><th>Prova</th><th>Esito</th><th>Risultato</th></tr></thead><tbody>${esD().test_sens.map(t=>`<tr><td><b>${esc(t.prova)}</b></td><td><span class="fwlv ${(ES_ESITO[t.esito]||["","l2"])[1]}">${t.esito==="ok"?"Superata":"Con limiti"}</span></td><td>${esc(t.nota)}</td></tr>`).join("")}</tbody></table></div></section>`:""}
+    ${(esD()?.test_sens||[]).length?`<section class="qlgrp"><h2 class="sect">Prova di affidabilità del punteggio <span>sensibilità e stabilità, provate sui dati veri il ${fmtD(esD().verificato)}</span></h2><div class="tbl flat"><table class="estab qltab"><thead><tr><th>Prova</th><th>Esito</th><th>Risultato</th></tr></thead><tbody>${esD().test_sens.map(t=>`<tr><td><b>${esc(t.prova)}</b></td><td><span class="fwlv ${(ES_ESITO[t.esito]||["","l2"])[1]}">${t.esito==="ok"?"Superata":"Con limiti"}</span></td><td>${esc(t.nota)}</td></tr>`).join("")}</tbody></table></div></section>`:""}
   </div>`;
 }
 
-function pgStatisticheVecchia(){
-  const D=S.dati.statistiche;
-  if(!D||D.vuoto||!D.serie) return pagehead("statistiche","Statistiche e previsioni","Temi caldi oggi e nei prossimi mesi.")+`</section><div class="wrap work">${vuotoDati("Le statistiche")}</div>`;
-  const C=calcolaStat2(), {righe,fonti,PREV,A}=C, sez=S.pg.f.sez||"Compliance", SZ=D.sezioni, o=oggiISO();
-  const peso=r=>sez==="Tutte"?1:(SZ[sez]||{})[r.tema]||0;
-  const lista=righe.filter(r=>peso(r)>0).map(r=>({...r,score:Math.round(r.prio*(sez==="Tutte"?1:(.5+.5*peso(r))))})).sort((a,b)=>b.score-a.score);
-  const temiSez=new Set(lista.map(r=>r.tema));
-  const prevSez=PREV.filter(p=>(p.data||"")>=o&&(sez==="Tutte"||(p.funzioni||[]).includes(sez)||temiSez.has(p.tema))).sort((a,b)=>(PROB[b.probabilita]||0)-(PROB[a.probabilita]||0)||(a.data||"").localeCompare(b.data||""));
-  const dirCount={}; prevSez.forEach(p=>dirCount[p.direzione]=(dirCount[p.direzione]||0)+1);
-  const entro12=prevSez.filter(p=>p.data<=addDays(o,365)).length;
-  const sezioni=["Tutte",...Object.keys(SZ)];
-  const top10=[...righe].sort((a,b)=>b.prio-a.prio).slice(0,10);
-  return pagehead("statistiche","Statistiche e previsioni",`Cosa cambierà nei prossimi mesi e dove concentrare controlli e implementazioni. Le previsioni sono puntuali e ognuna ha i suoi dati e le sue fonti; il calcolo usa solo il presente (ultime settimane) e i segnali sul futuro, mentre il passato resta come informazione.`,D)+`
-    <div class="sezbar" role="group" aria-label="Funzione della banca">${sezioni.map(x=>`<button type="button" data-sez="${esc(x)}" aria-pressed="${x===sez}">${esc(x)}</button>`).join("")}</div>
-    <div class="kpis">
-      <div class="stat"><div class="n">${prevSez.length}</div><div class="l">Previsioni per ${esc(sez==="Tutte"?"la banca":sez)}</div></div>
-      <div class="stat"><div class="n">${entro12}</div><div class="l">Attese entro 12 mesi</div></div>
-      <div class="stat"><div class="n" style="color:var(--lo)">${dirCount.Allentamento||0}<small style="font-size:14px;color:var(--muted)"> allentamenti</small></div><div class="l">${dirCount.Semplificazione||0} semplificazioni</div></div>
-      <div class="stat"><div class="n" style="color:var(--hi)">${(dirCount.Irrigidimento||0)+(dirCount["Nuovo obbligo"]||0)}</div><div class="l">Irrigidimenti e nuovi obblighi</div></div></div></section>
-    <div class="wrap work">
-      <div class="panel"><h2>Cosa arriva nei prossimi 24 mesi · ${esc(sez)}</h2><p class="sub">Ogni cerchio è una previsione (colore = direzione del cambiamento), ogni rombo una scadenza fissata da un iter. Clicca un cerchio per leggerla.</p>${grafFunzione(righe.filter(r=>temiSez.has(r.tema)),prevSez,sez)}</div>
-      <div class="panels" style="margin-top:14px">
-        <div class="panel wide"><h2>Previsioni dettagliate · ${esc(sez)}</h2><p class="sub">Ordinate per probabilità. «Fonti» elenca da dove viene ogni previsione; «Scheda» apre il tema in Framework e temi.</p>
-          <div class="prevgrid">${prevSez.map(cardPrevisione).join("")||`<div class="empty"><strong>Nessuna previsione</strong>Per questa funzione non ci sono ancora previsioni con fonti.</div>`}</div>
-          ${teamMode()?formPrevisione(D.temi.map(t=>t.tema),SZ):""}</div>
-        <div class="panel wide"><h2>Dove concentrare controlli e implementazioni · ${esc(sez)}</h2>
-          <p class="sub">Priorità 0-100: 30% quanto se ne parla oggi (ultime settimane), 60% quanto cambierà (previsioni, scadenze, proposte UE in corso, slancio dei giornali), 10% sanzioni recenti. Il peso nel passato è solo informativo.</p>
-          <div class="rankhead r5"><span>#</span><span>Tema</span><span>Oggi</span><span>Prossimi mesi</span><span>Passato</span><span style="text-align:right">Priorità</span></div>
-          <div class="rank">${lista.slice(0,12).map((r,k)=>`<button type="button" class="rankrow r5" data-scheda="${esc(r.tema)}">
-            <span class="pos">${k+1}</span><span class="nm">${esc(r.tema)}<small>${r.prevList.length} previsioni · ${r.scad.length} scadenze · ${r.sanz} sanzioni dal 2023</small></span>
-            <span class="meter"><span style="width:${Math.round(r.oraN*100)}%"></span></span><span class="meter f"><span style="width:${Math.round(r.futN*100)}%"></span></span><span class="meter p"><span style="width:${Math.round(r.passatoN*100)}%"></span></span>
-            <span class="sc">${r.score}</span></button>`).join("")}</div>
-          <p class="sub" style="margin-top:8px">Clicca un tema per aprirne la scheda.</p></div>
-      </div>
-      <div class="panel" style="margin-top:14px"><h2>Mappa delle priorità per funzione</h2><p class="sub">Più scuro = più priorità.</p>
-        <div class="heat"><table><thead><tr><th></th>${top10.map(r=>`<th title="${esc(r.tema)}">${esc(r.tema.split(/[ ,]/)[0])}</th>`).join("")}</tr></thead><tbody>
-        ${Object.keys(SZ).map(z=>`<tr><th>${esc(z)}</th>${top10.map(r=>{ const w=SZ[z][r.tema]||0, v=Math.round(r.prio*w); return `<td title="${esc(z)} · ${esc(r.tema)}: ${v}" style="background:color-mix(in srgb,var(--accent) ${Math.round(v*0.9)}%,var(--sunk));color:${v>55?"var(--accent-ink)":"var(--ink)"}">${w?v:""}</td>`; }).join("")}</tr>`).join("")}
-        </tbody></table></div></div>
-      <div class="panel" style="margin-top:14px"><h2>Come è calcolato</h2>
-        <div class="spiega"><p><b>Oggi</b> = quota del tema nelle ultime settimane, pesata per fonte: ${fonti.map(k=>esc(NOMI_FONTE[k]||k)).join("; ")}. Le notizie più vecchie non entrano nel calcolo.</p>
-        <p><b>Prossimi mesi</b> = 40% previsioni con fonti (Alta 1, Media 0,6, Bassa 0,3; meno peso se oltre 12 mesi), 25% scadenze degli iter, 15% proposte e comunicazioni UE degli ultimi 12 mesi (leggi in arrivo), 20% slancio dei giornali (Media Cloud: ultimi 2 mesi rispetto ai 12 precedenti).</p>
-        <p><b>Passato</b> = quota del tema sugli atti UE 2016-2025: si vede solo come informazione.</p>
-        <p><b>Volume di atti atteso</b> (nella scheda di ogni tema): ${esc(D.metodi.classifica[0])} e ${esc(D.metodi.classifica[1])}, i 2 migliori su ${D.metodi.classifica.length} metodi provati su ${D.metodi.origini} mesi del passato.</p>
-        <p class="sub">Attualità aggiornata al ${A?fmtD(A.aggiornato):"—"}${A?.fonti_lette?.length?` da ${A.fonti_lette.length} fonti`:""}; previsioni e schede aggiornate al ${fmtD(S.dati.schede?.aggiornato||"")}.</p></div>
-        <details style="margin-top:8px"><summary>Classifica dei ${D.metodi.classifica.length} metodi di calcolo provati per il volume</summary>
-        <div class="tbl flat" style="margin-top:8px"><table class="metodi"><thead><tr><th>#</th><th>Metodo</th><th>Errore scalato</th><th>Spearman</th><th>Top-5</th></tr></thead><tbody>
-        ${D.metodi.classifica.map((n,k)=>{ const x=D.metodi.risultati[n]; return `<tr class="${k<2?"top":""}"><td class="n">${k+1}</td><td>${esc(n)}</td><td class="n">${x.MASE==null?"—":x.MASE.toFixed(3)}</td><td class="n">${x.Spearman==null?"—":x.Spearman.toFixed(3)}</td><td class="n">${x.Top5==null?"—":Math.round(x.Top5*100)+"%"}</td></tr>`; }).join("")}
-        </tbody></table></div></details></div>
-    </div>`;
-}
 
 async function salvaPrevisione(){
   const v=id=>($("#"+id)?.value||"").trim(), msg=$("#np-msg");
@@ -1724,29 +1663,6 @@ function schedaTema(tema){
     </div>`;
 }
 
-/* ---------- Temi di maggiore spicco ---------- */
-function temiHTML(){
-  const pool=S.voci.filter(v=>v.campi&&v.campi.Tematica);
-  if(!pool.length) return `<div class="empty"><strong>Nessun tema ancora</strong>I temi si calcolano dalle voci pubblicate nell'alert.</div>`;
-  const g={}; pool.forEach(v=>(g[v.campi.Tematica]=g[v.campi.Tematica]||[]).push(v));
-  const arr=Object.entries(g).sort((a,b)=>b[1].length-a[1].length), mx=arr[0][1].length, top=arr.slice(0,S.pg.f.tutti?99:12);
-  const sel=S.pg.f.tema, xs=sel?(g[sel]||[]):[];
-  const att=teamMode()?S.bozze.filter(b=>b.stato==="in_attesa"&&b.campi):[];
-  let det="";
-  if(sel&&xs.length){
-    const amb={}; xs.forEach(v=>amb[v.campi.Ambito||"—"]=(amb[v.campi.Ambito||"—"]||0)+1);
-    const ab=Object.entries(amb).sort((a,b)=>b[1]-a[1]).slice(0,8), am=ab[0][1];
-    const ult=[...xs].sort((a,b)=>(b.campi.Data||"").localeCompare(a.campi.Data||"")).slice(0,8);
-    const its=(S.dati.iter?.iter||[]).filter(it=>{ const re=reIter(it); return xs.some(v=>re.test(v.campi["Riferimento normativo"]+" "+v.campi.Descrizione)); });
-    det=`<div class="panels" style="margin-top:12px"><div class="panel"><h2>${esc(sel)}: ambiti</h2><p class="sub">Atti pubblicati per ambito.</p><div class="bars">${ab.map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><span class="track"><span class="fill" style="width:${v/am*100}%;display:block"></span></span><span class="v">${v}</span></div>`).join("")}</div>
-      ${its.length?`<p class="sub" style="margin-top:12px">Iter collegati: ${its.map(it=>`<button class="linkbtn" type="button" data-iterapri="${esc(it.nome)}">${esc(it.nome)}</button>`).join(" · ")}</p>`:""}</div>
-      <div class="panel"><h2>Ultimi atti</h2><p class="sub">Clicca per la scheda.</p><ul class="mini-list">${ult.map(v=>`<li data-r="${esc(v.importanza)}"><button class="linkbtn" type="button" data-open="${esc(v.key)}">${esc(v.campi["Riferimento normativo"])}</button><small>${esc(v.campi.Ente)} · ${fmtD(v.campi.Data)} · ${esc(v.importanza)}</small></li>`).join("")}</ul></div></div>`;
-  }
-  return `<h2 class="sect">Temi di maggiore spicco <span>dalle ${pool.length} voci pubblicate</span></h2>
-    <div class="temi">${top.map(([k,v])=>{ const ess=v.filter(x=>x.importanza==="Essenziale"||x.importanza==="Importante").length, last=v.map(x=>x.campi.Data||"").sort().at(-1), na=att.filter(b=>b.campi.Tematica===k).length;
-      return `<button type="button" class="tema" data-tema="${esc(k)}" aria-pressed="${sel===k}"><b>${esc(k)}</b><span class="num">${v.length}<small>atti · ${ess} essenziali o importanti</small></span><span class="mini"><span style="width:${v.length/mx*100}%"></span></span><small style="color:var(--muted)">ultimo ${fmtD(last)}${na?` · ${na} da approvare`:""}</small></button>`; }).join("")}</div>
-    ${arr.length>12?`<p style="margin:8px 0 0"><button class="linkbtn" type="button" data-temitutti="1">${S.pg.f.tutti?"Mostra i primi 12":"Mostra tutti i "+arr.length+" temi"}</button></p>`:""}${det}`;
-}
 
 /* ---------- Framework e temi a livelli: area › tema › framework › obblighi, organizzazione e policy ---------- */
 const QD=()=>{ const q=S.dati.quadro; return q&&!q.vuoto&&!q.errore&&q.framework?q:null; };
@@ -1877,14 +1793,7 @@ function vistaArea(area){
       <h2 class="sect">Framework dell'area <span>livello 3 · ${fs.length} normative portanti</span></h2>
       ${fs.length?`<div class="fwgrid">${fs.map(fwCard).join("")}</div>`:`<div class="empty"><strong>Nessun framework portante</strong>In quest'area il sito segue i temi, senza una normativa portante dedicata.</div>`}</div>`;
 }
-function tabellaFw(D){
-  const q=norm(S.pg.q), fs=S.pg.f.stato||"", fa=S.pg.f.autorita||"";
-  const rows=D.righe.filter(f=>(!fs||statoFw(f).t===fs)&&(!fa||norm(f.autorita).includes(norm(fa))));
-  return `<div class="pagebar">${pgSelect("stato","Stato",["In arrivo","In applicazione, con novità","In applicazione"])}${pgSelect("autorita","Autorità",uniq(D.righe.flatMap(f=>f.autorita.split(/,\s*/))))}</div>
-    <div class="tbl flat"><table class="fwtbl"><thead><tr><th>Sigla</th><th>Norma base</th><th>Area</th><th>Applicazione</th><th>Stato</th><th>Atti nell'alert</th><th>Prossima scadenza</th></tr></thead><tbody>
-    ${rows.map(f=>{ const st=statoFw(f); return `<tr data-fwapri="${esc(f.sigla)}" tabindex="0"><td class="s">${esc(f.sigla)}</td><td>${esc(f.norma)}</td><td>${esc(areaNome(fwArea(f.sigla)))}</td><td class="n">${f.applicazione?fmtD(f.applicazione):"—"}</td><td><span class="chip ${st.c}">${st.t}</span></td><td class="n">${f.atti||0}${f.ultimoAtto?` · ultimo ${fmtD(f.ultimoAtto)}`:""}</td><td class="n">${f.prossima?`<b>${fmtD(f.prossima)}</b>`:"—"}</td></tr>`; }).join("")}
-    </tbody></table></div>${rows.length?"":`<div class="empty"><strong>Nessun framework con questi filtri</strong>Togli un filtro.</div>`}`;
-}
+
 function schedaFramework(sg){
   const q=QD(), i=q.framework[sg], r=fwRiga(sg), st=statoFw(r), o=oggiISO(), id="f"+norm(sg).replace(/[^a-z0-9]+/g,"");
   const area=fwArea(sg), tema=i.temi[0], C=calcolaStat2();
@@ -2035,7 +1944,7 @@ function pgFramework(){
   if(f.fw&&q&&q.framework[f.fw]) return schedaFramework(f.fw);
   if(f.scheda&&q) return schedaTema(f.scheda);
   const P=S.dati.ra_prova?.ambiti?S.dati.ra_prova:null;
-  const head=pagehead("framework","Framework e tematiche",`Quali temi richiedono più attenzione, misurato con ${FW_KPI.length} indicatori: risk assessment, audit e vigilanza, reclami e perdite, sanzioni, adeguamento, novità normative e cambiamenti interni. Sotto, area per area: rischi, azioni da fare e notizie.`,P||q);
+  const head=pagehead("framework","Temi e framework",`Quali temi richiedono più attenzione, misurato con ${FW_KPI.length} indicatori: risk assessment, audit e vigilanza, reclami e perdite, sanzioni, adeguamento, novità normative e cambiamenti interni. Sotto, area per area: rischi, azioni da fare e notizie.`,P||q);
   if(!q||!P) return head+`</section><div class="wrap work">${vuotoDati("Gli indicatori dei framework")}</div>`;
   const mode=f.mode||"temi", area=f.area||"", drill=mode==="temi"&&f.fwdrill&&q.temi.some(t=>t.tema===f.fwdrill)?f.fwdrill:"";
   const righe=drill?fwRighe("ambiti","").filter(r=>r.tema===drill):fwRighe(mode,mode==="ambiti"?(f.harea||""):"");
@@ -2044,12 +1953,12 @@ function pgFramework(){
   return head+`</section><div class="wrap work fwv2">
     ${P.prova?`<div class="fwprova"><b>Dati di prova</b> I risultati del risk assessment sono simulati come se fosse stato fatto su tutti gli ambiti. ${S.dati.kpi_interni?.ambiti?`Audit, reclami, perdite e cambiamenti interni vengono dal file caricato il ${fmtD(S.dati.kpi_interni.aggiornato)} (${Object.keys(S.dati.kpi_interni.ambiti).length} ambiti); dove manca una riga restano i dati di prova.`:"Anche audit, vigilanza, reclami, perdite e cambiamenti interni sono di prova finché non carichi il file della banca."} Novità, scadenze e segnali sono invece i dati veri del sito.</div>`:""}
     <section class="fwhm" aria-labelledby="fwhmh">
-      <div class="fwhmhead"><div><h2 id="fwhmh">${drill?`<button type="button" class="linkbtn fwback" data-fwdrill="">Tutti i temi</button> <span aria-hidden="true">›</span> ${esc(drill)}`:"Risk heatmap per tematica"}</h2><p class="sub">${drill?"Gli ambiti del tema, confrontati con tutti gli ambiti. ":""}${FW_KPI.length} indicatori. Ogni casella è il percentile ${lvAmb?"dell'ambito":"del tema"} su quell'indicatore: più è scura, più richiede attenzione. L'indice finale pesa ${FW_GRUPPI.map(([,l,w])=>l.toLowerCase()+" "+Math.round(w*100)+"%").join(", ")}.</p></div>
+      <div class="fwhmhead"><div><h2 id="fwhmh">${drill?`<button type="button" class="linkbtn fwback" data-fwdrill="">Tutti i temi</button> <span aria-hidden="true">›</span> ${esc(drill)}`:"Mappa del rischio per tema"}</h2><p class="sub">${drill?"Gli ambiti del tema, confrontati con tutti gli ambiti. ":""}${FW_KPI.length} indicatori. Ogni casella è il percentile ${lvAmb?"dell'ambito":"del tema"} su quell'indicatore: più è scura, più richiede attenzione. L'indice finale pesa ${FW_GRUPPI.map(([,l,w])=>l.toLowerCase()+" "+Math.round(w*100)+"%").join(", ")}.</p></div>
         <div class="fwhmctl"><div class="seg" role="group" aria-label="Righe del grafico"><button type="button" data-fwmode="temi" aria-pressed="${mode==="temi"}">Tematiche</button><button type="button" data-fwmode="ambiti" aria-pressed="${mode==="ambiti"}">Ambiti</button></div>
         <button type="button" class="btn sm fw3dbtn" data-fw3d="1">Grafico 3D</button>
         ${teamMode()?`<button type="button" class="btn sm" data-fwmodello="1">Scarica il modello Excel</button><label class="btn sm fwup">Carica audit, reclami e perdite<input type="file" id="fwkpifile" accept=".xlsx,.xls,.csv" hidden></label>`:""}
         ${mode==="ambiti"?`<select data-fwharea aria-label="Area"><option value="">Tutte le aree</option>${q.aree.map(a=>`<option value="${esc(a.area)}" ${a.area===f.harea?"selected":""}>${esc(a.nome)}</option>`).join("")}</select>`:""}</div></div>
-      <p class="fwtop">Top priority: ${top.map((r,i)=>`<button type="button" class="linkbtn" data-fwsel='${esc(JSON.stringify(lvAmb?{area:r.area,tema:r.tema,amb:r.id}:{area:r.area,tema:r.tema,amb:"",drill:r.tema}))}'>${i+1}. ${esc(r.nome)} <b>${r.ind}</b></button>`).join(" ")}</p>
+      <p class="fwtop">Priorità principali: ${top.map((r,i)=>`<button type="button" class="linkbtn" data-fwsel='${esc(JSON.stringify(lvAmb?{area:r.area,tema:r.tema,amb:r.id}:{area:r.area,tema:r.tema,amb:"",drill:r.tema}))}'>${i+1}. ${esc(r.nome)} <b>${r.ind}</b></button>`).join(" ")}</p>
       <div class="fwhmscroll"><table class="fwhmt"><thead>
         <tr><th rowspan="2" class="fwrh">${lvAmb?"Ambito":"Tema"}</th><th rowspan="2" class="fwind">Indice di attenzione</th>${FW_GRUPPI.map(([g,l])=>`<th colspan="${FW_KPI.filter(x=>x[1]===g).length}" class="fwgh">${esc(l)}</th>`).join("")}</tr>
         <tr>${FW_KPI.map(([id,,l,d])=>`<th class="fwkh" title="${esc(l+": "+d)}"><span>${esc(l)}</span></th>`).join("")}</tr></thead><tbody>
@@ -2066,7 +1975,7 @@ function pgFramework(){
 }
 function fwAree(sel){
   const q=QD(), R=fwRighe("temi","");
-  return `<section class="fwaree" aria-labelledby="fwah"><h2 id="fwah" class="sect">Business areas <span>apri un'area per rischi, azioni e notizie</span></h2>
+  return `<section class="fwaree" aria-labelledby="fwah"><h2 id="fwah" class="sect">Aree di business <span>apri un'area per rischi, azioni e notizie</span></h2>
     <div class="hscroll">${q.aree.map(a=>{ const rs=R.filter(r=>r.area===a.area); if(!rs.length) return `<div class="fwarea vuota"><b>${esc(a.nome)}</b><p>${esc(a.desc)}</p><small>Nessun ambito nel risk assessment</small></div>`;
       const keys=rs.flatMap(r=>r.keys), k=fwKpiRaw(keys), ind=Math.round(Math.max(...rs.map(r=>r.ind))), t1=rs[0];
       const prox=keys.map(x=>[x,S.dati.ra_prova.ambiti[x]]).sort((x,y)=>fwPriRA(y[1])-fwPriRA(x[1]))[0];
@@ -2214,33 +2123,16 @@ Rispondi SOLO con JSON: {"sintesi":"2-3 frasi","rischi":[{"titolo":"rischio pote
   render(); setTimeout(()=>document.getElementById("fwpan")?.scrollIntoView({block:"start"}),30);
 }
 
-function pgFrameworkVecchia(){
-  const q=QD(), f=S.pg.f, D=S.dati.framework;
-  if(!q) return pagehead("framework","Framework e tematiche","Aree, temi e framework portanti.")+`</section><div class="wrap work">${schedeGriglia()}${vuotoDati("La mappa dei framework")}</div>`;
-  if(f.fw&&q.framework[f.fw]) return schedaFramework(f.fw);
-  if(f.scheda) return schedaTema(f.scheda);
-  if(f.area) return vistaArea(f.area);
-  const R=cercaQuadro(S.pg.q||""), vista=f.vista||"aree", nT=q.temi.length, nF=Object.keys(q.framework).length;
-  const seg=`<div class="seg" role="group" aria-label="Vista">${[["aree","Per area"],["temi",`Tutti i temi (${nT})`],["fw",`Tutti i framework (${nF})`]].map(([k,l])=>`<button type="button" data-fwvista="${k}" aria-pressed="${vista===k}">${l}</button>`).join("")}</div>`;
-  const corpo=vista==="temi"?schedeGriglia():vista==="fw"?(D&&D.righe?tabellaFw(D):vuotoDati("I framework")):vistaAree();
-  return pagehead("framework","Framework e tematiche",`Un percorso a quattro livelli, dall'area della banca fino agli obblighi, agli uffici e alle policy. Oppure cerca una parola, una frase o una norma e il sito ti dice dove si colloca.`,q)+`
-    ${livelliStrip("")}
-    <div class="bigsearch"><label for="pq">Cerca una parola, una frase o una norma</label>${pgSearch("Es. «titolare effettivo», «Regolamento 2022/2554», «merito creditizio», «bonifico istantaneo»…")}
-      <p class="sub">Il sito indica area, tema, classificazione dell'alert, framework, uffici e policy, con gli esempi dallo storico degli alert.</p></div></section>
-    <div class="wrap work">${R?risultatoRicerca(R):""}
-      <div class="vistabar"><h2 class="sect" style="margin:0">${R?"Oppure sfoglia":"Sfoglia"} <span>${vista==="aree"?"livello 1 · scegli un'area":vista==="temi"?"livello 2 · schede dei temi":"livello 3 · clicca un framework per la scheda"}</span></h2>${seg}</div>
-      ${corpo}</div>`;
-}
 
 /* ---------- Notizie e vigilanza ---------- */
 function pgNotizie(){
   const D=S.dati.notizie;
-  if(!D||D.vuoto||!D.righe) return pagehead("notizie","Notizie normative","Cosa annunciano le autorità e cosa succede nel settore.")+`</section><div class="wrap work">${vuotoDati("Le notizie")}</div>`;
+  if(!D||D.vuoto||!D.righe) return pagehead("notizie","Notizie dalle autorità","Cosa annunciano le autorità e cosa succede nel settore.")+`</section><div class="wrap work">${vuotoDati("Le notizie")}</div>`;
   const q=norm(S.pg.q), fr=S.pg.f.ril||"", ff=S.pg.f.fonte||"", fa=S.pg.f.area||"";
   const rows=D.righe.filter(n=>(!q||norm(n.titolo+" "+n.sintesi+" "+n.fonte+" "+n.norme).includes(q))&&(!fr||n.rilevanza===fr)&&(!ff||n.fonte===ff)&&(!fa||n.area===fa));
   const g={}; rows.forEach(n=>(g[n.data]=g[n.data]||[]).push(n));
   const ordR={Essenziale:0,Importante:1,Utile:2,Contesto:3};
-  return pagehead("notizie","Notizie normative",`Le notizie lette dalle fonti nelle ultime 6 settimane (${D.righe.length}), dalla più recente. Il colore indica la rilevanza data dal filtro.`,D)+`
+  return pagehead("notizie","Notizie dalle autorità",`Le notizie lette dalle fonti nelle ultime 6 settimane (${D.righe.length}), dalla più recente. Il colore indica la rilevanza data dal filtro.`,D)+`
     <div class="pagebar">${pgSearch("Cerca titolo, fonte, norma…")}${pgSelect("ril","Rilevanza",["Essenziale","Importante","Utile","Contesto"])}${pgSelect("fonte","Fonte",uniq(D.righe.map(n=>n.fonte)))}${pgSelect("area","Area",uniq(D.righe.map(n=>n.area)))}</div></section>
     <div class="wrap work">${rows.length?Object.entries(g).map(([d,xs])=>`<section class="day"><h2>${fmtD(d,{weekday:"long",day:"numeric",month:"long"})}<span>${xs.length} ${xs.length===1?"notizia":"notizie"}</span></h2><div class="news">
       ${xs.sort((a,b)=>(ordR[a.rilevanza]??9)-(ordR[b.rilevanza]??9)).map(n=>`<article class="newsitem" data-r="${esc(n.rilevanza)}"><span class="stripe"></span><div class="body">
@@ -2302,11 +2194,11 @@ function szTip(e){ const C=window.__szChart, svg=e.target.closest("svg"), tip=$(
 function szTop(base){ const oggi=oggiISO(); let gg=14, xs=[];
   for(const g of [14,30]){ gg=g; xs=base.filter(x=>(x.pubblicazione||x.data||"")>=addDays(oggi,-g)); if(xs.filter(x=>x.importo).length>=3) break; }
   xs=xs.sort((a,b)=>(b.importo||0)-(a.importo||0)||(b.pubblicazione||b.data||"").localeCompare(a.pubblicazione||a.data||"")).slice(0,10);
-  return `<section class="szsec" style="margin-top:16px" aria-labelledby="sztoph"><h2 id="sztoph" class="sect">Top fines ${gg===14?"delle ultime due settimane":"degli ultimi 30 giorni"} <span>${gg===14?"":"nelle ultime due settimane ce n'erano meno di 3 con importo · "}pubblicate dal ${fmtD(addDays(oggi,-gg))}, dalla più alta</span></h2>
+  return `<section class="szsec" style="margin-top:16px" aria-labelledby="sztoph"><h2 id="sztoph" class="sect">Sanzioni più alte ${gg===14?"delle ultime due settimane":"degli ultimi 30 giorni"} <span>${gg===14?"":"nelle ultime due settimane ce n'erano meno di 3 con importo · "}pubblicate dal ${fmtD(addDays(oggi,-gg))}, dalla più alta</span></h2>
     ${xs.length?`<div class="sztop">${xs.map(x=>`<article><small>${esc(x.autorita)} · ${fmtD(x.pubblicazione||x.data)}</small><b class="imp">${x.importo?fmtEuro(x.importo):"—"}</b>${!x.importo&&x.noteImporto?`<p>${esc(x.noteImporto)}</p>`:""}<h4>${esc(x.soggetto)}</h4><p>${esc(x.violazione||"")}${x.tipoSoggetto?" · "+esc(x.tipoSoggetto):""}</p>${x.ambiti?.length?`<p>${esc(szAmb(x))}</p>`:""}${safeLink(x.link)?`<a href="${linkSicuro(x.link)}" target="_blank" rel="noopener noreferrer">Apri il provvedimento ↗</a>`:""}</article>`).join("")}</div>`:`<div class="empty">Nessuna sanzione pubblicata negli ultimi 30 giorni.</div>`}</section>`; }
 function pgSanzioni(){
   const D=S.dati.sanzioni;
-  if(!D||D.vuoto||!D.righe) return pagehead("sanzioni","Sanzioni","Provvedimenti verso banche e intermediari.")+`</section><div class="wrap work">${vuotoDati("Le sanzioni")}</div>`;
+  if(!D||D.vuoto||!D.righe) return pagehead("sanzioni","Sanzioni del settore","Provvedimenti verso banche e intermediari.")+`</section><div class="wrap work">${vuotoDati("Le sanzioni")}</div>`;
   const f=S.pg.f, q=norm(S.pg.q), M=k=>f["m_"+k]||[], tem=x=>((x.ambiti||[])[0]||"").split("||")[0];
   const mn=f.imin!==""&&f.imin!=null?+f.imin:null, mxi=f.imax!==""&&f.imax!=null?+f.imax:null;
   const base=f.nopf?D.righe.filter(x=>!(["Persona fisica o emittente","Società di revisione","Altro"].includes(x.tipoSoggetto)&&x.perimetroBancario!==true)):D.righe;
@@ -2315,31 +2207,31 @@ function pgSanzioni(){
   const euro=rows.reduce((a,x)=>a+(x.importo||0),0);
   const vv=uniq(D.righe.map(x=>x.violazione)), ss=uniq(D.righe.map(x=>x.tipoSoggetto)), yy=uniq(D.righe.map(x=>(x.data||"").slice(0,4))).reverse(), tt=uniq(D.righe.map(tem));
   const filtri=["aut","viol","sogg","anno","tem"].some(k=>M(k).length)||mn!=null||mxi!=null||q;
-  return pagehead("sanzioni","Sanzioni","Provvedimenti delle autorità verso banche, intermediari, SIM, SGR, istituti di pagamento e loro esponenti, presi dalle pagine ufficiali. Servono a capire cosa controllano davvero le autorità.",D)+`
+  return pagehead("sanzioni","Sanzioni del settore","Provvedimenti delle autorità verso banche, intermediari, SIM, SGR, istituti di pagamento e loro esponenti, presi dalle pagine ufficiali. Servono a capire cosa controllano davvero le autorità.",D)+`
 </section>
     <div class="wrap work">${szAndamento(base)}
     ${szTop(base)}${szControlli(D)}
-    <h2 class="sect" style="margin-top:18px">Search & filter <span>${rows.length} provvedimenti${euro?" · "+fmtEuro(euro):""}${filtri?` · <button type="button" class="clr" data-szreset="1" style="background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;padding:0">togli i filtri</button>`:""}</span></h2>
+    <h2 class="sect" style="margin-top:18px">Cerca e filtra <span>${rows.length} provvedimenti${euro?" · "+fmtEuro(euro):""}${filtri?` · <button type="button" class="clr" data-szreset="1" style="background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;padding:0">togli i filtri</button>`:""}</span></h2>
     <div class="pagebar">${pgSearch("Cerca soggetto, norma, descrizione…")}${szMsel("aut","Autorità",uniq(D.righe.map(x=>x.autorita)))}${szMsel("viol","Violazione",vv)}${szMsel("sogg","Ente",ss)}${szMsel("tem","Tematica",tt)}${szMsel("anno","Anno",yy)}
       <span class="szimp">Importo da <input type="number" min="0" step="1000" inputmode="numeric" id="sz-imin" placeholder="min €" value="${mn??""}"> a <input type="number" min="0" step="1000" inputmode="numeric" id="sz-imax" placeholder="max €" value="${mxi??""}"></span>
       <label class="opt" style="font-size:13px"><input type="checkbox" id="sz-nopf" ${f.nopf?"checked":""}>Nascondi persone fisiche ed emittenti</label></div>
     <div class="tbl flat"><table><thead><tr><th>Pubblicato</th><th>Autorità</th><th>Soggetto</th><th>Tipo</th><th>Violazione</th><th>Importo</th><th>Provvedimento</th></tr></thead><tbody>
     ${rows.slice(0,400).map(x=>`<tr><td class="n">${x.pubblicazione?fmtD(x.pubblicazione):x.data?(x.soloMese?new Date(x.data+"T12:00:00").toLocaleDateString("it-IT",{month:"short",year:"numeric"}):fmtD(x.data)):"—"}${x.pubblicazione&&x.pubblicazione!==x.data?`<div class="cosa">provv. ${fmtD(x.data)}</div>`:""}</td><td>${esc(x.autorita)}</td><td><b>${esc(x.soggetto)}</b>${x.destinatari==="Esponenti e dipendenti"?` <span class="chip">esponenti</span>`:""}${x.descrizione?`<div class="cosa">${esc(x.descrizione.slice(0,260))}</div>`:""}</td><td>${esc(x.tipoSoggetto||"")}</td><td>${esc(x.violazione)}${x.ambiti?.length?`<div class="cosa szamb" title="Ambito e argomento usati nei KPI di Statistiche">${esc(szAmb(x))}</div>`:""}${x.norma?`<div class="cosa">${esc(x.norma)}</div>`:""}${x.esito?`<div class="cosa">${esc(x.esito)}</div>`:""}</td><td class="n">${x.importo?fmtEuro(x.importo):"—"}${x.noteImporto?`<div class="cosa">${esc(x.noteImporto)}</div>`:""}</td><td>${safeLink(x.link)?`<a href="${linkSicuro(x.link)}" target="_blank" rel="noopener noreferrer">Apri ↗</a>`:""}${safeLink(x.linkEsma)?` <a href="${linkSicuro(x.linkEsma)}" target="_blank" rel="noopener noreferrer" style="font-size:12px">ESMA ↗</a>`:""}</td></tr>`).join("")}
     </tbody></table></div>${rows.length>400?`<p class="sub">Mostrati i primi 400 su ${rows.length}: usa i filtri.</p>`:""}${!rows.length?`<div class="empty"><strong>Nessuna sanzione con questi filtri</strong>Allarga l'importo o togli qualche scelta.</div>`:""}
-    <div class="panel" style="margin-top:14px"><h2>Sources</h2><p class="sub">Solo pagine ufficiali delle autorità. Aggiornato al ${fmtD(D.aggiornato)}.</p><ul class="mini-list">${(D.fonti||[]).map(f=>`<li><a href="${linkSicuro(f.url)}" target="_blank" rel="noopener noreferrer">${esc(f.nome)} ↗</a><small>${esc(f.nota||"")}</small></li>`).join("")}</ul></div></div>`;
+    <div class="panel" style="margin-top:14px"><h2>Fonti</h2><p class="sub">Solo pagine ufficiali delle autorità. Aggiornato al ${fmtD(D.aggiornato)}.</p><ul class="mini-list">${(D.fonti||[]).map(f=>`<li><a href="${linkSicuro(f.url)}" target="_blank" rel="noopener noreferrer">${esc(f.nome)} ↗</a><small>${esc(f.nota||"")}</small></li>`).join("")}</ul></div></div>`;
 }
 
 /* ---------- Policy interne ---------- */
 function pgPolicy(){
   const D=S.dati.policy;
-  if(!D||D.vuoto) return pagehead("policy","Gestione delle policy","Inventario dei documenti della banca e modifiche richieste dalle norme.")+`</section><div class="wrap work">${vuotoDati("Le policy")}</div>`;
+  if(!D||D.vuoto) return pagehead("policy","Policy interne","Inventario dei documenti della banca e modifiche richieste dalle norme.")+`</section><div class="wrap work">${vuotoDati("Le policy")}</div>`;
   const pol=D.righe||[], mod=D.modifiche||[], k=r=>Object.keys(r);
   const tab=(rows,vuoto)=>rows.length?`<div class="tbl flat"><table><thead><tr>${k(rows[0]).map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${k(rows[0]).map(h=>`<td>${/^\d{4}-\d{2}-\d{2}$/.test(r[h]||"")?fmtD(r[h]):esc(r[h])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:`<div class="empty">${vuoto}</div>`;
   const esempio=pol.length&&pol.every(r=>/esempio/i.test(JSON.stringify(r)));
-  return pagehead("policy","Gestione delle policy","Quando un atto entra nell'alert, i suoi framework indicano quali documenti interni guardare; qui si annota cosa cambiare e entro quando.",D)+`</section>
+  return pagehead("policy","Policy interne","Quando un atto entra nell'alert, i suoi framework indicano quali documenti interni guardare; qui si annota cosa cambiare e entro quando.",D)+`</section>
     <div class="wrap work">
-      <div class="panel"><h2>Policy inventory</h2><p class="sub">${esempio?"Per ora c'è solo la riga di esempio: serve l'elenco reale di policy, regolamenti e procedure della banca (titolo, owner, versione, framework).":"Policy, regolamenti e procedure con i framework collegati."}</p>${tab(pol,"<strong>Inventario vuoto</strong>Serve l'elenco dei documenti della banca.")}</div>
-      <div class="panel"><h2>Pending changes</h2><p class="sub">Atto, documento, sezione, modifica proposta, ufficio e scadenza. Per ogni modifica si può chiedere il parere del Compliance Manager e del CdA.</p>${tab(mod,"<strong>Nessuna modifica aperta</strong>Le modifiche si aggiungono quando un atto pubblicato tocca un documento dell'inventario.")}</div>
+      <div class="panel"><h2>Inventario delle policy</h2><p class="sub">${esempio?"Per ora c'è solo la riga di esempio: serve l'elenco reale di policy, regolamenti e procedure della banca (titolo, owner, versione, framework).":"Policy, regolamenti e procedure con i framework collegati."}</p>${tab(pol,"<strong>Inventario vuoto</strong>Serve l'elenco dei documenti della banca.")}</div>
+      <div class="panel"><h2>Modifiche in sospeso</h2><p class="sub">Atto, documento, sezione, modifica proposta, ufficio e scadenza. Per ogni modifica si può chiedere il parere del Compliance Manager e del CdA.</p>${tab(mod,"<strong>Nessuna modifica aperta</strong>Le modifiche si aggiungono quando un atto pubblicato tocca un documento dell'inventario.")}</div>
     </div>`;
 }
 
@@ -2366,7 +2258,7 @@ function pgScadenzario(){
 
 /* ===================== Scelta ambiente (utenti senza link dedicato) ===================== */
 function renderPicker(){
-  $("#role").hidden=true; $("#nav").innerHTML="";
+  $("#role").hidden=true; $("#menu").innerHTML="";
   const amb=S.ambienti;
   $("#app").innerHTML=`<section class="wrap head"><div class="eyebrow">Accesso</div><h1>Scegli il tuo ambiente</h1><p class="lede">Ogni banca ha il proprio ambiente con l'alert personalizzato. Normalmente lo apri dal link che ti ha inviato il team.</p>
    ${amb.length?`<div class="picker">${amb.map(a=>`<button type="button" data-amb="${esc(a.id)}"><b>${esc(a.nome)}${a.esempio?" (esempio)":""}</b><span>${esc(PROFILI[a.profilo]?.nome||"")}${a.tematiche?.length?` · ${a.tematiche.length} tematiche`:" · tutte le tematiche"}</span></button>`).join("")}</div>`
@@ -2386,7 +2278,7 @@ function bankBase(){
 function renderBank(){
   const {a,prof,list}=bankBase();
   if(a&&a.virt) pageNav("alert");
-  else { $("#role").hidden=false; $("#role").className="role"; $("#role").textContent=a? a.nome : "Ambiente banca"; $("#nav").innerHTML=""; }
+  else { $("#role").hidden=false; $("#role").className="role"; $("#role").textContent=a? a.nome : "Ambiente banca"; $("#menu").innerHTML=""; }
   if(!a){ $("#app").innerHTML=`<div class="wrap"><div class="empty" style="margin-top:40px"><strong>Ambiente non trovato</strong>Il link non corrisponde a nessun ambiente attivo. Chiedi al team il link corretto.</div></div>`; return; }
   const defs=facetDefs("banca");
   const daLeggere=list.filter(v=>!S.letti[v.key]), letti=list.filter(v=>S.letti[v.key]);
@@ -2451,12 +2343,6 @@ function bankCard(v){
   </div></article>`;
 }
 
-/* ===================== Ambiente TEAM ===================== */
-function teamNav(){
-  const att=S.bozze.filter(b=>b.stato==="in_attesa").length, app=S.bozze.filter(b=>b.stato==="approvata"&&!b.archivio).length, arc=S.bozze.filter(b=>b.stato==="approvata"&&b.archivio).length, sca=S.bozze.filter(b=>b.stato==="scartata").length;
-  const items=[["riepilogo","Weekly overview",null],["attesa","Da approvare",att],["approvate","Pubblicate",app],["archivio","Archivio",arc],["scartate","Scartate",sca],["strumenti","Importa e strumenti",null]];
-  $("#nav").innerHTML=`<button type="button" data-home="1">Home</button>`+items.map(([k,l,n])=>`<button type="button" data-ttab="${k}" aria-current="${S.teamTab===k}">${l}${n!=null?`<span class="n">${n}</span>`:""}</button>`).join("");
-}
 function renderTeam(){
   if(S.weekInit!==S.alertTipo && S.bozze.length){ S.weekInit=S.alertTipo; S.sel={}; const w=[...new Set(S.bozze.filter(b=>b.stato==="in_attesa"&&tipoA(b)===S.alertTipo).map(b=>b.settimana).filter(Boolean))].sort((a,b)=>b.localeCompare(a,undefined,{numeric:true}))[0]; if(w) S.sel.settimana=new Set([w]); }
   pageNav("alert");
@@ -2472,7 +2358,7 @@ function renderTeam(){
   shown.sort(sortImp);
   const conWarn=base.filter(b=>controlla(b.campi).length||(b.segnalazioni||[]).length).length;
   const titles={attesa:["Revisione e approvazione","Solo le voci della settimana corrente. Ogni voce arriva al cliente dopo l'approvazione del team: controlla importanza, funzioni impattate e segnalazioni, poi approva."],
-    approvate:["Published items","Voci della settimana corrente visibili nell'ambiente cliente. Puoi correggerle o ritirarle dalla pubblicazione."],
+    approvate:["Voci pubblicate","Voci della settimana corrente visibili nell'ambiente cliente. Puoi correggerle o ritirarle dalla pubblicazione."],
     archivio:["Archive","Voci delle settimane precedenti, approvate e archiviate. Restano visibili nell'ambiente cliente."],
     scartate:["Voci scartate","Non vengono pubblicate. Puoi rimetterle in approvazione."]}[S.teamTab];
   $("#app").innerHTML=`
@@ -2480,7 +2366,7 @@ function renderTeam(){
     <div class="headrow"><div><div class="eyebrow team">Ambiente team · ${ALERTT[S.alertTipo].nome}</div>
     <h1>${titles[0]}</h1><p class="lede">${titles[1]}</p></div>${alertSeg()}</div>
     ${giroBar()}
-    <div class="tabs" role="group" aria-label="Stato delle voci" style="margin-top:14px"><button type="button" data-ttab="riepilogo" aria-pressed="false">Weekly overview</button>${[["attesa","Da approvare",nT("attesa")],["approvate","Pubblicate",nT("approvate")],["archivio","Archivio",nT("archivio")],["scartate","Scartate",nT("scartate")]].map(([k,l,n])=>`<button type="button" data-ttab="${k}" aria-pressed="${S.teamTab===k}">${l}<span class="n">${n}</span></button>`).join("")}</div>
+    <div class="tabs" role="group" aria-label="Stato delle voci" style="margin-top:14px"><button type="button" data-ttab="riepilogo" aria-pressed="false">Riepilogo settimanale</button>${[["attesa","Da approvare",nT("attesa")],["approvate","Pubblicate",nT("approvate")],["archivio","Archivio",nT("archivio")],["scartate","Scartate",nT("scartate")]].map(([k,l,n])=>`<button type="button" data-ttab="${k}" aria-pressed="${S.teamTab===k}">${l}<span class="n">${n}</span></button>`).join("")}</div>
     ${funzBar(base)}
     ${S.teamTab==="attesa"?`<div class="stats">
       <div class="stat"><div class="n">${base.length}</div><div class="l">In attesa di approvazione</div></div>
@@ -2510,7 +2396,7 @@ function renderTeam(){
   </div>`;
 }
 
-/* ===================== Weekly overview: tematiche × pubblicazioni della settimana (29/11/2026) ===================== */
+/* ===================== Riepilogo settimanale: tematiche × pubblicazioni della settimana (29/11/2026) ===================== */
 function riepVoci(v){ const m=String(v.valutazione||"").match(/A(\d+)\s+B(\d+)\s+C(\d+)/); return m?{A:+m[1],B:+m[2],C:+m[3]}:null; }
 function riepCambio(b){ const x=riepVoci(b); return !!x&&x.A>=10&&x.B>=11&&x.C>=8&&!/^Perimetro assicurativo/i.test(String(b.descr_breve||"")); }   // norma o orientamento adottato (B≥11), che cambia qualcosa (C≥8) e si applica alla banca stessa (A≥10; il perimetro assicurativo riguarda le compagnie)
 function riepDati(){
@@ -2530,8 +2416,8 @@ function renderRiepilogo(){
   $("#app").innerHTML=`
   <section class="wrap head">
     <div class="headrow"><div><div class="eyebrow team">Ambiente team · Alert normativo</div>
-    <h1>Weekly overview</h1><p class="lede">Le pubblicazioni della settimana corrente${D.sett.length?` (${D.sett.map(esc).join(" e ")})`:""} per tematica: quante sono, quante superano 50 di utilità e quante contengono norme che cambiano le regole per la banca.</p></div></div>
-    <div class="tabs" role="group" aria-label="Stato delle voci" style="margin-top:14px"><button type="button" data-ttab="riepilogo" aria-pressed="true">Weekly overview</button>${[["attesa","Da approvare"],["approvate","Pubblicate"],["archivio","Archivio"],["scartate","Scartate"]].map(([k,l])=>`<button type="button" data-ttab="${k}" aria-pressed="false">${l}</button>`).join("")}</div>
+    <h1>Riepilogo settimanale</h1><p class="lede">Le pubblicazioni della settimana corrente${D.sett.length?` (${D.sett.map(esc).join(" e ")})`:""} per tematica: quante sono, quante superano 50 di utilità e quante contengono norme che cambiano le regole per la banca.</p></div></div>
+    <div class="tabs" role="group" aria-label="Stato delle voci" style="margin-top:14px"><button type="button" data-ttab="riepilogo" aria-pressed="true">Riepilogo settimanale</button>${[["attesa","Da approvare"],["approvate","Pubblicate"],["archivio","Archivio"],["scartate","Scartate"]].map(([k,l])=>`<button type="button" data-ttab="${k}" aria-pressed="false">${l}</button>`).join("")}</div>
     ${funzBar(S.bozze.filter(b=>b.campi&&!b.archivio&&(b.stato==="in_attesa"||b.stato==="approvata")))}${FUNZ_SEL?`<p class="sub" style="margin-top:6px">Vista per <b>${esc(FUNZ_SEL)}</b>: solo le pubblicazioni che riguardano questa funzione.</p>`:""}
     <div class="stats">
       <div class="stat"><div class="n">${T.n}</div><div class="l">Pubblicazioni della settimana</div></div>
@@ -2704,12 +2590,12 @@ function renderStrumenti(){
       ${I?importPreview(I):""}
     </div>
     <div class="panel">
-      <h2>Taxonomy: Tematica / Ambito / Argomento</h2>
+      <h2>Tassonomia: Tematica / Ambito / Argomento</h2>
       <p class="sub">${T?(T.provvisoria?`Provvisoria: ${T.righe.length} combinazioni ricavate dalle voci caricate. Importa il file master per controllare ogni voce sulle combinazioni ufficiali.`:`Master importato: ${T.righe.length} combinazioni (${esc(T.fonte||"")}${T.aggiornataIl?", "+fmtD(T.aggiornataIl.slice(0,10)):""}).`):"Nessuna tassonomia caricata."}</p>
       <label class="drop"><input type="file" id="file-t" accept=".xlsx,.xls"><b>Importa «TEMATICA AMBITO ARGOMENTO_ALERT.xlsx»</b>foglio Tematiche_Ambito_Argomento</label>
     </div>
     <div class="panel">
-      <h2>New entry con Claude</h2>
+      <h2>Nuova voce con Claude</h2>
       <p class="sub">Incolla il testo ufficiale dell'atto (titolo, numero, date, oggetto). Claude compila la riga secondo il canovaccio e la tassonomia; la voce entra «Da approvare».</p>
       <div class="form">
         <label>Tipo<select id="n-tipo">${TIPI.map(t=>`<option>${t}</option>`).join("")}</select></label>
@@ -2724,7 +2610,7 @@ function renderStrumenti(){
         <div style="display:flex;gap:8px;margin-top:10px"><button class="btn ok" type="button" id="n-add">Aggiungi alle voci da approvare</button><button class="btn" type="button" id="n-reset">Annulla</button></div>`:""}
     </div>
     <div class="panel wide">
-      <h2>Local workspace (PC)</h2>
+      <h2>Cartella di lavoro sul PC (PC)</h2>
       <ul class="limits">
         <li>Il giro sulle fonti (Gazzette UE e IT, RSS degli enti) usa gli script in la cartella di automazione sul PC, GitHub e il browser del PC: il sito riceve il risultato importando «FILTRO LAVORO - Alert.xlsx» (colonne Link fonte, Origine e Perché comprese).</li>
         <li>Gli allegati PDF e ZIP non sono ancora caricati sul sito: per ora compare solo il nome del file.</li>
@@ -2877,27 +2763,6 @@ async function esporta(){
   }catch(e){ if(e?.code!=="declined") toast("Esportazione non riuscita."); }
 }
 
-/* ===================== Ambienti banca (gestione team) ===================== */
-function renderAmbienti(){
-  const temi=[...new Set([...S.bozze.map(b=>b.campi?.Tematica),...(S.tassonomia?.righe||[]).map(r=>r[0])].filter(Boolean))].sort();
-  $("#app").innerHTML=`
-  <section class="wrap head"><div class="eyebrow team">Ambiente team · configurazione</div><h1>Ambienti banca</h1>
-   <p class="lede">Ogni banca vede solo le voci approvate, filtrate dalla tipologia di alert e dalle tematiche sottoscritte. Mandale il suo link dedicato.</p></section>
-  <div class="wrap" style="padding-block:20px 64px"><div class="panels">
-   ${S.ambienti.map(a=>`<div class="panel ambcard" data-ambid="${esc(a.id)}">
-      <div class="ambrow"><input type="text" id="an-${esc(a.id)}" value="${esc(a.nome)}" aria-label="Nome della banca">${a.esempio?`<span class="fchip">esempio</span>`:""}</div>
-      <div class="ambrow"><span style="font-size:13px;color:var(--muted)">Tipologia di alert predefinita</span>
-        <div class="seg small" role="group">${Object.entries(PROFILI).map(([k,p])=>`<button type="button" data-ambprof="${k}" aria-pressed="${a.profilo===k}">${p.nome}</button>`).join("")}</div></div>
-      <div><div style="font-size:13px;color:var(--muted);margin-bottom:6px">Tematiche sottoscritte ${a.tematiche?.length?`(${a.tematiche.length})`:"(nessuna selezionata = tutte)"}</div>
-        <div class="chiptog">${temi.map(t=>`<button type="button" data-ambtem="${esc(t)}" aria-pressed="${(a.tematiche||[]).includes(t)}">${esc(t)}</button>`).join("")}</div></div>
-      <div class="linkline">Link dell'ambiente: aggiungi <code>#${esc(a.id)}</code> all'indirizzo di questa pagina
-        <button class="btn sm" type="button" data-copy="#${esc(a.id)}">Copia</button>
-        <a class="btn sm" href="#${esc(a.id)}">Apri come banca</a></div>
-   </div>`).join("")}
-   <div class="panel"><h2>Nuovo ambiente</h2><p class="sub">Crea l'ambiente per una banca cliente; poi scegli tipologia e tematiche.</p>
-     <div class="ambrow"><input type="text" id="new-amb" placeholder="Nome della banca"><button class="btn primary" type="button" id="add-amb">Crea</button></div></div>
-  </div></div>`;
-}
 async function patchAmb(id,patch){ await act(()=>S.db.doc("ambienti/"+id).update(patch)); }
 
 /* ===================== Eventi ===================== */
@@ -3058,9 +2923,73 @@ function setModo(v){ if(!S.isEditor||(v!=="team"&&v!=="cliente")) return; S.modo
 
 
 /* ===================== v13: guida per la banca, menu per gruppi, animazioni di ingresso ===================== */
-const GRUPPI=[["",["home"]],["1 · Monitoring",["alert","iter"]],["2 · Analysis",["framework","statistiche"]],["3 · Risk assessment",["sanzioni","processi"]],["4 · Remediation",["policy"]],["Redazione",["strumenti","qualita"]]];
+/* ===================== Menu in alto «E · Ibrida» (A5, 07/12/2026) =====================
+   Novità · Rischio · Processi e controlli · Adeguamento · Consulenza (+ Redazione solo team), Cerca (tasto /) e area utente.
+   Ogni voce usa gli stessi attributi di prima (data-door, data-raapri, data-dxgo, data-home): il gestore dei clic non cambia. */
+const MENU_E=[
+  ["novita","Novità",[["alert","Alert della settimana","Le norme nuove, classificate e con impatto"],["notizie","Notizie dalle autorità","Pubblicazioni e comunicati delle autorità"],["iter","Iter normativi","Proposte e consultazioni: a che punto sono"],["scadenzario","Scadenzario","Date di applicazione e termini di legge"]]],
+  ["rischio","Rischio",[["ra","Valutazione guidata","Risk assessment per ambito o per processo"],["sanzioni","Sanzioni del settore","Provvedimenti delle autorità, importi e motivi"],["statistiche","Indicatori e previsioni","Pressione normativa e dati esterni per tema"]]],
+  ["processi","Processi e controlli",[["processi","Libreria dei processi","Schemi, rischi, presidi, test ed eventi"]]],
+  ["adeguamento","Adeguamento",[["policy","Policy interne","Inventario e modifiche in sospeso"],["framework","Temi e framework","Matrice dei temi e rischio per ambito"],["guida","Guida operativa","Come si usa il sito, funzione per funzione"]]],
+  ["consulenza","Consulenza",[["dora","DORA","Resilienza operativa digitale: strumenti e obblighi"]]],
+  ["redazione","Redazione",[["team","Approvazione alert","Bozze da controllare e pubblicare"],["strumenti","Importa e strumenti","Import settimanale, tassonomia, nuove voci"],["qualita","Qualità dei dati","Controlli sui dati del sito"]]]
+];
+const MENU_ATTR=k=>k==="ra"?'data-raapri="1"':k==="dora"?'data-dxgo="panoramica"':k==="team"?'data-door="alert"':`data-door="${k}"`;
+const menuCur=(k,cur)=>k===cur||(k==="team"&&cur==="alert"&&teamMode())||(k==="alert"&&cur==="alert"&&!teamMode());
+const gruppoDi=k=>{ const g=MENU_E.find(([,,v])=>v.some(([x])=>x===k)); return g?g[1]:""; };
+const MENU={ open:null, q:"" };
+function pageNav(cur){
+  const T=S.modo==="team";
+  $("#role").hidden=false; $("#role").className="role"+(T?" team":""); $("#role").textContent=T?"Team":"Vista cliente";
+  const sub=$("#subnav"); if(sub){ sub.hidden=true; sub.innerHTML=""; }
+  const nq=k=>{ if(k!=="qualita") return ""; const n=qlProblemi().length; return n?`<span class="navbadge" title="${n} dati da controllare">${n}</span>`:""; };
+  const gruppi=MENU_E.filter(([id])=>id!=="redazione"||teamMode());
+  $("#menu").innerHTML=gruppi.map(([id,tit,voci])=>{
+    const attivo=voci.some(([k])=>menuCur(k,cur)), aperto=MENU.open===id;
+    return `<div class="lm-g${attivo?" on":""}"><button type="button" class="lm-gb" data-menu="${id}" aria-expanded="${aperto}" aria-controls="lm-p-${id}">${esc(tit)}<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>`+
+      `<div class="lm-p" id="lm-p-${id}" ${aperto?"":"hidden"}>${voci.map(([k,l,dsc])=>`<button type="button" class="lm-i" ${MENU_ATTR(k)} aria-current="${menuCur(k,cur)}"><b>${esc(l)}${nq(k)}</b><span>${esc(dsc)}</span></button>`).join("")}</div></div>`;
+  }).join("");
+  const sf=$("#sidefoot"); if(sf) sideFoot();
+  if(S.doraMenu&&!DORA_D&&!DORA_ERR) doraCarica();
+  menuUtente();
+}
+function menuUtente(){
+  const el=$("#lm-u-lbl"); if(el) el.textContent=S.modo==="team"?"Team":"Cliente";
+}
+function menuChiudi(){ if(!MENU.open) return; MENU.open=null; document.querySelectorAll(".lm-p,#lm-cerca-p,#lm-u-p").forEach(p=>p.hidden=true); document.querySelectorAll("[data-menu]").forEach(b=>b.setAttribute("aria-expanded","false")); document.body.classList.remove("lm-aperto"); }
+function menuApri(id){
+  const era=MENU.open; menuChiudi(); if(era===id) return;
+  MENU.open=id; const b=document.querySelector(`[data-menu="${id}"]`); if(b) b.setAttribute("aria-expanded","true");
+  const p=id==="cerca"?$("#lm-cerca-p"):id==="utente"?$("#lm-u-p"):id==="tutto"?null:$("#lm-p-"+id);
+  if(id==="tutto"){ document.body.classList.add("lm-aperto"); document.querySelectorAll("#menu .lm-p").forEach(x=>x.hidden=false); return; }
+  if(p){ p.hidden=false; if(id==="cerca"){ const i=$("#lm-q"); if(i){ i.value=MENU.q; menuCerca(); setTimeout(()=>i.focus(),0); } } else p.querySelector("button")?.focus(); }
+}
+function menuCerca(){
+  const q=norm($("#lm-q")?.value||"").trim(); MENU.q=$("#lm-q")?.value||""; const out=$("#lm-ris"); if(!out) return;
+  if(q.length<2){ out.innerHTML=`<p class="lm-vuoto">Scrivi almeno due lettere: cerco nelle pagine, negli alert e negli iter normativi.</p>`; return; }
+  const pag=MENU_E.filter(([id])=>id!=="redazione"||teamMode()).flatMap(([,g,v])=>v.map(([k,l,d])=>({k,l,d,g}))).filter(x=>norm(x.l+" "+x.d).includes(q)).slice(0,6);
+  const voci=(S.voci||[]).filter(v=>norm([v.campi?.Descrizione,v.campi?.["Riferimento normativo"],v.campi?.Ente,v.campi?.Ambito].join(" ")).includes(q)).sort(sortData).slice(0,8);
+  const iter=(S.dati?.iter?.iter||[]).filter(i=>norm(i.nome+" "+(i.descrizione||"")).includes(q)).slice(0,5);
+  const sez=(t,h)=>h?`<div class="lm-rs"><h3>${t}</h3>${h}</div>`:"";
+  const h=sez("Pagine",pag.map(x=>`<button type="button" class="lm-i" ${MENU_ATTR(x.k)}><b>${esc(x.l)}</b><span>${esc(x.g)} · ${esc(x.d)}</span></button>`).join(""))+
+    sez("Alert",voci.map(v=>`<button type="button" class="lm-i" data-open="${esc(v.key)}"><b>${esc(String(v.campi?.Descrizione||"").slice(0,120))}</b><span>${esc(v.campi?.Data?fmtD(v.campi.Data):"")} · ${esc(v.campi?.Ente||"")} · ${esc(v.campi?.["Riferimento normativo"]||"")}</span></button>`).join(""))+
+    sez("Iter normativi",iter.map(i=>`<button type="button" class="lm-i" data-iterapri="${esc(i.nome)}"><b>${esc(i.nome)}</b><span>${esc(String(i.descrizione||"").slice(0,90))}</span></button>`).join(""));
+  out.innerHTML=h||`<p class="lm-vuoto">Nessun risultato per «${esc(MENU.q.trim())}».</p>`;
+}
+document.addEventListener("click",e=>{
+  const m=e.target.closest("[data-menu]"); if(m){ e.preventDefault(); e.stopPropagation(); menuApri(m.dataset.menu); return; }
+  if(!MENU.open) return;
+  if(e.target.closest(".lm-i,[data-setmodo],[data-home]")){ menuChiudi(); return; }
+  if(!e.target.closest(".lm-p,#lm-cerca-p,#lm-u-p")) menuChiudi();
+},true);
+document.addEventListener("input",e=>{ if(e.target.id==="lm-q") menuCerca(); });
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&MENU.open){ const id=MENU.open; menuChiudi(); document.querySelector(`[data-menu="${id}"]`)?.focus(); return; }
+  if(e.key==="/"&&!e.target.closest?.("input,textarea,select,[contenteditable]")&&$("#lm-cerca")&&!$("#lamtop")?.hidden){ e.preventDefault(); menuApri("cerca"); }
+  if((e.key==="ArrowDown"||e.key==="ArrowUp")&&MENU.open&&e.target.closest?.(".lm-p,#lm-ris")){ const p=e.target.closest(".lm-p,#lm-ris"), bs=[...p.querySelectorAll("button")], i=bs.indexOf(e.target); if(bs.length){ e.preventDefault(); bs[(i+(e.key==="ArrowDown"?1:-1)+bs.length)%bs.length].focus(); } }
+});
+
 const pl=(n,a,b)=>n+" "+(n===1?a:b);
-const gruppoDi=k=>(GRUPPI.find(g=>g[1].includes(k))||["",[]])[0];
 function pgGuida(){
   const D=S.dati, fw=(D.framework?.righe||[]).length, iter=(D.iter?.iter||[]).length, pol=(D.policy?.righe||[]).length, sz=(D.sanzioni?.righe||[]).length;
   const temi=(D.statistiche?.temi||[]).length, voci=S.voci.length;
@@ -3088,16 +3017,16 @@ function pgGuida(){
     ["04","Valutazione del rischio di non conformità","Tema per tema: quantità di norme, previsioni dei prossimi sei mesi e sanzioni del settore danno una misura del rischio da riportare nel piano annuale."],
     ["05","Perimetro per ufficio","Le funzioni impattate dicono a ogni ufficio quali framework lo riguardano: ognuno riceve solo ciò che gli serve."],
     ["06","Formazione mirata","Gli obblighi nuovi indicano chi formare e su cosa, con le date di applicazione come riferimento."]];
-  return pagehead("guida","Playbook operativo","Dall'atto pubblicato all'evidenza per l'audit: il percorso consigliato, chi usa ogni sezione e quali documenti si producono. Oggi il sito contiene "+pl(voci,"voce pubblicata","voci pubblicate")+", "+pl(fw,"framework","framework")+", "+pl(iter,"iter normativo","iter normativi")+", "+pl(temi,"tema analizzato","temi analizzati")+", "+pl(pol,"policy","policy")+" e "+pl(sz,"provvedimento sanzionatorio","provvedimenti sanzionatori")+".")+`</section>
+  return pagehead("guida","Guida operativa","Dall'atto pubblicato all'evidenza per l'audit: il percorso consigliato, chi usa ogni sezione e quali documenti si producono. Oggi il sito contiene "+pl(voci,"voce pubblicata","voci pubblicate")+", "+pl(fw,"framework","framework")+", "+pl(iter,"iter normativo","iter normativi")+", "+pl(temi,"tema analizzato","temi analizzati")+", "+pl(pol,"policy","policy")+" e "+pl(sz,"provvedimento sanzionatorio","provvedimenti sanzionatori")+".")+`</section>
   <div class="wrap guida">
     <section class="gsec"><h2>Compliance lifecycle in cinque fasi</h2><p class="sub">Ogni sezione del sito corrisponde a una fase del lavoro. Seguite in ordine, portano dall'atto pubblicato alla prova di averlo gestito.</p>
       <ol class="ciclo">${ciclo.map(([t,d,o,k])=>`<li><b>${t}</b><p>${d}</p><div class="out"><span>Risultato</span>${o}</div><div class="cvai">${vai(k,PAGINE[k])}</div></li>`).join("")}</ol></section>
-    <section class="gsec"><h2>Framework in action</h2><p class="sub">Il framework è il punto in cui le norme incontrano l'organizzazione della banca: lega ogni atto agli obblighi, ai processi, agli uffici e alle policy.</p>
+    <section class="gsec"><h2>Il framework al lavoro</h2><p class="sub">Il framework è il punto in cui le norme incontrano l'organizzazione della banca: lega ogni atto agli obblighi, ai processi, agli uffici e alle policy.</p>
       <div class="fwuse"><div class="panel"><ul class="uselist">${usi.slice(0,3).map(([n,t,d])=>`<li><i>${n}</i><span><b>${t}</b><small>${d}</small></span></li>`).join("")}</ul></div>
       <div class="panel"><ul class="uselist">${usi.slice(3).map(([n,t,d])=>`<li><i>${n}</i><span><b>${t}</b><small>${d}</small></span></li>`).join("")}</ul></div></div></section>
-    <section class="gsec"><h2>Users e use case</h2><p class="sub">Ogni funzione della banca trova nel sito una parte diversa. Questi sono gli usi più frequenti.</p>
+    <section class="gsec"><h2>Utenti e casi d'uso</h2><p class="sub">Ogni funzione della banca trova nel sito una parte diversa. Questi sono gli usi più frequenti.</p>
       <div class="funzgrid">${funz.map(([ic,t,l,v])=>`<article class="fcard"><header><span class="ic">${ic}</span><h3>${t}</h3></header><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul><div class="vai">${v.map(([k,n])=>vai(k,n)).join("")}</div></article>`).join("")}</div></section>
-    <section class="gsec"><h2>Operating rhythm</h2><p class="sub">Un calendario semplice per non perdere nulla e usare i dati anche per pianificare.</p>
+    <section class="gsec"><h2>Ritmo di lavoro</h2><p class="sub">Un calendario semplice per non perdere nulla e usare i dati anche per pianificare.</p>
       <div class="ritmo"><div><h3>Ogni settimana</h3><ul><li>Lettura dell'alert e assegnazione agli uffici</li><li>Controllo delle voci essenziali e delle scadenze vicine</li></ul></div>
       <div><h3>Ogni mese</h3><ul><li>Avanzamento degli iter normativi</li><li>Aggiornamento delle policy e delle modifiche aperte</li></ul></div>
       <div><h3>Ogni trimestre</h3><ul><li>Previsioni per tema e per funzione</li><li>Sintesi per la Direzione e il Consiglio</li></ul></div>
@@ -3158,8 +3087,8 @@ function renderHome(){
   </div></section>
   ${homeCal()}${homeTimeline()}
   <section class="wrap"><div class="sett">
-    <div class="box4"><h3>Top priority${sett?` · settimana ${esc(sett)}`:""}</h3>${top.length?`<ul class="toplist">${top.map(v=>`<li><button type="button" ${T?`data-door="alert" data-at="${tipoA(v)}"`:`data-open="${esc(v.key)}"`}><span class="imp" data-i="${esc(v.importanza)}">${esc(v.importanza)}</span><b>${esc(v.campi?.["Riferimento normativo"]||"")}</b><small>${esc(v.campi?.Ente||"")} · ${fmtD(v.campi?.Data)} · ${esc(v.campi?.Tematica||"")}</small></button></li>`).join("")}</ul>`:'<p class="lede">Nessuna voce essenziale o importante in questa settimana.</p>'}</div>
-    <div class="box4"><h3>Relevance mix</h3><div class="mix"><i class="e" style="width:${nE/tot*100}%"></i><i class="m" style="width:${nI/tot*100}%"></i><i class="n" style="width:${nN/tot*100}%"></i></div>
+    <div class="box4"><h3>Priorità principali${sett?` · settimana ${esc(sett)}`:""}</h3>${top.length?`<ul class="toplist">${top.map(v=>`<li><button type="button" ${T?`data-door="alert" data-at="${tipoA(v)}"`:`data-open="${esc(v.key)}"`}><span class="imp" data-i="${esc(v.importanza)}">${esc(v.importanza)}</span><b>${esc(v.campi?.["Riferimento normativo"]||"")}</b><small>${esc(v.campi?.Ente||"")} · ${fmtD(v.campi?.Data)} · ${esc(v.campi?.Tematica||"")}</small></button></li>`).join("")}</ul>`:'<p class="lede">Nessuna voce essenziale o importante in questa settimana.</p>'}</div>
+    <div class="box4"><h3>Mix di rilevanza</h3><div class="mix"><i class="e" style="width:${nE/tot*100}%"></i><i class="m" style="width:${nI/tot*100}%"></i><i class="n" style="width:${nN/tot*100}%"></i></div>
       <div class="legend3"><span><b>${nE}</b> essenziali</span><span><b>${nI}</b> importanti</span><span><b>${nN}</b> informative</span></div>
       <p class="lede" style="margin-top:12px;font-size:14px">Essenziale: obblighi, scadenze e norme vincolanti per la banca. Importante: norme in arrivo e indicazioni delle autorità. Informativa: pubblicazioni, studi, interventi.</p></div>
   </div></section>`;
@@ -3614,7 +3543,7 @@ function prImportaConferma() {
 function pgProcessi() {
   prCarica();
   const p = prCur();
-  const head = pagehead("processi", "Mappa dei processi e controlli", "Gli schemi dei processi della banca collegati al risk assessment: attività, adempimenti, rischi, presidi ex ante ed ex post e i risultati dei controlli.", null);
+  const head = pagehead("processi", "Libreria dei processi", "Gli schemi dei processi della banca collegati al risk assessment: attività, adempimenti, rischi, presidi ex ante ed ex post e i risultati dei controlli.", null);
   if (!PR.caricati) return head + `</section><div class="wrap work"><div class="loading">Carico i processi…</div></div>`;
   if (!p) return head + `</section><div class="wrap work">${PR.busy ? `<div class="prbusy">${prIco("ia", 20)}${esc(PR.busy)}</div>` : ""}${prElenco()}</div>`;
   const TABS = [["dashboard", "Dashboard", "dashboard"], ["schema", "Schema", "schema"], ["adempimenti", "Adempimenti e rischi", "adempimento"], ["valutazione", "Valutazione del rischio", "rischio"], ["presidi", "Presidi e controlli", "presidio"], ["incidenti", "Eventi e incidenti", "test"]];
@@ -3630,7 +3559,7 @@ function prElenco() {
       <span class="prcardf"><span class="prdot" style="background:${c}"></span>rischio residuo ${mx ? lv + " (" + mx + ")" : "da valutare"}${ko ? ` · <b class="ko">${ko} segnali rossi</b>` : ""}</span></button>`; };
   return `<h2 class="sect">Libreria dei processi <span>${PR.lista.length ? PR.lista.length + " schemi" : "nessuno schema ancora"}</span></h2>
     ${PR.lista.length ? `<div class="prgrid">${PR.lista.map(card).join("")}</div>` : ""}
-    <h2 class="sect" style="margin-top:22px">New process <span>l'IA propone, tu correggi: ogni elemento proposto resta segnato «IA» finché non lo confermi</span></h2>
+    <h2 class="sect" style="margin-top:22px">Nuovo processo <span>l'IA propone, tu correggi: ogni elemento proposto resta segnato «IA» finché non lo confermi</span></h2>
     <div class="prnew">
       <div class="prnewc"><span class="prnewi">${prIco("pdf", 28)}</span><b>Da PDF o Word</b><small>Carica la procedura interna: l'IA ricostruisce corsie, attività, adempimenti, rischi e controlli citando il paragrafo da cui li prende.</small><label class="btn sm">${prIco("upload", 15)} Scegli il PDF<input type="file" accept="application/pdf" id="pr-pdf" hidden></label></div>
       <div class="prnewc"><span class="prnewi">${prIco("ia", 28)}</span><b>Da descrizione</b><small>Racconta il processo con parole tue (chi fa cosa, con quali sistemi, quali controlli): l'IA lo trasforma in schema.</small><textarea id="pr-desc" rows="4" placeholder="Es. Il cliente chiede l'apertura in filiale, il gestore lo identifica e compila il questionario…"></textarea><button type="button" class="btn sm" data-prdesc="1">${prIco("ia", 15)} Crea con l'IA</button></div>
@@ -5722,7 +5651,7 @@ function fw3dDati() {
   return { kpi: FW_KPI.map(k => [k[0], k[1], k[2]]), gruppi: FW_GRUPPI.map(g => [...g]), temi: ser("temi"), ambiti: ser("ambiti"), prova: !!S.dati.ra_prova?.prova };
 }
 function fw3dPagina() {
-  const P = S.dati.ra_prova, head = pagehead("framework", "3D risk map", "Verso destra cresce il rischio dal risk assessment, in profondità gli altri indicatori: audit e vigilanza, reclami e perdite, sanzioni, rimedi, novità normative, cambiamenti interni. L'altezza è l'indice di attenzione: la parte rossa è quanto pesa il risk assessment, quella blu gli altri indicatori. Nell'angolo rosso stanno i temi dove i due segnali si sommano.", P);
+  const P = S.dati.ra_prova, head = pagehead("framework", "Mappa 3D del rischio", "Verso destra cresce il rischio dal risk assessment, in profondità gli altri indicatori: audit e vigilanza, reclami e perdite, sanzioni, rimedi, novità normative, cambiamenti interni. L'altezza è l'indice di attenzione: la parte rossa è quanto pesa il risk assessment, quella blu gli altri indicatori. Nell'angolo rosso stanno i temi dove i due segnali si sommano.", P);
   setTimeout(fw3dAttacca, 0);
   return head + `</section><div class="wrap work"><div><button type="button" class="btn sm" data-fw3dback="1" style="display:inline-flex;width:auto">← Framework e temi</button></div><div id="fw3dslot" style="margin-top:14px"><p class="sub">Carico il grafico…</p></div>${P.prova ? `<p class="sub" style="margin-top:18px">Dati di prova: il risk assessment è simulato su tutti gli ambiti, come nella pagina Framework e temi.</p>` : ""}</div>`;
 }

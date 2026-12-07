@@ -17,7 +17,7 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'qa-sito-'));
 
 // 1. Script inline + sintassi
 const html = fs.readFileSync(path.join(SITO, 'index.html'), 'utf8');
-const tutto = html + ['app.js', 'ra.js', 'app.css'].map(f => fs.existsSync(path.join(SITO, f)) ? fs.readFileSync(path.join(SITO, f), 'utf8') : '').join('\n');
+const tutto = html + ['app.js', 'ra.js', 'app.css', 'lamina.css'].map(f => fs.existsSync(path.join(SITO, f)) ? fs.readFileSync(path.join(SITO, f), 'utf8') : '').join('\n');
 const re = /<script(\s[^>]*)?>([\s\S]*?)<\/script>/gi; let m, n = 0; const files = [];
 while ((m = re.exec(html))) {
   const attr = m[1] || ''; if (/importmap|json/.test(attr)) continue;
