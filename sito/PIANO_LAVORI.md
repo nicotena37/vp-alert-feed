@@ -14,7 +14,7 @@ Decisioni dell'utente (Nicola), 07/12/2026. Valgono per chi riprende il lavoro, 
   in automatico, usando **tutto** il budget, ripartendo da sola dopo il limite. Nessun bisogno del PC.
 
 Sito: https://claude.ai/artifact/9sqiC4C9dquH4deVS3xH4b · sorgente: `sito/index.html` (pubblicare con lo strumento Artifact, `url` del sito,
-`file_path` = index.html e gli altri file nuovi in `files`; i file non inviati restano). Prima di pubblicare: `sito/qa/` (sintassi, lint, smoke).
+`file_path` = index.html e gli altri file nuovi in `files`; i file non inviati restano). Prima di pubblicare: `node sito/qa/controlla.mjs <cartella_dati>` (vedi `sito/qa/LEGGIMI.md`; deve dire «ESITO: OK»).
 I dati pubblicati (dati/*.json, data/*) restano nell'artifact: si leggono con Artifact action read (`paths`), non dalle copie vecchie.
 
 ## Protocollo per chi riprende (sessione o attività programmata)
@@ -26,7 +26,7 @@ I dati pubblicati (dati/*.json, data/*) restano nell'artifact: si leggono con Ar
 
 ## A. Sito
 - [x] A0. DORA come consulenza (10 strumenti), tolta la tendina, tolte le migrazioni «una tantum» (v135, 05/12/2026)
-- [ ] A1. Codice del sito nel repository (questa cartella) e qa riutilizzabile (`sito/qa`, controllo prima di pubblicare)
+- [x] A1 (07/12/2026, sorgente non ancora ripubblicato: esce con A2). Codice del sito nel repository (questa cartella) e qa riutilizzabile (`sito/qa`, controllo prima di pubblicare)
 - [ ] A2. Correzioni testing: M1 date locali · M2 date Excel · M4/M5 doppioni · M6 avvio con riprova · M7 render raggruppati · M8/M9 RA scomponi · M10 punti mancanti · M11 caricamenti pesanti · B1-B9 · ricerche con debounce (A3)
 - [ ] A3. Correzioni sicurezza: linkSicuro ovunque, esc con apostrofo, modalità cliente predefinita, «Avvia alert» solo editor, pdf.js isEvalSupported:false, regole db, registro errori, workflow GitHub (versioni fissate, input via env, permessi minimi), leggi_feed solo link http(s), scraper con robots e pause, regole anti prompt injection
 - [ ] A4. Sviluppo: lang="it", documentazione pagine→dati, ambiente di prova (artifact di staging), backup periodico del db in un artifact privato, stili unificati

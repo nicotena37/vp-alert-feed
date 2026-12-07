@@ -7259,7 +7259,7 @@ document.addEventListener("click", async e => { const b = e.target.closest?.("[d
 
 /* ===================== Storico: i risk assessment fatti in precedenza, con le loro valutazioni (28/11/2026) ===================== */
 // stesso calcolo del risk assessment (copiato dal suo modulo), per leggere le valutazioni dei RA passati senza aprirli
-const raCalcolo = (() => { let R = {}, pesiOverride = {};
+const raCalcolo = (() => { let R = {}, pesiOverride = {}; const clone = o => JSON.parse(JSON.stringify(o));
 const LIV=["Basso","Medio-basso","Medio-alto","Alto"];
 const lv=i=>i==null?'<span class="lvl lx">n.d.</span>':`<span class="lvl l${i}">${LIV[i]}</span>`;
 const f2=x=>x==null?"—":(+x).toLocaleString("it-IT",{maximumFractionDigits:2});
