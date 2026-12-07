@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Menu e percorsi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#000; --s1:#0e0e10; --s2:#17171a; --s3:#222226; --line:#2e2e33; --line2:#45454c;
+  --ink:#f4f4f5; --ink2:#c9c9cf; --muted:#a1a1aa; --acc:#7dd3fc; --acc2:#bae6fd; --warn:#fbbf24; --red:#f87171; --ok:#86efac; --team:#c4b5fd;
+  --f:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:light){:root:not([data-theme="light"]){color-scheme:dark}}
+:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--f)}
+a{color:var(--acc)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* striscia demo */
+.demo{border-bottom:1px solid var(--line);background:var(--s1)}
+.demo .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-block:10px}
+.demo b{font-weight:600;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button{background:transparent;border:1px solid var(--line2);border-radius:999px;padding:5px 12px;cursor:pointer;font-size:14px;color:var(--ink2)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#000;border-color:var(--ink);font-weight:600}
+.seg button .rec{font-size:11px;margin-left:6px;color:var(--warn)}
+.seg button[aria-pressed="true"] .rec{color:#7a4b00}
+
+/* barra principale */
+.top{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:60px}
+.brand{font-weight:700;letter-spacing:-.01em;white-space:nowrap;font-size:16px;background:none;border:0;padding:0;cursor:pointer}
+.brand span{color:var(--acc)}
+.hamb{display:none;margin-left:auto;background:var(--s2);border:1px solid var(--line2);border-radius:8px;padding:7px 12px;cursor:pointer}
+nav.main{flex:1;min-width:0}
+.bar{list-style:none;margin:0;padding:0;display:flex;gap:2px;align-items:stretch}
+.bar>li{position:relative}
+.tbtn{display:flex;align-items:center;gap:5px;background:none;border:0;padding:19px 10px;cursor:pointer;font-weight:500;font-size:15px;color:var(--ink2);white-space:nowrap;border-bottom:2px solid transparent}
+.tbtn:hover{color:var(--ink)}
+.tbtn[aria-expanded="true"]{color:var(--ink);border-bottom-color:var(--acc)}
+.tbtn .car{font-size:10px;opacity:.7}
+.tbtn[aria-expanded="true"] .car{transform:rotate(180deg)}
+.tbtn.team{color:var(--team)}
+.panel{position:absolute;left:0;top:100%;min-width:340px;max-width:420px;background:var(--s1);border:1px solid var(--line2);border-radius:0 0 12px 12px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.6)}
+.bar>li:nth-last-child(-n+2) .panel{left:auto;right:0}
+.panel[hidden]{display:none}
+.panel ul{list-style:none;margin:0;padding:0}
+.item{display:block;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:10px 12px;cursor:pointer;text-decoration:none;color:var(--ink)}
+.item:hover,.item:focus-visible{background:var(--s3);outline-offset:-2px}
+.item b{display:flex;gap:8px;align-items:center;font-weight:600;font-size:15px}
+.item small{display:block;color:var(--muted);font-size:13.5px;line-height:1.4;margin-top:2px}
+.tag{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;border:1px solid currentColor;border-radius:4px;padding:0 5px;line-height:16px}
+.tag.team{color:var(--team)} .tag.new{color:var(--ok)} .tag.soon{color:var(--muted)}
+.panel .foot{border-top:1px solid var(--line);margin-top:6px;padding:8px 12px 4px;font-size:12.5px;color:var(--muted)}
+.tools{display:flex;gap:8px;align-items:center;margin-left:auto}
+.swrap{position:relative}
+.sbtn{display:flex;align-items:center;gap:6px;background:var(--s2);border:1px solid var(--line2);border-radius:8px;padding:6px 10px;cursor:pointer;white-space:nowrap;color:var(--ink2)}
+.sbtn kbd{font:12px var(--mono);color:var(--muted);border:1px solid var(--line2);border-radius:4px;padding:0 4px}
+.spanel{position:absolute;top:calc(100% + 8px);right:0;width:min(440px,92vw);background:var(--s1);border:1px solid var(--line2);border-radius:12px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.6);z-index:60}
+.spanel[hidden]{display:none}
+.spanel input{width:100%;background:var(--s2);border:1px solid var(--line2);border-radius:8px;color:var(--ink);font:inherit;padding:8px 10px;margin-bottom:6px}
+.spanel .grp{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding:6px 12px 2px}
+.ubtn{display:flex;align-items:center;gap:8px;background:var(--s2);border:1px solid var(--line2);border-radius:999px;padding:5px 12px 5px 6px;cursor:pointer;white-space:nowrap}
+.ubtn .av{width:26px;height:26px;border-radius:50%;background:var(--acc);color:#000;display:grid;place-items:center;font-weight:700;font-size:12px}
+.ubtn .ul{display:flex;flex-direction:column;line-height:1.15;text-align:left;font-size:14px}
+.ubtn small{color:var(--muted);font-size:12px}
+.upanel{right:0;left:auto;border-radius:12px;top:calc(100% + 8px)}
+
+/* contenuto */
+main{padding:28px 0 80px}
+h1{font-size:30px;line-height:1.15;letter-spacing:-.015em;margin:0 0 8px;font-weight:700}
+h2{font-size:22px;letter-spacing:-.01em;margin:0 0 6px;font-weight:650}
+h3{font-size:16px;margin:0 0 6px;font-weight:600}
+.lede{color:var(--ink2);max-width:800px;margin:0 0 18px}
+.sub{color:var(--muted);font-size:14px}
+section.blk{border-top:1px solid var(--line);padding-top:28px;margin-top:36px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card ul{margin:6px 0 0;padding-left:18px}
+.card li{margin:3px 0;color:var(--ink2)}
+.pro h3{color:var(--ok)} .con h3{color:var(--red)}
+.chosen{background:var(--s2);border:1px solid var(--line2);border-left:3px solid var(--acc);border-radius:10px;padding:12px 14px;margin:14px 0;min-height:48px}
+.chosen b{color:var(--acc2)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:500;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
+td code,.mono{font-family:var(--mono);font-size:12.5px;color:var(--ink2)}
+.tscroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.verdict{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;border:1px solid var(--line2);color:var(--ink2)}
+.verdict.best{background:var(--warn);color:#000;border-color:var(--warn)}
+
+/* percorso del rischio */
+.path{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;counter-reset:p}
+.step{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:14px;position:relative}
+.step .n{font:600 12px var(--mono);color:var(--acc);letter-spacing:.06em}
+.step h3{margin-top:4px}
+.step p{margin:4px 0;color:var(--ink2);font-size:14px}
+.step .from{font-size:12.5px;color:var(--muted);border-top:1px dashed var(--line2);margin-top:8px;padding-top:6px}
+.step:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:18px;color:var(--acc);font-weight:700;z-index:1}
+.adv{margin-top:14px}
+.adv details{background:var(--s1);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-top:8px}
+.adv summary{cursor:pointer;font-weight:600}
+
+/* DORA */
+.dora{display:grid;grid-template-columns:1fr 300px;gap:14px}
+.dhead{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.chip{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line2);border-radius:999px;padding:4px 10px;font-size:13.5px;color:var(--ink2);background:var(--s2)}
+.btn{background:var(--s2);border:1px solid var(--line2);border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:500}
+.btn.red{background:#3a0d0d;border-color:var(--red);color:#fecaca}
+.btn.pri{background:var(--ink);color:#000;border-color:var(--ink);font-weight:600}
+.macro{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}
+.macro div{background:var(--s1);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13px;color:var(--ink2)}
+.macro i{display:block;height:6px;border-radius:3px;background:var(--s3);margin-top:8px;overflow:hidden}
+.macro i::after{content:"";display:block;height:100%;width:var(--w);background:var(--acc)}
+.tools2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.tool{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:14px}
+.tool .n{font:600 12px var(--mono);color:var(--acc)}
+.tool p{margin:4px 0 0;color:var(--ink2);font-size:14px}
+.tool .why{font-size:12.5px;color:var(--muted);margin-top:6px}
+.side{background:var(--s1);border:1px solid var(--line2);border-radius:12px;padding:14px;position:sticky;top:76px;align-self:start}
+.side .q{background:var(--s2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:8px;font-size:13.5px;color:var(--ink2)}
+.wiz{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.wiz span{border:1px dashed var(--line2);border-radius:8px;padding:6px 10px;font-size:13px;color:var(--ink2)}
+.home3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+
+/* telefono */
+@media (max-width:900px){
+  .hamb{display:inline-flex}
+  .swrap{position:static;flex:1}
+  .sbtn{width:100%}
+  .spanel{left:16px;right:16px;width:auto}
+  .top .wrap{flex-wrap:wrap;gap:8px;padding-block:8px}
+  nav.main{flex-basis:100%;display:none;max-height:calc(100vh - 120px);overflow:auto}
+  nav.main.open{display:block}
+  .bar{flex-direction:column;gap:0;padding-bottom:8px}
+  .bar>li{border-bottom:1px solid var(--line)}
+  .tbtn{width:100%;justify-content:space-between;padding:14px 4px;border-bottom:0}
+  .panel,.bar>li:nth-last-child(-n+2) .panel{position:static;min-width:0;max-width:none;border:0;box-shadow:none;background:transparent;padding:0 0 8px}
+  .tools{order:3;flex-basis:100%;margin-left:0}
+  .tools .uwrap{position:static}
+  .upanel{left:16px;right:16px}
+  .ubtn small{display:none}
+  .grid2,.home3{grid-template-columns:1fr}
+  .path{grid-template-columns:1fr}
+  .step:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-14px}
+  .dora{grid-template-columns:1fr}
+  .side{position:static}
+  .macro{grid-template-columns:repeat(2,1fr)}
+  .tools2{grid-template-columns:1fr}
+  h1{font-size:25px}
+}
+</style>
+</head>
+<body>
+
+<div class="demo" role="region" aria-label="Controlli della dimostrazione">
+  <div class="wrap">
+    <b id="lblopt">Raggruppamento</b>
+    <div class="seg" id="optsel" role="group" aria-labelledby="lblopt"></div>
+    <b id="lblvis">Chi guarda</b>
+    <div class="seg" id="vissel" role="group" aria-labelledby="lblvis">
+      <button type="button" data-vis="team" aria-pressed="true">Team</button>
+      <button type="button" data-vis="cliente" aria-pressed="false">Cliente</button>
+    </div>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <button type="button" class="brand" id="brand" title="Torna alla panoramica">Compliance <span>dyAInamic</span></button>
+    <button type="button" class="hamb" id="hamb" aria-expanded="false" aria-controls="mainnav">☰ Menu</button>
+    <nav class="main" id="mainnav" aria-label="Menu principale"><ul class="bar" id="bar"></ul></nav>
+    <div class="tools">
+      <div class="swrap" role="search">
+        <button type="button" class="sbtn" id="sbtn" aria-expanded="false" aria-controls="spanel"><span aria-hidden="true">⌕</span> Cerca <kbd aria-hidden="true">/</kbd></button>
+        <div class="spanel" id="spanel" hidden>
+          <label for="gq" class="sr">Cerca in tutto il sito</label>
+          <input id="gq" type="search" placeholder="Cerca norme, obblighi, pagine…" autocomplete="off">
+          <div id="results"><div class="item"><small>Scrivi una parola: nel sito vero cerca in voci dell'alert, obblighi, ambiti, processi, sanzioni, iter e pagine.</small></div></div>
+        </div>
+      </div>
+      <div class="uwrap" style="position:relative">
+        <button type="button" class="ubtn" id="ubtn" aria-expanded="false" aria-controls="upanel"><span class="av" aria-hidden="true">NT</span><span class="ul">Banca<small id="umodo">Team</small></span></button>
+        <div class="panel upanel" id="upanel" hidden><ul>
+          <li><button type="button" class="item" data-u="per"><b>Perimetro: Banca (ente creditizio)</b><small>Scelto una volta sola; vale per rischio, processi, DORA. Clic per cambiarlo.</small></button></li>
+          <li><button type="button" class="item" data-u="micro"><b>Dimensione e condizioni</b><small>Microimpresa, quadro semplificato DORA, servizi esternalizzati.</small></button></li>
+          <li><button type="button" class="item" data-u="modo"><b>Modalità: Team / Vista cliente</b><small>Solo per chi redige: vedi il sito come lo vede la banca.</small></button></li>
+          <li><button type="button" class="item" data-u="guida"><b>Guida all'uso</b><small>Il ciclo di compliance e chi usa cosa (oggi «Playbook»).</small></button></li>
+          <li><button type="button" class="item" data-u="tema"><b>Tema chiaro / scuro</b><small>Preferenza di questo dispositivo.</small></button></li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1 id="otitle"></h1>
+  <p class="lede" id="olede"></p>
+  <div class="chosen" id="chosen" aria-live="polite"><span class="sub">Apri un titolo della barra e scegli una voce: qui compare dove finisce la pagina di oggi.</span></div>
+  <div class="grid2">
+    <div class="card pro"><h3>Pro</h3><ul id="opro"></ul></div>
+    <div class="card con"><h3>Contro</h3><ul id="ocon"></ul></div>
+  </div>
+  <h3 style="margin-top:22px">Dove finiscono le pagine di oggi in questa opzione</h3>
+  <div class="tscroll"><table><thead><tr><th>Titolo della barra</th><th>Voce</th><th>Oggi è…</th></tr></thead><tbody id="omap"></tbody></table></div>
+
+  <section class="blk" id="rischio">
+    <h2>Il nuovo percorso del rischio</h2>
+    <p class="lede">Oggi il rischio è in sei posti (Framework e tematiche, Analytics, Enforcement, Process mapping, modulo #ra, perimetri). Diventa un solo percorso in cinque passi, sempre nello stesso ordine. Ogni passo ha un numero grande e semplice; i calcoli stanno in «Dettagli avanzati».</p>
+    <div class="path">
+      <div class="step"><span class="n">PASSO 1</span><h3>Scelgo il perimetro</h3><p>Una volta sola: tipo di intermediario (20 perimetri), dimensione, ambiti di interesse. Resta nell'area utente.</p><div class="from">Oggi: tendina DORA, select «perimetro» nei processi, passo 1 del #ra, ambienti #banca-</div></div>
+      <div class="step"><span class="n">PASSO 2</span><h3>Vedo la mappa dei rischi</h3><p>Una sola mappa area → tema → ambito, con un solo indice 0-100 e 4 colonne: rischio valutato, segnali esterni, segnali interni, copertura. In alto le 3 priorità e cosa è peggiorato.</p><div class="from">Oggi: heatmap di Framework (8 componenti), tabella di Analytics (relativa/assoluta), heatmap della home</div></div>
+      <div class="step"><span class="n">PASSO 3</span><h3>Entro nell'ambito o nel processo</h3><p>Scheda unica: perché è in alto (3 motivi in parole), rischio inerente e residuo, sanzioni del settore, decisioni ABF, novità in arrivo. Interruttore «per ambito / per processo».</p><div class="from">Oggi: pannello area/tema di Framework, Enforcement, dashboard del processo, indicatori ABF</div></div>
+      <div class="step"><span class="n">PASSO 4</span><h3>Obblighi, presidi, evidenze</h3><p>Tabella: obbligo → presidio → ultimo test → evidenza, con stato coperto / parziale / scoperto. Da qui si lancia o si aggiorna la valutazione guidata, già compilata con perimetro e ambito.</p><div class="from">Oggi: passi 3-6 del #ra, schede «Adempimenti e rischi», «Presidi e controlli», «Valutazione» dei processi</div></div>
+      <div class="step"><span class="n">PASSO 5</span><h3>Piano d'azione</h3><p>Ogni scoperto diventa un'azione con responsabile, scadenza e stato. Le scadenze vanno nello scadenzario; il piano si esporta per CdA e audit.</p><div class="from">Oggi: rimedi del RA, «Giudizio e azioni» dei processi, Policy management, Action plan della home</div></div>
+    </div>
+    <div class="adv">
+      <details><summary>Cosa togliamo</summary><ul class="sub"><li>La seconda e la terza heatmap (Analytics e home): restano come colonne della mappa unica.</li><li>Il «Grafico 3D», le versioni vecchie di Framework e Analytics (codice non più usato), la pagina «Ambienti banca» non raggiungibile.</li><li>Le scelte di perimetro ripetute in DORA, processi e risk assessment.</li></ul></details>
+      <details><summary>Cosa uniamo</summary><ul class="sub"><li>Risk assessment per ambito (#ra) e valutazione del processo: stessa scala, stesso motore, due punti di partenza.</li><li>Sanzioni e decisioni ABF entrano nella scheda dell'ambito; la pagina Sanzioni resta come archivio consultabile.</li><li>Rimedi del RA, azioni dei processi e modifiche alle policy: un solo piano d'azione.</li></ul></details>
+      <details><summary>Cosa va in «Dettagli avanzati»</summary><ul class="sub"><li>Gli 8 componenti pesati e i percentili per indicatore; i pesi e le formule.</li><li>Probabilità di sanzione a 12 mesi, «dati verificati %», test di sensibilità.</li><li>Le 5 metodologie del RA e il loro confronto; livello di dettaglio; pesi dei presidi (solo team).</li></ul></details>
+    </div>
+  </section>
+
+  <section class="blk" id="dora">
+    <h2>La pagina DORA: un ambiente di consulenza</h2>
+    <p class="lede">Niente più tendina dei perimetri nel menu. DORA è una voce di «Ambienti». Il perimetro si sceglie una volta sola (o arriva dall'area utente); poi la pagina guida dagli obblighi alla conformità dimostrabile.</p>
+    <div class="dora">
+      <div>
+        <div class="dhead">
+          <div><h3 style="margin:0">DORA · Resilienza operativa digitale</h3>
+            <div class="wiz"><span class="chip">Perimetro: Banca · quadro completo</span><span class="chip">Non microimpresa</span><button type="button" class="btn">Cambia</button></div></div>
+          <button type="button" class="btn red">Ho un incidente TIC</button>
+        </div>
+        <p class="sub" style="margin:10px 0 0">Prima visita: tre domande al posto della tendina (tipo di entità · microimpresa o quadro semplificato art. 16 · fornitori TIC che supportano funzioni essenziali). Le risposte filtrano i 50 obblighi della legal inventory.</p>
+        <div class="macro" aria-label="Stato per macroarea">
+          <div>Incidenti TIC<i style="--w:60%"></i></div><div>Terze parti e registro<i style="--w:35%"></i></div><div>Governance rischi TIC<i style="--w:70%"></i></div><div>Sicurezza<i style="--w:55%"></i></div><div>Continuità<i style="--w:80%"></i></div><div>Test e TLPT<i style="--w:20%"></i></div>
+        </div>
+        <div class="tools2">
+          <div class="tool"><span class="n">1</span><h3>Autovalutazione e gap analysis</h3><p>Obbligo per obbligo: sì / in parte / no / non applicabile, con l'evidenza. Dà lo stato delle 6 macroaree.</p><div class="why">Primo, perché tutto il resto (piano, documenti) nasce dai gap.</div></div>
+          <div class="tool"><span class="n">2</span><h3>Piano di adeguamento</h3><p>Ogni gap diventa un'azione con responsabile, scadenza e stato; va nel piano d'azione del sito.</p><div class="why">Subito dopo: è ciò che il CdA e la vigilanza chiedono di vedere.</div></div>
+          <div class="tool"><span class="n">3</span><h3>Incidenti TIC: classificazione e notifica</h3><p>Criteri di gravità guidati e calcolo dei termini di notifica (iniziale, intermedia, finale) dal momento della classificazione.</p><div class="why">Sempre a un clic dal pulsante rosso: si usa sotto pressione.</div></div>
+          <div class="tool"><span class="n">4</span><h3>Fornitori TIC: contratti (art. 30) e registro</h3><p>Lista di controllo delle clausole obbligatorie, con quelle in più per le funzioni essenziali; registro delle informazioni e suo invio annuale.</p><div class="why">Insieme, perché contratti e registro descrivono gli stessi fornitori.</div></div>
+          <div class="tool"><span class="n">5</span><h3>Programma di test e TLPT</h3><p>Test annuali sui sistemi critici; TLPT ogni 3 anni se la banca è designata.</p><div class="why">Pianificazione annuale: meno frequente degli strumenti sopra.</div></div>
+          <div class="tool"><span class="n">6</span><h3>Documenti e policy richieste</h3><p>Elenco dei documenti obbligatori (quadro per i rischi TIC, strategia, policy terze parti, piani di continuità e comunicazione…) con stato e data di revisione.</p><div class="why">Si collega a Policy interne: nessun doppio inventario.</div></div>
+          <div class="tool"><span class="n">7</span><h3>Scadenze DORA</h3><p>Le date del perimetro (registro, riesame annuale, test), che compaiono anche nello scadenzario generale.</p><div class="why">Vista filtrata dello scadenzario unico.</div></div>
+          <div class="tool"><span class="n">8</span><h3>Obblighi DORA (biblioteca)</h3><p>La legal inventory di oggi: obbligo, articolo, cosa fare, uffici, evidenze, testo della norma.</p><div class="why">In fondo: è la fonte di consultazione, non il punto di partenza.</div></div>
+        </div>
+      </div>
+      <aside class="side" aria-label="Chiedi al consulente">
+        <h3>Chiedi al consulente</h3>
+        <p class="sub" style="margin:0">Sempre visibile. Claude risponde conoscendo il perimetro, i gap aperti e gli obblighi DORA, citando l'articolo.</p>
+        <div class="q">«Un fornitore cloud gestisce il core banking: quali clausole in più servono?»</div>
+        <div class="q">«Un disservizio di 3 ore sull'home banking va notificato?»</div>
+        <div class="q">«Cosa devo preparare per il riesame annuale del quadro TIC?»</div>
+        <button type="button" class="btn pri" style="margin-top:10px;width:100%">Fai una domanda</button>
+      </aside>
+    </div>
+  </section>
+
+  <section class="blk" id="ordine">
+    <h2>Ordine generale: nomi delle pagine</h2>
+    <p class="lede">Tutti i nomi in italiano (gli acronimi come DORA e TLPT restano). Una pagina, un nome, uguale nel menu, nel titolo e nei collegamenti.</p>
+    <div class="tscroll"><table><thead><tr><th>Oggi</th><th>Proposto</th><th>Chi la vede</th><th>Nota</th></tr></thead><tbody id="nomi"></tbody></table></div>
+  </section>
+
+  <section class="blk" id="home">
+    <h2>Home: tre cose appena entri</h2>
+    <p class="lede">La home risponde a tre domande, in quest'ordine. Il resto (radio, ticker, calendario, linea del tempo) va nelle pagine o scompare.</p>
+    <div class="home3">
+      <div class="card"><h3>1 · Cosa è uscito</h3><p class="sub">Le 5 voci essenziali della settimana per il mio perimetro → Alert.</p></div>
+      <div class="card"><h3>2 · Dove rischio di più</h3><p class="sub">Le 3 priorità della mappa e cosa è peggiorato dall'ultima volta → Mappa dei rischi.</p></div>
+      <div class="card"><h3>3 · Cosa devo fare</h3><p class="sub">Scadenze dei prossimi 30 giorni e azioni scadute → Piano d'azione e Scadenzario.</p></div>
+    </div>
+    <p class="sub">Team: la home mostra invece coda da approvare, dati da controllare e stato del giro dell'alert.</p>
+  </section>
+</main>
+
+<script>
+"use strict";
+const NUOVO=1, TEAM=1;
+const V=(n,d,da,o)=>({n,d,da,...(o||{})});
+const REDAZIONE={t:"Redazione",team:true,voci:[
+  V("Approvazione alert","Da approvare, pubblicate, archivio, scartate: il lavoro della settimana.","Alert in modalità Team (#team-attesa…)",{team:TEAM}),
+  V("Riepilogo settimanale","Numeri del giro: voci lette, utili, scartate, valutate con l'IA.","Weekly overview",{team:TEAM}),
+  V("Importa e strumenti","Excel della settimana, tassonomia, nuova voce con Claude, cartella del PC.","Tools",{team:TEAM}),
+  V("Qualità dei dati","Aggiornamento, attendibilità e quantità di ogni dato; metodo e test.","Data quality",{team:TEAM}),
+  V("Clienti e accessi","Ambienti delle banche, tematiche sottoscritte, link da inviare.","Ambienti #banca- e pagina «Ambienti banca» oggi non raggiungibile",{team:TEAM})]};
+const AMBIENTI=t=>({t,voci:[
+  V("DORA","Consulenza per gli obblighi DORA: autovalutazione, piano, incidenti, fornitori, test.","Ambienti › DORA (senza tendina dei perimetri)"),
+  V("Antiriciclaggio","Stesso schema di DORA, sulla legal inventory AML.","Nuovo (dati legal_av / legal_sos già presenti)",{soon:1}),
+  V("Privacy e dati","Stesso schema, su GDPR e provvedimenti del Garante.","Nuovo",{soon:1}),
+  V("Tutti gli ambiti","Le 29 tematiche e gli oltre 100 ambiti, con lo stato di ognuno.","Framework e tematiche › Business areas")]});
+
+const OPZ={
+A:{nome:"A · Ciclo di compliance",breve:"A · Ciclo",lede:"La barra segue le fasi del lavoro: monitorare, analizzare, valutare, adeguare. È l'evoluzione dei gruppi numerati di oggi (1 Monitoring … 4 Remediation).",
+ menu:[
+  {t:"Monitorare",voci:[V("Alert normativo","Gli atti della settimana, già classificati per importanza e funzione.","Regulatory alert"),V("Notizie dalle autorità","Annunci, consultazioni, discorsi: cosa si muove prima della norma.","Regulatory news (oggi solo da link)"),V("Iter normativi","Ogni norma dalla proposta all'applicazione, con le prossime tappe.","Regulatory pipeline"),V("Scadenzario","Tutte le date in un calendario: applicazioni, termini, tappe, azioni.","Compliance calendar + Key deadlines + calendario della home")]},
+  {t:"Analizzare",voci:[V("Temi e framework","Matrice di conformità: area, tema, norme, uffici e policy.","Framework e tematiche (schede tema e framework)"),V("Biblioteca degli obblighi","Cerca una norma o una parola: obblighi, articoli, perimetri.","Legal inventory + ricerca «Dove si colloca»",{nuovo:NUOVO}),V("Indicatori esterni e previsioni","Quanto pesano novità, sanzioni e contesto su ogni tema.","Analytics e forecast"),V("Sanzioni del settore","Cosa sanzionano le autorità, a chi e per quanto.","Enforcement")]},
+  {t:"Valutare il rischio",voci:[V("Mappa dei rischi","Un'unica mappa per area, tema e ambito sul tuo perimetro.","Heatmap di Framework + Analytics + home"),V("Valutazione guidata","Valuta un ambito o una norma in pochi passi.","Modulo Risk assessment (#ra)"),V("Processi e controlli","Schemi dei processi con rischi, presidi ed esiti dei test.","Process mapping"),V("Archivio delle valutazioni","Valutazioni in corso e concluse, con versioni.","Elenco «In corso / Passati» del #ra")]},
+  {t:"Adeguare",voci:[V("Piano d'azione","Rimedi con responsabile, scadenza e stato, da tutte le fonti.","Rimedi RA + azioni dei processi + Action plan della home",{nuovo:NUOVO}),V("Policy interne","Inventario dei documenti e modifiche richieste dalle norme.","Policy management"),V("Evidenze e report","Pacchetto per CdA, audit e vigilanza.","Deliverable del Playbook",{nuovo:NUOVO})]},
+  AMBIENTI("Ambienti"), REDAZIONE],
+ pro:["È il ciclo che un responsabile compliance già conosce (rilevare, valutare, adeguare, dimostrare).","Riprende i gruppi 1-4 di oggi: migrazione minima, il team non si perde.","Racconta bene il prodotto a un cliente nuovo."],
+ con:["I verbi sono astratti: chi cerca «processi» deve sapere che stanno in «Valutare».","Alcune pagine stanno in due fasi (sanzioni, scadenzario).","Sei titoli più l'area utente: la barra è piena su un portatile piccolo."]},
+B:{nome:"B · Per oggetto (stile software GRC)",breve:"B · Oggetti",lede:"La barra elenca le cose che si gestiscono: norme, rischi, processi e controlli, azioni. È lo schema dei grandi software di governance, rischio e compliance.",
+ menu:[
+  {t:"Norme",voci:[V("Alert normativo","Gli atti della settimana, già classificati.","Regulatory alert"),V("Notizie dalle autorità","Cosa annunciano autorità e legislatore.","Regulatory news"),V("Iter normativi","Proposta, approvazione, applicazione, aggiornamenti.","Regulatory pipeline"),V("Biblioteca degli obblighi","Obblighi per norma, articolo e perimetro.","Legal inventory",{nuovo:NUOVO}),V("Temi e framework","Matrice di conformità per tema.","Framework e tematiche (schede)")]},
+  {t:"Rischi",voci:[V("Mappa dei rischi","Un indice, quattro colonne, le priorità in alto.","Heatmap di Framework + Analytics + home"),V("Valutazione guidata","Risk assessment di un ambito o di una norma.","Modulo #ra"),V("Sanzioni del settore","Archivio dei provvedimenti delle autorità.","Enforcement"),V("Indicatori esterni e previsioni","Segnali esterni e loro peso per tema.","Analytics e forecast")]},
+  {t:"Processi e controlli",voci:[V("Libreria dei processi","Schemi a corsie, attività, adempimenti.","Process mapping › elenco e Schema"),V("Presidi e test","Controlli ex ante ed ex post, esiti, pesi.","Process mapping › Presidi e controlli"),V("Eventi e incidenti","Incidenti, perdite e reclami collegati ai rischi.","Process mapping › Eventi e incidenti"),V("Responsabili","Owner di processi, adempimenti e rischi.","Process mapping › pannello owner")]},
+  {t:"Azioni",voci:[V("Piano d'azione","Tutte le azioni aperte, con chi e quando.","Rimedi RA + azioni processi",{nuovo:NUOVO}),V("Scadenzario","Il calendario unico delle date.","Compliance calendar + Key deadlines"),V("Policy interne","Documenti da aggiornare.","Policy management"),V("Evidenze e report","Pacchetto per CdA e audit.","Deliverable del Playbook",{nuovo:NUOVO})]},
+  AMBIENTI("Ambienti"), REDAZIONE],
+ pro:["Ogni pagina ha una casa sola: niente dubbi su dove cercare.","Nomi concreti, stabili negli anni; scala bene quando arrivano nuovi strumenti.","È lo schema che i clienti bancari conoscono dai loro software GRC."],
+ con:["Non dice da dove partire: serve una home che guidi.","«Norme» diventa la tendina più lunga (5 voci).","Il percorso del rischio attraversa tre titoli (Rischi, Processi, Azioni)."]},
+C:{nome:"C · Per domanda dell'utente",breve:"C · Domande",lede:"La barra usa le domande che si fa un responsabile compliance o un consigliere: cosa cambia, quanto rischio, cosa devo fare, come siamo messi.",
+ menu:[
+  {t:"Cosa cambia",voci:[V("Questa settimana","Le voci dell'alert, prima le essenziali.","Regulatory alert"),V("Cosa sta arrivando","Iter in corso e previsioni per tema.","Regulatory pipeline + previsioni di Analytics"),V("Cosa dicono le autorità","Notizie, consultazioni, discorsi.","Regulatory news"),V("Dove si colloca una norma","Cerca una norma: tema, obblighi, uffici.","Ricerca di Framework + legal inventory")]},
+  {t:"Quanto rischio",voci:[V("Mappa dei rischi","Le priorità del mio perimetro.","Heatmap unificate"),V("Perché","Sanzioni del settore e segnali esterni.","Enforcement + Analytics"),V("Valuta un ambito","La valutazione guidata in pochi passi.","Modulo #ra")]},
+  {t:"Cosa devo fare",voci:[V("Le mie scadenze","Prossimi 30, 90, 365 giorni.","Compliance calendar"),V("Piano d'azione","Azioni aperte con responsabile.","Rimedi RA + processi",{nuovo:NUOVO}),V("Policy da aggiornare","Documenti toccati dalle norme nuove.","Policy management"),V("Obblighi del mio perimetro","Cosa vale per noi, articolo per articolo.","Legal inventory",{nuovo:NUOVO})]},
+  {t:"Come siamo messi",voci:[V("Processi e controlli","Presidi, test ed esiti per processo.","Process mapping"),V("Eventi e incidenti","Cosa è successo e su quali rischi.","Process mapping › incidenti"),V("Report per CdA e audit","Sintesi pronta da esportare.","Deliverable del Playbook",{nuovo:NUOVO}),V("Temi e framework","Matrice di conformità.","Framework e tematiche (schede)")]},
+  {t:"Consulenza",voci:[V("DORA","Ambiente di consulenza DORA.","Ambienti › DORA"),V("Antiriciclaggio","Stesso schema, sulla normativa AML.","Nuovo",{soon:1}),V("Chiedi al consulente","Domande a Claude sul tuo perimetro.","Nuovo (capability sample)",{nuovo:NUOVO})]},
+  REDAZIONE],
+ pro:["Chiarissimo per il cliente e per il CdA: italiano semplice, porta all'azione.","Ogni titolo è una promessa di risposta.","Ottimo per la vista cliente."],
+ con:["Etichette lunghe: la barra regge a fatica su un portatile.","Confini sfumati (le scadenze: «cosa cambia» o «cosa devo fare»?).","Il team, che lavora ogni giorno, preferisce nomi di oggetti; indirizzi delle pagine meno stabili."]},
+D:{nome:"D · Per ambito normativo",breve:"D · Ambiti",lede:"La barra elenca gli ambienti normativi; ogni tendina ripete lo stesso schema (novità, obblighi, rischio, processi, piano, consulente). Le viste trasversali stanno in «Panoramica».",
+ menu:[
+  {t:"Panoramica",voci:[V("Alert completo","Tutte le voci, tutti gli ambiti.","Regulatory alert"),V("Mappa dei rischi","Tutti gli ambiti a confronto.","Heatmap unificate"),V("Scadenzario","Tutte le date.","Compliance calendar"),V("Sanzioni e indicatori","Archivio sanzioni e segnali esterni.","Enforcement + Analytics")]},
+  {t:"DORA",voci:[V("Novità e iter","Atti e tappe su DORA.","Alert e iter filtrati"),V("Obblighi","50 obblighi per perimetro.","Pagina DORA di oggi"),V("Autovalutazione e piano","Gap e azioni.","Nuovo",{nuovo:NUOVO}),V("Incidenti e fornitori","Classificazione, notifiche, art. 30, registro.","Nuovo",{nuovo:NUOVO}),V("Chiedi al consulente","Domande su DORA.","Nuovo",{nuovo:NUOVO})]},
+  {t:"Antiriciclaggio",voci:[V("Novità e iter","Atti AML, AMLA, UIF.","Alert e iter filtrati"),V("Obblighi","Legal inventory AML.","Dati già presenti (legal_av, legal_sos)"),V("Rischio e processi","Adeguata verifica, SOS…","Framework + processo d'esempio adeguata verifica")]},
+  {t:"Privacy",voci:[V("Novità","Garante, EDPB.","Alert filtrato"),V("Obblighi","GDPR per perimetro.","Nuovo",{soon:1})]},
+  {t:"Trasparenza",voci:[V("Novità","Trasparenza e credito: Banca d’Italia, ABF.","Alert filtrato"),V("Obblighi","Trasparenza, credito ai consumatori, usura.","Legal inventory (legal_co, legal_ft)"),V("Decisioni ABF","Orientamenti per obbligo.","Indicatori ABF")]},
+  {t:"Tutti gli ambiti",voci:[V("Elenco completo","29 tematiche, oltre 100 ambiti.","Framework e tematiche"),V("Processi e controlli","Tutti i processi.","Process mapping"),V("Policy interne","Tutti i documenti.","Policy management")]},
+  REDAZIONE],
+ pro:["Rispecchia le funzioni della banca: responsabile AML, DPO, ICT entrano nel loro mondo.","DORA ha una casa naturale e diventa il modello per gli altri.","Facile da vendere per moduli."],
+ con:["Oggi solo DORA ha contenuti profondi: gli altri titoli sarebbero quasi vuoti.","Gli stessi strumenti si ripetono in ogni tendina.","La barra non regge più di 4-5 ambiti; mappa e scadenze finiscono in «Panoramica»."]},
+E:{nome:"E · Ibrida (consigliata)",breve:"E · Ibrida",rec:1,lede:"Nomi di oggetti (come B), messi nell'ordine del ciclo (come A), con gli «Ambienti» come spazi di consulenza dallo stesso schema (come D, ma senza moltiplicare la barra). Cinque titoli per il cliente, sei per il team, più ricerca e area utente.",
+ menu:[
+  {t:"Novità",voci:[V("Alert della settimana","Gli atti già classificati; lavoro e automatico diventano un filtro.","Regulatory alert"),V("Notizie dalle autorità","Annunci, consultazioni, discorsi.","Regulatory news (oggi solo da link)"),V("Iter normativi","Dalla proposta all'applicazione, con le prossime tappe.","Regulatory pipeline"),V("Scadenzario","Il calendario unico: norme, iter, piano d'azione, DORA.","Compliance calendar + Key deadlines + calendario home"),V("Biblioteca degli obblighi","Cerca norma o parola: obblighi, articoli, perimetri.","Legal inventory + ricerca «Dove si colloca»",{nuovo:NUOVO})]},
+  {t:"Rischio",voci:[V("Mappa dei rischi","Il percorso in 5 passi: perimetro, mappa, ambito, presidi, piano.","Heatmap di Framework + Analytics + home"),V("Valutazione guidata","Risk assessment di un ambito o di una norma, già compilato col perimetro.","Modulo #ra"),V("Sanzioni del settore","Archivio dei provvedimenti delle autorità.","Enforcement"),V("Indicatori e previsioni","Segnali esterni e cosa sta arrivando per tema.","Analytics e forecast"),V("Come è calcolato","Metodo, pesi, fonti: per chi vuole verificare.","Parte di Data quality + spiegazioni di Framework")]},
+  {t:"Processi e controlli",voci:[V("Libreria dei processi","Schemi a corsie con attività e adempimenti.","Process mapping"),V("Presidi e test","Controlli, esiti, scadenze dei test.","Process mapping › Presidi e controlli"),V("Eventi e incidenti","Incidenti, perdite, reclami sui rischi.","Process mapping › Eventi e incidenti"),V("Responsabili","Chi risponde di cosa.","Process mapping › owner")]},
+  {t:"Adeguamento",voci:[V("Piano d'azione","Tutte le azioni aperte: rischio, processi, DORA, policy.","Rimedi RA + azioni dei processi + Action plan home",{nuovo:NUOVO}),V("Policy interne","Inventario e modifiche richieste.","Policy management"),V("Evidenze e report","Pacchetto per CdA, audit e vigilanza.","Deliverable del Playbook",{nuovo:NUOVO}),V("Temi e framework","Matrice di conformità: norma, obbligo, ufficio, policy.","Framework e tematiche (schede tema e framework)")]},
+  AMBIENTI("Ambienti"), REDAZIONE],
+ pro:["Ogni pagina ha una casa sola e il menu si legge da sinistra a destra come il lavoro.","Il percorso del rischio sta tutto sotto «Rischio».","DORA diventa il modello degli ambienti: AML e Privacy si aggiungono senza toccare la barra."],
+ con:["Richiede di costruire due pagine nuove: piano d'azione unico e biblioteca degli obblighi.","«Novità» unisce monitoraggio e calendario: va spiegato con le descrizioni.","Cambia nomi a cui il team è abituato (Enforcement, Process mapping)."]}
+};
+
+const NOMI=[
+ ["Home","Panoramica (clic sul nome del sito)","Tutti","Tre blocchi: cosa è uscito, dove rischio, cosa devo fare"],
+ ["Regulatory alert","Alert della settimana","Tutti","Lavoro/automatico diventa un filtro"],
+ ["Regulatory news","Notizie dalle autorità","Tutti","Oggi solo da link: entra nel menu"],
+ ["Regulatory pipeline","Iter normativi","Tutti","«Key deadlines» passa allo scadenzario"],
+ ["Compliance calendar","Scadenzario","Tutti","Assorbe calendario della home e scadenze DORA"],
+ ["Framework e tematiche","Mappa dei rischi + Temi e framework","Tutti","La heatmap va nel percorso del rischio; schede tema e framework restano matrice"],
+ ["Analytics e forecast","Indicatori e previsioni","Tutti","La tabella diventa colonna della mappa; metodo in «Come è calcolato»"],
+ ["Enforcement / Enforcement monitor","Sanzioni del settore","Tutti","Oggi due nomi diversi tra menu e titolo"],
+ ["Process mapping / Process mapping e controlli","Processi e controlli","Tutti (modifica: team ed editor)","Oggi due nomi diversi tra menu e titolo"],
+ ["Risk assessment (#ra)","Valutazione guidata","Tutti","Parte dal passo 4 del percorso, con perimetro già scelto"],
+ ["Policy management","Policy interne","Tutti","Le modifiche aperte entrano nel piano d'azione"],
+ ["Playbook / Playbook operativo","Guida all'uso (area utente)","Tutti","Assorbe «Come si lavora con il sito» della home"],
+ ["Ambienti › DORA","DORA (in Ambienti)","Tutti","Niente tendina dei perimetri"],
+ ["Tools","Importa e strumenti","Solo team",""],
+ ["Data quality","Qualità dei dati","Solo team","«News senza full text» e test restano qui"],
+ ["Weekly overview / Review & sign-off / Published items / Archive","Riepilogo · Da approvare · Pubblicate · Archivio · Scartate","Solo team","Oggi titoli inglesi e schede italiane mescolati"],
+ ["Ambienti banca (#banca-…)","Clienti e accessi","Solo team (la banca vede solo il suo ambiente)","La pagina di configurazione oggi non è raggiungibile"]
+];
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let cur="E", vis="team", openIdx=-1;
+try{ const s=localStorage.getItem("menu_demo_opt"); if(s&&OPZ[s]) cur=s; }catch(e){}
+{ const m=/^#opz-([A-E])$/.exec(location.hash); if(m&&OPZ[m[1]]) cur=m[1]; }
+
+function menuDi(){ return OPZ[cur].menu.filter(m=>vis==="team"||!m.team).map(m=>({...m,voci:m.voci.filter(v=>vis==="team"||!v.team)})); }
+function tags(v){ return (v.team?'<span class="tag team">team</span>':"")+(v.nuovo?'<span class="tag new">nuovo</span>':"")+(v.soon?'<span class="tag soon">in arrivo</span>':""); }
+
+function buildSel(){
+  $("#optsel").innerHTML=Object.entries(OPZ).map(([k,o])=>`<button type="button" data-opt="${k}" aria-pressed="${k===cur}">Opzione ${esc(o.breve)}${o.rec?'<span class="rec">★</span>':""}</button>`).join("");
+}
+function buildBar(){
+  const M=menuDi();
+  $("#bar").innerHTML=M.map((m,i)=>`<li><button type="button" class="tbtn ${m.team?"team":""}" id="tb-${i}" data-i="${i}" aria-expanded="false" aria-controls="pn-${i}">${esc(m.t)}<span class="car" aria-hidden="true">▾</span></button>
+    <div class="panel" id="pn-${i}" hidden><ul>${m.voci.map((v,j)=>`<li><a href="#" class="item" data-i="${i}" data-j="${j}"><b>${esc(v.n)}${tags(v)}</b><small>${esc(v.d)}</small></a></li>`).join("")}</ul>${m.team?'<div class="foot">Visibile solo al team</div>':""}</div></li>`).join("");
+  openIdx=-1;
+}
+function buildInfo(){
+  const o=OPZ[cur], M=menuDi();
+  $("#otitle").textContent="Opzione "+o.nome;
+  $("#olede").textContent=o.lede;
+  $("#opro").innerHTML=o.pro.map(x=>`<li>${esc(x)}</li>`).join("");
+  $("#ocon").innerHTML=o.con.map(x=>`<li>${esc(x)}</li>`).join("");
+  $("#omap").innerHTML=M.flatMap(m=>m.voci.map((v,j)=>`<tr><td>${j?"":`<b>${esc(m.t)}</b>`}</td><td>${esc(v.n)} ${tags(v)}</td><td class="sub">${esc(v.da)}</td></tr>`)).join("");
+  $("#chosen").innerHTML='<span class="sub">Apri un titolo della barra e scegli una voce: qui compare dove finisce la pagina di oggi.</span>';
+}
+function render(){ buildSel(); buildBar(); buildInfo(); }
+
+/* apertura e chiusura */
+function chiudi(focusBtn){
+  if(openIdx<0) return; const b=$("#tb-"+openIdx), p=$("#pn-"+openIdx);
+  if(b) b.setAttribute("aria-expanded","false"); if(p) p.hidden=true;
+  const i=openIdx; openIdx=-1; if(focusBtn&&b) b.focus(); return i;
+}
+function apri(i,focusItem){
+  if(openIdx!==i) chiudi(false);
+  const b=$("#tb-"+i), p=$("#pn-"+i); if(!b) return;
+  b.setAttribute("aria-expanded","true"); p.hidden=false; openIdx=i;
+  if(focusItem){ const it=p.querySelectorAll(".item"); (focusItem==="last"?it[it.length-1]:it[0])?.focus(); }
+}
+function chiudiUtente(focus){ const b=$("#ubtn"); if(b.getAttribute("aria-expanded")==="true"){ b.setAttribute("aria-expanded","false"); $("#upanel").hidden=true; if(focus) b.focus(); } }
+
+document.addEventListener("click",e=>{
+  const t=e.target;
+  const ob=t.closest("[data-opt]"); if(ob){ cur=ob.dataset.opt; try{localStorage.setItem("menu_demo_opt",cur);}catch(er){} render(); return; }
+  const vb=t.closest("[data-vis]"); if(vb){ vis=vb.dataset.vis; $$("#vissel button").forEach(x=>x.setAttribute("aria-pressed",x===vb)); $("#umodo").textContent=vis==="team"?"Team":"Vista cliente"; render(); return; }
+  const tb=t.closest(".tbtn"); if(tb){ const i=+tb.dataset.i; if(openIdx===i) chiudi(false); else { chiudiUtente(); apri(i,false); } return; }
+  const it=t.closest(".item[data-j]"); if(it){ e.preventDefault(); const m=menuDi()[+it.dataset.i], v=m.voci[+it.dataset.j];
+    $("#chosen").innerHTML=`Hai scelto <b>${esc(m.t)} › ${esc(v.n)}</b> ${tags(v)}<br><span class="sub">${esc(v.d)}</span><br><span class="sub">Oggi è: ${esc(v.da)}</span>`;
+    chiudi(false); apriRicerca(false); if(innerWidth<=900){ $("#mainnav").classList.remove("open"); $("#hamb").setAttribute("aria-expanded","false"); } return; }
+  if(t.closest("#ubtn")){ chiudi(false); const b=$("#ubtn"), op=b.getAttribute("aria-expanded")!=="true"; b.setAttribute("aria-expanded",op); $("#upanel").hidden=!op; if(op) $("#upanel .item")?.focus(); return; }
+  const ui=t.closest("[data-u]"); if(ui){ $("#chosen").innerHTML=`Area utente: <b>${esc(ui.querySelector("b").textContent)}</b><br><span class="sub">${esc(ui.querySelector("small").textContent)}</span>`; chiudiUtente(true); return; }
+  if(t.closest("#hamb")){ const n=$("#mainnav"), op=!n.classList.contains("open"); n.classList.toggle("open",op); $("#hamb").setAttribute("aria-expanded",op); if(op) $("#tb-0")?.focus(); return; }
+  if(t.closest("#brand")){ $("#chosen").innerHTML="<b>Panoramica</b> <span class='sub'>· il nome del sito porta sempre alla home.</span>"; return; }
+  if(!t.closest(".bar")) chiudi(false);
+  if(!t.closest(".uwrap")) chiudiUtente(false);
+  if(t.closest("#sbtn")){ const b=$("#sbtn"), op=b.getAttribute("aria-expanded")!=="true"; apriRicerca(op); return; }
+  if(!t.closest(".swrap")) apriRicerca(false);
+});
+
+document.addEventListener("keydown",e=>{
+  const t=e.target, n=$$(".tbtn").length;
+  if(e.key==="/"&&!/INPUT|TEXTAREA/.test(t.tagName)){ e.preventDefault(); apriRicerca(true); return; }
+  if(t.classList.contains("tbtn")){
+    const i=+t.dataset.i;
+    if(e.key==="ArrowDown"||((e.key==="Enter"||e.key===" ")&&openIdx!==i)){ e.preventDefault(); apri(i,"first"); return; }
+    if(e.key==="ArrowUp"){ e.preventDefault(); apri(i,"last"); return; }
+    if(e.key==="ArrowRight"||e.key==="ArrowLeft"){ e.preventDefault(); const k=(i+(e.key==="ArrowRight"?1:-1)+n)%n, era=openIdx>=0; chiudi(false); $("#tb-"+k).focus(); if(era) apri(k,false); return; }
+    if(e.key==="Home"||e.key==="End"){ e.preventDefault(); $("#tb-"+(e.key==="Home"?0:n-1)).focus(); return; }
+    if(e.key==="Escape"){ chiudi(true); return; }
+  }
+  if(t.classList.contains("item")&&t.closest(".panel")){
+    const p=t.closest(".panel"), its=[...p.querySelectorAll(".item")], j=its.indexOf(t), inBar=!!t.closest(".bar");
+    if(e.key==="ArrowDown"){ e.preventDefault(); its[(j+1)%its.length].focus(); return; }
+    if(e.key==="ArrowUp"){ e.preventDefault(); its[(j-1+its.length)%its.length].focus(); return; }
+    if(e.key==="Home"){ e.preventDefault(); its[0].focus(); return; }
+    if(e.key==="End"){ e.preventDefault(); its[its.length-1].focus(); return; }
+    if(e.key==="Escape"){ e.preventDefault(); if(inBar) chiudi(true); else chiudiUtente(true); return; }
+    if(inBar&&(e.key==="ArrowRight"||e.key==="ArrowLeft")&&innerWidth>900){ e.preventDefault(); const i=openIdx, k=(i+(e.key==="ArrowRight"?1:-1)+n)%n; apri(k,"first"); return; }
+    if(e.key===" "&&t.tagName==="A"){ e.preventDefault(); t.click(); return; }
+  }
+  if(e.key==="Escape"){ chiudi(false); chiudiUtente(false); if(!$("#spanel").hidden){ apriRicerca(false); $("#sbtn").focus(); } if(innerWidth<=900&&$("#mainnav").classList.contains("open")){ $("#mainnav").classList.remove("open"); $("#hamb").setAttribute("aria-expanded","false"); $("#hamb").focus(); } }
+});
+/* Tab fuori dalla tendina: si chiude */
+document.addEventListener("focusin",e=>{
+  if(openIdx>=0){ const li=$("#tb-"+openIdx)?.parentElement; if(li&&!li.contains(e.target)) chiudi(false); }
+  if(!e.target.closest(".uwrap")) chiudiUtente(false);
+  if(!e.target.closest(".swrap")) apriRicerca(false);
+});
+function apriRicerca(op){ const b=$("#sbtn"); b.setAttribute("aria-expanded",op); $("#spanel").hidden=!op; if(op){ chiudi(false); chiudiUtente(false); $("#gq").focus(); } }
+
+/* ricerca globale (dimostrativa: cerca tra le voci del menu dell'opzione scelta) */
+$("#gq").addEventListener("input",e=>{
+  const q=e.target.value.trim().toLowerCase(), R=$("#results");
+  if(!q){ R.innerHTML='<div class="item"><small>Scrivi una parola.</small></div>'; return; }
+  const M=menuDi(), hit=[];
+  M.forEach((m,i)=>m.voci.forEach((v,j)=>{ if((v.n+" "+v.d+" "+v.da).toLowerCase().includes(q)) hit.push([m,i,v,j]); }));
+  R.innerHTML=hit.length?`<div class="grp">Pagine</div>`+hit.slice(0,8).map(([m,i,v,j])=>`<a href="#" class="item" data-i="${i}" data-j="${j}"><b>${esc(v.n)}${tags(v)}</b><small>${esc(m.t)} · ${esc(v.d)}</small></a>`).join("")+`<div class="grp">Nel sito vero</div><div class="item"><small>Anche voci dell'alert, obblighi, ambiti, processi, sanzioni e iter, raggruppati per tipo.</small></div>`
+    :`<div class="item"><small>Nessuna pagina con «${esc(q)}». Nel sito vero la ricerca guarda anche dentro voci, obblighi e processi.</small></div>`;
+});
+$("#gq").addEventListener("keydown",e=>{ if(e.key==="ArrowDown"){ const f=$("#results .item[data-j]"); if(f){ e.preventDefault(); f.focus(); } } });
+$("#results").addEventListener("keydown",e=>{ const its=[...$("#results").querySelectorAll(".item[data-j]")], j=its.indexOf(e.target); if(j<0) return;
+  if(e.key==="ArrowDown"){ e.preventDefault(); (its[j+1]||its[0]).focus(); } if(e.key==="ArrowUp"){ e.preventDefault(); j?its[j-1].focus():$("#gq").focus(); } });
+
+$("#nomi").innerHTML=NOMI.map(r=>`<tr><td class="mono">${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td><td class="sub">${esc(r[3])}</td></tr>`).join("");
+render();
+</script>
+</body>
+</html>
