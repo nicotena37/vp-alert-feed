@@ -1,0 +1,2047 @@
+{
+ "fetta": "G5",
+ "voci": [
+  {
+   "fonte_id": "BDI-f915f40e44",
+   "num": "Sezione III - par. 1 (23)",
+   "comma": "par. 1",
+   "ambito": "Gestione dei rischi",
+   "macro": "Grandi esposizioni",
+   "obbligo": "Ai sensi dell'art. 493, par. 3, CRR, nel calcolo delle grandi esposizioni la banca applica i fattori di ponderazione fissati dalla Banca d'Italia: 0 per le esposizioni infragruppo verso impresa madre e controllate soggette a vigilanza consolidata UE, per la riserva obbligatoria in valuta nazionale e per le esposizioni verso banche e imprese di investimento con durata originaria non superiore al giorno lavorativo successivo non in principale valuta di scambio; 10%, 15%, 20%, 25% e 35% del valore nominale per i covered bond ponderati rispettivamente al 10, 15, 20, 25 e 35% ex art. 129 CRR; 20% per le esposizioni verso enti territoriali UE ponderate al 20% e per quelle da essi garantite.",
+   "adempimento": "Applicare le ponderazioni nazionali art. 493 CRR alle esposizioni (categorie A-F)",
+   "azioni": [
+    "Censire nel sistema grandi esposizioni le categorie A-F con i relativi fattori (0, 10%, 15%, 20%, 25%, 35%)",
+    "Verificare per le esposizioni infragruppo la sottoposizione delle controparti a vigilanza consolidata UE",
+    "Mappare i covered bond in base alla ponderazione art. 129 CRR",
+    "Inserire le regole di ponderazione nella procedura di calcolo e segnalazione"
+   ],
+   "processi": [
+    "P020",
+    "P137",
+    "P023"
+   ],
+   "uffici": [
+    "Risk management",
+    "Segnalazioni di vigilanza",
+    "Finanza/Tesoreria"
+   ],
+   "evidenze": [
+    "regole di ponderazione parametrizzate nella procedura grandi esposizioni",
+    "riconciliazione periodica delle esposizioni ponderate"
+   ],
+   "termini": "",
+   "destinatari": "tutte le banche",
+   "parole": "ponderazion|covered bond|obbligazioni bancarie garantite|art\\. 493|infragruppo",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "BDI-f915f40e44",
+   "num": "Sezione III (133)",
+   "comma": "par. 1",
+   "ambito": "Gestione dei rischi",
+   "macro": "Grandi esposizioni",
+   "obbligo": "Prosegue l'elenco dell'art. 493, par. 3, CRR: si considerano al 50% del valore nominale le garanzie rilasciate e impegni fuori bilancio della categoria 4 e le linee di credito non utilizzate della categoria 3 dell'allegato I CRR con durata originaria pari o inferiore a un anno, e i covered bond ponderati al 50%; all'80% le esposizioni da garanzie mutualistiche in forma di fondi monetari e garanzie reali finanziarie rilasciate da banche di garanzia collettiva dei fidi.",
+   "adempimento": "Applicare le ponderazioni del 50% e 80% alle esposizioni fuori bilancio e mutualistiche",
+   "azioni": [
+    "Classificare le esposizioni fuori bilancio per categoria dell'allegato I CRR e per durata originaria",
+    "Applicare il fattore 50% ai fuori bilancio di categoria 3 e 4 con durata fino a un anno e ai covered bond ponderati al 50%",
+    "Applicare il fattore 80% alle garanzie mutualistiche dei confidi bancari",
+    "Controllare periodicamente la corretta classificazione nel sistema"
+   ],
+   "processi": [
+    "P020",
+    "P137"
+   ],
+   "uffici": [
+    "Risk management",
+    "Segnalazioni di vigilanza",
+    "Crediti"
+   ],
+   "evidenze": [
+    "parametrizzazione dei fattori nella procedura grandi esposizioni",
+    "controlli di qualità sulle classificazioni fuori bilancio"
+   ],
+   "termini": "",
+   "destinatari": "tutte le banche",
+   "parole": "fuori bilancio|garanzie rilasciate|impegni|linee di credito non utilizzate|garanzie mutualistiche|confidi",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "BDI-f915f40e44",
+   "num": "Sezione III (133)",
+   "comma": "par. 1",
+   "ambito": "Gestione dei rischi",
+   "macro": "Grandi esposizioni",
+   "obbligo": "I limiti prudenziali dell'art. 395 CRR si applicano anche alle esposizioni verso imprese di investimento di Stati extracomunitari riconosciute come definite dall'art. 391 CRR.",
+   "adempimento": "Assoggettare ai limiti art. 395 le esposizioni verso imprese di investimento extra UE riconosciute",
+   "azioni": [
+    "Identificare in anagrafe le imprese di investimento di paesi terzi riconosciute",
+    "Includerle nel calcolo e nel monitoraggio dei limiti di concentrazione",
+    "Verificare l'equivalenza del regime prudenziale del paese terzo"
+   ],
+   "processi": [
+    "P020",
+    "P021",
+    "P145"
+   ],
+   "uffici": [
+    "Risk management",
+    "Finanza/Tesoreria"
+   ],
+   "evidenze": [
+    "elenco controparti extra UE riconosciute",
+    "report di monitoraggio dei limiti"
+   ],
+   "termini": "",
+   "destinatari": "tutte le banche",
+   "parole": "imprese di investimento|paesi terzi|extracomunitari|controparti",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "BDI-f915f40e44",
+   "num": "Sezione III (133)",
+   "comma": "par. 2",
+   "ambito": "Gestione dei rischi",
+   "macro": "Grandi esposizioni",
+   "obbligo": "Ai fini dell'art. 400, par. 2, CRR, le banche meno significative applicano un fattore di ponderazione 0 alle esposizioni di cui alle lettere d), e), h), j), k) e l) di tale paragrafo, se rispettano le condizioni dell'art. 400, par. 3, CRR come specificate nell'allegato all'Indirizzo (UE) 2017/697 della BCE.",
+   "adempimento": "Applicare l'esenzione art. 400 par. 2 CRR solo se rispettate le condizioni BCE",
+   "azioni": [
+    "Individuare le esposizioni rientranti nelle lettere d), e), h), j), k), l) dell'art. 400, par. 2, CRR",
+    "Verificare e documentare le condizioni dell'art. 400, par. 3, CRR e dell'Indirizzo BCE 2017/697",
+    "Gestire il rischio di concentrazione residuo con i presidi interni",
+    "Rivedere periodicamente la sussistenza delle condizioni"
+   ],
+   "processi": [
+    "P020",
+    "P022",
+    "P137"
+   ],
+   "uffici": [
+    "Risk management",
+    "Segnalazioni di vigilanza",
+    "Finanza/Tesoreria"
+   ],
+   "evidenze": [
+    "dossier di verifica delle condizioni di esenzione",
+    "parametrizzazione dell'esenzione nella procedura"
+   ],
+   "termini": "",
+   "destinatari": "banche meno significative",
+   "parole": "esenzion|art\\. 400|meno significative|network|riserve obbligatorie",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "meno_significative"
+   ],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "BDI-f915f40e44",
+   "num": "Sezione IV - par. 2 (21)",
+   "comma": "par. 2",
+   "ambito": "Gestione dei rischi",
+   "macro": "Grandi esposizioni",
+   "obbligo": "Sono escluse dalla disciplina delle grandi esposizioni le esposizioni temporanee generate dalla prestazione dei servizi di trasferimento di denaro (pagamenti, compensazione e regolamento in qualsiasi valuta, banca corrispondente) e di compensazione, regolamento e custodia di strumenti finanziari per la clientela, se derivano da ritardato approntamento della provvista, da flussi inattesi o attesi e non realizzati non riducibili entro la giornata per limitazioni tecniche o esterne, o da cash collateral connesso a tali servizi o ad altre transazioni per conto dei clienti.",
+   "adempimento": "Applicare l'esenzione per i servizi di pagamento e regolamento solo nelle ipotesi ammesse",
+   "azioni": [
+    "Individuare i conti di corrispondenza e i servizi che possono generare esposizioni esentabili",
+    "Definire criteri per classificare le esposizioni per ritardata provvista, flussi inattesi e cash collateral",
+    "Registrare e tracciare le esposizioni esentate distinte dalle altre",
+    "Escludere le esposizioni da negoziazione su titoli di proprietà"
+   ],
+   "processi": [
+    "P142",
+    "P144",
+    "P021",
+    "P093"
+   ],
+   "uffici": [
+    "Finanza/Tesoreria",
+    "Risk management"
+   ],
+   "evidenze": [
+    "procedura sull'esenzione per servizi di pagamento e regolamento",
+    "log delle esposizioni esentate"
+   ],
+   "termini": "infragiornaliero / fine giornata lavorativa",
+   "destinatari": "tutte le banche",
+   "parole": "banca corrispondente|conti reciproci|regolamento|compensazione|custodia|cash collateral|trasferimento fondi",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "BDI-f915f40e44",
+   "num": "Sezione IV (74)",
+   "comma": "par. 2",
+   "ambito": "Gestione dei rischi",
+   "macro": "Grandi esposizioni",
+   "obbligo": "Sono esentate anche le esposizioni derivanti dalla diversificazione in giornata delle esposizioni esentate, se assunte solo per ridurre la concentrazione e verso intermediari con merito di credito di classe 1, 2 o 3; sono sempre escluse le esposizioni da negoziazione su titoli di proprietà. Le esposizioni esentate devono rientrare nei limiti al più presto e comunque entro il giorno lavorativo successivo; le esposizioni infragiornaliere esentate verso intermediari vigilati UE entro lo stesso giorno lavorativo: trascorso il termine l'esenzione cessa e l'esposizione rientra per intero nella disciplina.",
+   "adempimento": "Ricondurre nei limiti le esposizioni esentate entro i termini previsti",
+   "azioni": [
+    "Monitorare in tempo reale le esposizioni esentate e la loro scadenza",
+    "Ricondurre nei limiti le esposizioni entro il giorno lavorativo successivo (infragiornaliere: entro lo stesso giorno)",
+    "Riclassificare automaticamente come non esentate le esposizioni non rientrate nei termini",
+    "Verificare la classe di merito 1-3 delle controparti di diversificazione"
+   ],
+   "processi": [
+    "P144",
+    "P140",
+    "P021"
+   ],
+   "uffici": [
+    "Finanza/Tesoreria",
+    "Risk management"
+   ],
+   "evidenze": [
+    "report giornaliero delle esposizioni esentate e dei rientri",
+    "evidenza delle riclassificazioni"
+   ],
+   "termini": "entro il giorno lavorativo successivo; infragiornaliere entro lo stesso giorno lavorativo",
+   "destinatari": "tutte le banche",
+   "parole": "infragiornalier|conti reciproci|esposizioni esentate|livellamento",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": "cessazione dell'esenzione e computo integrale dell'esposizione nei limiti"
+  },
+  {
+   "fonte_id": "BDI-f915f40e44",
+   "num": "Sezione IV (74)",
+   "comma": "par. 2",
+   "ambito": "Gestione dei rischi",
+   "macro": "Grandi esposizioni",
+   "obbligo": "Le banche si dotano di politiche e di sistemi di controllo idonei ad assicurare il rispetto delle condizioni dell'esenzione per le esposizioni connesse ai servizi di trasferimento fondi e di compensazione, regolamento e custodia.",
+   "adempimento": "Adottare politiche e controlli sul rispetto delle condizioni di esenzione",
+   "azioni": [
+    "Approvare una policy sulle esenzioni per servizi di pagamento e regolamento",
+    "Implementare controlli di primo e secondo livello sulle condizioni",
+    "Prevedere reporting periodico al risk management e agli organi"
+   ],
+   "processi": [
+    "P007",
+    "P006",
+    "P021"
+   ],
+   "uffici": [
+    "Risk management",
+    "Finanza/Tesoreria",
+    "CdA"
+   ],
+   "evidenze": [
+    "policy approvata",
+    "esiti dei controlli di secondo livello"
+   ],
+   "termini": "",
+   "destinatari": "tutte le banche",
+   "parole": "politiche|sistemi di controllo|esenzion",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "BDI-f915f40e44",
+   "num": "Sezione V - par. 1 (15)",
+   "comma": "par. 1",
+   "ambito": "Gestione dei rischi",
+   "macro": "Grandi esposizioni",
+   "obbligo": "Le banche adottano regole di comportamento che permettano di conoscere le grandi esposizioni, valutarne la qualità e seguirne l'andamento; i vertici aziendali garantiscono che tali regole siano definite con attenzione, diffuse con chiarezza e rigorosamente rispettate. Al rispetto dei limiti quantitativi devono unirsi strumenti che assicurino la buona qualità dei crediti, valutando i legami tra soggetti economici e i riflessi sulla concentrazione.",
+   "adempimento": "Definire e diffondere regole interne per conoscere e seguire le grandi esposizioni",
+   "azioni": [
+    "Approvare un regolamento interno sulle grandi esposizioni",
+    "Diffondere il regolamento alle strutture e formare il personale",
+    "Prevedere strumenti di valutazione della qualità dei crediti verso grandi prenditori",
+    "Monitorare periodicamente l'andamento delle grandi esposizioni"
+   ],
+   "processi": [
+    "P007",
+    "P085",
+    "P021",
+    "P116"
+   ],
+   "uffici": [
+    "CdA",
+    "Direzione generale",
+    "Risk management",
+    "Crediti"
+   ],
+   "evidenze": [
+    "delibera CdA del regolamento grandi esposizioni",
+    "report periodici sull'andamento delle grandi esposizioni"
+   ],
+   "termini": "",
+   "destinatari": "tutte le banche",
+   "parole": "grandi esposizioni|grandi prenditori|concentrazione",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "BDI-f915f40e44",
+   "num": "Sezione V - par. 1 (15)",
+   "comma": "par. 1",
+   "ambito": "Gestione dei rischi",
+   "macro": "Grandi esposizioni",
+   "obbligo": "Il gruppo bancario conosce e tiene sotto controllo i rischi assunti nel complesso, dotandosi di strutture organizzative e sistemi informativi che coprano tutte le unità del gruppo; la capogruppo assicura che il sistema delle deleghe garantisca la sua piena conoscenza delle grandi esposizioni e i suoi organi verificano periodicamente l'andamento del rapporto di credito verso le grandi esposizioni. Il sistema di comunicazione interna deve condividere le informazioni sulla clientela tra le unità.",
+   "adempimento": "Accentrare in capogruppo la conoscenza e la verifica periodica delle grandi esposizioni",
+   "azioni": [
+    "Dotare il gruppo di sistemi informativi che aggregano le esposizioni di tutte le controllate",
+    "Configurare le deleghe in modo da garantire flussi alla capogruppo sulle grandi esposizioni",
+    "Prevedere verifiche periodiche degli organi della capogruppo",
+    "Istituire flussi di condivisione delle informazioni sulla clientela nel gruppo"
+   ],
+   "processi": [
+    "P114",
+    "P021",
+    "P159"
+   ],
+   "uffici": [
+    "CdA",
+    "Risk management",
+    "Crediti",
+    "Direzione generale"
+   ],
+   "evidenze": [
+    "regolamento di gruppo e flussi informativi",
+    "verbali di verifica periodica degli organi della capogruppo"
+   ],
+   "termini": "",
+   "destinatari": "capogruppo di gruppo bancario",
+   "parole": "gruppo bancario|capogruppo|deleghe|flussi informativi",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "capogruppo"
+   ],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "BDI-f915f40e44",
+   "num": "Sezione V - par. 1 (15)",
+   "comma": "par. 1",
+   "ambito": "Gestione dei rischi",
+   "macro": "Grandi esposizioni",
+   "obbligo": "Nell'istruttoria che precede l'assunzione del rischio la banca acquisisce dalla clientela i bilanci consolidati e le informazioni per individuare composizione, situazione economico-patrimoniale ed esposizione finanziaria del gruppo di appartenenza; la valutazione del merito creditizio di imprese organizzate in gruppo riguarda il gruppo nel suo complesso e la banca acquisisce tutte le informazioni per valutare le connessioni giuridiche ed economiche tra i clienti.",
+   "adempimento": "Valutare in istruttoria il gruppo di appartenenza e le connessioni tra clienti",
+   "azioni": [
+    "Richiedere bilanci consolidati e informazioni sul gruppo in fase di istruttoria",
+    "Rilevare le connessioni giuridiche ed economiche e costituire i gruppi di clienti connessi",
+    "Valutare il merito creditizio a livello di gruppo"
+   ],
+   "processi": [
+    "P081",
+    "P069",
+    "P020"
+   ],
+   "uffici": [
+    "Crediti",
+    "Risk management"
+   ],
+   "evidenze": [
+    "pratiche di fido con documentazione di gruppo",
+    "anagrafe dei gruppi di clienti connessi"
+   ],
+   "termini": "",
+   "destinatari": "tutte le banche",
+   "parole": "istruttoria|gruppo di clienti connessi|connessioni|bilancio consolidato|merito creditizio",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "BDI-f915f40e44",
+   "num": "Sezione V (80)",
+   "comma": "par. 1",
+   "ambito": "Gestione dei rischi",
+   "macro": "Grandi esposizioni",
+   "obbligo": "Le banche predispongono processi e strutture adeguati per la valutazione delle connessioni tra clienti, con una funzione interna incaricata di seguire il fenomeno dei gruppi economici; la prosecuzione del rapporto è subordinata all'aggiornamento periodico delle informazioni, verificate con ogni strumento disponibile (archivi aziendali, Centrale dei rischi, Centrale dei bilanci).",
+   "adempimento": "Istituire una funzione sui gruppi economici e aggiornare periodicamente le informazioni",
+   "azioni": [
+    "Attribuire a un'unità la responsabilità del presidio dei gruppi economici",
+    "Definire la periodicità di aggiornamento delle informazioni sui gruppi",
+    "Verificare i dati dei clienti con Centrale dei rischi, Centrale dei bilanci e archivi interni",
+    "Subordinare rinnovi e revisioni all'aggiornamento delle informazioni"
+   ],
+   "processi": [
+    "P084",
+    "P085",
+    "P069",
+    "P114"
+   ],
+   "uffici": [
+    "Crediti",
+    "Risk management"
+   ],
+   "evidenze": [
+    "funzionigramma con l'unità gruppi economici",
+    "evidenze di aggiornamento periodico e consultazione CR"
+   ],
+   "termini": "periodico",
+   "destinatari": "tutte le banche",
+   "parole": "gruppi economici|centrale dei rischi|centrale dei bilanci|revisione|connessioni",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "BDI-f915f40e44",
+   "num": "Sezione V (80)",
+   "comma": "par. 1",
+   "ambito": "Gestione dei rischi",
+   "macro": "Grandi esposizioni",
+   "obbligo": "Nei gruppi con gestione finanziaria accentrata la banca sviluppa con il cliente un dialogo tale da seguire e valutare la destinazione degli affidamenti; usa particolare cautela nel sostegno finanziario a gruppi con strutture societarie dalla funzione economica non chiara (es. società in centri off-shore).",
+   "adempimento": "Seguire la destinazione degli affidamenti e presidiare i gruppi con strutture opache",
+   "azioni": [
+    "Monitorare l'effettivo utilizzatore degli affidamenti nei gruppi con tesoreria accentrata",
+    "Prevedere criteri prudenziali e livelli deliberativi più elevati per gruppi con società off-shore",
+    "Documentare la funzione economica delle società del gruppo"
+   ],
+   "processi": [
+    "P081",
+    "P085"
+   ],
+   "uffici": [
+    "Crediti",
+    "Risk management"
+   ],
+   "evidenze": [
+    "note istruttorie sulla destinazione dei fondi",
+    "policy creditizia con criteri su strutture off-shore"
+   ],
+   "termini": "",
+   "destinatari": "tutte le banche",
+   "parole": "destinazione|off-shore|gestione accentrata|affidamenti",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "BDI-f915f40e44",
+   "num": "Sezione V - par. 2 (15)",
+   "comma": "par. 2",
+   "ambito": "Gestione dei rischi",
+   "macro": "Grandi esposizioni",
+   "obbligo": "Le banche applicano il Regolamento delegato (UE) 2023/2779 (criteri di individuazione dei soggetti del sistema bancario ombra) e gli Orientamenti ABE sui limiti delle esposizioni verso soggetti del sistema bancario ombra (art. 395, par. 2, CRR), che specificano la metodologia da usare nelle politiche e processi interni per gestire il rischio di concentrazione e i criteri per fissare il limite aggregato e i limiti individuali verso tali soggetti.",
+   "adempimento": "Individuare i soggetti bancari ombra e fissare limiti aggregato e individuali",
+   "azioni": [
+    "Individuare le controparti del sistema bancario ombra secondo il Reg. delegato (UE) 2023/2779",
+    "Fissare nella policy un limite aggregato e limiti individuali secondo gli Orientamenti ABE",
+    "Monitorare e segnalare le esposizioni verso tali soggetti",
+    "Far approvare limiti e metodologia dal CdA"
+   ],
+   "processi": [
+    "P019",
+    "P020",
+    "P021",
+    "P005"
+   ],
+   "uffici": [
+    "Risk management",
+    "Crediti",
+    "Finanza/Tesoreria",
+    "CdA"
+   ],
+   "evidenze": [
+    "policy shadow banking approvata",
+    "elenco controparti shadow banking",
+    "report di rispetto dei limiti"
+   ],
+   "termini": "",
+   "destinatari": "tutte le banche",
+   "parole": "sistema bancario ombra|shadow banking|limite aggregato",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "BDI-f915f40e44",
+   "num": "Sezione V - par. 3 (13)",
+   "comma": "par. 3",
+   "ambito": "Gestione dei rischi",
+   "macro": "Grandi esposizioni",
+   "obbligo": "Obbligo indiretto: la BCE o la Banca d'Italia possono fissare limiti più restrittivi per banche e gruppi con profili di accentuata rischiosità tecnico-organizzativa, valutando in particolare l'adeguatezza della struttura nel selezionare la clientela, seguire i maggiori clienti e controllare i finanziamenti; la banca deve rispettare tali limiti specifici.",
+   "adempimento": "Recepire e rispettare i limiti più restrittivi imposti dall'autorità di vigilanza",
+   "azioni": [
+    "Recepire nel sistema dei limiti le eventuali soglie specifiche imposte",
+    "Rafforzare i presidi organizzativi su selezione e monitoraggio dei maggiori clienti",
+    "Rendicontare all'autorità il rispetto dei limiti"
+   ],
+   "processi": [
+    "P046",
+    "P021",
+    "P085"
+   ],
+   "uffici": [
+    "Risk management",
+    "CdA",
+    "Crediti"
+   ],
+   "evidenze": [
+    "provvedimento dell'autorità e delibera di recepimento",
+    "report di monitoraggio dei limiti specifici"
+   ],
+   "termini": "",
+   "destinatari": "tutte le banche",
+   "parole": "limiti più restrittivi|provvedimento|maggiori clienti",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": "limiti più restrittivi di quelli generali fissati dalla vigilanza"
+  },
+  {
+   "fonte_id": "BDI-f915f40e44",
+   "num": "Sezione V - par. 3 (13)",
+   "comma": "par. 3",
+   "ambito": "Gestione dei rischi",
+   "macro": "Grandi esposizioni",
+   "obbligo": "Nei casi previsti dall'art. 396 CRR (superamento dei limiti), banche e gruppi bancari riconducono nel più breve tempo possibile le posizioni di rischio entro le soglie e comunicano immediatamente alla BCE o alla Banca d'Italia gli interventi che intendono adottare.",
+   "adempimento": "Comunicare immediatamente all'autorità gli interventi di rientro dai superamenti",
+   "azioni": [
+    "Definire una procedura di escalation in caso di superamento dei limiti",
+    "Predisporre il piano degli interventi di rientro",
+    "Comunicare immediatamente gli interventi alla BCE o alla Banca d'Italia",
+    "Monitorare il rientro fino al ritorno nei limiti"
+   ],
+   "processi": [
+    "P046",
+    "P021",
+    "P137"
+   ],
+   "uffici": [
+    "Risk management",
+    "Segnalazioni di vigilanza",
+    "Direzione generale",
+    "CdA"
+   ],
+   "evidenze": [
+    "comunicazione inviata all'autorità",
+    "piano di rientro e report di avanzamento"
+   ],
+   "termini": "immediatamente; rientro nel più breve tempo possibile",
+   "destinatari": "tutte le banche",
+   "parole": "superamento|sconfinamento|rientro|art\\. 396",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32013R0575",
+   "num": "387",
+   "comma": "",
+   "ambito": "Gestione dei rischi",
+   "macro": "Grandi esposizioni",
+   "obbligo": "Gli enti effettuano la vigilanza e il controllo delle loro grandi esposizioni conformemente alla Parte Quattro del CRR.",
+   "adempimento": "Sorvegliare e controllare le grandi esposizioni secondo la Parte Quattro CRR",
+   "azioni": [
+    "Recepire la Parte Quattro CRR nella normativa interna",
+    "Attribuire ruoli e responsabilità per il controllo delle grandi esposizioni",
+    "Prevedere reporting periodico agli organi"
+   ],
+   "processi": [
+    "P021",
+    "P116"
+   ],
+   "uffici": [
+    "Risk management",
+    "CdA"
+   ],
+   "evidenze": [
+    "regolamento interno grandi esposizioni",
+    "report periodico agli organi"
+   ],
+   "termini": "",
+   "destinatari": "enti (CRR)",
+   "parole": "grandi esposizioni|grande esposizione",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32013R0575",
+   "num": "390",
+   "comma": "1-2",
+   "ambito": "Gestione dei rischi",
+   "macro": "Grandi esposizioni",
+   "obbligo": "Le esposizioni totali verso un gruppo di clienti connessi si calcolano sommando le esposizioni verso i singoli clienti del gruppo; le esposizioni totali verso singoli clienti sommano quelle del portafoglio di negoziazione e quelle fuori da tale portafoglio.",
+   "adempimento": "Aggregare le esposizioni per cliente e gruppo di clienti connessi",
+   "azioni": [
+    "Aggregare nel sistema le esposizioni banking e trading book per cliente",
+    "Sommare le esposizioni dei clienti appartenenti allo stesso gruppo di clienti connessi",
+    "Controllare la completezza delle fonti dati"
+   ],
+   "processi": [
+    "P020",
+    "P159",
+    "P137"
+   ],
+   "uffici": [
+    "Risk management",
+    "Segnalazioni di vigilanza"
+   ],
+   "evidenze": [
+    "procedura di calcolo delle esposizioni aggregate",
+    "riconciliazioni tra fonti dati"
+   ],
+   "termini": "",
+   "destinatari": "enti (CRR)",
+   "parole": "gruppo di clienti connessi|esposizione totale|portafoglio di negoziazione",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32013R0575",
+   "num": "390",
+   "comma": "3",
+   "ambito": "Gestione dei rischi",
+   "macro": "Grandi esposizioni",
+   "obbligo": "Per le esposizioni nel portafoglio di negoziazione l'ente può compensare posizioni lunghe e corte negli stessi strumenti emessi da un cliente (posizione netta secondo la Parte Tre, Titolo IV, Capo 2) e, in strumenti diversi dello stesso emittente, solo se lo strumento della posizione corta è subordinato o di pari rango rispetto a quello della posizione lunga.",
+   "adempimento": "Applicare, se scelta, la compensazione delle posizioni nel portafoglio di negoziazione",
+   "azioni": [
+    "Decidere se adottare la compensazione lunghe/corte nel trading book",
+    "Definire la gerarchia di rango (seniority) degli strumenti",
+    "Implementare il calcolo della posizione netta per emittente"
+   ],
+   "processi": [
+    "P020",
+    "P089"
+   ],
+   "uffici": [
+    "Risk management",
+    "Finanza/Tesoreria"
+   ],
+   "evidenze": [
+    "metodologia di compensazione documentata",
+    "calcolo delle posizioni nette per emittente"
+   ],
+   "termini": "",
+   "destinatari": "enti (CRR) con portafoglio di negoziazione",
+   "parole": "posizioni lunghe|posizioni corte|compensazione|seniority|portafoglio di negoziazione",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "portafoglio_negoziazione"
+   ],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32013R0575",
+   "num": "390",
+   "comma": "4-5",
+   "ambito": "Gestione dei rischi",
+   "macro": "Grandi esposizioni",
+   "obbligo": "L'ente calcola l'esposizione dei derivati dell'allegato II e dei derivati su crediti stipulati con il cliente con i metodi della Parte Tre, Titolo II, Capo 6, sezioni 3-5 (rispettando l'art. 299 se nel portafoglio di negoziazione; per le SFT può usare i metodi autorizzati di Capo 4, sez. 4 e Capo 6, sez. 6); aggiunge inoltre alle esposizioni verso un cliente quelle da derivati non stipulati con lui ma il cui sottostante di debito o capitale è emesso da tale cliente, secondo le norme tecniche dell'ABE (par. 9).",
+   "adempimento": "Calcolare le esposizioni da derivati dirette e indirette verso ogni cliente",
+   "azioni": [
+    "Calcolare l'esposizione dei derivati con i metodi SA-CCR/semplificati previsti",
+    "Individuare i derivati con sottostante emesso dal cliente e sommarli all'esposizione",
+    "Applicare le norme tecniche di regolamentazione ABE sulle esposizioni indirette"
+   ],
+   "processi": [
+    "P020",
+    "P089",
+    "P145"
+   ],
+   "uffici": [
+    "Risk management",
+    "Finanza/Tesoreria"
+   ],
+   "evidenze": [
+    "metodologia di calcolo dei derivati per le grandi esposizioni",
+    "elenco esposizioni indirette da derivati"
+   ],
+   "termini": "",
+   "destinatari": "enti (CRR)",
+   "parole": "derivati|derivati su crediti|sottostante|controparte",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32013R0575",
+   "num": "390",
+   "comma": "6",
+   "ambito": "Gestione dei rischi",
+   "macro": "Grandi esposizioni",
+   "obbligo": "Non rientrano nelle esposizioni: operazioni in valuta nei due giorni lavorativi successivi al pagamento; compravendite di titoli nei cinque giorni lavorativi dal pagamento o consegna; esposizioni da servizi di trasferimento di denaro, compensazione, regolamento e custodia che non durano oltre il giorno lavorativo successivo; esposizioni infragiornaliere verso enti che prestano servizi di pagamento; esposizioni dedotte dal CET1 o AT1 (artt. 36 e 56).",
+   "adempimento": "Escludere dal calcolo le esposizioni di regolamento e quelle dedotte dai fondi propri",
+   "azioni": [
+    "Parametrizzare le esclusioni per regolamento valuta (2 giorni) e titoli (5 giorni)",
+    "Escludere le esposizioni infragiornaliere e da servizi di pagamento entro il giorno successivo",
+    "Escludere le esposizioni dedotte da CET1/AT1",
+    "Controllare il rispetto dei termini temporali delle esclusioni"
+   ],
+   "processi": [
+    "P020",
+    "P093",
+    "P142",
+    "P023"
+   ],
+   "uffici": [
+    "Risk management",
+    "Finanza/Tesoreria",
+    "Segnalazioni di vigilanza"
+   ],
+   "evidenze": [
+    "regole di esclusione parametrizzate",
+    "controlli sui tempi di regolamento"
+   ],
+   "termini": "2 giorni lavorativi (valuta); 5 giorni lavorativi (titoli); giorno lavorativo successivo",
+   "destinatari": "enti (CRR)",
+   "parole": "regolamento|operazioni in valuta|infragiornalier|deduzion",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32013R0575",
+   "num": "390",
+   "comma": "7-8",
+   "ambito": "Gestione dei rischi",
+   "macro": "Grandi esposizioni",
+   "obbligo": "Per le esposizioni tramite OIC o cartolarizzazioni (art. 112, lett. m) e o)) o altre operazioni con attività sottostanti, l'ente valuta le esposizioni sottostanti tenendo conto della sostanza economica e dei rischi della struttura, per determinare se questa costituisce un'esposizione aggiuntiva, secondo le norme tecniche di regolamentazione ABE adottate dalla Commissione (par. 8).",
+   "adempimento": "Applicare il look-through alle esposizioni verso OIC e cartolarizzazioni",
+   "azioni": [
+    "Censire gli investimenti in OIC, cartolarizzazioni e schemi con sottostanti",
+    "Applicare l'approccio look-through e attribuire le esposizioni ai debitori sottostanti",
+    "Valutare se la struttura costituisce un'esposizione aggiuntiva (cliente sconosciuto/struttura)",
+    "Documentare l'applicazione delle norme tecniche ABE"
+   ],
+   "processi": [
+    "P020",
+    "P090",
+    "P137"
+   ],
+   "uffici": [
+    "Risk management",
+    "Finanza/Tesoreria",
+    "Segnalazioni di vigilanza"
+   ],
+   "evidenze": [
+    "analisi look-through documentata",
+    "elenco esposizioni verso sottostanti e verso cliente sconosciuto"
+   ],
+   "termini": "",
+   "destinatari": "enti (CRR)",
+   "parole": "look-through|oic|cartolarizzazion|sottostant|fondi",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32013R0575",
+   "num": "391",
+   "comma": "",
+   "ambito": "Gestione dei rischi",
+   "macro": "Grandi esposizioni",
+   "obbligo": "Ai fini del calcolo delle esposizioni, è «ente» anche l'impresa autorizzata in un paese terzo con requisiti prudenziali almeno equivalenti a quelli UE che, se stabilita nell'Unione, sarebbe un ente; l'equivalenza può essere decisa dalla Commissione con atti di esecuzione.",
+   "adempimento": "Classificare come enti le controparti di paesi terzi con regime equivalente",
+   "azioni": [
+    "Verificare le decisioni di equivalenza della Commissione per le controparti extra UE",
+    "Classificare in anagrafe le controparti come enti ai fini delle grandi esposizioni",
+    "Aggiornare la classificazione al variare delle decisioni"
+   ],
+   "processi": [
+    "P145",
+    "P146",
+    "P020"
+   ],
+   "uffici": [
+    "Risk management",
+    "Finanza/Tesoreria"
+   ],
+   "evidenze": [
+    "anagrafe controparti con flag ente/equivalenza",
+    "verifica periodica delle decisioni di equivalenza"
+   ],
+   "termini": "",
+   "destinatari": "enti (CRR)",
+   "parole": "paese terzo|equivalen|controparti bancarie|ente",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32013R0575",
+   "num": "392",
+   "comma": "",
+   "ambito": "Gestione dei rischi",
+   "macro": "Grandi esposizioni",
+   "obbligo": "L'esposizione verso un cliente o gruppo di clienti connessi è una grande esposizione quando il suo valore è pari o superiore al 10% del capitale di classe 1 dell'ente.",
+   "adempimento": "Individuare come grandi esposizioni quelle pari o superiori al 10% del Tier 1",
+   "azioni": [
+    "Calcolare periodicamente la soglia del 10% del capitale di classe 1",
+    "Individuare automaticamente le esposizioni sopra soglia",
+    "Aggiornare l'elenco delle grandi esposizioni a ogni data di segnalazione"
+   ],
+   "processi": [
+    "P019",
+    "P020",
+    "P137"
+   ],
+   "uffici": [
+    "Risk management",
+    "Segnalazioni di vigilanza"
+   ],
+   "evidenze": [
+    "elenco delle grandi esposizioni",
+    "calcolo della soglia sul capitale di classe 1"
+   ],
+   "termini": "",
+   "destinatari": "enti (CRR)",
+   "parole": "grandi esposizioni|10 ?%|capitale di classe 1",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32013R0575",
+   "num": "393",
+   "comma": "",
+   "ambito": "Gestione dei rischi",
+   "macro": "Grandi esposizioni",
+   "obbligo": "L'ente si dota di solide procedure amministrative e contabili e di adeguati meccanismi di controllo interno per individuare, gestire, sorvegliare, segnalare e contabilizzare tutte le grandi esposizioni e le loro modifiche.",
+   "adempimento": "Dotarsi di procedure e controlli interni per gestire le grandi esposizioni",
+   "azioni": [
+    "Formalizzare la procedura di individuazione, gestione e segnalazione delle grandi esposizioni",
+    "Implementare controlli di primo e secondo livello sui dati",
+    "Prevedere verifiche periodiche dell'internal audit",
+    "Tracciare le modifiche delle esposizioni"
+   ],
+   "processi": [
+    "P006",
+    "P021",
+    "P137",
+    "P030"
+   ],
+   "uffici": [
+    "Risk management",
+    "Segnalazioni di vigilanza",
+    "Internal audit",
+    "Crediti"
+   ],
+   "evidenze": [
+    "procedura formalizzata",
+    "esiti dei controlli e delle verifiche di audit"
+   ],
+   "termini": "",
+   "destinatari": "enti (CRR)",
+   "parole": "grandi esposizioni|procedure|controlli interni",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32013R0575",
+   "num": "394",
+   "comma": "1",
+   "ambito": "Gestione dei rischi",
+   "macro": "Grandi esposizioni",
+   "obbligo": "Gli enti segnalano all'autorità competente, per ogni grande esposizione (anche esentata dall'art. 395, par. 1): identità del cliente o gruppo, valore dell'esposizione prima e dopo l'attenuazione del rischio di credito e tipo di protezione del credito utilizzata; la segnalazione è almeno semestrale (par. 3).",
+   "adempimento": "Segnalare all'autorità le grandi esposizioni almeno semestralmente",
+   "azioni": [
+    "Produrre la segnalazione COREP grandi esposizioni con i dati richiesti",
+    "Includere anche le esposizioni esentate",
+    "Effettuare controlli di qualità prima dell'invio",
+    "Rispettare il calendario segnaletico"
+   ],
+   "processi": [
+    "P137",
+    "P046"
+   ],
+   "uffici": [
+    "Segnalazioni di vigilanza",
+    "Risk management"
+   ],
+   "evidenze": [
+    "segnalazioni grandi esposizioni inviate",
+    "check di quadratura pre-invio"
+   ],
+   "termini": "almeno semestrale",
+   "destinatari": "enti (CRR)",
+   "parole": "segnalazion|corep|grandi esposizioni",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": "misure di vigilanza e sanzioni per segnalazioni omesse o errate"
+  },
+  {
+   "fonte_id": "UE-32013R0575",
+   "num": "394",
+   "comma": "1",
+   "ambito": "Gestione dei rischi",
+   "macro": "Grandi esposizioni",
+   "obbligo": "Gli enti che applicano il metodo IRB (Parte Tre, Titolo II, Capo 3) segnalano le loro 20 maggiori esposizioni su base consolidata, escluse quelle esentate dall'art. 395, par. 1.",
+   "adempimento": "Segnalare le 20 maggiori esposizioni consolidate (enti IRB)",
+   "azioni": [
+    "Individuare le 20 maggiori esposizioni consolidate non esentate",
+    "Includerle nella segnalazione periodica"
+   ],
+   "processi": [
+    "P137"
+   ],
+   "uffici": [
+    "Segnalazioni di vigilanza",
+    "Risk management"
+   ],
+   "evidenze": [
+    "segnalazione delle 20 maggiori esposizioni"
+   ],
+   "termini": "almeno semestrale",
+   "destinatari": "banche che usano modelli interni",
+   "parole": "maggiori esposizioni|irb|segnalazion",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "modelli_interni"
+   ],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32013R0575",
+   "num": "394",
+   "comma": "1",
+   "ambito": "Gestione dei rischi",
+   "macro": "Grandi esposizioni",
+   "obbligo": "Gli enti segnalano su base consolidata anche le esposizioni pari o superiori a 300 milioni di EUR ma inferiori al 10% del capitale di classe 1.",
+   "adempimento": "Segnalare le esposizioni da 300 milioni di euro sotto il 10% del Tier 1",
+   "azioni": [
+    "Individuare le esposizioni di almeno 300 milioni di EUR sotto soglia 10%",
+    "Includerle nella segnalazione consolidata"
+   ],
+   "processi": [
+    "P137"
+   ],
+   "uffici": [
+    "Segnalazioni di vigilanza",
+    "Risk management"
+   ],
+   "evidenze": [
+    "segnalazione delle esposizioni sopra 300 milioni"
+   ],
+   "termini": "almeno semestrale",
+   "destinatari": "enti (CRR)",
+   "parole": "300 milioni|segnalazion|esposizioni rilevanti",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32013R0575",
+   "num": "394",
+   "comma": "2",
+   "ambito": "Gestione dei rischi",
+   "macro": "Grandi esposizioni",
+   "obbligo": "Gli enti segnalano su base consolidata, con le stesse informazioni, le loro 10 maggiori esposizioni verso enti e le 10 maggiori verso soggetti del sistema bancario ombra (incluse le esentate), nonché l'esposizione aggregata verso soggetti del sistema bancario ombra, individuati secondo le norme tecniche ABE (par. 4).",
+   "adempimento": "Segnalare le 10 maggiori esposizioni verso enti e verso shadow banking",
+   "azioni": [
+    "Classificare le controparti bancarie e del sistema bancario ombra",
+    "Calcolare le 10 maggiori esposizioni per categoria e l'esposizione aggregata shadow banking",
+    "Includerle nella segnalazione consolidata"
+   ],
+   "processi": [
+    "P137",
+    "P145",
+    "P020"
+   ],
+   "uffici": [
+    "Segnalazioni di vigilanza",
+    "Risk management",
+    "Finanza/Tesoreria"
+   ],
+   "evidenze": [
+    "segnalazione delle 10 maggiori esposizioni",
+    "calcolo dell'esposizione aggregata verso shadow banking"
+   ],
+   "termini": "almeno semestrale",
+   "destinatari": "enti (CRR)",
+   "parole": "sistema bancario ombra|shadow banking|maggiori esposizioni|segnalazion",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32013R0575",
+   "num": "395",
+   "comma": "1, 3",
+   "ambito": "Gestione dei rischi",
+   "macro": "Grandi esposizioni",
+   "obbligo": "Tenuto conto dell'attenuazione del rischio di credito (artt. 399-403), l'esposizione verso un cliente o un gruppo di clienti connessi non supera il 25% del capitale di classe 1; l'ente rispetta costantemente tale limite, fatto salvo l'art. 396.",
+   "adempimento": "Rispettare costantemente il limite del 25% del Tier 1 per cliente",
+   "azioni": [
+    "Definire il limite del 25% e soglie di attenzione interne più basse",
+    "Monitorare il limite in modo continuativo e in fase di delibera dei fidi",
+    "Prevedere escalation al superamento delle soglie di attenzione",
+    "Rendicontare il rispetto del limite agli organi"
+   ],
+   "processi": [
+    "P021",
+    "P081",
+    "P005",
+    "P020"
+   ],
+   "uffici": [
+    "Risk management",
+    "Crediti",
+    "CdA"
+   ],
+   "evidenze": [
+    "report periodico dei limiti di concentrazione",
+    "verifica del limite nelle pratiche di fido"
+   ],
+   "termini": "costante",
+   "destinatari": "enti (CRR)",
+   "parole": "limite|25 ?%|concentrazione|grandi esposizioni",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": "obbligo di segnalazione immediata e rientro (art. 396); misure di vigilanza"
+  },
+  {
+   "fonte_id": "UE-32013R0575",
+   "num": "395",
+   "comma": "1",
+   "ambito": "Gestione dei rischi",
+   "macro": "Grandi esposizioni",
+   "obbligo": "Quando il cliente è un ente o un'impresa di investimento, o il gruppo connesso ne include, il limite è il 25% del capitale di classe 1 o 150 milioni di EUR se superiore, purché le esposizioni verso i clienti connessi che non sono enti non superino il 25% del capitale di classe 1; l'autorità può fissare un limite inferiore a 150 milioni di EUR.",
+   "adempimento": "Applicare il limite di 150 milioni di euro alle esposizioni verso enti",
+   "azioni": [
+    "Verificare se applicare la soglia di 150 milioni per le controparti bancarie",
+    "Controllare il sottolimite del 25% verso i membri non enti del gruppo connesso",
+    "Recepire eventuali limiti inferiori fissati dall'autorità"
+   ],
+   "processi": [
+    "P145",
+    "P021",
+    "P140"
+   ],
+   "uffici": [
+    "Finanza/Tesoreria",
+    "Risk management"
+   ],
+   "evidenze": [
+    "sistema dei limiti interbancari",
+    "report sul rispetto dei limiti verso enti"
+   ],
+   "termini": "costante",
+   "destinatari": "enti (CRR)",
+   "parole": "150 milioni|interbancar|controparti bancarie|enti",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32013R0575",
+   "num": "395",
+   "comma": "1",
+   "ambito": "Gestione dei rischi",
+   "macro": "Grandi esposizioni",
+   "obbligo": "Se 150 milioni di EUR superano il 25% del capitale di classe 1, l'esposizione verso enti non supera un limite ragionevole determinato dall'ente con le politiche e procedure ex art. 81 CRD sul rischio di concentrazione, comunque non superiore al 100% del capitale di classe 1.",
+   "adempimento": "Fissare un limite interno ragionevole, non oltre il 100% del Tier 1, verso enti",
+   "azioni": [
+    "Determinare e motivare il limite interno ragionevole in termini di capitale di classe 1",
+    "Approvare il limite nelle politiche sul rischio di concentrazione",
+    "Monitorare il rispetto del limite e rivederlo periodicamente"
+   ],
+   "processi": [
+    "P005",
+    "P022",
+    "P021",
+    "P145"
+   ],
+   "uffici": [
+    "Risk management",
+    "CdA",
+    "Finanza/Tesoreria"
+   ],
+   "evidenze": [
+    "delibera di approvazione del limite interno",
+    "policy sul rischio di concentrazione"
+   ],
+   "termini": "",
+   "destinatari": "enti (CRR) con capitale di classe 1 inferiore a 600 milioni di EUR",
+   "parole": "limite ragionevole|100 ?%|rischio di concentrazione",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32013R0575",
+   "num": "395",
+   "comma": "1",
+   "ambito": "Gestione dei rischi",
+   "macro": "Grandi esposizioni",
+   "obbligo": "Un G-SII non può avere verso un altro G-SII o G-SII non UE un'esposizione superiore al 15% del capitale di classe 1, da rispettare entro 12 mesi dall'identificazione come G-SII propria o della controparte.",
+   "adempimento": "Rispettare il limite del 15% tra G-SII entro 12 mesi",
+   "azioni": [
+    "Individuare le controparti G-SII",
+    "Monitorare il limite del 15%",
+    "Pianificare il rientro entro 12 mesi dall'identificazione"
+   ],
+   "processi": [
+    "P021",
+    "P145"
+   ],
+   "uffici": [
+    "Risk management",
+    "Finanza/Tesoreria"
+   ],
+   "evidenze": [
+    "report limiti verso G-SII"
+   ],
+   "termini": "entro 12 mesi dall'identificazione come G-SII",
+   "destinatari": "G-SII",
+   "parole": "g-sii|sistemicamente rilevant",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "g_sii"
+   ],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32013R0575",
+   "num": "395",
+   "comma": "5",
+   "ambito": "Gestione dei rischi",
+   "macro": "Grandi esposizioni",
+   "obbligo": "I limiti possono essere superati per le esposizioni del portafoglio di negoziazione solo se: l'esposizione fuori dal portafoglio di negoziazione rispetta il limite; l'ente detiene un requisito aggiuntivo di fondi propri sull'eccedenza (artt. 397-398); entro 10 giorni l'esposizione da trading book non supera il 500% del capitale di classe 1; i superamenti oltre 10 giorni non superano nel complesso il 600%.",
+   "adempimento": "Gestire i superamenti da portafoglio di negoziazione entro le condizioni dell'art. 395",
+   "azioni": [
+    "Separare le esposizioni banking e trading book per cliente",
+    "Calcolare il requisito aggiuntivo di fondi propri sulle eccedenze",
+    "Monitorare le soglie del 500% (10 giorni) e del 600% (oltre 10 giorni)"
+   ],
+   "processi": [
+    "P021",
+    "P023",
+    "P089"
+   ],
+   "uffici": [
+    "Risk management",
+    "Finanza/Tesoreria"
+   ],
+   "evidenze": [
+    "report degli sconfinamenti da trading book",
+    "calcolo del requisito aggiuntivo"
+   ],
+   "termini": "10 giorni",
+   "destinatari": "enti (CRR) con portafoglio di negoziazione",
+   "parole": "portafoglio di negoziazione|trading book|superamento",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "portafoglio_negoziazione"
+   ],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32013R0575",
+   "num": "395",
+   "comma": "5",
+   "ambito": "Gestione dei rischi",
+   "macro": "Grandi esposizioni",
+   "obbligo": "Ogni volta che il limite è superato per esposizioni del portafoglio di negoziazione, l'ente segnala senza indugio all'autorità competente l'importo del superamento e il nome del cliente e, se applicabile, del gruppo di clienti connessi.",
+   "adempimento": "Segnalare senza indugio all'autorità ogni superamento da trading book",
+   "azioni": [
+    "Prevedere un allarme automatico al superamento",
+    "Predisporre e inviare la comunicazione all'autorità"
+   ],
+   "processi": [
+    "P137",
+    "P046"
+   ],
+   "uffici": [
+    "Segnalazioni di vigilanza",
+    "Risk management"
+   ],
+   "evidenze": [
+    "comunicazione di superamento inviata"
+   ],
+   "termini": "senza indugio",
+   "destinatari": "enti (CRR) con portafoglio di negoziazione",
+   "parole": "superamento|comunicazione|segnalazion",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "portafoglio_negoziazione"
+   ],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32013R0575",
+   "num": "395",
+   "comma": "6-8",
+   "ambito": "Gestione dei rischi",
+   "macro": "Grandi esposizioni",
+   "obbligo": "Obbligo indiretto: se lo Stato membro impone misure strutturali in un gruppo bancario, l'autorità può imporre agli enti del gruppo che detengono depositi coperti un limite alle esposizioni infragruppo verso soggetti esterni al sottogruppo inferiore al 25% e non inferiore al 10% (dal 1° luglio 2015), su base subconsolidata, previa notifica e procedura presso la Commissione.",
+   "adempimento": "Applicare gli eventuali limiti infragruppo da misure strutturali imposte",
+   "azioni": [
+    "Recepire gli eventuali limiti strutturali imposti",
+    "Monitorare le esposizioni infragruppo verso altri sottogruppi"
+   ],
+   "processi": [
+    "P021",
+    "P046"
+   ],
+   "uffici": [
+    "Risk management",
+    "CdA"
+   ],
+   "evidenze": [
+    "provvedimento dell'autorità e report di monitoraggio infragruppo"
+   ],
+   "termini": "",
+   "destinatari": "enti di gruppi bancari soggetti a misure strutturali",
+   "parole": "infragruppo|misure strutturali|subconsolidat",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "su_richiesta"
+   ],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32013R0575",
+   "num": "396",
+   "comma": "1",
+   "ambito": "Gestione dei rischi",
+   "macro": "Grandi esposizioni",
+   "obbligo": "Se in casi eccezionali le esposizioni superano il limite dell'art. 395, par. 1, l'ente segnala immediatamente il valore dell'esposizione all'autorità, che può concedere un periodo limitato per il rientro; se applica la soglia di 150 milioni, l'autorità può concedere caso per caso il superamento del 100% del capitale di classe 1.",
+   "adempimento": "Segnalare immediatamente all'autorità ogni superamento del limite delle grandi esposizioni",
+   "azioni": [
+    "Definire procedura di escalation e comunicazione immediata",
+    "Predisporre la segnalazione del valore dell'esposizione",
+    "Richiedere eventualmente un periodo di rientro"
+   ],
+   "processi": [
+    "P046",
+    "P137",
+    "P021"
+   ],
+   "uffici": [
+    "Risk management",
+    "Segnalazioni di vigilanza",
+    "Direzione generale"
+   ],
+   "evidenze": [
+    "comunicazione immediata all'autorità",
+    "registro dei superamenti"
+   ],
+   "termini": "immediata",
+   "destinatari": "enti (CRR)",
+   "parole": "superamento|sconfinamento|segnalazione immediata",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": "misure di vigilanza; obbligo di rientro nei tempi fissati dall'autorità"
+  },
+  {
+   "fonte_id": "UE-32013R0575",
+   "num": "396",
+   "comma": "1",
+   "ambito": "Gestione dei rischi",
+   "macro": "Grandi esposizioni",
+   "obbligo": "Se l'autorità autorizza il superamento per più di tre mesi, l'ente presenta un piano per il tempestivo ritorno alla conformità ritenuto soddisfacente e lo esegue entro il periodo convenuto; l'autorità controlla l'attuazione e può esigere un rientro più rapido (casi eccezionali e periodi secondo gli Orientamenti ABE, par. 3).",
+   "adempimento": "Presentare ed eseguire il piano di rientro per superamenti oltre tre mesi",
+   "azioni": [
+    "Redigere il piano di rientro con tempi e azioni",
+    "Far approvare il piano dagli organi",
+    "Monitorare e rendicontare all'autorità l'avanzamento"
+   ],
+   "processi": [
+    "P046",
+    "P021"
+   ],
+   "uffici": [
+    "Risk management",
+    "CdA",
+    "Direzione generale"
+   ],
+   "evidenze": [
+    "piano di rientro inviato",
+    "report di avanzamento"
+   ],
+   "termini": "superamenti autorizzati oltre tre mesi; entro il periodo convenuto",
+   "destinatari": "enti (CRR)",
+   "parole": "piano di rientro|ritorno alla conformità",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32013R0575",
+   "num": "396",
+   "comma": "2",
+   "ambito": "Gestione dei rischi",
+   "macro": "Grandi esposizioni",
+   "obbligo": "Se l'ente è esentato su base individuale o subconsolidata dalla Parte Quattro (art. 7, par. 1) o l'impresa madre applica l'art. 9, sono adottate misure per garantire un'adeguata suddivisione dei rischi all'interno del gruppo.",
+   "adempimento": "Garantire un'adeguata suddivisione dei rischi nel gruppo in caso di esenzione",
+   "azioni": [
+    "Definire limiti di concentrazione a livello di singole entità del gruppo",
+    "Monitorare la distribuzione dei rischi nel gruppo"
+   ],
+   "processi": [
+    "P021",
+    "P022"
+   ],
+   "uffici": [
+    "Risk management"
+   ],
+   "evidenze": [
+    "policy di gruppo sulla suddivisione dei rischi"
+   ],
+   "termini": "",
+   "destinatari": "capogruppo di gruppo bancario",
+   "parole": "suddivisione dei rischi|gruppo|esenzione individuale",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "capogruppo"
+   ],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32013R0575",
+   "num": "397",
+   "comma": "",
+   "ambito": "Gestione dei rischi",
+   "macro": "Grandi esposizioni",
+   "obbligo": "Il superamento da portafoglio di negoziazione si calcola selezionando le componenti dell'esposizione con i requisiti più elevati per rischio specifico (e art. 299 e Parte Tre, Titolo V); se non dura oltre dieci giorni il requisito aggiuntivo è il 200% dei requisiti di tali componenti; dopo dieci giorni si applicano i fattori della tabella 1 crescenti con l'eccedenza (200% fino al 40%, 300%, 400%, 500%, 600%, 900% oltre il 250% del capitale di classe 1).",
+   "adempimento": "Calcolare il requisito aggiuntivo di fondi propri per gli sconfinamenti di trading",
+   "azioni": [
+    "Implementare il calcolo del requisito aggiuntivo secondo l'art. 397",
+    "Applicare il 200% entro 10 giorni e i fattori della tabella 1 dopo",
+    "Includere il requisito nei fondi propri richiesti e nelle segnalazioni"
+   ],
+   "processi": [
+    "P023",
+    "P137"
+   ],
+   "uffici": [
+    "Risk management",
+    "Segnalazioni di vigilanza",
+    "Finanza/Tesoreria"
+   ],
+   "evidenze": [
+    "calcolo del requisito aggiuntivo",
+    "segnalazione dei requisiti di fondi propri"
+   ],
+   "termini": "10 giorni",
+   "destinatari": "enti (CRR) con portafoglio di negoziazione",
+   "parole": "requisito aggiuntivo|fondi propri|portafoglio di negoziazione",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "portafoglio_negoziazione"
+   ],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32013R0575",
+   "num": "399",
+   "comma": "1-3",
+   "ambito": "Gestione dei rischi",
+   "macro": "Grandi esposizioni",
+   "obbligo": "L'ente usa una tecnica di attenuazione del rischio di credito nel calcolo dell'esposizione solo se l'ha usata per i requisiti patrimoniali (Parte Tre, Titolo II) e rispetta i requisiti di ammissibilità del Capo 4; le tecniche disponibili solo per gli enti IRB non riducono il valore delle grandi esposizioni, salvo le esposizioni garantite da immobili ex art. 402.",
+   "adempimento": "Usare per le grandi esposizioni solo tecniche CRM ammissibili e coerenti",
+   "azioni": [
+    "Verificare la coerenza tra CRM usate per i requisiti e per le grandi esposizioni",
+    "Escludere le tecniche disponibili solo per gli IRB",
+    "Verificare i requisiti di ammissibilità delle garanzie"
+   ],
+   "processi": [
+    "P020",
+    "P082",
+    "P084"
+   ],
+   "uffici": [
+    "Risk management",
+    "Crediti"
+   ],
+   "evidenze": [
+    "mappatura delle tecniche CRM ammesse",
+    "controlli di ammissibilità delle garanzie"
+   ],
+   "termini": "",
+   "destinatari": "enti (CRR)",
+   "parole": "attenuazione del rischio|crm|garanzie|protezione del credito",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32013R0575",
+   "num": "399",
+   "comma": "4",
+   "ambito": "Gestione dei rischi",
+   "macro": "Rischio di credito, controparte e concentrazione",
+   "obbligo": "Gli enti analizzano, per quanto possibile, le esposizioni verso datori di garanzie reali, fornitori di protezione non finanziata e attività sottostanti (art. 390, par. 7) per individuare concentrazioni e, se del caso, adottano misure e segnalano all'autorità ogni elemento significativo.",
+   "adempimento": "Analizzare le concentrazioni verso garanti e sottostanti e segnalare gli elementi significativi",
+   "azioni": [
+    "Analizzare periodicamente le esposizioni verso garanti e emittenti delle garanzie",
+    "Adottare misure di mitigazione delle concentrazioni",
+    "Segnalare all'autorità gli elementi significativi"
+   ],
+   "processi": [
+    "P020",
+    "P021",
+    "P046"
+   ],
+   "uffici": [
+    "Risk management",
+    "Crediti"
+   ],
+   "evidenze": [
+    "report di concentrazione verso garanti",
+    "eventuale comunicazione all'autorità"
+   ],
+   "termini": "",
+   "destinatari": "enti (CRR)",
+   "parole": "garanti|concentrazion|protezione del credito|sottostant",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32013R0575",
+   "num": "400",
+   "comma": "1",
+   "ambito": "Gestione dei rischi",
+   "macro": "Grandi esposizioni",
+   "obbligo": "Sono esentate dal limite dell'art. 395, par. 1, tra l'altro: crediti verso amministrazioni centrali, banche centrali, organismi pubblici, organizzazioni internazionali e banche multilaterali di sviluppo ponderati 0% o da essi garantiti; enti territoriali UE ponderati 0%; esposizioni garantite da depositi in contante o certificati di deposito presso l'ente o il gruppo; esposizioni verso CCP qualificate; contributi ai sistemi di garanzia dei depositi; esposizioni da negoziazione dei clienti (art. 305); strumenti MREL infragruppo; impegni di valore minimo (art. 132 quater).",
+   "adempimento": "Applicare correttamente le esenzioni automatiche dell'art. 400 par. 1",
+   "azioni": [
+    "Mappare le esposizioni esentabili per lettera dell'art. 400, par. 1",
+    "Verificare la ponderazione 0% e le garanzie richieste",
+    "Segnalare comunque le esposizioni esentate",
+    "Escludere il cumulo di più esenzioni sulla stessa esposizione (par. 4)"
+   ],
+   "processi": [
+    "P020",
+    "P137"
+   ],
+   "uffici": [
+    "Risk management",
+    "Segnalazioni di vigilanza",
+    "Finanza/Tesoreria"
+   ],
+   "evidenze": [
+    "parametrizzazione delle esenzioni",
+    "controlli sulle condizioni di esenzione"
+   ],
+   "termini": "",
+   "destinatari": "enti (CRR)",
+   "parole": "esenzion|amministrazioni centrali|ccp|controparti centrali|sistemi di garanzia",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32013R0575",
+   "num": "400",
+   "comma": "1",
+   "ambito": "Gestione dei rischi",
+   "macro": "Grandi esposizioni",
+   "obbligo": "Sono esentate le linee di credito non utilizzate di categoria 5 dell'allegato I (o accordi non trattati come impegni) purché sia concluso con il cliente un accordo per cui la linea può essere utilizzata solo dopo aver verificato che non sia superato il limite dell'art. 395, par. 1.",
+   "adempimento": "Inserire nei contratti la clausola di verifica del limite per esentare i margini",
+   "azioni": [
+    "Inserire nei contratti di fido la clausola di utilizzo subordinato al limite",
+    "Implementare il blocco degli utilizzi oltre il limite",
+    "Classificare i margini di categoria 5 come esentati"
+   ],
+   "processi": [
+    "P082",
+    "P083",
+    "P020"
+   ],
+   "uffici": [
+    "Crediti",
+    "Risk management"
+   ],
+   "evidenze": [
+    "contratti con clausola di verifica del limite",
+    "controllo automatico sugli utilizzi"
+   ],
+   "termini": "",
+   "destinatari": "enti (CRR)",
+   "parole": "margini|linee di credito non utilizzate|categoria 5|utilizzo",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "scelta_banca"
+   ],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32013R0575",
+   "num": "400",
+   "comma": "2-3",
+   "ambito": "Gestione dei rischi",
+   "macro": "Grandi esposizioni",
+   "obbligo": "Obbligo indiretto: l'autorità può esentare in tutto o in parte, se la natura dell'esposizione riduce il rischio e i rischi residui sono gestiti con i presidi dell'art. 81 CRD, esposizioni quali covered bond, enti territoriali ponderati 20%, esposizioni infragruppo incluse nella vigilanza consolidata, verso istituti centrali di rete, banche promozionali, interbancario overnight non in valuta principale, riserva obbligatoria, garanzie per mutui e crediti all'esportazione; la banca può applicarle solo nella misura concessa (in Italia Sez. III Circ. 285).",
+   "adempimento": "Applicare le esenzioni discrezionali solo nei limiti concessi dall'autorità",
+   "azioni": [
+    "Verificare le esenzioni effettivamente concesse dall'autorità competente",
+    "Documentare le condizioni di riduzione del rischio",
+    "Presidiare i rischi di concentrazione residui con politiche interne"
+   ],
+   "processi": [
+    "P020",
+    "P022",
+    "P046"
+   ],
+   "uffici": [
+    "Risk management",
+    "Segnalazioni di vigilanza"
+   ],
+   "evidenze": [
+    "matrice delle esenzioni applicabili",
+    "policy sul rischio di concentrazione"
+   ],
+   "termini": "",
+   "destinatari": "enti (CRR)",
+   "parole": "esenzion|infragruppo|covered bond|enti territoriali",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32013R0575",
+   "num": "400",
+   "comma": "4",
+   "ambito": "Gestione dei rischi",
+   "macro": "Grandi esposizioni",
+   "obbligo": "Non è consentito applicare simultaneamente alla stessa esposizione più di una esenzione di cui ai paragrafi 1 e 2.",
+   "adempimento": "Evitare il cumulo di più esenzioni sulla stessa esposizione",
+   "azioni": [
+    "Configurare un controllo che impedisca esenzioni multiple sulla stessa esposizione",
+    "Verificare periodicamente le esposizioni esentate"
+   ],
+   "processi": [
+    "P020",
+    "P137"
+   ],
+   "uffici": [
+    "Risk management",
+    "Segnalazioni di vigilanza"
+   ],
+   "evidenze": [
+    "controllo di unicità dell'esenzione"
+   ],
+   "termini": "",
+   "destinatari": "enti (CRR)",
+   "parole": "esenzion",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32013R0575",
+   "num": "401",
+   "comma": "1-2",
+   "ambito": "Gestione dei rischi",
+   "macro": "Grandi esposizioni",
+   "obbligo": "Per il calcolo ai fini dell'art. 395, par. 1, l'ente può usare il valore dell'esposizione corretto integralmente (E*) della Parte Tre, Titolo II, Capo 4; salvo gli enti che usano il metodo semplificato, si applica il metodo integrale per le garanzie reali finanziarie, a prescindere dal metodo usato per i requisiti; per le SFT gli enti autorizzati possono usare i metodi interni.",
+   "adempimento": "Calcolare l'effetto delle garanzie reali finanziarie con il metodo integrale (E*)",
+   "azioni": [
+    "Implementare il calcolo di E* con rettifiche di volatilità e disallineamenti di durata",
+    "Definire il metodo per le garanzie reali finanziarie nelle grandi esposizioni",
+    "Documentare le scelte metodologiche"
+   ],
+   "processi": [
+    "P020",
+    "P082"
+   ],
+   "uffici": [
+    "Risk management",
+    "Finanza/Tesoreria"
+   ],
+   "evidenze": [
+    "documento metodologico sul calcolo E*"
+   ],
+   "termini": "",
+   "destinatari": "enti (CRR)",
+   "parole": "garanzie reali finanziarie|metodo integrale|haircut|volatilità",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32013R0575",
+   "num": "401",
+   "comma": "3",
+   "ambito": "Gestione dei rischi",
+   "macro": "Stress test",
+   "obbligo": "Gli enti effettuano prove di stress periodiche sulle concentrazioni di rischio di credito, anche sul valore di realizzo delle garanzie reali accettate, che coprano i rischi da cambiamenti delle condizioni di mercato con impatto sull'adeguatezza dei fondi propri e i rischi di realizzo delle garanzie in stress; le prove devono essere sufficienti e adeguate.",
+   "adempimento": "Eseguire prove di stress periodiche sulle concentrazioni e sulle garanzie",
+   "azioni": [
+    "Definire scenari di stress sulle concentrazioni e sul valore di realizzo delle garanzie",
+    "Eseguire periodicamente le prove e valutarne l'impatto sui fondi propri",
+    "Riportare gli esiti agli organi e integrarli nell'ICAAP"
+   ],
+   "processi": [
+    "P020",
+    "P024"
+   ],
+   "uffici": [
+    "Risk management",
+    "CdA"
+   ],
+   "evidenze": [
+    "report delle prove di stress sulle concentrazioni"
+   ],
+   "termini": "periodico",
+   "destinatari": "enti (CRR)",
+   "parole": "stress|prove di stress|valore di realizzo|concentrazion",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32013R0575",
+   "num": "401",
+   "comma": "3",
+   "ambito": "Gestione dei rischi",
+   "macro": "Rischio di credito, controparte e concentrazione",
+   "obbligo": "Gli enti includono nelle strategie di gestione del rischio di concentrazione politiche e procedure sui disallineamenti di durata tra esposizioni e protezioni e sul rischio di concentrazione da tecniche di attenuazione, in particolare le grandi esposizioni creditizie indirette (es. verso un unico emittente di titoli in garanzia).",
+   "adempimento": "Integrare nella policy di concentrazione disallineamenti di durata ed esposizioni indirette",
+   "azioni": [
+    "Aggiornare la policy sul rischio di concentrazione",
+    "Monitorare le esposizioni indirette verso emittenti di garanzie",
+    "Gestire i disallineamenti di durata delle protezioni"
+   ],
+   "processi": [
+    "P007",
+    "P022",
+    "P021"
+   ],
+   "uffici": [
+    "Risk management",
+    "CdA"
+   ],
+   "evidenze": [
+    "policy sul rischio di concentrazione approvata"
+   ],
+   "termini": "",
+   "destinatari": "enti (CRR)",
+   "parole": "rischio di concentrazione|disallineamento di durata|esposizioni indirette",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32013R0575",
+   "num": "401",
+   "comma": "4",
+   "ambito": "Gestione dei rischi",
+   "macro": "Grandi esposizioni",
+   "obbligo": "Quando l'ente riduce l'esposizione verso un cliente con una tecnica CRM ammissibile, tratta la parte ridotta come esposizione verso il fornitore di protezione anziché verso il cliente, secondo l'art. 403.",
+   "adempimento": "Riallocare al fornitore di protezione la parte di esposizione mitigata",
+   "azioni": [
+    "Implementare la sostituzione della controparte nel calcolo",
+    "Verificare le esposizioni risultanti verso i garanti"
+   ],
+   "processi": [
+    "P020"
+   ],
+   "uffici": [
+    "Risk management"
+   ],
+   "evidenze": [
+    "calcolo delle esposizioni verso fornitori di protezione"
+   ],
+   "termini": "",
+   "destinatari": "enti (CRR)",
+   "parole": "fornitore di protezione|garante|sostituzione",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32013R0575",
+   "num": "402",
+   "comma": "1",
+   "ambito": "Gestione dei rischi",
+   "macro": "Grandi esposizioni",
+   "obbligo": "Salvo divieto nazionale, l'ente può ridurre l'esposizione garantita da immobili residenziali dell'importo del valore dell'immobile, al massimo del 55%, se l'autorità ha assegnato ponderazione non superiore al 20% (art. 124, par. 9), l'esposizione è pienamente garantita da ipoteche o leasing residenziale e sono soddisfatti gli artt. 208 e 229, par. 1.",
+   "adempimento": "Applicare, se scelta, la riduzione per esposizioni garantite da immobili residenziali",
+   "azioni": [
+    "Verificare le condizioni di ponderazione e di piena garanzia",
+    "Verificare valutazione e sorveglianza degli immobili (artt. 208 e 229)",
+    "Applicare la riduzione fino al 55% del valore dell'immobile"
+   ],
+   "processi": [
+    "P020",
+    "P082",
+    "P084"
+   ],
+   "uffici": [
+    "Risk management",
+    "Crediti"
+   ],
+   "evidenze": [
+    "perizie e controlli sugli immobili",
+    "calcolo della riduzione"
+   ],
+   "termini": "",
+   "destinatari": "enti (CRR)",
+   "parole": "immobili residenziali|ipotec|mutui|perizia",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "scelta_banca"
+   ],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32013R0575",
+   "num": "402",
+   "comma": "2",
+   "ambito": "Gestione dei rischi",
+   "macro": "Grandi esposizioni",
+   "obbligo": "Salvo divieto nazionale, l'ente può ridurre l'esposizione garantita da immobili non residenziali dell'importo del valore dell'immobile, al massimo del 55%, se la ponderazione assegnata non supera il 60%, l'esposizione è pienamente garantita da ipoteche o leasing su immobili non residenziali completati e sono soddisfatti l'art. 124, par. 3, lett. c), e gli artt. 208 e 229, par. 1.",
+   "adempimento": "Applicare, se scelta, la riduzione per esposizioni garantite da immobili non residenziali",
+   "azioni": [
+    "Verificare ponderazione, piena garanzia e completamento dell'immobile",
+    "Verificare i requisiti di valutazione degli immobili",
+    "Applicare la riduzione fino al 55%"
+   ],
+   "processi": [
+    "P020",
+    "P082",
+    "P084"
+   ],
+   "uffici": [
+    "Risk management",
+    "Crediti"
+   ],
+   "evidenze": [
+    "perizie e controlli sugli immobili non residenziali",
+    "calcolo della riduzione"
+   ],
+   "termini": "",
+   "destinatari": "enti (CRR)",
+   "parole": "immobili non residenziali|ipotec|leasing|perizia",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "scelta_banca"
+   ],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32013R0575",
+   "num": "402",
+   "comma": "3",
+   "ambito": "Gestione dei rischi",
+   "macro": "Grandi esposizioni",
+   "obbligo": "L'ente può trattare l'esposizione da pronti contro termine passivi su gravami ipotecari indipendenti su immobili di terzi come esposizioni verso ciascun terzo, se la controparte è un ente o impresa di investimento, l'esposizione è pienamente coperta da gravami escutibili, sono rispettati gli artt. 208 e 229, l'ente subentra nei diritti in caso di default della controparte e segnala ex art. 394 l'importo totale delle esposizioni trattate così verso ciascun ente.",
+   "adempimento": "Applicare, se scelto, il trattamento look-through dei gravami ipotecari e segnalarli",
+   "azioni": [
+    "Verificare le condizioni contrattuali e di escutibilità dei gravami",
+    "Attribuire le esposizioni ai terzi debitori",
+    "Segnalare l'importo totale per ciascun ente controparte"
+   ],
+   "processi": [
+    "P020",
+    "P137"
+   ],
+   "uffici": [
+    "Risk management",
+    "Finanza/Tesoreria",
+    "Segnalazioni di vigilanza"
+   ],
+   "evidenze": [
+    "analisi delle condizioni",
+    "segnalazione ex art. 394"
+   ],
+   "termini": "",
+   "destinatari": "enti (CRR)",
+   "parole": "gravami ipotecari|pronti contro termine|repo",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "scelta_banca"
+   ],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32013R0575",
+   "num": "403",
+   "comma": "1-2",
+   "ambito": "Gestione dei rischi",
+   "macro": "Grandi esposizioni",
+   "obbligo": "Quando un'esposizione è garantita da un terzo o da una garanzia reale emessa da un terzo, l'ente considera la parte garantita come esposizione verso il garante o verso il terzo emittente, se la ponderazione di questi è pari o inferiore a quella del cliente; il metodo per le garanzie reali non si usa in caso di disallineamento di scadenza; per le garanzie personali tratta disallineamenti di valuta e scadenza secondo la Parte Tre e può riconoscere la copertura parziale.",
+   "adempimento": "Applicare il metodo della sostituzione per le esposizioni garantite da terzi",
+   "azioni": [
+    "Implementare la sostituzione del debitore con garante o emittente della garanzia",
+    "Confrontare le ponderazioni di garante e cliente",
+    "Gestire disallineamenti di valuta e di scadenza"
+   ],
+   "processi": [
+    "P020",
+    "P082"
+   ],
+   "uffici": [
+    "Risk management",
+    "Crediti"
+   ],
+   "evidenze": [
+    "calcolo delle esposizioni con metodo della sostituzione"
+   ],
+   "termini": "",
+   "destinatari": "enti (CRR)",
+   "parole": "sostituzione|garante|garanzia personale|disallineamento",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32013R0575",
+   "num": "403",
+   "comma": "3",
+   "ambito": "Gestione dei rischi",
+   "macro": "Grandi esposizioni",
+   "obbligo": "Per le garanzie reali in pronti contro termine tramite agente tri-party, l'ente può sostituire l'esposizione totale verso l'emittente con l'intero importo dei limiti assegnati all'agente, se ha verificato i presidi dell'agente contro le violazioni, l'autorità non ha espresso preoccupazioni e la somma del limite e delle altre esposizioni verso l'emittente non supera il limite dell'art. 395, par. 1 (condizioni negli Orientamenti ABE, par. 4).",
+   "adempimento": "Applicare, se scelto, il trattamento tri-party con limiti all'agente",
+   "azioni": [
+    "Assegnare e documentare i limiti all'agente tri-party per emittente",
+    "Verificare i presidi dell'agente contro le violazioni dei limiti",
+    "Controllare e rivedere periodicamente i limiti secondo gli Orientamenti ABE"
+   ],
+   "processi": [
+    "P145",
+    "P020",
+    "P021"
+   ],
+   "uffici": [
+    "Finanza/Tesoreria",
+    "Risk management"
+   ],
+   "evidenze": [
+    "contratto e limiti con l'agente tri-party",
+    "verifiche periodiche sui limiti"
+   ],
+   "termini": "",
+   "destinatari": "enti (CRR)",
+   "parole": "tri-party|pronti contro termine|repo|emittente",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "scelta_banca"
+   ],
+   "rischio": ""
+  }
+ ],
+ "esclusi": [
+  {
+   "fonte_id": "BDI-f915f40e44",
+   "num": "Sezione I (172)",
+   "motivo": "Intestazione della sezione Fonti normative, senza contenuto precettivo"
+  },
+  {
+   "fonte_id": "BDI-f915f40e44",
+   "num": "Sezione I (173)",
+   "motivo": "Elenco delle fonti normative (CRR, RTS, TUB), senza obblighi diretti"
+  },
+  {
+   "fonte_id": "BDI-f915f40e44",
+   "num": "Sezione I (174)",
+   "motivo": "Elenco delle fonti normative (TUB, linee guida EBA, atti BCE), senza obblighi diretti"
+  },
+  {
+   "fonte_id": "BDI-f915f40e44",
+   "num": "Sezione I (175)",
+   "motivo": "Coda dell'elenco fonti normative e nota sulle Raccomandazioni BCE"
+  },
+  {
+   "fonte_id": "BDI-f915f40e44",
+   "num": "Sezione II (130)",
+   "motivo": "Intestazione della sezione Procedimenti amministrativi"
+  },
+  {
+   "fonte_id": "BDI-f915f40e44",
+   "num": "Sezione II (131)",
+   "motivo": "Dichiara che non vi sono procedimenti amministrativi: nessun obbligo"
+  },
+  {
+   "fonte_id": "BDI-f915f40e44",
+   "num": "Sezione III (132)",
+   "motivo": "Intestazione della sezione Discrezionalità nazionali"
+  },
+  {
+   "fonte_id": "BDI-f915f40e44",
+   "num": "Sezione V (78)",
+   "motivo": "Intestazione della sezione Regole organizzative"
+  },
+  {
+   "fonte_id": "BDI-f915f40e44",
+   "num": "Sezione V (79)",
+   "motivo": "Titolo della sezione V, senza contenuto"
+  },
+  {
+   "fonte_id": "BDI-f915f40e44",
+   "num": "Sezione V (81)",
+   "motivo": "Intestazione ripetuta e titolo del capitolo successivo (Liquidità)"
+  },
+  {
+   "fonte_id": "UE-32013R0575",
+   "num": "389",
+   "motivo": "Testo illeggibile: residuo di tavola di concordanza tra articoli, senza contenuto precettivo"
+  },
+  {
+   "fonte_id": "UE-32013R0575",
+   "num": "398",
+   "motivo": "Testo illeggibile: residuo di tavola di concordanza tra articoli, senza contenuto precettivo"
+  }
+ ]
+}
