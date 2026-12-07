@@ -1,0 +1,89 @@
+<title>Backup database sito</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<style>
+/* VOICE work: registro tecnico interno
+   IDEA il registro dei salvataggi di una sala server: righe datate, conteggi, file scaricabili
+   PICTURE barre orizzontali dei documenti per collezione dell'ultimo backup
+   COLOUR stile Lamina: nero, grigi a gradini, bianco; verde solo per lo stato «ok»
+   TYPE Onest + Spline Sans Mono per le cifre
+   LAYOUT titolo e cifre in alto, barre a tutta larghezza, tabella dei backup sotto; su telefono tutto in colonna */
+:root{color-scheme:dark;--bg:#0a0a0a;--s1:#141414;--s2:#1f1f1f;--line:#2a2a2a;--mut:#8a8a8a;--ink:#f2f2f2;--ok:#3ecf8e}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Onest,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;font-weight:600}
+h2{font-size:20px;margin:0 0 14px;font-weight:600}
+p{margin:0 0 12px;color:var(--mut);max-width:68ch}
+.num{font-family:"Spline Sans Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin:22px 0 28px}
+.kpi div{background:var(--s1);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi b{display:block;font-size:28px;font-weight:500;white-space:nowrap}
+.kpi span{color:var(--mut);font-size:14px}
+.ok{color:var(--ok)}
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 5.5em;gap:12px;align-items:center;font-size:14px}
+.bar i{display:block;height:14px;background:var(--ink);border-radius:2px}
+.bar .t{background:var(--s2);border-radius:2px}
+.bar em{font-style:normal;text-align:right}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:500}
+a{color:var(--ink)}
+.dl{font:inherit;font-size:13px;color:var(--ink);background:var(--s2);border:1px solid var(--line);border-radius:6px;padding:4px 9px;margin:0 6px 6px 0;cursor:pointer;white-space:nowrap}
+.dl:hover{border-color:var(--mut)}
+.dl:disabled{opacity:.5;cursor:default}
+.empty{background:var(--s1);border:1px dashed var(--line);border-radius:10px;padding:18px}
+@media(max-width:600px){.bar{grid-template-columns:7em minmax(0,1fr) 4.5em}table{font-size:13px}th,td{padding:7px 5px}}
+</style>
+<div class="band"><div class="wrap">
+  <h1>Backup del database del sito</h1>
+  <p>Copie periodiche delle collezioni condivise del sito «Compliance dyAInamic» (alert, bozze, dati, configurazione, processi, risk assessment). Gli spazi privati degli utenti (data/users) non sono inclusi: l'artifact non permette di leggerli. Pagina privata, come il sito.</p>
+  <div class="kpi" id="kpi"></div>
+  <h2 id="ultimo-t">Ultimo backup, documenti per collezione</h2>
+  <div class="bars" id="bars"><div class="empty">Caricamento dell'elenco dei backup…</div></div>
+</div></div>
+<div class="band" style="padding-top:0"><div class="wrap">
+  <h2>Tutti i backup</h2>
+  <div class="scroll"><table><thead><tr><th>Data</th><th>Documenti</th><th>Dimensione</th><th>File</th></tr></thead><tbody id="righe"></tbody></table></div>
+  <p style="margin-top:16px">Come ripristinare: ogni file è un elenco di documenti {id, doc} della collezione indicata. Per riportare un documento nel sito si riscrive con ArtifactData (set) nella stessa collezione e con lo stesso id. Procedura completa in <span class="num">sito/backup/LEGGIMI.md</span> nel repository.</p>
+</div></div>
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mb=b=>(b/1048576).toLocaleString('it-IT',{maximumFractionDigits:1})+' MB';
+const fmtData=d=>{const [y,m,g]=String(d).split('-');return g&&m&&y?`${g}/${m}/${y}`:esc(d)};
+
+const attiva=async()=>{
+  const dl=await (window.claude?.use?window.claude.use('downloads').catch(()=>null):null);
+  const bt=[...document.querySelectorAll('.dl')];
+  if(!dl){bt.forEach(b=>{b.disabled=true;b.title='Scaricamento non disponibile in questa vista'});return}
+  bt.forEach(b=>b.addEventListener('click',async()=>{
+    const f=b.dataset.f;b.disabled=true;
+    try{const r=await fetch(f);if(!r.ok)throw new Error(r.status);const t=await r.text();
+      await dl.save({filename:'backup_'+f.replace(/\//g,'_'),data:t});}
+    catch(e){b.title='Non scaricato: '+(e.code||e.message)}
+    finally{b.disabled=false}
+  }));
+};
+fetch('indice_backup.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(lista=>{
+  if(!Array.isArray(lista)||!lista.length){document.getElementById('bars').innerHTML='<div class="empty">Nessun backup ancora.</div>';return}
+  const u=lista[0];
+  document.getElementById('kpi').innerHTML=
+    `<div><b class="num ok">${fmtData(u.data)}</b><span>ultimo backup</span></div>`+
+    `<div><b class="num">${Number(u.documenti).toLocaleString('it-IT')}</b><span>documenti salvati</span></div>`+
+    `<div><b class="num">${mb(u.byte)}</b><span>dimensione</span></div>`+
+    `<div><b class="num">${lista.length}</b><span>backup conservati</span></div>`;
+  const c=Object.entries(u.collezioni||{}).sort((a,b)=>b[1]-a[1]);
+  const max=Math.max(1,...c.map(x=>x[1]));
+  document.getElementById('bars').innerHTML=c.map(([k,n])=>
+    `<div class="bar"><span>${esc(k)}</span><span class="t"><i style="width:${Math.max(.5,n/max*100)}%"></i></span><em class="num">${Number(n).toLocaleString('it-IT')}</em></div>`).join('');
+  document.getElementById('righe').innerHTML=lista.map(b=>
+    `<tr><td class="num">${fmtData(b.data)}</td><td class="num">${Number(b.documenti).toLocaleString('it-IT')}</td><td class="num">${mb(b.byte)}</td><td class="files">${Object.entries(b.file||{}).map(([k,f])=>`<button type="button" class="dl" data-f="${esc(f)}">${esc(k)}</button>`).join('')}</td></tr>`).join('');
+  attiva();
+}).catch(e=>{document.getElementById('bars').innerHTML='<div class="empty">Elenco dei backup non leggibile ('+esc(e.message)+').</div>'});
+}
+</script>
