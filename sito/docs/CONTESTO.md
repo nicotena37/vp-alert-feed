@@ -7,10 +7,9 @@ Usa Claude (Cowork, app) con un piano da circa 23 €/mese. Regola fissa: non ri
 ## Cos'è il sito
 Un sito web per la compliance bancaria, pubblicato come «Artifact» di claude.ai (pagina HTML privata ospitata da Anthropic):
 https://claude.ai/artifact/9sqiC4C9dquH4deVS3xH4b
-- Un solo file `index.html` di 1,1 MB (HTML + CSS + JavaScript scritti a mano, nessun framework), più ~130 file di dati JSON
-  pubblicati accanto (cartelle `dati/` e `data/`) e alcuni font locali in `fonts/`.
-- Copia locale dell'ultima versione pubblicata: `/tmp/claude-0/-home-claude-vp-alert-feed/c7149642-3484-5a5b-a1a7-2736f1f0475f/scratchpad/sito/index.html`
-  (leggila con grep/Read a pezzi: è enorme). Dati DORA: `.../scratchpad/sito/dati/legal_dora.json`.
+- **Dal 07/12/2026** il codice è nel repository (`sito/`): `index.html` piccolo + `app.css` + `app.js` (pagine) + `ra.js` (risk assessment),
+  più ~130 file di dati pubblicati accanto (`dati/`, `data/`, `fonts/`). I numeri di riga citati sotto si riferiscono al vecchio file unico:
+  per sapere quale pagina usa quali dati vedi **`docs/mappa_dati.md`**. Ambiente di prova: `qa/STAGING.md`. Backup del db: `backup/LEGGIMI.md`.
 - Database dell'artifact (capability `db`, stile documenti/collezioni): collezioni `bozze` (alert da approvare), `voci` (alert pubblicati),
   `dati/*` (novita, sanzioni, ecc.), `config`, `data/users/{uid}` (spazio privato di ogni utente). Regole: tutti leggono, scrive solo l'admin;
   ogni utente scrive solo in `data/users/{self}`.

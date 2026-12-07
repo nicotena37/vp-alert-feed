@@ -6,12 +6,12 @@ Questa cartella contiene la procedura per farne una copia periodica in un **arti
 - Artifact dei backup: https://claude.ai/artifact/XVKRRoGniXP3G4Q58qq6FJ (privato, capability `downloads` per scaricare i file)
 - Pagina: `sito/backup/index.html` (legge `indice_backup.json` e mostra conteggi e pulsanti di download)
 - Script: `sito/backup/backup_db.py`
-- Frequenza: settimanale, con l'attività programmata «Backup settimanale db sito» (domenica sera, ora di Roma).
+- Frequenza: settimanale, con l'attività programmata «Backup settimanale db sito» (domenica sera, ora di Roma): **da creare a cura di Nicola**, testo pronto in `ATTIVITA_SETTIMANALE.md`.
   Primo backup: 07/12/2026 (1.428 documenti, 4,3 MB).
 
 ## Cosa si salva
 Tutte le collezioni condivise che il sito usa: `voci`, `bozze` (più pagine da 1000), `dati`, `config`, `processi`,
-`versioni`, `utenti`, `ra`, `previsioni`, `memoria`, `ambienti`, `registro` (vuote = saltate).
+`versioni`, `utenti`, `ra`, `ra_cfg`, `lock`, `previsioni`, `memoria`, `ambienti`, `registro` (vuote = saltate). Mappa completa in `sito/docs/mappa_dati.md`.
 Per trovare collezioni nuove: `grep -o -E 'db\.(collection|doc)\(("|\x60)[a-zA-Z_]+' sito/app.js sito/ra.js | sort -u`.
 **Non** si salvano: `data/users/*` (spazio privato di ogni utente, illeggibile per costruzione) e le sottocollezioni
 `ra/<id>/adem` (gli adempimenti dei risk assessment sono già pubblicati come file `data/adem_<id>.json` del sito).
