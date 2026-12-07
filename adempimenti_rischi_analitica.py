@@ -2,48 +2,17 @@
 # revisione indipendente che corregge) di Circ. Banca d'Italia 285/2013 (Parte Prima Tit. III Cap. 1 ICAAP/ILAAP/SREP; Tit. IV Cap. 3
 # RAF, funzione di controllo dei rischi e allegati sui rischi; Tit. IV Cap. 6 rischio di liquidità; Parte Seconda Cap. 10 grandi
 # esposizioni), CRR Parte Quattro (artt. 387-403), CRD artt. 73-87-bis, TUB artt. 53-53-bis. Fette e revisioni in fonti/rischi/.
-# Eseguito da adempimenti_ambiti.py (usa A, lib, LIB, SRC, carica, estratto, pulisci, PA, _PROC).
-_FG = SP / "biblioteca" / "adempimenti_ambiti" / "fonti" / "rischi"
+# Eseguito da adempimenti_ambiti.py dopo adempimenti_vigilanza_comune.py (funzione ambito_analitico).
 _AMBG = "Vigilanza prudenziale||Gestione dei rischi"
-_NOMIG2 = {"UE-32013R0575": "Reg. (UE) 575/2013 (CRR)", "UE-32013L0036": "Direttiva 2013/36/UE (CRD)", "IT-DLGS-1993-385": "TUB (d.lgs. 385/1993)"}
-for _k, _n in _NOMIG2.items():
-    if _k not in SRC:
-        _d, _A = carica(_k); SRC[_k] = {"id": _k, "nome": _n, "A": _A, "url": _d.get("url", ""), "scaricato": _d.get("scaricato_il", "")[:10]}
-_C285 = "Circolare Banca d'Italia n. 285/2013 (Disposizioni di vigilanza per le banche)"
 _MACROG = ["Governo dei rischi e Risk Appetite Framework", "Funzione di controllo dei rischi (risk management)", "ICAAP e ILAAP",
            "SREP e rapporti con la vigilanza", "Rischio di credito, controparte e concentrazione", "Grandi esposizioni",
            "Rischi di mercato, tasso di interesse (IRRBB) e leva finanziaria", "Rischio di liquidità e funding",
            "Rischio operativo e altri rischi (paese, modello, reputazionale, ESG)", "Stress test"]
-_CONDG = {"su_scelta": "scelta_banca", "impresa_madre_ue_estera": "madre_ue_altro_stato", "ente_piccolo_non_complesso": "piccoli_non_complessi"}
-_VG = []
-for _f in sorted(_g.glob(str(_FG / "out_G*.json"))):
-    _d = json.loads(open(_f, encoding="utf-8").read()); _VG += [dict(v, fetta=_d["fetta"]) for v in _d["voci"]]
-_REVG = {}
-for _f in sorted(_g.glob(str(_FG / "revisione_G*.json"))):
-    _d = json.loads(open(_f, encoding="utf-8").read())
-    for _c in _d.get("correzioni", []): _REVG.setdefault((_d["fetta"], _c.get("num", "")), []).append(_c.get("motivo", ""))
-def _puntoG(v):
-    fid = v["fonte_id"]; c = str(v.get("comma") or "").strip()
-    if fid == "BDI-f915f40e44":
-        _cap = {"G1": "Parte Prima, Tit. III, Cap. 1", "G2": "Parte Prima, Tit. III, Cap. 1", "G3": "Parte Prima, Tit. IV, Cap. 3",
-                "G4": "Parte Prima, Tit. IV, Cap. 6", "G5": "Parte Seconda, Cap. 10"}[v["fetta"]]
-        return PA(fid, v["num"], _C285, v["obbligo"], rif=f"{_cap}, {re.sub(r' [(]\d+[)]', '', v['num'])}" + (f" ({c})" if c and c not in v["num"] else ""))
-    s = SRC[fid]; num = str(v["num"]); ue = fid.startswith("UE"); c1 = re.split(r"[,\s]+", c)[0] if c else None
-    e = (estratto(s["A"], num, c1) if c1 else "") or estratto(s["A"], num) or pulisci(s["A"].get(num, ""))
-    rif = f"art. {num}" + (f", {'par.' if ue else 'c.'} {c}" if c else "")
-    return {"norma": s["nome"], "rif": rif, "testo": v["obbligo"], "estratto": (e or "")[:1500], "url": s["url"], "fonte_id": fid}
-_midG = {m: f"GRI-M{i+1}" for i, m in enumerate(_MACROG)}
-_adG = []
-for _n, v in enumerate(sorted(_VG, key=lambda v: (_MACROG.index(v["macro"]) if v["macro"] in _MACROG else 99, v["fetta"])), 1):
-    if v["macro"] not in _midG: _midG[v["macro"]] = f"GRI-M{len(_midG)+1}"
-    a = A(f"GRI-{_n:03d}", _midG[v["macro"]], v["adempimento"], v.get("parole") or "", [], [_puntoG(v)])
-    a.update({"sintesi": v["obbligo"], "azioni": v.get("azioni", []), "processi": [f"{c} {_PROC.get(c, '')}".strip() for c in v.get("processi", []) if c in _PROC],
-              "uffici": v.get("uffici", []), "evidenze": v.get("evidenze", []), "termini": v.get("termini", ""), "destinatari": v.get("destinatari", ""),
-              "rischio": v.get("rischio", ""), "livello": "analitico", "perimetri": v.get("perimetri") or ["banca"], "perimetri_esclusi": v.get("perimetri_esclusi", []),
-              "condizioni": list(dict.fromkeys(_CONDG.get(c, c) for c in v.get("condizioni", []))), "lettura": "doppia (prima lettura + revisione indipendente, 07/12/2026)"})
-    _adG.append(a)
-lib(_AMBG, "GRI", [(i, m) for m, i in _midG.items() if any(x["macro"] == i for x in _adG)], _adG)
-LIB[_AMBG]["versione"] = "2026-12-07"
+ambito_analitico("rischi", "G", _AMBG, "GRI", _MACROG,
+                 {"UE-32013R0575": "Reg. (UE) 575/2013 (CRR)", "UE-32013L0036": "Direttiva 2013/36/UE (CRD)", "IT-DLGS-1993-385": "TUB (d.lgs. 385/1993)"},
+                 cap285={"G1": "Parte Prima, Tit. III, Cap. 1", "G2": "Parte Prima, Tit. III, Cap. 1", "G3": "Parte Prima, Tit. IV, Cap. 3",
+                         "G4": "Parte Prima, Tit. IV, Cap. 6", "G5": "Parte Seconda, Cap. 10"},
+                 alias={"su_scelta": "scelta_banca", "impresa_madre_ue_estera": "madre_ue_altro_stato", "ente_piccolo_non_complesso": "piccoli_non_complessi"})
 LIB[_AMBG]["condizioni"] = {
     "capogruppo": "Per la capogruppo o il livello consolidato del gruppo", "gruppo_bancario": "Banche appartenenti a un gruppo bancario",
     "controllata_gruppo": "Banche controllate di un gruppo", "su_richiesta": "Su richiesta o decisione dell'autorità di vigilanza",
