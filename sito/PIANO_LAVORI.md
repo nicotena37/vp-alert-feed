@@ -8,7 +8,7 @@ Decisioni dell'utente (Nicola), 07/12/2026. Valgono per chi riprende il lavoro, 
 - Consulenza: DORA (fatto, v135), **NIS2** e **231** costruite come DORA, poi Antiriciclaggio.
 - Autovalutazioni **della banca** (condivise tra gli utenti della banca). I clienti **creano e modificano** processi e valutazioni.
   L'utente ha accettato che l'Artifact non separa davvero le banche: va bene finché lo usa il team o una sola banca di prova.
-- Home: togliere **solo** il Grafico 3D (radio e ticker restano).
+- Home: radio e ticker restano; il **Grafico 3D** della risk heat map va nella pagina del **framework** (non nella home).
 - Risk assessment (#ra) e valutazione dei processi: **stessa scala**, ma restano **due strumenti distinti**.
 - Dopo il sito: **doppia lettura** (lettura articolo per articolo + revisione indipendente) degli ambiti del framework senza legal inventory,
   in automatico, usando **tutto** il budget, ripartendo da sola dopo il limite. Nessun bisogno del PC.
@@ -36,7 +36,7 @@ I dati pubblicati (dati/*.json, data/*) restano nell'artifact: si leggono con Ar
 - [ ] A6. Consulenza: motore comune (DORA, NIS2, 231); nome «Consulenza»; legal inventory NIS2 (d.lgs. 138/2024, Dir. 2022/2555, determinazioni ACN) e 231 (d.lgs. 231/2001, reati presupposto, d.lgs. 24/2023) con doppia lettura; pagine NIS2 e 231
 - [ ] A7. Autovalutazioni della banca (spazio dati per banca, Redazione → Clienti e accessi) e clienti che creano/modificano processi e valutazioni
 - [ ] A8. Percorso del rischio in 5 passi (perimetro → mappa → ambito/processo → obblighi/presidi/evidenze → piano); RA e processi sulla stessa scala, distinti
-- [ ] A9. Home senza Grafico 3D
+- [ ] A9. Grafico 3D (risk heat map / priorità) nella pagina del framework («Framework e tematiche», nel menu E sotto Adeguamento → «Temi e framework»): tolto dalla home se c'è, presente e funzionante nel framework (indicazione di Nicola del 07/12/2026, sostituisce «Home senza Grafico 3D»)
 - [ ] A10. Controllo finale con i 5 agenti (revisione indipendente), correzioni, pubblicazione, notifica
 
 ## B. Consulenza Antiriciclaggio (dopo A)
