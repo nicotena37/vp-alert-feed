@@ -6,7 +6,7 @@ on:
     paths: ["prova_url.txt"]
 
 permissions:
-  contents: write
+  contents: read            # default minimo; write solo nei job che fanno git push
 
 concurrency:
   group: leggi-feed
@@ -15,6 +15,8 @@ concurrency:
 jobs:
   prova:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write         # git push dei risultati
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -26,7 +28,7 @@ jobs:
       - run: |
           git config user.name "vp-alert-feed"
           git config user.email "vp-alert-feed@users.noreply.github.com"
-          git add dati/prova_url.json dati/prova
+          git add dati/prova_url.json        # dati/prova/ (pagine HTML di terzi) non si versiona: vedi .gitignore
           git diff --cached --quiet || git commit -m "Prova indirizzi $(date -u +%Y-%m-%dT%H:%MZ)"
           git pull --rebase --quiet || true
           git push

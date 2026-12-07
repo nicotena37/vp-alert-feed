@@ -8,11 +8,13 @@ on:
     - cron: "23 6 * * 1"
 
 permissions:
-  contents: write
+  contents: read            # default minimo; write solo nei job che fanno git push
 
 jobs:
   sanzioni:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write         # git push dei risultati
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4

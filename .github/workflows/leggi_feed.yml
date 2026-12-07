@@ -8,7 +8,7 @@ on:
     - cron: "17 4 * * 1-5"      # ogni giorno feriale alle 04:17 UTC (06:17 ora italiana)
 
 permissions:
-  contents: write
+  contents: read            # default minimo; write solo nei job che fanno git push
 
 concurrency:
   group: leggi-feed
@@ -17,6 +17,8 @@ concurrency:
 jobs:
   leggi:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write         # git push dei risultati
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4

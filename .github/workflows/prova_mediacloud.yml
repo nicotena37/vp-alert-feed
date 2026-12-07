@@ -6,7 +6,7 @@ on:
     paths: ["prova_mediacloud.py"]
 
 permissions:
-  contents: write
+  contents: read            # default minimo; write solo nei job che fanno git push
 
 concurrency:
   group: leggi-feed
@@ -15,16 +15,20 @@ concurrency:
 jobs:
   prova:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write         # git push dei risultati
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install --quiet mediacloud
-      - run: python prova_mediacloud.py
-        env:
+      - run: pip install --quiet mediacloud==5.2.0 requests==2.32.3 requests-ratelimiter==0.10.0 pyrate-limiter==4.6.0
+      - env:
           MEDIACLOUD_API_KEY: ${{ secrets.MEDIACLOUD_API_KEY }}
+        run: |
+          [ -n "$MEDIACLOUD_API_KEY" ] && echo "::add-mask::$MEDIACLOUD_API_KEY"
+          python prova_mediacloud.py
       - run: |
           git config user.name "vp-alert-feed"
           git config user.email "vp-alert-feed@users.noreply.github.com"

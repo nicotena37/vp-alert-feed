@@ -5,13 +5,13 @@ import hashlib, json, re
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urljoin
-import requests
+import rete_cortese as rc      # robots.txt, pausa per host, User-Agent unico
 from bs4 import BeautifulSoup
 import biblioteca_pdf
 from biblioteca import impronta
 
 B = Path("biblioteca"); T = B / "testi_autorita"; P = B / "pdf_dora"; P.mkdir(parents=True, exist_ok=True)
-UA = {"User-Agent": "Mozilla/5.0 (compliaince-biblioteca)"}
+UA = rc.UA
 FONTI = [
  ("Banca d'Italia", "Comunicazione di gravi incidenti ICT e delle minacce informatiche significative (pagina DORA incidenti)", "https://www.bancaditalia.it/compiti/vigilanza/dora-incidenti/index.html"),
  ("Banca d'Italia", "Comunicazione sulle stime dei costi e delle perdite annuali aggregati causati da gravi incidenti ICT", "https://www.bancaditalia.it/compiti/vigilanza/dora-incidenti/Comunicazione-costi-e-perdite.pdf"),
@@ -27,7 +27,7 @@ log, corpus_pdf, fatti = [], [], []
 def pdf(fonte, titolo, u):
     i = idd(fonte, u)
     if any(c["id"] == i for c in corpus_pdf): return
-    r = requests.get(u, headers=UA, timeout=120)
+    r = rc.get(u, headers=UA, timeout=120)
     if r.content[:4] != b"%PDF": log.append(f"non PDF {u} {r.status_code}"); return
     (P / f"{i}.pdf").write_bytes(r.content)
     corpus_pdf.append({"id": i, "fonte": fonte, "titolo": titolo, "estremi": fonte, "url": u, "area": ["Resilienza operativa digitale (DORA)"], "file": f"{i}.pdf"})
@@ -35,7 +35,7 @@ def pdf(fonte, titolo, u):
 for fonte, titolo, u in FONTI:
     try:
         if u.lower().split("?")[0].endswith(".pdf"): pdf(fonte, titolo, u); continue
-        r = requests.get(u, headers=UA, timeout=60); log.append(f"pagina {r.status_code} {u}")
+        r = rc.get(u, headers=UA, timeout=60); log.append(f"pagina {r.status_code} {u}")
         if r.status_code != 200: continue
         so = BeautifulSoup(r.text, "html.parser")
         main = so.select_one("main, #main-content, #content, article, .main-content") or so.body

@@ -248,7 +248,7 @@ def mediacloud(lista: list[str]) -> None:
                 except Exception as e:  # noqa: BLE001
                     if tentativo == 2:
                         raise
-                    print(f"Media Cloud {anno} {t['tema']}: {e}; riprovo", flush=True)
+                    print(f"Media Cloud {anno} {t['tema']}: {I.maschera(e)}; riprovo", flush=True)
                     time.sleep(30)
             per_m = defaultdict(lambda: [0, 0])
             for p in punti:
@@ -275,7 +275,7 @@ def openalex(lista: list[str]) -> None:
                 continue
             url = (f"https://api.openalex.org/works?search={quote(t['oa'])}&per-page=1&select=id"
                    f"&filter=from_publication_date:{inizio},to_publication_date:{fine}"
-                   + (f"&api_key={chiave}" if chiave else "&mailto=vp-alert-feed@users.noreply.github.com"))
+                   + (f"&api_key={quote(chiave, safe='')}" if chiave else "&mailto=vp-alert-feed@users.noreply.github.com"))   # mai stampare url
             for tentativo in range(5):
                 try:
                     s.val[(mese, t["tema"], "studio")] = json.loads(I.prendi(url, "application/json", 60))["meta"]["count"]
@@ -308,9 +308,9 @@ def main() -> int:
             FONTI[nome](lista)
             stato[nome] = {"ok": True, "quando": oggi.isoformat(), "dal": dal, "secondi": round(time.time() - t0)}
         except Exception as e:  # noqa: BLE001
-            stato[nome] = {"ok": False, "quando": oggi.isoformat(), "errore": f"{type(e).__name__}: {str(e)[:300]}",
+            stato[nome] = {"ok": False, "quando": oggi.isoformat(), "errore": I.maschera(f"{type(e).__name__}: {e}")[:330],
                            "secondi": round(time.time() - t0)}
-            print(f"ERRORE {nome}: {e}", flush=True)
+            print(f"ERRORE {nome}: {I.maschera(e)}", flush=True)
         f_stato.write_text(json.dumps(stato, ensure_ascii=False, indent=1), encoding="utf-8")
     return 0
 

@@ -4,8 +4,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
-  actions: write
+  contents: read            # default minimo; write solo nei job che fanno git push
 
 concurrency:
   group: biblioteca
@@ -14,6 +13,9 @@ concurrency:
 jobs:
   allegati:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write         # git push dei risultati
+      actions: write          # gh workflow run (rilancio)
     timeout-minutes: 95
     steps:
       - uses: actions/checkout@v4

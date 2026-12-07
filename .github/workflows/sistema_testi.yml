@@ -4,11 +4,13 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read            # default minimo; write solo nei job che fanno git push
 
 jobs:
   estendi:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write         # git push dei risultati
     timeout-minutes: 95
     steps:
       - uses: actions/checkout@v4
@@ -22,6 +24,8 @@ jobs:
           for i in 1 2 3 4 5; do git pull --rebase -X theirs --quiet && git push --quiet && break; sleep $((RANDOM % 20 + 5)); done
   lingua:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write         # git push dei risultati
     timeout-minutes: 95
     env:
       TESSDATA: /usr/share/tesseract-ocr/5/tessdata

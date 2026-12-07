@@ -131,6 +131,16 @@ def a_data(s: str) -> date | None:
 
 
 # ---------------------------------------------------------------- scarico
+def maschera(testo) -> str:
+    """Toglie le chiavi API dai messaggi (log, stato_*.json salvati nel repository): api_key=... e i valori dei segreti."""
+    s = re.sub(r"(api_key=)[^&\s'\"]+", r"\1***", str(testo), flags=re.I)
+    for nome in ("OPENALEX_API_KEY", "MEDIACLOUD_API_KEY"):
+        v = os.environ.get(nome, "").strip()
+        if len(v) >= 6:
+            s = s.replace(v, "***")
+    return s
+
+
 def prendi(url: str, accetta: str | None = None, timeout: int = 60) -> bytes:
     ok, motivo = L.robots(url)
     if not ok:
@@ -302,7 +312,7 @@ def openalex(settimane: list[date]) -> list[dict]:
             chiave = os.environ.get("OPENALEX_API_KEY", "").strip()
             url = (f"https://api.openalex.org/works?search={quote(t['oa'])}&per-page=1&select=id"
                    f"&filter=from_publication_date:{k},to_publication_date:{k + timedelta(days=6)}"
-                   + (f"&api_key={chiave}" if chiave else ""))
+                   + (f"&api_key={quote(chiave, safe='')}" if chiave else ""))   # OpenAlex vuole la chiave nella query: mai stampare url
             n = json.loads(prendi(url, "application/json", 60))["meta"]["count"]
             righe.append({"settimana": sett(k), "dal": k.isoformat(), "fonte": "OpenAlex - studi", "misura": "studiosi",
                           "area": "Mondo", "tema": t["tema"], "valore": n, "totale": ""})
@@ -448,7 +458,7 @@ def main() -> int:
         try:
             voci = funzione()
         except Exception as e:  # noqa: BLE001
-            esito[nome] = {"ok": False, "errore": f"{type(e).__name__}: {str(e)[:300]}"}
+            esito[nome] = {"ok": False, "errore": maschera(f"{type(e).__name__}: {e}")[:330]}
             print(f"!! {nome}: {esito[nome]['errore']}", flush=True)
             return
         con_tema = 0
@@ -486,7 +496,7 @@ def main() -> int:
         conteggi += mediacloud(dal, oggi - timedelta(days=1))
         esito["Media Cloud"] = {"ok": True, "righe": len(conteggi)}
     except Exception as e:  # noqa: BLE001
-        esito["Media Cloud"] = {"ok": False, "errore": f"{type(e).__name__}: {str(e)[:300]}"}
+        esito["Media Cloud"] = {"ok": False, "errore": maschera(f"{type(e).__name__}: {e}")[:330]}
     print("Media Cloud:", esito["Media Cloud"], flush=True)
     # OpenAlex: settimane complete; nel giro normale solo le ultime 2 (gli studi vengono indicizzati con ritardo)
     sett_oa = [lunedi(oggi) - timedelta(weeks=i) for i in range(1, (storico or 2) + 1)]
@@ -497,7 +507,7 @@ def main() -> int:
         conteggi += r
         esito["OpenAlex"] = {"ok": True, "righe": len(r)}
     except Exception as e:  # noqa: BLE001
-        esito["OpenAlex"] = {"ok": False, "errore": f"{type(e).__name__}: {str(e)[:300]}"}
+        esito["OpenAlex"] = {"ok": False, "errore": maschera(f"{type(e).__name__}: {e}")[:330]}
     print("OpenAlex:", esito["OpenAlex"], flush=True)
 
     salva_elementi(tutti)

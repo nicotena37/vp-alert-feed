@@ -64,6 +64,18 @@ def scarica(url: str, accetta: str | None = None) -> tuple[int, bytes]:
         _ultima[host] = time.time()
 
 
+def link_sicuro(base: str, link: str | None) -> str:
+    """Link assoluto (urljoin sulla pagina/feed di origine) solo se lo schema è http o https; altrimenti stringa vuota.
+    Scarta javascript:, data:, vbscript:, file: ecc. che un feed compromesso potrebbe pubblicare (rapporto sicurezza, A2)."""
+    if not (link or "").strip():
+        return ""
+    try:
+        u = urljoin(base or "", link.strip())
+    except ValueError:
+        return ""
+    return u if re.match(r"https?://[^\s/]", u, re.I) else ""
+
+
 def robots(url: str) -> tuple[bool, str]:
     """(si può leggere?, motivo). Se il sito non risponde nemmeno al robots.txt lo dice."""
     p = urlparse(url)
@@ -153,7 +165,7 @@ def leggi_rss(sito: dict, f: dict, contenuto: bytes) -> list[dict]:
             link = l.get("href") if l is not None else ""
         data = _testo(v, ["pubDate", "pubdate", "date", "updated", "published"]).replace("T ", "T")
         out.append({"sito": sito["sito"], "feed": f["nome"], "categoria": f["categoria"],
-                    "titolo": f.get("prefisso", "") + pulisci(_testo(v, ["title"])), "link": link.strip(), "data_originale": data,
+                    "titolo": f.get("prefisso", "") + pulisci(_testo(v, ["title"])), "link": link_sicuro(f["url"], link), "data_originale": data,
                     "data": data_iso(data),
                     "descrizione": pulisci(_testo(v, ["description", "summary", "content", "encoded"]))[:700]})
     return out
@@ -179,7 +191,7 @@ def leggi_pagina(sito: dict, f: dict, contenuto: bytes) -> list[dict]:
 
     def metti(titolo, link, data, descr, **extra):
         out.append({"sito": sito["sito"], "feed": f["nome"], "categoria": f["categoria"], "titolo": pulisci(titolo),
-                    "link": re.sub(r"\?redirect=.*$", "", urljoin(f["url"], link or "")), "data_originale": data,
+                    "link": link_sicuro(f["url"], re.sub(r"\?redirect=.*$", "", urljoin(f["url"], link or ""))), "data_originale": data,
                     "data": gma(data), "descrizione": pulisci(descr)[:700], **extra})
 
     if f["tipo"] == "fatf_json":                  # GAFI-FATF: JSON della ricerca pubblicazioni (results: title, publicationDate ms, path)
@@ -489,6 +501,8 @@ def leggi_sito(sito: dict) -> dict:
         if f.get("tipo") == "senato_sparql":    # dati aperti del Senato (SPARQL), vedi leggi_senato
             try:
                 voci = leggi_senato(sito, f)
+                for v in voci:
+                    v["link"] = link_sicuro(f["url"], v.get("link"))
                 ris["notizie"] += voci
                 ris["feed"].append({"nome": f["nome"], "url": f["url"], "voci": len(voci)})
             except Exception as e:  # noqa: BLE001
@@ -509,6 +523,8 @@ def leggi_sito(sito: dict) -> dict:
             if re.search(rb"<title>[^<]*captcha", contenuto[:20000], re.I):
                 raise ValueError("il sito risponde con un CAPTCHA anti-bot ai server di GitHub (non si aggira)")
             voci = leggi_pagina(sito, f, contenuto) if f.get("tipo") else leggi_rss(sito, f, contenuto)
+            for v in voci:                       # solo link http(s): gli altri schemi diventano stringa vuota
+                v["link"] = link_sicuro(f["url"], v.get("link"))
             if f.get("data_da_pagina"):          # feed senza data (COVIP): data dalla pagina della notizia (<time datetime>)
                 for v in voci:
                     if v["data"] or not v["link"]:

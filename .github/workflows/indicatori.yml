@@ -12,7 +12,7 @@ on:
     paths: ["indicatori_avvia.txt"]
 
 permissions:
-  contents: write
+  contents: read            # default minimo; write solo nei job che fanno git push
 
 concurrency:
   group: leggi-feed
@@ -21,20 +21,28 @@ concurrency:
 jobs:
   indicatori:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write         # git push dei risultati
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install --quiet lxml==5.3.0 beautifulsoup4==4.12.3 mediacloud
+      - run: pip install --quiet lxml==5.3.0 beautifulsoup4==4.12.3 mediacloud==5.2.0 requests==2.32.3 requests-ratelimiter==0.10.0 pyrate-limiter==4.6.0
       - name: Raccogli indicatori
         env:
           MEDIACLOUD_API_KEY: ${{ secrets.MEDIACLOUD_API_KEY }}
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          STORICO: ${{ github.event.inputs.storico }}   # input passato come variabile, mai interpolato nella shell
         run: |
-          N="${{ github.event.inputs.storico }}"
-          if [ "${{ github.event_name }}" = "push" ] && [ -f indicatori_avvia.txt ]; then N=$(grep -oE '^[0-9]+' indicatori_avvia.txt | head -1); fi
+          [ -n "$MEDIACLOUD_API_KEY" ] && echo "::add-mask::$MEDIACLOUD_API_KEY"
+          [ -n "$OPENALEX_API_KEY" ] && echo "::add-mask::$OPENALEX_API_KEY"
+          N="$STORICO"
+          if [ "$GITHUB_EVENT_NAME" = "push" ] && [ -f indicatori_avvia.txt ]; then N=$(grep -oE '^[0-9]+' indicatori_avvia.txt | head -1); fi
+          case "${N:-0}" in
+            ''|*[!0-9]*) echo "::error::storico deve essere un numero intero di settimane"; exit 1 ;;
+          esac
           python indicatori.py --storico "${N:-0}"
       - run: |
           git config user.name "vp-alert-feed"

@@ -10,7 +10,7 @@ on:
     paths: ["abf/avvia.txt"]
 
 permissions:
-  contents: write
+  contents: read            # default minimo; write solo nei job che fanno git push
 
 concurrency:
   group: abf
@@ -19,6 +19,8 @@ concurrency:
 jobs:
   scarica:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write         # git push dei risultati
     timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
@@ -27,7 +29,18 @@ jobs:
           python-version: "3.12"
       - run: sudo apt-get install -y -qq poppler-utils >/dev/null
       - run: pip install --quiet requests==2.32.3
-      - run: python abf/scarica_abf.py "${{ github.event.inputs.gruppo || '' }}$(test -z '${{ github.event.inputs.gruppo }}' && head -1 abf/avvia.txt)" 330
+      - name: Scarico decisioni
+        env:
+          GRUPPO: ${{ github.event.inputs.gruppo }}     # input passato come variabile, mai interpolato nella shell
+        run: |
+          G="${GRUPPO:-$(head -1 abf/avvia.txt)}"
+          G="$(printf '%s' "$G" | tr -d ' \r')"
+          V='(pagamenti|conti|credito|segnalazioni|bfp|procedura)'
+          if ! printf '%s' "$G" | grep -qxE "$V(,$V)*"; then
+            echo "::error::gruppo non valido (ammessi: pagamenti, conti, credito, segnalazioni, bfp, procedura, separati da virgola)"
+            exit 1
+          fi
+          python abf/scarica_abf.py "$G" 330
       - run: |
           git config user.name "vp-alert-feed"
           git config user.email "vp-alert-feed@users.noreply.github.com"

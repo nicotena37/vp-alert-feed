@@ -6,7 +6,7 @@ on:
     paths: ["biblioteca/avvia_riprova.txt"]
 
 permissions:
-  contents: write
+  contents: read            # default minimo; write solo nei job che fanno git push
 
 concurrency:
   group: biblioteca
@@ -15,6 +15,8 @@ concurrency:
 jobs:
   riprova:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write         # git push dei risultati
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4

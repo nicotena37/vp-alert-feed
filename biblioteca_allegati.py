@@ -5,7 +5,7 @@ Si ferma se EUR-Lex risponde 202 (filtro anti-bot) 5 volte di fila: non lo aggir
 Uso: python biblioteca_allegati.py <minuti_max>"""
 import json, re, sys, time
 from pathlib import Path
-import requests
+import rete_cortese as rc      # robots.txt, pausa per host, User-Agent unico
 import biblioteca as b
 
 FATTI = b.B / "allegati_fatti.json"
@@ -35,9 +35,9 @@ def main(minuti=80):
         cx = (rec.get("meta") or {}).get("celex_consolidato") or v["celex"]
         url = f"https://publications.europa.eu/resource/celex/{cx}"      # CELLAR: servizio ufficiale per l'accesso automatico
         try:
-            r = requests.get(url, headers={**b.UA, "Accept": "application/xhtml+xml, text/html;q=0.9", "Accept-Language": "ita"}, timeout=180)
+            r = rc.get(url, headers={**b.UA, "Accept": "application/xhtml+xml, text/html;q=0.9", "Accept-Language": "ita"}, timeout=180)
             if r.status_code in (404, 406) and cx != v["celex"]:
-                r = requests.get(f"https://publications.europa.eu/resource/celex/{v['celex']}", headers={**b.UA, "Accept": "application/xhtml+xml, text/html;q=0.9", "Accept-Language": "ita"}, timeout=180)
+                r = rc.get(f"https://publications.europa.eu/resource/celex/{v['celex']}", headers={**b.UA, "Accept": "application/xhtml+xml, text/html;q=0.9", "Accept-Language": "ita"}, timeout=180)
         except Exception as e:
             b.log(f"{v['id']}: {e}"); time.sleep(5); continue
         if r.status_code in (202, 429) or (r.status_code == 200 and len(r.text) < 1000):

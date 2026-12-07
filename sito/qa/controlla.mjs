@@ -17,11 +17,15 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'qa-sito-'));
 
 // 1. Script inline + sintassi
 const html = fs.readFileSync(path.join(SITO, 'index.html'), 'utf8');
+const tutto = html + ['app.js', 'ra.js', 'app.css'].map(f => fs.existsSync(path.join(SITO, f)) ? fs.readFileSync(path.join(SITO, f), 'utf8') : '').join('\n');
 const re = /<script(\s[^>]*)?>([\s\S]*?)<\/script>/gi; let m, n = 0; const files = [];
 while ((m = re.exec(html))) {
-  const attr = m[1] || ''; if (/\bsrc=/.test(attr) || /importmap|json/.test(attr)) continue;
+  const attr = m[1] || ''; if (/importmap|json/.test(attr)) continue;
   const modulo = /type=["']?module/.test(attr);
-  const f = path.join(tmp, `s${n++}${modulo ? '.mjs' : '.js'}`); fs.writeFileSync(f, m[2]); files.push(f);
+  let codice = m[2];
+  const src = (attr.match(/\bsrc=["']?([^"'\s>]+)/) || [])[1];
+  if (src) { if (/^https?:/.test(src)) continue; codice = fs.readFileSync(path.join(SITO, src), 'utf8'); }   // script del sito pubblicati come file accanto (app.js, ra.js)
+  const f = path.join(tmp, `${src ? path.basename(src, '.js') : 's' + n}_${n++}${modulo ? '.mjs' : '.js'}`); fs.writeFileSync(f, codice); files.push(f);
 }
 for (const f of files) {
   try { execFileSync(process.execPath, ['--check', f], {stdio: 'pipe'}); }
@@ -29,7 +33,10 @@ for (const f of files) {
 }
 console.log(`1. sintassi: ${files.length} script inline controllati`);
 for (const [re2, msg] of [[/toISOString\(\)\.slice\(0, ?10\)/g, 'data in UTC (toISOString().slice(0,10)): usare isoLocale()'], [/una tantum[^\n]{0,400}\.(set|delete)\(/gi, 'possibile migrazione «una tantum» che scrive sul db all\'apertura']]) {
-  const k = (html.match(re2) || []).length; if (k) avvisi.push(`${msg}: ${k} punti`);
+  const k = (tutto.match(re2) || []).length; if (k) avvisi.push(`${msg}: ${k} punti`);
+}
+for (const [re3, msg] of [[/href="\$\{(esc|dxE)\(/g, 'link inserito senza linkSicuro/safeLink'], [/\beval\(|new Function\(|document\.write\(/g, 'eval/new Function/document.write']]) {
+  const k = (tutto.match(re3) || []).length; if (k) problemi.push(`sicurezza: ${msg} (${k} punti)`);
 }
 if (!/<html[^>]*\blang=/.test(html)) avvisi.push('manca lang sull\'elemento <html>');
 

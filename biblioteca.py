@@ -5,10 +5,10 @@ Salva biblioteca/testi/<id>.json e aggiorna biblioteca/indice.json. Ogni articol
 import hashlib, html, json, re, time
 from datetime import datetime, timezone
 from pathlib import Path
-import requests
+import rete_cortese as rc      # robots.txt, pausa per host, User-Agent unico
 
 B = Path("biblioteca"); T = B / "testi"; T.mkdir(parents=True, exist_ok=True)
-UA = {"User-Agent": "compliaince-biblioteca/1.0 (biblioteca normativa; contatto via GitHub)"}
+UA = rc.UA
 NA = "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1"
 SPARQL = "https://publications.europa.eu/webapi/rdf/sparql"
 SUFF = ["bis", "ter", "quater", "quinquies", "sexies", "septies", "octies", "novies", "decies", "undecies", "duodecies", "terdecies",
@@ -31,7 +31,7 @@ def impronta(t): return hashlib.sha256(t.encode("utf-8")).hexdigest()[:16]
 def art_na(urn, a):
     for t in range(3):
         try:
-            r = requests.post(NA + "/atto/dettaglio-atto-urn", json={"urn": f"{urn}~art{a}"},
+            r = rc.post(NA + "/atto/dettaglio-atto-urn", json={"urn": f"{urn}~art{a}"},
                               headers={**UA, "Content-Type": "application/json", "Accept": "application/json", "Origin": "https://dati.normattiva.it"}, timeout=60)
             if r.status_code == 404: return None
             if r.status_code in (429, 500, 502, 503, 504): log(f"  {urn}~art{a}: HTTP {r.status_code}"); time.sleep(10 * (t + 1)); continue
@@ -83,7 +83,7 @@ def consolidato(celex):
     q = f"""PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>
     SELECT ?c WHERE {{ ?w cdm:resource_legal_id_celex ?c . FILTER(STRSTARTS(STR(?c), "0{celex[1:]}-")) }} ORDER BY DESC(?c) LIMIT 1"""
     try:
-        r = requests.post(SPARQL, data={"query": q, "format": "application/sparql-results+json"}, headers=UA, timeout=120)
+        r = rc.post(SPARQL, data={"query": q, "format": "application/sparql-results+json"}, headers=UA, timeout=120)
         b = r.json()["results"]["bindings"]
         return b[0]["c"]["value"] if b else None
     except Exception as e:
@@ -93,7 +93,7 @@ def scarica_ue(voce):
     celex = voce["celex"]; c = consolidato(celex) or celex
     for cc in dict.fromkeys([c, celex]):                       # se il consolidato non ha l'HTML, usa il testo originale
         url = f"https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:{cc}"
-        r = requests.get(url, headers=UA, timeout=180)
+        r = rc.get(url, headers=UA, timeout=180)
         if r.status_code == 200 and len(pulisci(r.text)) > 800: c = cc; break
         log(f"  {cc}: HTTP {r.status_code}, {len(r.text)} caratteri, inizio: {pulisci(r.text)[:120]!r}")
     else:

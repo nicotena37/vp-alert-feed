@@ -6,8 +6,7 @@ on:
     paths: ["biblioteca/avvia.txt"]
 
 permissions:
-  contents: write
-  actions: write
+  contents: read            # default minimo; write solo nei job che fanno git push
 
 concurrency:
   group: biblioteca
@@ -16,10 +15,14 @@ concurrency:
 jobs:
   scarica:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write         # git push dei risultati
     timeout-minutes: 130
     strategy:
       fail-fast: false
-      max-parallel: 4
+      # un blocco alla volta: tutti i blocchi scaricano da Normattiva ed EUR-Lex, e la pausa di 3 s per host
+      # (rete_cortese.py) vale dentro un processo; in parallelo l'host riceverebbe 4 richieste ogni 3 s
+      max-parallel: 1
       matrix:
         blocco: [0, 1, 2, 3]
     steps:
@@ -43,6 +46,9 @@ jobs:
     needs: scarica
     if: always()
     runs-on: ubuntu-latest
+    permissions:
+      contents: write         # git push dei risultati
+      actions: write          # gh workflow run (rilancio)
     steps:
       - uses: actions/checkout@v4
       - env:

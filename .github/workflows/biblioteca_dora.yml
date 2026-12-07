@@ -6,11 +6,13 @@ on:
     paths: ["biblioteca/avvia_dora.txt"]
 
 permissions:
-  contents: write
+  contents: read            # default minimo; write solo nei job che fanno git push
 
 jobs:
   scarica:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write         # git push dei risultati
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
