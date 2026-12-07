@@ -13,9 +13,20 @@ Decisioni dell'utente (Nicola), 07/12/2026. Valgono per chi riprende il lavoro, 
 - Dopo il sito: **doppia lettura** (lettura articolo per articolo + revisione indipendente) degli ambiti del framework senza legal inventory,
   in automatico, usando **tutto** il budget, ripartendo da sola dopo il limite. Nessun bisogno del PC.
 
-Sito: https://claude.ai/artifact/9sqiC4C9dquH4deVS3xH4b · sorgente: `sito/index.html` (pubblicare con lo strumento Artifact, `url` del sito,
-`file_path` = index.html e gli altri file nuovi in `files`; i file non inviati restano). Prima di pubblicare: `node sito/qa/controlla.mjs <cartella_dati>` (vedi `sito/qa/LEGGIMI.md`; deve dire «ESITO: OK»).
+Sito: https://claude.ai/artifact/9sqiC4C9dquH4deVS3xH4b · sorgente: `sito/index.html` + `sito/app.css`, `sito/app.js`, `sito/ra.js` (dal 07/12/2026).
+Pubblicare con lo strumento Artifact: `url` del sito, `file_path` = sito/index.html, `files` = {"app.css":"sito/app.css","app.js":"sito/app.js","ra.js":"sito/ra.js"} (i file non inviati restano). Prima leggere la pagina live (action read) per intero. Prima di pubblicare: `node sito/qa/controlla.mjs <cartella_dati>` (vedi `sito/qa/LEGGIMI.md`; deve dire «ESITO: OK»).
 I dati pubblicati (dati/*.json, data/*) restano nell'artifact: si leggono con Artifact action read (`paths`), non dalle copie vecchie.
+
+> **BLOCCO PUBBLICAZIONE (07/12/2026, attività programmata) – serve Nicola.** Le correzioni A2 e A3 sono nel repository ma NON
+> sono pubblicate. Lo strumento Artifact accetta una ripubblicazione solo dopo aver letto per intero la versione live
+> (1796511045-97f3, index.html di 1,16 MB ≈ 360.000 token): nessuna sessione automatica ha abbastanza contesto per farlo
+> (provato anche con subagenti: la lettura conta solo per chi pubblica). La versione live è identica byte per byte al commit
+> b72bd1e (sha256 719e9ab3…), quindi pubblicare la nuova versione non perde nulla.
+> Per sbloccare, una di queste: (1) in una sessione con Claude scrivi «autorizzo a sovrascrivere la versione live 1796511045-97f3
+> del sito con sito/index.html del repository (force)»; oppure (2) aggiungi qui sotto una riga tua: «AUTORIZZO force per 1796511045-97f3».
+> Da questa versione il sito è diviso in `index.html` (3 KB) + `app.css`, `app.js`, `ra.js` (pubblicati con `files`): così le
+> prossime pubblicazioni richiedono di leggere solo la pagina piccola e il blocco non si ripresenta.
+> Finché il blocco resta, anche i file della sezione C (legal_gri.json, legal_obg.json) non si possono pubblicare.
 
 ## Protocollo per chi riprende (sessione o attività programmata)
 1. `git pull`. Se `sito/LOCK` ha meno di 90 minuti e non è tuo, non toccare il sito: passa alle letture (sezione C) oppure termina.
@@ -27,8 +38,8 @@ I dati pubblicati (dati/*.json, data/*) restano nell'artifact: si leggono con Ar
 ## A. Sito
 - [x] A0. DORA come consulenza (10 strumenti), tolta la tendina, tolte le migrazioni «una tantum» (v135, 05/12/2026)
 - [x] A1 (07/12/2026, sorgente non ancora ripubblicato: esce con A2). Codice del sito nel repository (questa cartella) e qa riutilizzabile (`sito/qa`, controllo prima di pubblicare)
-- [ ] A2. Correzioni testing: M1 date locali · M2 date Excel · M4/M5 doppioni · M6 avvio con riprova · M7 render raggruppati · M8/M9 RA scomponi · M10 punti mancanti · M11 caricamenti pesanti · B1-B9 · ricerche con debounce (A3)
-- [ ] A3. Correzioni sicurezza: linkSicuro ovunque, esc con apostrofo, modalità cliente predefinita, «Avvia alert» solo editor, pdf.js isEvalSupported:false, regole db, registro errori, workflow GitHub (versioni fissate, input via env, permessi minimi), leggi_feed solo link http(s), scraper con robots e pause, regole anti prompt injection
+- [x] A2 (07/12/2026, nel repository, DA PUBBLICARE: vedi blocco). Fatti M1, M2, M4, M5, M6, M7, M8, M9, M10, B1, B2, B4-B8, debounce; M11 solo in parte (il RA carica l'indice solo all'apertura; dividere data/indice.json richiede la pipeline: rinviato ad A8); B3 sparisce con A9; B9 superato da A0. Correzioni testing: M1 date locali · M2 date Excel · M4/M5 doppioni · M6 avvio con riprova · M7 render raggruppati · M8/M9 RA scomponi · M10 punti mancanti · M11 caricamenti pesanti · B1-B9 · ricerche con debounce (A3)
+- [x] A3 (07/12/2026, nel repository, DA PUBBLICARE: vedi blocco). Regole db rinviate ad A7 (lì si decidono gli spazi per banca); azioni GitHub non fissate allo SHA (accesso negato: c'è dependabot). Correzioni sicurezza: linkSicuro ovunque, esc con apostrofo, modalità cliente predefinita, «Avvia alert» solo editor, pdf.js isEvalSupported:false, regole db, registro errori, workflow GitHub (versioni fissate, input via env, permessi minimi), leggi_feed solo link http(s), scraper con robots e pause, regole anti prompt injection
 - [ ] A4. Sviluppo: lang="it", documentazione pagine→dati, ambiente di prova (artifact di staging), backup periodico del db in un artifact privato, stili unificati
 - [ ] A5. Stile Lamina su tutto il sito + menu in alto E (al posto della barra laterale)
 - [ ] A6. Consulenza: motore comune (DORA, NIS2, 231); nome «Consulenza»; legal inventory NIS2 (d.lgs. 138/2024, Dir. 2022/2555, determinazioni ACN) e 231 (d.lgs. 231/2001, reati presupposto, d.lgs. 24/2023) con doppia lettura; pagine NIS2 e 231
