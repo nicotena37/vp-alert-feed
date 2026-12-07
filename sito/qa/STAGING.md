@@ -13,7 +13,7 @@ Artifact di prova: https://claude.ai/artifact/KRjDVs2mUbGk8UeJr8vtNg (privato). 
 1. `node sito/qa/controlla.mjs <cartella_dati>` → «ESITO: OK».
 2. `python3 -I sito/qa/staging.py <scratchpad>/staging/index.html` e copiare `sito/app.css`, `sito/app.js`, `sito/ra.js` accanto.
 3. Pubblicare sulla prova: `file_path` = `<scratchpad>/staging/index.html`, `url` della prova, `root` = `<scratchpad>/staging`,
-   `files` = {"app.css":"app.css","app.js":"app.js","ra.js":"ra.js"} (i file dati restano; non passare `capabilities`).
+   `files` = {"app.css":"app.css","app.js":"app.js","ra.js":"ra.js","lamina.css":"lamina.css"} (i file dati restano; non passare `capabilities`).
 4. Aprire la prova (o farla provare a Nicola), poi pubblicare sul sito vero con la procedura del piano.
 5. Se cambiano i file dati del sito vero, copiarli anche sulla prova con `files` = {"dati/x.json": {"artifact": "<url sito>", "path": "dati/x.json"}}
    (massimo 64 MB copiati per pubblicazione: dividere in più pubblicazioni).
