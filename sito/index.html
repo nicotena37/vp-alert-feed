@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="it"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Compliance dyAInamic</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;550;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
@@ -1864,6 +1864,11 @@ body.prdragging .prcanvas{outline:2px dashed var(--pr-sel);outline-offset:-2px}
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script>
+document.documentElement.lang="it";
+/* ===================== Date locali (non UTC) ===================== */
+function isoLocale(d){ d=d||new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function isoLocaleMin(d){ d=d||new Date(); return isoLocale(d)+"T"+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); }
+function isoDaExcel(v){ return isoLocale(new Date(v.getTime()+432e5)); }
 /* ===================== Costanti ===================== */
 const COLS = ["Tipo","ID","Tematica","Ambito","Argomento","Ente","Data","Riferimento normativo","Descrizione","Scadenza di legge","Urgenza adeguamento","Allegato"];
 const EXTRA = {"Link fonte":"link","Origine":"origine","Perché":"perche"};
@@ -1987,7 +1992,11 @@ async function boot(){
   readyTimer=setTimeout(()=>{ if(!S.ready){ S.stale=true; render(); } },10000);
   const claude = window.claude;
   if(!claude || !claude.use){ finishNoDb(); return; }
-  const [db,user] = await Promise.all([claude.use("db"),claude.use("user")]);
+  let db=null,user=null;
+  for(let t=0;;t++){                                             // avvio con riprova: 3 tentativi a intervalli crescenti
+    try{ [db,user] = await Promise.all([claude.use("db"),claude.use("user")]); break; }
+    catch(e){ console.warn("Avvio, tentativo "+(t+1)+":",e); if(t>=2){ S.bootErr=true; S.stale=true; clearTimeout(readyTimer); render(); return; } await new Promise(r=>setTimeout(r,1500*(t+1))); }
+  }
   if(!db){ finishNoDb(); return; }
   S.db=db; S.dbOk=true;
   if(user){ try{ S.isEditor = await user.canEdit(); }catch(e){} try{ S.uid = await user.id(); }catch(e){} }
@@ -1996,23 +2005,25 @@ async function boot(){
 }
 function finishNoDb(){ S.ready=true; S.dbOk=false; clearTimeout(readyTimer); render(); }
 const loaded = {voci:false,ambienti:false,bozze:false};
-function markLoaded(k){ loaded[k]=true; if(loaded.voci&&loaded.ambienti&&(!S.isEditor||loaded.bozze)){ S.ready=true; S.stale=false; clearTimeout(readyTimer); } render(); }
+let _rafRender=0;
+function scheduleRender(){ if(_rafRender) return; _rafRender=requestAnimationFrame(()=>{ _rafRender=0; render(); }); }
+function markLoaded(k){ loaded[k]=true; if(loaded.voci&&loaded.ambienti&&(!S.isEditor||loaded.bozze)){ S.ready=true; S.stale=false; clearTimeout(readyTimer); } scheduleRender(); }
 async function uniscSanzioni(d){ if(!d||!Array.isArray(d.parti)||!d.parti.length) return d; let righe=[...(d.righe||[])]; for(const n of d.parti){ try{ const s=await S.db.doc("dati/"+n).get(); if(s.exists) righe=righe.concat(s.data().righe||[]); }catch(e){} } return {...d,righe}; }   // le sanzioni sono divise in più documenti (limite 256 KB)
 function subscribe(){
   const err = e => { console.warn(e); toast("Non riesco a leggere i dati: "+(e.message||e.code)); markLoadedAll(); };
-  S.db.collection("voci").onSnapshot(s=>{ S.voci=s.docs.map(d=>fwNorm({key:d.id,...d.data()})); if(!s.metadata.fromCache||loaded.voci) markLoaded("voci"); else render(); }, err);
-  S.db.collection("ambienti").onSnapshot(s=>{ S.ambienti=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.ordine||99)-(b.ordine||99)); if(!s.metadata.fromCache||loaded.ambienti) markLoaded("ambienti"); else render(); route(); }, err);
+  S.db.collection("voci").onSnapshot(s=>{ S.voci=s.docs.map(d=>fwNorm({key:d.id,...d.data()})); if(!s.metadata.fromCache||loaded.voci) markLoaded("voci"); else scheduleRender(); }, err);
+  S.db.collection("ambienti").onSnapshot(s=>{ S.ambienti=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.ordine||99)-(b.ordine||99)); if(!s.metadata.fromCache||loaded.ambienti) markLoaded("ambienti"); else scheduleRender(); route(); }, err);
   if(S.isEditor){
-    S.db.collection("bozze").onSnapshot(s=>{ S.bozze=s.docs.map(d=>fwNorm({key:d.id,...d.data()})); if(!s.metadata.fromCache||loaded.bozze) markLoaded("bozze"); else render(); }, err);
-    S.db.doc("config/tassonomia").onSnapshot(s=>{ S.tassonomia = s.exists ? s.data() : null; render(); }, ()=>{});
-    S.db.doc("config/aggiornamento").onSnapshot(s=>{ if(s.exists){ S.qlRich=s.data(); if(S.view==="qualita") render(); } }, ()=>{});
+    S.db.collection("bozze").onSnapshot(s=>{ S.bozze=s.docs.map(d=>fwNorm({key:d.id,...d.data()})); if(!s.metadata.fromCache||loaded.bozze) markLoaded("bozze"); else scheduleRender(); }, err);
+    S.db.doc("config/tassonomia").onSnapshot(s=>{ S.tassonomia = s.exists ? s.data() : null; scheduleRender(); }, ()=>{});
+    S.db.doc("config/aggiornamento").onSnapshot(s=>{ if(s.exists){ S.qlRich=s.data(); if(S.view==="qualita") scheduleRender(); } }, ()=>{});
   }
   for(const k of ["notiziario","novita","attivita","esterni","kpi_interni","ra_prova","scadenze","iter","framework","notizie","sanzioni","policy","statistiche","schede","attualita","quadro","indice_1","indice_2","indice_3","indice_4"])            // dati delle pagine (dall'alert del PC)
-    S.db.doc("dati/"+k).onSnapshot(s=>{ if(k==="attualita"){ datoFresco(k,s.exists?s.data():null); return; } if((k==="ra_prova"||k==="esterni"||k==="attivita")&&!s.exists){ fetch("dati/"+k+".json").then(r=>r.json()).then(d=>{ S.dati[k]=d; render(); }).catch(()=>{ S.dati[k]={vuoto:true}; render(); }); return; } if(k==="sanzioni"&&s.exists){ const tk=S._szTk=(S._szTk||0)+1; uniscSanzioni(s.data()).then(d=>{ if(tk===S._szTk){ S.dati.sanzioni=d; render(); } }); return; } S.dati[k]= s.exists ? s.data() : {vuoto:true}; render(); }, ()=>{ S.dati[k]={errore:true}; render(); });
+    S.db.doc("dati/"+k).onSnapshot(s=>{ if(k==="attualita"){ datoFresco(k,s.exists?s.data():null); return; } if((k==="ra_prova"||k==="esterni"||k==="attivita")&&!s.exists){ fetch("dati/"+k+".json").then(r=>r.json()).then(d=>{ S.dati[k]=d; scheduleRender(); }).catch(()=>{ S.dati[k]={vuoto:true}; scheduleRender(); }); return; } if(k==="sanzioni"&&s.exists){ const tk=S._szTk=(S._szTk||0)+1; uniscSanzioni(s.data()).then(d=>{ if(tk===S._szTk){ S.dati.sanzioni=d; scheduleRender(); } }); return; } S.dati[k]= s.exists ? s.data() : {vuoto:true}; scheduleRender(); }, ()=>{ S.dati[k]={errore:true}; scheduleRender(); });
   caricaSchede();
-  S.db.collection("previsioni").onSnapshot(s=>{ S.previsioniTeam=s.docs.map(d=>({id:"t-"+d.id,docId:d.id,...d.data()})); render(); }, ()=>{ S.previsioniTeam=[]; });
+  S.db.collection("previsioni").onSnapshot(s=>{ S.previsioniTeam=s.docs.map(d=>({id:"t-"+d.id,docId:d.id,...d.data()})); scheduleRender(); }, ()=>{ S.previsioniTeam=[]; });
   if(S.uid){
-    S.db.doc("data/users/"+S.uid+"/stato").onSnapshot(s=>{ const d=s.exists?s.data():{}; S.letti={...(ls.get("vp-letti")||{}),...(d.letti||{})}; S.lettiLoaded=true; if(!pendingLetti) render(); }, ()=>{ S.letti=ls.get("vp-letti")||{}; S.lettiLoaded=true; });
+    S.db.doc("data/users/"+S.uid+"/stato").onSnapshot(s=>{ const d=s.exists?s.data():{}; S.letti={...(ls.get("vp-letti")||{}),...(d.letti||{})}; S.lettiLoaded=true; if(!pendingLetti) scheduleRender(); }, ()=>{ S.letti=ls.get("vp-letti")||{}; S.lettiLoaded=true; });
   } else { S.letti=ls.get("vp-letti")||{}; S.lettiLoaded=true; }
 }
 function markLoadedAll(){ loaded.voci=loaded.ambienti=loaded.bozze=true; S.ready=true; clearTimeout(readyTimer); render(); }
@@ -2040,7 +2051,7 @@ window.addEventListener("hashchange",()=>{ route(); closeDrawer(true); render();
 /* ===================== Letti / da leggere ===================== */
 let pendingLetti=null, writingLetti=false;
 function setLetto(key,val){
-  const n={...S.letti}; if(val) n[key]=new Date().toISOString().slice(0,10); else delete n[key];
+  const n={...S.letti}; if(val) n[key]=isoLocale(); else delete n[key];
   S.letti=n; ls.set("vp-letti",n); pendingLetti=n; flushLetti(); render();
 }
 async function flushLetti(){
@@ -2104,7 +2115,7 @@ function render(){
     $("#app").innerHTML=`<div class="wrap"><div class="empty" style="margin-top:40px"><strong>Accedi per consultare l'alert</strong>L'alert normativo è riservato agli utenti abilitati. Apri questa pagina con il tuo account per vedere le voci del tuo ambiente.</div></div>`;
     return;
   }
-  if(S.stale && !S.ready){ $("#app").innerHTML=`<div class="wrap loading">I dati non rispondono ancora. Controlla la connessione: la pagina si aggiorna da sola appena arrivano.</div>`; return; }
+  if(S.stale && !S.ready){ $("#app").innerHTML=`<div class="wrap loading">${S.bootErr?"Non riesco a collegarmi ai dati del sito.":"I dati non rispondono ancora: se arrivano, la pagina si aggiorna da sola."} <button class="btn sm" type="button" onclick="location.reload()">Ricarica la pagina</button></div>`; return; }
   // banner per il team in anteprima banca
   const mw=$("#modowrap"); mw.hidden=!S.isEditor||S.view==="banca"; $("#modo").value=S.modo; mw.className="modosel "+S.modo;
   if(S.isEditor && S.view==="banca"){ banner.hidden=false; banner.innerHTML=`<div class="wrap"><span>Stai vedendo l'ambiente come lo vede la banca.</span><button class="btn sm" type="button" data-go="team">Torna alla home</button></div>`; }
@@ -2260,7 +2271,7 @@ function homeDash(){
   // attività
   const att=[...(D.attivita?.compliance||[]),...(D.attivita?.funzioni||[])], st=s=>att.filter(x=>(x.stato==="fatto"?"fatto":x.data<o?"ritardo":x.stato)===s).length, late=st("ritardo");
   // sanzioni 12 mesi
-  const Z=[...(D.sanzioni?.righe||[]),...(E?.sanzioni_extra||[])].filter(r=>r.data), mesi=[...Array(12)].map((_,i)=>{ const d=new Date(o); d.setDate(1); d.setMonth(d.getMonth()-11+i); return d.toISOString().slice(0,7); });
+  const Z=[...(D.sanzioni?.righe||[]),...(E?.sanzioni_extra||[])].filter(r=>r.data), mesi=[...Array(12)].map((_,i)=>{ const d=new Date(o+"T12:00:00"); d.setDate(1); d.setMonth(d.getMonth()-11+i); return isoLocale(d).slice(0,7); });
   const zm=mesi.map(m=>Z.filter(r=>r.data.startsWith(m)).length), z90=Z.filter(r=>r.data>=addDays(o,-90)), ze=z90.reduce((s,r)=>s+(r.importo||0),0);
   // qualità o risk
   let qOk=null, qN=0, qBad=0; if(T&&typeof qlRighe==="function"){ try{ const q=qlRighe(); qN=q.length; qBad=q.filter(r=>r.stato!=="ok").length; qOk=qN?(qN-qBad)/qN:null; }catch(e){} }
@@ -2314,7 +2325,7 @@ function homeTimeline(){
   const F=S.dati.attivita?.funzioni||[]; if(!F.length) return "";
   const o=oggiISO(), ds=F.map(x=>x.data).sort(), t0=new Date(addDays(ds[0]<addDays(o,-120)?ds[0]:addDays(o,-120),-20)), t1=new Date(addDays(ds[ds.length-1]>addDays(o,300)?ds[ds.length-1]:addDays(o,300),30));
   const X=d=>((new Date(d)-t0)/(t1-t0)*100).toFixed(2), xo=X(o), fz=[...new Set(F.map(x=>x.funzione))];
-  const mesi=[]; const c=new Date(t0); c.setDate(1); c.setMonth(c.getMonth()+1); while(c<t1){ mesi.push(`<span style="left:${X(c.toISOString().slice(0,10))}%">${c.toLocaleDateString("it-IT",{month:"short"})}${c.getMonth()===0?" "+c.getFullYear():""}</span>`); c.setMonth(c.getMonth()+1); }
+  const mesi=[]; const c=new Date(t0); c.setDate(1); c.setMonth(c.getMonth()+1); while(c<t1){ mesi.push(`<span style="left:${X(isoLocale(c))}%">${c.toLocaleDateString("it-IT",{month:"short"})}${c.getMonth()===0?" "+c.getFullYear():""}</span>`); c.setMonth(c.getMonth()+1); }
   const sel=S.homeSel&&F.find(x=>x.id===S.homeSel);
   return `<section class="wrap htl" aria-labelledby="htt"><h2 id="htt" class="sect">Action plan per funzione <span>linea del tempo${S.dati.attivita?.prova?" · dati di prova":""}; clicca un'attività per la descrizione</span></h2>
     <div class="htlscroll"><div class="htlin"><div class="htlmesi">${mesi.join("")}</div><div class="htloggi" style="left:${xo}%"><span>oggi</span></div>
@@ -2325,48 +2336,13 @@ function homeTimeline(){
     <p class="sub hcleg"><i class="late"></i> scaduta: la linea è rossa fino a oggi <i class="done"></i> fatta <i class="todo"></i> da fare</p>
     ${sel?hmDettaglio(sel):""}</section>`;
 }
-
-function renderHome(){
-  pageNav("home");
-  const T=S.modo==="team", oggi=oggiISO(), D=S.dati;
-  const att=t=>S.bozze.filter(b=>b.stato==="in_attesa"&&tipoA(b)===t).length, pub=t=>S.voci.filter(v=>tipoA(v)===t).length;
-  const lastV=t=>S.voci.filter(v=>tipoA(v)===t).map(v=>v.campi?.Data||"").sort().at(-1);
-  const iter=D.iter?.iter||[], prossime=iter.map(it=>it.eventi.find(e=>e.data&&e.data>=oggi)).filter(Boolean).sort((a,b)=>a.data.localeCompare(b.data));
-  const fw=D.framework?.righe||[], arrivo=fw.filter(f=>statoFw(f).k==="arrivo").length, temi=uniq(S.voci.map(v=>v.campi?.Tematica)).length;
-  const sz=D.sanzioni?.righe||[], euro=sz.reduce((a,x)=>a+(x.importo||0),0);
-  const pol=D.policy?.righe||[], mod=D.policy?.modifiche||[];
-  const door=(id,k,titolo,testo,num,numTxt,extra="",cls="")=>`<button type="button" class="door ${T?"team":""} ${cls}" data-door="${id}" ${extra}><span class="k">${k}</span><span><b>${titolo}</b><p>${testo}</p></span>${num!=null?`<span class="num">${num}<small>${numTxt}</small></span>`:""}</button>`;
-  const aDoor=t=>T?door("alert",ALERTT[t].nome,ALERTT[t].nome,ALERTT[t].team,att(t),"da approvare",`data-at="${t}"`,att(t)?"alert":"")
-                  :door("alert",ALERTT[t].nome,ALERTT[t].nome,ALERTT[t].desc,pub(t),lastV(t)?`voci · ultima ${fmtD(lastV(t))}`:"voci pubblicate",`data-at="${t}"`);
-  const ora=new Date().getHours(), saluto=ora<13?"Buongiorno":ora<18?"Buon pomeriggio":"Buonasera";
-  const base=T?S.bozze.filter(b=>b.stato==="in_attesa"):S.voci, sett=uniq(base.map(v=>v.settimana)).sort((x,y)=>y.localeCompare(x,undefined,{numeric:true}))[0];
-  const diSett=base.filter(v=>v.settimana===sett), rilev=diSett.filter(v=>v.importanza==="Essenziale"||v.importanza==="Importante").length;
-  const tra30=addDays(oggi,30), tappe=prossime.filter(e=>e.data<=tra30).length;
-  const kpi=(k,v,l)=>`<button type="button" class="kpi" data-door="${k}"><span class="v">${v}</span><span class="l">${l}</span></button>`;
-  $("#app").innerHTML=`
-  <section class="wrap"><div class="homehero"><div class="eyebrow">${T?"Ambiente team":"Area riservata"} <span class="bcsep">/</span> ${esc(new Date().toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long",year:"numeric"}))}</div>
-    <h1>${saluto}. ${T?"Ecco cosa c'è da approvare.":"Ecco il quadro normativo della settimana."}</h1>
-    <p>${T?"Dall'ambiente team si approvano, correggono e scartano le voci prima che arrivino al cliente.":"L'alert normativo, i framework, l'evoluzione delle norme, le policy interne e le sanzioni del settore, in un unico punto."}</p>
-    <div class="kpistrip">${kpi("alert",diSett.length,T?`voci da approvare${sett?` · settimana <b>${esc(sett)}</b>`:""}`:`voci della settimana${sett?` <b>${esc(sett)}</b>`:""}`)}${kpi("alert",rilev,"essenziali o importanti")}${kpi("iter",tappe,prossime[0]?`tappe di iter nei prossimi 30 giorni · prossima <b>${fmtD(prossime[0].data,{day:"numeric",month:"short"})}</b>`:"tappe di iter nei prossimi 30 giorni")}${kpi("framework",arrivo,`framework in arrivo su ${fw.length}`)}</div>
-    </div></section>
-  <section class="wrap"><h2 class="sect" style="margin-top:30px">Come si lavora con il sito <span>sei passi, dall'atto alla policy</span></h2>
-    <ol class="percorso">${[["alert","Alert normativo","Cosa è uscito: gli atti della settimana, già classificati.",T?att("lavoro")+att("auto"):pub("lavoro")+pub("auto"),T?"da approvare":"voci pubblicate"],
-      ["framework","Framework e temi","Dove si colloca: area, tema, framework, uffici e policy. Con la ricerca.",fw.length,`framework${arrivo?` · ${arrivo} in arrivo`:""}`],
-      ["iter","Iter normativi","Come evolve la norma: tappe passate e future.",iter.length,prossime[0]?`iter · prossima ${fmtD(prossime[0].data)}`:"iter"],
-      ["statistiche","Statistiche e previsioni","Quanto impattano i dati esterni su ogni tematica.",D.esterni?.colonne?.length??null,"dati esterni"],
-      ["sanzioni","Sanzioni","Cosa sanzionano le autorità e per quanto.",sz.length,euro?fmtEuro(euro):"provvedimenti"],
-      ["policy","Policy interne","Cosa cambiare nei documenti della banca.",pol.length,`documenti · ${mod.length} modifiche`]].map(([k,t,d,n,nt],i)=>`<li><button type="button" data-door="${k}"><span class="n">Passo ${i+1}</span><b>${t}</b><small>${d}</small>${n!=null?`<span class="pn"><strong>${n}</strong> ${esc(nt)}</span>`:""}</button></li>`).join("")}</ol></section>
-  <div class="wrap hub">
-    <section><h2 class="sect">Alert normativo <span>due tipologie: entra direttamente</span></h2><div class="doors">${aDoor("lavoro")}${aDoor("auto")}${T?door("strumenti","Strumenti","Importa e strumenti","Excel della settimana, tassonomia, nuova voce con Claude, export.",null,""):""}</div></section>
-    <section><h2 class="sect">Per la banca <span>come usare il sito nelle funzioni</span></h2><div class="doors">${door("guida","Guida","Guida per la banca","Il ciclo di conformità, chi usa ogni sezione e quali documenti si producono.",null,"")}${door("framework","Analisi","Framework e temi","Matrice di conformità: norme, obblighi, uffici e policy per ogni framework.",fw.length,"framework")}${door("policy","Adeguamento","Policy interne","Documenti della banca da aggiornare e modifiche aperte.",pol.length,"documenti")}</div></section>
-  </div>`;
-}
+/* renderHome: la versione valida è più in basso (copia vecchia tolta il 07/12/2026) */
 
 /* ===================== Pagine di lavoro ===================== */
-const PAGINE={alert:"Regulatory alert",framework:"Framework e tematiche",iter:"Regulatory pipeline",statistiche:"Analytics e forecast",sanzioni:"Enforcement",processi:"Process mapping",policy:"Policy management",guida:"Playbook"};
+const PAGINE={alert:"Alert normativo",framework:"Framework e tematiche",iter:"Iter normativo",statistiche:"Statistiche e previsioni",sanzioni:"Sanzioni",processi:"Mappa dei processi",policy:"Gestione delle policy",guida:"Guida operativa"};
 const ICONE={dora:'<path d="M12 3l8 4v5c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V7z"/><path d="M8.5 12.5h7M12 9v7"/>',processi:'<rect x="2" y="3" width="6" height="5" rx="1"/><rect x="16" y="3" width="6" height="5" rx="1"/><rect x="9" y="16" width="6" height="5" rx="1"/><path d="M8 5.5h8M5 8v4h14V8M12 12v4"/>',home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',alert:'<path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',framework:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',statistiche:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',iter:'<circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12h3M14 12h3"/>',policy:'<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8 13h8M8 17h5"/>',sanzioni:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',guida:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6M9 11h6"/>',qualita:'<path d="M4 19h16"/><path d="M7 16V10M12 16V6M17 16v-4"/>',strumenti:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>'};
 const ico=k=>ICONE[k]?`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONE[k]}</svg>`:"";
-const ALTRE={notizie:"Regulatory news",scadenzario:"Compliance calendar"};       // raggiungibili dal link, non più nel menu
+const ALTRE={notizie:"Notizie normative",scadenzario:"Scadenzario"};       // raggiungibili dal link, non più nel menu
 const ALERTT={lavoro:{nome:"Alert lavoro",desc:"L'alert redatto dal team: ogni voce è controllata e classificata prima della pubblicazione.",team:"Le voci del FILTRO LAVORO: controlla importanza, funzioni e segnalazioni, poi pubblica."},
   auto:{nome:"Alert automatico",desc:"L'alert prodotto dal filtro automatico su Gazzette e fonti, con impatto e uffici proposti.",team:"Le voci dell'alert automatico, con impatto, uffici e motivo proposti dal filtro."}};
 const tipoA=x=>x.alert==="auto"?"auto":"lavoro";
@@ -2386,15 +2362,15 @@ function fwNorm(x) {                     // le voci fuori dal FILTRO LAVORO usan
 }
 
 const teamMode=()=>S.isEditor&&S.modo==="team";
-const oggiISO=()=>new Date().toISOString().slice(0,10);
-const addDays=(iso,n)=>{ const d=new Date(iso+"T12:00:00"); d.setDate(d.getDate()+n); return d.toISOString().slice(0,10); };
+const oggiISO=()=>isoLocale();
+const addDays=(iso,n)=>{ const d=new Date(iso+"T12:00:00"); d.setDate(d.getDate()+n); return isoLocale(d); };
 const fmtEuro=v=>v>=1e6?(v/1e6).toLocaleString("it-IT",{maximumFractionDigits:1})+" mln €":v.toLocaleString("it-IT",{maximumFractionDigits:0})+" €";
 const norm=s=>String(s||"").toLowerCase();
 function statoFw(f){ const o=oggiISO(); if(f.applicazione&&f.applicazione>o) return {k:"arrivo",t:"In arrivo",c:"mid"}; if(f.prossima) return {k:"cambia",t:"In applicazione, con novità",c:"acc"}; return {k:"vigore",t:"In applicazione",c:"lo"}; }
 function pageNav(cur){
   const T=S.modo==="team";
   $("#role").hidden=false; $("#role").className="role"+(T?" team":""); $("#role").textContent=T?"Team":"Vista cliente";
-  const nome=k=>k==="home"?"Home":k==="strumenti"?"Tools":k==="qualita"?(()=>{ const n=qlProblemi().length; return `Data quality${n?`<span class="navbadge" title="${n} dati da controllare">${n}</span>`:""}`; })():PAGINE[k];
+  const nome=k=>k==="home"?"Home":k==="strumenti"?"Strumenti":k==="qualita"?(()=>{ const n=qlProblemi().length; return `Qualità dei dati${n?`<span class="navbadge" title="${n} dati da controllare">${n}</span>`:""}`; })():PAGINE[k];
   $("#nav").innerHTML=GRUPPI.filter(([g])=>g!=="Redazione"||teamMode()).map(([g,ks])=>`${g?`<div class="navgrp" aria-hidden="true">${g==="Redazione"?"Back office":g}</div>`:""}`+ks.map(k=>k==="home"?`<button type="button" data-home="1" aria-current="${cur==="home"}">${ico("home")}Home</button>`:`<button type="button" data-door="${k}" aria-current="${k===cur}">${ico(k)}${nome(k)}</button>`).join("")+(g.startsWith("3")?`<button type="button" data-raapri="1" aria-current="${cur==="ra"}">${ico("ra")}Risk assessment</button>`:"")).join("")+doraNavHTML(cur);
   if(S.doraMenu&&!DORA_D&&!DORA_ERR) doraCarica();
   sideFoot();
@@ -2424,7 +2400,11 @@ let DORA_D=null, DORA_ERR=false;
    o un risk assessment si sceglie il perimetro; gli obblighi con il campo «perimetri» si filtrano di conseguenza. */
 const PERIMETRI_SITO=[["banca","Banche (enti creditizi)"],["ip","Istituti di pagamento"],["aisp","Prestatori di servizi di informazione sui conti"],["imel","IMEL"],["bancoposta","Bancoposta"],["sim","SIM"],["sgr","SGR e gestori"],["sedi","Sedi di negoziazione"],["ccp_csd","CCP e depositari centrali"],["tr","Repertori di dati"],["drsp","Fornitori di servizi di comunicazione dati"],["casp","Cripto-attività"],["crowd","Crowdfunding"],["cra","Agenzie di rating"],["bmk","Amministratori di indici critici"],["assicurazione","Imprese di assicurazione"],["int_ass","Intermediari assicurativi"],["fondi_pensione","Fondi pensione"],["intermediari","Intermediari finanziari (art. 106 TUB)"],["semplificato","Entità con quadro semplificato DORA (art. 16)"]];
 function perVale(x,pid){ if(!x.perimetri) return true; if((x.perimetri_esclusi||[]).includes(pid)) return false; return x.perimetri.includes("tutti")||x.perimetri.includes(pid); }
-async function doraCarica(){ if(DORA_D||DORA_ERR) return; try{ DORA_D=await (await fetch("dati/legal_dora.json")).json(); }catch(e){ DORA_ERR=true; } render(); }
+async function doraCarica(){ if(DORA_D||DORA_ERR||doraCarica.busy) return; doraCarica.busy=true;
+  try{ const r=await fetch("dati/legal_dora.json"); if(!r.ok) throw new Error("HTTP "+r.status); const d=await r.json();
+    for(const a of d.adempimenti||[]) if(!Array.isArray(a.punti)||!a.punti.length) a.punti=[{norma:a.norma||"",rif:a.articolo||"",testo:"",estratto:"",url:""}];   // una voce senza punti non deve bloccare la pagina
+    DORA_D=d; }catch(e){ console.warn("DORA:",e); DORA_ERR=true; } doraCarica.busy=false; render(); }
+document.addEventListener("click",e=>{ if(e.target.closest?.("[data-doraretry]")){ DORA_ERR=false; render(); } });
 function doraPerNome(pid){ return (DORA_D?.perimetri||[]).find(p=>p.id===pid)?.nome || (PERIMETRI_SITO.find(x=>x[0]===pid)||[])[1] || pid; }
 function doraVale(a,pid){ const P=a.perimetri||["tutti"]; if((a.perimetri_esclusi||[]).includes(pid)) return false; return P.includes("tutti")||P.includes(pid); }
 /* ===================== DORA · Consulenza (05/12/2026) =====================
@@ -2506,7 +2486,7 @@ function doraNavHTML(cur){
 function renderDora(){
   pageNav("dora");
   if(!DORA_D&&!DORA_ERR){ doraCarica(); $("#app").innerHTML=`<div class="wrap loading">Carico la legal inventory DORA…</div>`; return; }
-  if(DORA_ERR){ $("#app").innerHTML=`<div class="wrap"><div class="empty" style="margin-top:30px"><strong>Dati DORA non disponibili</strong>Il file della legal inventory non si è caricato. Riprova più tardi.</div></div>`; return; }
+  if(DORA_ERR){ $("#app").innerHTML=`<div class="wrap"><div class="empty" style="margin-top:30px"><strong>Dati DORA non disponibili</strong>Il file della legal inventory non si è caricato. <button class="btn sm" type="button" data-doraretry="1">Riprova</button></div></div>`; return; }
   if(!DX.loaded){ dxLoad(); $("#app").innerHTML=`<div class="wrap loading">Carico il vostro profilo DORA…</div>`; return; }
   if(!DX.st){ $("#app").innerHTML=`<div class="wrap loading">Carico il vostro profilo DORA…</div>`; return; }
   const st=DX.st, profilo=!st.per||DX.tab==="profilo";
@@ -2850,7 +2830,7 @@ document.addEventListener("change",e=>{
 document.addEventListener("input",e=>{
   const t=e.target, d=t.dataset||{};
   if(d.dxi&&DX.inc){ DX.inc[d.dxi]=t.type==="checkbox"?t.checked:t.value; dxIncCalc(); return; }
-  if(t.id==="dx-q"||t.id==="dx-dq"){ const k=t.id==="dx-q"?"q":"dq"; DX[k]=t.value; clearTimeout(DX.qT); DX.qT=setTimeout(()=>{ const pos=t.selectionStart; render(); const q=$("#"+t.id); if(q){ q.focus(); try{ q.setSelectionRange(pos,pos); }catch(er){} } },250); return; }
+  if(t.id==="dx-q"||t.id==="dx-dq"){ const k=t.id==="dx-q"?"q":"dq"; DX[k]=t.value; if(e.isComposing) return; clearTimeout(DX.qT); DX.qT=setTimeout(()=>{ const pos=t.selectionStart; render(); const q=$("#"+t.id); if(q){ q.focus(); try{ q.setSelectionRange(pos,pos); }catch(er){} } },250); return; }
   if(t.id==="dx-domanda"){ DX.bozza=t.value; return; }
 });
 document.addEventListener("toggle",e=>{ const el=e.target; if(!el.dataset) return;
@@ -2916,12 +2896,12 @@ function timeline(it,pts,sel,da,a){
 }
 function pgIter(){
   const D=S.dati.iter; const o=oggiISO();
-  if(!D||D.vuoto||!D.iter) return pagehead("iter","Regulatory pipeline","Ogni norma dalla proposta agli aggiornamenti dopo la pubblicazione.")+`</section><div class="wrap work">${vuotoDati("Gli iter")}</div>`;
+  if(!D||D.vuoto||!D.iter) return pagehead("iter","Iter normativo","Ogni norma dalla proposta agli aggiornamenti dopo la pubblicazione.")+`</section><div class="wrap work">${vuotoDati("Gli iter")}</div>`;
   const it=S.pg.open&&D.iter.find(i=>i.nome===S.pg.open);
   if(it) return iterDettaglio(it,D);
   const q=norm(S.pg.q);
   const list=D.iter.filter(it=>!q||norm(it.nome+" "+it.norma+" "+(it.sintesi||"")+" "+it.eventi.map(e=>e.evento+" "+e.atto).join(" ")).includes(q)).sort((a,b)=>(a.ordine??99)-(b.ordine??99));
-  return pagehead("iter","Regulatory pipeline","Ogni norma dall'inizio (proposta, negoziato, pubblicazione) fino agli aggiornamenti dopo la pubblicazione: entrata in vigore, recepimento in Italia, atti delegati, modifiche e possibili sviluppi.",D)+`
+  return pagehead("iter","Iter normativo","Ogni norma dall'inizio (proposta, negoziato, pubblicazione) fino agli aggiornamenti dopo la pubblicazione: entrata in vigore, recepimento in Italia, atti delegati, modifiche e possibili sviluppi.",D)+`
     <div class="pagebar">${pgSearch("Cerca norma, atto, evento…")}</div></section>
     <div class="wrap work">${q?"":scadenzeTop()}<h2 class="sect">All pipelines</h2><div class="iterlist">${list.length?list.map(it=>{ const pts=puntiIter(it), nx=pts.find(e=>e.data>=o&&!e.agg), [da]=finestra(pts,false), ult=[...pts].reverse().find(p=>p.data<o&&!p.agg);
       return `<button type="button" class="iterpick" data-iterapri="${esc(it.nome)}"><span class="k">${esc(it.norma)}</span><b>${esc(it.nome)}</b>${timeline(it,pts,null,da,pts.length-1)}
@@ -3368,7 +3348,7 @@ function esAssTabella(E,tem,righe,sel){
 
 function pgStatistiche(){
   const E=esD(), f=S.pg.f, P=S.dati.ra_prova?.ambiti?S.dati.ra_prova:null;
-  const head=pagehead("statistiche","Analytics e forecast","Quanto pesano su ogni tematica i dati esterni, con più peso ai cambiamenti normativi e alle sanzioni. Impatto da 1 a 100; sotto, i dati di contesto che valgono per tutto il settore.",E);
+  const head=pagehead("statistiche","Statistiche e previsioni","Quanto pesano su ogni tematica i dati esterni, con più peso ai cambiamenti normativi e alle sanzioni. Impatto da 1 a 100; sotto, i dati di contesto che valgono per tutto il settore.",E);
   if(!E||!P) return head+`</section><div class="wrap work">${vuotoDati("I dati esterni")}</div>`;
   const tem=f.estem&&esAmbiti()[f.estem]?f.estem:"", vista=f.esvista||"rel", righe=vista==="ass"?esAssRighe(E,tem):esRighe(E,tem), cols=E.colonne;
   const gruppi=[]; cols.forEach(c=>{ const g=gruppi[gruppi.length-1]; if(g&&g[0]===c.gruppo) g[1]++; else gruppi.push([c.gruppo,1]); });
@@ -3378,7 +3358,7 @@ function pgStatistiche(){
       <div class="fwhmhead"><div><h2 id="eshmh">${tem?`<button type="button" class="linkbtn esback" data-estem="">Tutte le tematiche</button> <span aria-hidden="true">›</span> ${esc(tem)}`:"External data impact per tematica"}</h2>
         <label class="esvista">Tabella <select data-esvista aria-label="Tabella da vedere"><option value="rel" ${vista==="rel"?"selected":""}>Ordine di priorità (confronto tra tematiche)</option><option value="ass" ${vista==="ass"?"selected":""}>Rischio assoluto e probabilità di sanzione</option></select></label>
         <p class="sub">${tem?`Gli ambiti della tematica, con i suoi pesi. Le colonne con i dati del sito sono confrontate con tutti i ${Object.keys(P.ambiti).length} ambiti. Clicca un ambito per vedere da dove viene ogni numero.`:`Ogni casella dice quanto quel dato pesa sulla tematica, da 1 a 100; «–» vuol dire che il dato non è pertinente e non entra nel calcolo. L'impatto unisce la media pesata (cambiamenti e sanzioni valgono il 70% dei pesi) e il segnale di evento più forte. Clicca una tematica per vederne gli ambiti e i pesi.`}</p></div></div>
-      ${teamMode()?(()=>{ const q=qlProblemi(); return q.length?`<div class="esqual"><span><b>${q.length}</b> dati da controllare: ${q.slice(0,3).map(r=>esc(r.nome)).join(", ")}${q.length>3?"…":""}</span><button type="button" class="btn sm" data-door="qualita">Apri Data quality</button></div>`:""; })():""}
+      ${teamMode()?(()=>{ const q=qlProblemi(); return q.length?`<div class="esqual"><span><b>${q.length}</b> dati da controllare: ${q.slice(0,3).map(r=>esc(r.nome)).join(", ")}${q.length>3?"…":""}</span><button type="button" class="btn sm" data-door="qualita">Apri Qualità dei dati</button></div>`:""; })():""}
       ${tem?esPesiHtml(E,tem):""}
       ${vista==="ass"?esAssTabella(E,tem,righe,sel):`      <div class="fwhmscroll"><table class="fwhmt eshmt"><thead>
         <tr><th rowspan="2" class="fwrh">${tem?"Ambito":"Tematica"}</th><th rowspan="2" class="fwind">Impatto complessivo</th>${gruppi.map(([g,n])=>`<th colspan="${n}" class="fwgh">${esc(g)}</th>`).join("")}</tr>
@@ -3468,7 +3448,7 @@ function renderQualita(){
   const R=qlRighe(), ko=R.filter(r=>r.stato==="ko"), wa=R.filter(r=>r.stato==="warn"), chip=k=>`<span class="fwlv ${QL_LIV[k][1]}">${QL_LIV[k][0]}</span>`;
   const gruppi=[...new Set(R.map(r=>r.gruppo))];
   const rq=S.qlRich;
-  $("#app").innerHTML=`<section class="wrap head"><div class="eyebrow team">Ambiente team · Redazione</div><div class="headrow"><h1>Data quality</h1><div class="qlbtn"><button type="button" class="btn primary" data-qlagg="1" ${S.qlBusy?"disabled":""}>${S.qlBusy?"Aggiornamento…":"Aggiorna i dati"}</button><small>${rq?`Ultima richiesta: ${new Date(rq.richiesto).toLocaleString("it-IT",{dateStyle:"short",timeStyle:"short"})} · ${rq.n} dati da aggiornare inviati al giro del PC`:"Ricarica i dati del sito, rifà i controlli e invia al giro del PC l'elenco di cosa aggiornare"}</small></div></div>
+  $("#app").innerHTML=`<section class="wrap head"><div class="eyebrow team">Ambiente team · Redazione</div><div class="headrow"><h1>Qualità dei dati</h1><div class="qlbtn"><button type="button" class="btn primary" data-qlagg="1" ${S.qlBusy?"disabled":""}>${S.qlBusy?"Aggiornamento…":"Aggiorna i dati"}</button><small>${rq?`Ultima richiesta: ${new Date(rq.richiesto).toLocaleString("it-IT",{dateStyle:"short",timeStyle:"short"})} · ${rq.n} dati da aggiornare inviati al giro del PC`:"Ricarica i dati del sito, rifà i controlli e invia al giro del PC l'elenco di cosa aggiornare"}</small></div></div>
     <p class="lede">Per ogni dato usato dal sito: quanto è aggiornato, quanto è attendibile e se è abbastanza ampio. Un dato è in regola solo se lo è su tutti e tre. Regole: aggiornamento in regola se il dato ha meno giorni della sua cadenza, da controllare fino al doppio, problema oltre; per le fonti annuali conta la data in cui è attesa la nuova edizione. Attendibilità: fonte ufficiale, di settore o stima. Quantità: confronto con una soglia minima per ogni dato. In fondo trovi provenienza, pesi e verifica delle fonti esterne usate in Analytics.</p>
     <div class="kpis"><div class="stat"><div class="n">${R.length}</div><div class="l">Dati controllati</div></div><div class="stat"><div class="n" style="color:var(--lo)">${R.length-ko.length-wa.length}</div><div class="l">In regola</div></div><div class="stat"><div class="n">${wa.length}</div><div class="l">Da controllare</div></div><div class="stat"><div class="n" style="color:var(--hi)">${ko.length}</div><div class="l">Problemi</div></div></div></section>
   <div class="wrap work qlv">
@@ -3486,7 +3466,7 @@ function renderQualita(){
 
 function pgStatisticheVecchia(){
   const D=S.dati.statistiche;
-  if(!D||D.vuoto||!D.serie) return pagehead("statistiche","Analytics e forecast","Temi caldi oggi e nei prossimi mesi.")+`</section><div class="wrap work">${vuotoDati("Le statistiche")}</div>`;
+  if(!D||D.vuoto||!D.serie) return pagehead("statistiche","Statistiche e previsioni","Temi caldi oggi e nei prossimi mesi.")+`</section><div class="wrap work">${vuotoDati("Le statistiche")}</div>`;
   const C=calcolaStat2(), {righe,fonti,PREV,A}=C, sez=S.pg.f.sez||"Compliance", SZ=D.sezioni, o=oggiISO();
   const peso=r=>sez==="Tutte"?1:(SZ[sez]||{})[r.tema]||0;
   const lista=righe.filter(r=>peso(r)>0).map(r=>({...r,score:Math.round(r.prio*(sez==="Tutte"?1:(.5+.5*peso(r))))})).sort((a,b)=>b.score-a.score);
@@ -3496,7 +3476,7 @@ function pgStatisticheVecchia(){
   const entro12=prevSez.filter(p=>p.data<=addDays(o,365)).length;
   const sezioni=["Tutte",...Object.keys(SZ)];
   const top10=[...righe].sort((a,b)=>b.prio-a.prio).slice(0,10);
-  return pagehead("statistiche","Analytics e forecast",`Cosa cambierà nei prossimi mesi e dove concentrare controlli e implementazioni. Le previsioni sono puntuali e ognuna ha i suoi dati e le sue fonti; il calcolo usa solo il presente (ultime settimane) e i segnali sul futuro, mentre il passato resta come informazione.`,D)+`
+  return pagehead("statistiche","Statistiche e previsioni",`Cosa cambierà nei prossimi mesi e dove concentrare controlli e implementazioni. Le previsioni sono puntuali e ognuna ha i suoi dati e le sue fonti; il calcolo usa solo il presente (ultime settimane) e i segnali sul futuro, mentre il passato resta come informazione.`,D)+`
     <div class="sezbar" role="group" aria-label="Funzione della banca">${sezioni.map(x=>`<button type="button" data-sez="${esc(x)}" aria-pressed="${x===sez}">${esc(x)}</button>`).join("")}</div>
     <div class="kpis">
       <div class="stat"><div class="n">${prevSez.length}</div><div class="l">Previsioni per ${esc(sez==="Tutte"?"la banca":sez)}</div></div>
@@ -4108,12 +4088,12 @@ function pgFrameworkVecchia(){
 /* ---------- Notizie e vigilanza ---------- */
 function pgNotizie(){
   const D=S.dati.notizie;
-  if(!D||D.vuoto||!D.righe) return pagehead("notizie","Regulatory news","Cosa annunciano le autorità e cosa succede nel settore.")+`</section><div class="wrap work">${vuotoDati("Le notizie")}</div>`;
+  if(!D||D.vuoto||!D.righe) return pagehead("notizie","Notizie normative","Cosa annunciano le autorità e cosa succede nel settore.")+`</section><div class="wrap work">${vuotoDati("Le notizie")}</div>`;
   const q=norm(S.pg.q), fr=S.pg.f.ril||"", ff=S.pg.f.fonte||"", fa=S.pg.f.area||"";
   const rows=D.righe.filter(n=>(!q||norm(n.titolo+" "+n.sintesi+" "+n.fonte+" "+n.norme).includes(q))&&(!fr||n.rilevanza===fr)&&(!ff||n.fonte===ff)&&(!fa||n.area===fa));
   const g={}; rows.forEach(n=>(g[n.data]=g[n.data]||[]).push(n));
   const ordR={Essenziale:0,Importante:1,Utile:2,Contesto:3};
-  return pagehead("notizie","Regulatory news",`Le notizie lette dalle fonti nelle ultime 6 settimane (${D.righe.length}), dalla più recente. Il colore indica la rilevanza data dal filtro.`,D)+`
+  return pagehead("notizie","Notizie normative",`Le notizie lette dalle fonti nelle ultime 6 settimane (${D.righe.length}), dalla più recente. Il colore indica la rilevanza data dal filtro.`,D)+`
     <div class="pagebar">${pgSearch("Cerca titolo, fonte, norma…")}${pgSelect("ril","Rilevanza",["Essenziale","Importante","Utile","Contesto"])}${pgSelect("fonte","Fonte",uniq(D.righe.map(n=>n.fonte)))}${pgSelect("area","Area",uniq(D.righe.map(n=>n.area)))}</div></section>
     <div class="wrap work">${rows.length?Object.entries(g).map(([d,xs])=>`<section class="day"><h2>${fmtD(d,{weekday:"long",day:"numeric",month:"long"})}<span>${xs.length} ${xs.length===1?"notizia":"notizie"}</span></h2><div class="news">
       ${xs.sort((a,b)=>(ordR[a.rilevanza]??9)-(ordR[b.rilevanza]??9)).map(n=>`<article class="newsitem" data-r="${esc(n.rilevanza)}"><span class="stripe"></span><div class="body">
@@ -4179,7 +4159,7 @@ function szTop(base){ const oggi=oggiISO(); let gg=14, xs=[];
     ${xs.length?`<div class="sztop">${xs.map(x=>`<article><small>${esc(x.autorita)} · ${fmtD(x.pubblicazione||x.data)}</small><b class="imp">${x.importo?fmtEuro(x.importo):"—"}</b>${!x.importo&&x.noteImporto?`<p>${esc(x.noteImporto)}</p>`:""}<h4>${esc(x.soggetto)}</h4><p>${esc(x.violazione||"")}${x.tipoSoggetto?" · "+esc(x.tipoSoggetto):""}</p>${x.ambiti?.length?`<p>${esc(szAmb(x))}</p>`:""}${safeLink(x.link)?`<a href="${esc(x.link)}" target="_blank" rel="noopener noreferrer">Apri il provvedimento ↗</a>`:""}</article>`).join("")}</div>`:`<div class="empty">Nessuna sanzione pubblicata negli ultimi 30 giorni.</div>`}</section>`; }
 function pgSanzioni(){
   const D=S.dati.sanzioni;
-  if(!D||D.vuoto||!D.righe) return pagehead("sanzioni","Enforcement monitor","Provvedimenti verso banche e intermediari.")+`</section><div class="wrap work">${vuotoDati("Le sanzioni")}</div>`;
+  if(!D||D.vuoto||!D.righe) return pagehead("sanzioni","Sanzioni","Provvedimenti verso banche e intermediari.")+`</section><div class="wrap work">${vuotoDati("Le sanzioni")}</div>`;
   const f=S.pg.f, q=norm(S.pg.q), M=k=>f["m_"+k]||[], tem=x=>((x.ambiti||[])[0]||"").split("||")[0];
   const mn=f.imin!==""&&f.imin!=null?+f.imin:null, mxi=f.imax!==""&&f.imax!=null?+f.imax:null;
   const base=f.nopf?D.righe.filter(x=>!(["Persona fisica o emittente","Società di revisione","Altro"].includes(x.tipoSoggetto)&&x.perimetroBancario!==true)):D.righe;
@@ -4188,7 +4168,7 @@ function pgSanzioni(){
   const euro=rows.reduce((a,x)=>a+(x.importo||0),0);
   const vv=uniq(D.righe.map(x=>x.violazione)), ss=uniq(D.righe.map(x=>x.tipoSoggetto)), yy=uniq(D.righe.map(x=>(x.data||"").slice(0,4))).reverse(), tt=uniq(D.righe.map(tem));
   const filtri=["aut","viol","sogg","anno","tem"].some(k=>M(k).length)||mn!=null||mxi!=null||q;
-  return pagehead("sanzioni","Enforcement monitor","Provvedimenti delle autorità verso banche, intermediari, SIM, SGR, istituti di pagamento e loro esponenti, presi dalle pagine ufficiali. Servono a capire cosa controllano davvero le autorità.",D)+`
+  return pagehead("sanzioni","Sanzioni","Provvedimenti delle autorità verso banche, intermediari, SIM, SGR, istituti di pagamento e loro esponenti, presi dalle pagine ufficiali. Servono a capire cosa controllano davvero le autorità.",D)+`
 </section>
     <div class="wrap work">${szAndamento(base)}
     ${szTop(base)}${szControlli(D)}
@@ -4205,11 +4185,11 @@ function pgSanzioni(){
 /* ---------- Policy interne ---------- */
 function pgPolicy(){
   const D=S.dati.policy;
-  if(!D||D.vuoto) return pagehead("policy","Policy management","Inventario dei documenti della banca e modifiche richieste dalle norme.")+`</section><div class="wrap work">${vuotoDati("Le policy")}</div>`;
+  if(!D||D.vuoto) return pagehead("policy","Gestione delle policy","Inventario dei documenti della banca e modifiche richieste dalle norme.")+`</section><div class="wrap work">${vuotoDati("Le policy")}</div>`;
   const pol=D.righe||[], mod=D.modifiche||[], k=r=>Object.keys(r);
   const tab=(rows,vuoto)=>rows.length?`<div class="tbl flat"><table><thead><tr>${k(rows[0]).map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${k(rows[0]).map(h=>`<td>${/^\d{4}-\d{2}-\d{2}$/.test(r[h]||"")?fmtD(r[h]):esc(r[h])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:`<div class="empty">${vuoto}</div>`;
   const esempio=pol.length&&pol.every(r=>/esempio/i.test(JSON.stringify(r)));
-  return pagehead("policy","Policy management","Quando un atto entra nell'alert, i suoi framework indicano quali documenti interni guardare; qui si annota cosa cambiare e entro quando.",D)+`</section>
+  return pagehead("policy","Gestione delle policy","Quando un atto entra nell'alert, i suoi framework indicano quali documenti interni guardare; qui si annota cosa cambiare e entro quando.",D)+`</section>
     <div class="wrap work">
       <div class="panel"><h2>Policy inventory</h2><p class="sub">${esempio?"Per ora c'è solo la riga di esempio: serve l'elenco reale di policy, regolamenti e procedure della banca (titolo, owner, versione, framework).":"Policy, regolamenti e procedure con i framework collegati."}</p>${tab(pol,"<strong>Inventario vuoto</strong>Serve l'elenco dei documenti della banca.")}</div>
       <div class="panel"><h2>Pending changes</h2><p class="sub">Atto, documento, sezione, modifica proposta, ufficio e scadenza. Per ogni modifica si può chiedere il parere del Compliance Manager e del CdA.</p>${tab(mod,"<strong>Nessuna modifica aperta</strong>Le modifiche si aggiungono quando un atto pubblicato tocca un documento dell'inventario.")}</div>
@@ -4230,7 +4210,7 @@ function pgScadenzario(){
   const rows=scadenze().filter(x=>x.data>=o&&x.data<=fine&&(!ft||x.tipo===ft)&&(!q||norm(x.titolo+" "+x.sotto).includes(q)));
   const g={}; rows.forEach(x=>{ const m=x.data.slice(0,7); (g[m]=g[m]||[]).push(x); });
   const chipT={"Applicazione":"mid","Scadenza di legge":"hi","Framework":"acc","Tappa iter":""};
-  return pagehead("scadenzario","Compliance calendar","Date di applicazione dei framework, termini di legge delle voci pubblicate e tappe previste degli iter, in un unico calendario.",null)+`
+  return pagehead("scadenzario","Scadenzario","Date di applicazione dei framework, termini di legge delle voci pubblicate e tappe previste degli iter, in un unico calendario.",null)+`
     <div class="pagebar">${pgSearch("Cerca norma, atto…")}<select id="pf-oriz" data-pgf="oriz" aria-label="Orizzonte">${["3 mesi","6 mesi","12 mesi","24 mesi"].map(x=>`<option ${x===orizzonte?"selected":""}>${x}</option>`).join("")}</select>${pgSelect("tipo","Tipo",["Applicazione","Scadenza di legge","Framework","Tappa iter"])}</div></section>
     <div class="wrap work">${rows.length?Object.entries(g).map(([m,xs])=>`<section class="month"><h2>${new Date(m+"-15T12:00:00").toLocaleDateString("it-IT",{month:"long",year:"numeric"})}</h2>
       ${xs.map(x=>{ const gg=Math.round((new Date(x.data+"T12:00:00")-new Date(o+"T12:00:00"))/864e5); return `<div class="due-row"><span class="when">${fmtD(x.data,{day:"numeric",month:"short"})}<small>${gg===0?"oggi":gg===1?"domani":"tra "+gg+" giorni"}</small></span><span style="min-width:0"><b>${esc(x.titolo)}</b><p>${esc(x.sotto)}</p></span><span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><span class="chip ${chipT[x.tipo]||""}">${esc(x.tipo)}</span>${x.dav?`<span class="chip unv">da verificare</span>`:""}</span></div>`; }).join("")}</section>`).join("")
@@ -4344,7 +4324,7 @@ function renderTeam(){
   if(S.onlyWarn) shown=shown.filter(b=>controlla(b.campi).length||(b.segnalazioni||[]).length);
   shown.sort(sortImp);
   const conWarn=base.filter(b=>controlla(b.campi).length||(b.segnalazioni||[]).length).length;
-  const titles={attesa:["Review & sign-off","Solo le voci della settimana corrente. Ogni voce arriva al cliente dopo l'approvazione del team: controlla importanza, funzioni impattate e segnalazioni, poi approva."],
+  const titles={attesa:["Revisione e approvazione","Solo le voci della settimana corrente. Ogni voce arriva al cliente dopo l'approvazione del team: controlla importanza, funzioni impattate e segnalazioni, poi approva."],
     approvate:["Published items","Voci della settimana corrente visibili nell'ambiente cliente. Puoi correggerle o ritirarle dalla pubblicazione."],
     archivio:["Archive","Voci delle settimane precedenti, approvate e archiviate. Restano visibili nell'ambiente cliente."],
     scartate:["Voci scartate","Non vengono pubblicate. Puoi rimetterle in approvazione."]}[S.teamTab];
@@ -4402,7 +4382,7 @@ function renderRiepilogo(){
   const cella=(v,cls="")=>`<td class="num ${cls}">${v?`<b>${v}</b>`:`<span class="zero">0</span>`}</td>`;
   $("#app").innerHTML=`
   <section class="wrap head">
-    <div class="headrow"><div><div class="eyebrow team">Ambiente team · Regulatory alert</div>
+    <div class="headrow"><div><div class="eyebrow team">Ambiente team · Alert normativo</div>
     <h1>Weekly overview</h1><p class="lede">Le pubblicazioni della settimana corrente${D.sett.length?` (${D.sett.map(esc).join(" e ")})`:""} per tematica: quante sono, quante superano 50 di utilità e quante contengono norme che cambiano le regole per la banca.</p></div></div>
     <div class="tabs" role="group" aria-label="Stato delle voci" style="margin-top:14px"><button type="button" data-ttab="riepilogo" aria-pressed="true">Weekly overview</button>${[["attesa","Da approvare"],["approvate","Pubblicate"],["archivio","Archivio"],["scartate","Scartate"]].map(([k,l])=>`<button type="button" data-ttab="${k}" aria-pressed="false">${l}</button>`).join("")}</div>
     ${funzBar(S.bozze.filter(b=>b.campi&&!b.archivio&&(b.stato==="in_attesa"||b.stato==="approvata")))}${FUNZ_SEL?`<p class="sub" style="margin-top:6px">Vista per <b>${esc(FUNZ_SEL)}</b>: solo le pubblicazioni che riguardano questa funzione.</p>`:""}
@@ -4566,11 +4546,11 @@ function allegatoDa(c){
 function renderStrumenti(){
   const T=S.tassonomia, I=S.imp, N=S.nuova;
   $("#app").innerHTML=`
-  <section class="wrap head"><div class="eyebrow team">Ambiente team · Tools</div><h1>Data import e tools</h1>
+  <section class="wrap head"><div class="eyebrow team">Ambiente team · Tools</div><h1>Importazione dati e strumenti</h1>
     <p class="lede">Carica il file della settimana, aggiorna la tassonomia, prepara nuove voci con Claude ed esporta l'alert pubblicato.</p></section>
   <div class="wrap" style="padding-block:20px 64px"><div class="panels">
     <div class="panel wide">
-      <h2>Weekly import (Excel)</h2>
+      <h2>Import settimanale (Excel)</h2>
       <p class="sub">Lo stesso file che produce il giro dell'alert (colonne Tipo, ID, Tematica… Allegato). Le voci entrano «Da approvare» con importanza e funzioni proposte; le righe divisorie e quelle senza ID vengono saltate, gli spazi in eccesso corretti.</p>
       <label class="form" style="margin-bottom:10px;max-width:360px">Il file è<select id="imp-tipo"><option value="lavoro" ${S.impTipo!=="auto"?"selected":""}>Alert lavoro (FILTRO LAVORO)</option><option value="auto" ${S.impTipo==="auto"?"selected":""}>Alert automatico</option></select></label>
       <label class="drop" id="drop-x"><input type="file" id="file-x" accept=".xlsx,.xls,.xlsm"><b>Scegli il file Excel</b>oppure trascinalo qui</label>
@@ -4622,7 +4602,7 @@ function importPreview(I){
 function serialToISO(v){
   if(v==null||v==="") return "";
   if(typeof v==="number"){ const d=new Date(Date.UTC(1899,11,30)+Math.round(v)*864e5); return d.toISOString().slice(0,10); }
-  if(v instanceof Date) return v.toISOString().slice(0,10);
+  if(v instanceof Date) return isoDaExcel(v);
   const s=String(v).trim(); let m;
   if((m=s.match(/^(\d{4})-(\d{2})-(\d{2})/))) return `${m[1]}-${m[2]}-${m[3]}`;
   if((m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/))) return `${m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`; // testo gg/mm/aaaa (le date vere arrivano come numero)
@@ -4837,7 +4817,7 @@ document.addEventListener("click",async e=>{
   if(d.riept!=null){ S.riepAperte=S.riepAperte||{}; S.riepAperte[d.riept]=!S.riepAperte[d.riept]; const y=window.scrollY; render(); window.scrollTo(0,y); return; }
   if(d.open){ openDrawer(d.open); return; }
   if(d.letto){ setLetto(d.letto,d.val==="1"); if(S.openKey) renderDrawer(); return; }
-  if(d.readall){ const {list}=bankBase(); const n={...S.letti}; applyFacets(list.filter(v=>!S.letti[v.key]),facetDefs("banca")).forEach(v=>n[v.key]=new Date().toISOString().slice(0,10)); S.letti=n; ls.set("vp-letti",n); pendingLetti=n; flushLetti(); render(); return; }
+  if(d.readall){ const {list}=bankBase(); const n={...S.letti}; applyFacets(list.filter(v=>!S.letti[v.key]),facetDefs("banca")).forEach(v=>n[v.key]=isoLocale()); S.letti=n; ls.set("vp-letti",n); pendingLetti=n; flushLetti(); render(); return; }
   // team
   if(d.approve){ act(()=>approva(d.approve),"Voce approvata e pubblicata."); return; }
   if(d.scarta){ act(()=>salvaBozza(d.scarta,{stato:"scartata"}),"Voce scartata."); return; }
@@ -4911,8 +4891,10 @@ document.addEventListener("change",e=>{
 function editInput(t){ const d=t.dataset; if(d.field) S.edit.campi[d.field]=d.field==="Descrizione"?t.value:clean(t.value); if(d.ed) S.edit[d.ed]=t.value; const w=$("#drawer .checks-wrap"); if(w) w.innerHTML=checksHTML(); }
 document.addEventListener("input",e=>{
   const t=e.target;
-  if(t.id==="pq"){ S.pg.q=t.value; const pos=t.selectionStart; render(); const q=$("#pq"); if(q){ q.focus(); try{q.setSelectionRange(pos,pos);}catch(err){} } return; }
-  if(t.id==="q"){ S.q=t.value; S.confirmBulk=false; const pos=t.selectionStart; render(); const q=$("#q"); if(q){ q.focus(); try{q.setSelectionRange(pos,pos);}catch(err){} } return; }
+  if(t.id==="pq"||t.id==="q"){                                   // ricerche: si aggiorna 250 ms dopo l'ultimo tasto, non durante la composizione (accenti, suggerimenti)
+    if(t.id==="pq") S.pg.q=t.value; else { S.q=t.value; S.confirmBulk=false; }
+    if(e.isComposing) return; const id=t.id; clearTimeout(S._qT);
+    S._qT=setTimeout(()=>{ const q0=$("#"+id), pos=q0?q0.selectionStart:null; render(); const q=$("#"+id); if(q){ q.focus(); try{ if(pos!=null) q.setSelectionRange(pos,pos); }catch(err){} } },250); return; }
   if(S.edit&&(t.dataset.field||t.dataset.ed)&&t.tagName!=="SELECT"){ editInput(t); }
 });
 document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&S.openKey) closeDrawer();
@@ -5004,7 +4986,7 @@ function entra(){
 /* ===== v14: home ordinata per ciclo di conformità (sostituisce la home precedente) ===== */
 const RA_URL="#ra";
 ICONE.ra='<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>';
-renderHome=function(){
+function renderHome(){
   pageNav("home");
   const T=S.modo==="team", oggi=oggiISO(), D=S.dati;
   const att=t=>S.bozze.filter(b=>b.stato==="in_attesa"&&tipoA(b)===t).length, pub=t=>S.voci.filter(v=>tipoA(v)===t).length;
@@ -5096,22 +5078,11 @@ function prScala4(p) {                                  // porta un processo dal
   p.scala = 4; return true;
 }
 function prMemScala4(doc) { if (!doc || doc.scala === 4) return false; Object.values(doc.val || {}).forEach(v => { if (v.rp) { v.rp = PR_C54[v.rp] || v.rp; v.daConf = true; } if (v.ri) { v.ri = PR_C54[v.ri] || v.ri; v.daConf = true; } }); doc.scala = 4; return true; }
-function prCarica() {
-  if (PR._sub || !S.db) return; PR._sub = true; try { prMemCarica(); } catch (e) {}
-  S.db.collection("processi").onSnapshot(s => { PR._memIdx = {}; PR._loc = Object.fromEntries((PR.lista || []).map(x => [x.id, x])); PR.lista = s.docs.map(d => ({ ...JSON.parse(JSON.stringify(d.data())), id: d.id })).map(x => { if (prScala4(x) && S.isEditor) S.db.doc("processi/" + x.id).set(JSON.parse(JSON.stringify(x))).catch(() => {}); return x; })   /* i dati della base sono congelati: copia profonda, altrimenti le modifiche non si salvano */.sort((a, b) => String(a.nome).localeCompare(String(b.nome))); PR.lista = PR.lista.map(x => PR.dirty[x.id] && PR._loc?.[x.id] ? PR._loc[x.id] : x); PR.lista.forEach(x => { if (!PR.dirty[x.id]) prMaterializza(x); }); if (!_prT) PR.lista.forEach(x => { if (!PR.dirty[x.id]) PR.base[x.id] = JSON.stringify(x); }); PR.caricati = true; if (S.view === "processi") render(); },
-    () => { PR.caricati = true; if (S.view === "processi") render(); });
-}
+/* prCarica: la versione valida è più in basso (copia vecchia tolta il 07/12/2026) */
 const prCur = () => PR.lista.find(p => p.id === PR.sel);
 const prAtt = (p, id) => (p.attivita || []).find(a => a.id === id);
 let _prT = null;
-function prSalva(p, msg) {                           // salva il processo (tutto il documento), con una piccola attesa per gli edit rapidi
-  const b = PR.base[p.id]; if (b) { const st = PR.undo[p.id] = PR.undo[p.id] || []; if (st[st.length - 1] !== b) st.push(b); if (st.length > 40) st.shift(); }   // per «Annulla»: lo stato prima della modifica
-  p.aggiornato = oggiISO(); PR.base[p.id] = JSON.stringify(p); clearTimeout(_prT);
-  if (PR.auto === false) { PR.dirty[p.id] = true; if (msg) toast(msg + " Ricordati di salvare."); render(); return; }
-  PR.salvando = true; setTimeout(prStatoSalv, 0);
-  _prT = setTimeout(async () => { try { await S.db.doc("processi/" + p.id).set(JSON.parse(JSON.stringify(p))); _prT = null; PR.dirty[p.id] = false; PR.salvato[p.id] = new Date(); PR.salvando = false; prStatoSalv(); if (msg) toast(msg); } catch (e) { PR.salvando = false; prStatoSalv(); toast(e.code === "invalid_argument" ? "Non hai i permessi per modificare i processi." : "Salvataggio non riuscito: " + (e.message || e.code)); } }, 350);
-  render();
-}
+/* prSalva: la versione valida è più in basso (copia vecchia tolta il 07/12/2026) */
 const prNuovoId = (arr, pre) => { let n = /U$/.test(pre) ? arr.filter(x => String(x.id).startsWith(pre)).length + 1 : arr.length + 1; while (arr.some(x => x.id === `${pre}${String(n).padStart(2, "0")}`)) n++; return `${pre}${String(n).padStart(2, "0")}`; };
 
 /* ---------- calcoli: rischio inerente, efficacia dei presidi, residuo, segnali ---------- */
@@ -5476,7 +5447,7 @@ async function prImporta(file) {
   let rows = [];
   try { const wb = XLSX.read(await file.arrayBuffer(), { type: "array", cellDates: true }); rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: "" }); } catch (e) { toast("File non leggibile: usa CSV o Excel."); return; }
   const k = (r, ...n) => { const key = Object.keys(r).find(x => n.some(y => x.toLowerCase().replace(/\s+/g, " ").includes(y))); return key ? r[key] : ""; };
-  const data = v => v instanceof Date ? v.toISOString().slice(0, 10) : /^\d{4}-\d{2}-\d{2}/.test(String(v)) ? String(v).slice(0, 10) : (String(v).match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/) || []).length ? String(v).replace(/(\d{1,2})\/(\d{1,2})\/(\d{4}).*/, (m, d, mm, y) => `${y}-${mm.padStart(2, "0")}-${d.padStart(2, "0")}`) : "";
+  const data = v => v instanceof Date ? isoDaExcel(v) : /^\d{4}-\d{2}-\d{2}/.test(String(v)) ? String(v).slice(0, 10) : (String(v).match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/) || []).length ? String(v).replace(/(\d{1,2})\/(\d{1,2})\/(\d{4}).*/, (m, d, mm, y) => `${y}-${mm.padStart(2, "0")}-${d.padStart(2, "0")}`) : "";
   const esito = v => { const t = String(v).toLowerCase(); return t.includes("non") ? "non superato" : /rili|rilev|osserv/.test(t) ? "superato con rilievi" : t.includes("super") || t === "ok" ? "superato" : ""; };
   const ok = [], ko = [];
   rows.forEach(r => { const cod = String(k(r, "codice")).trim(), pz = p.presidi.find(z => z.codice.toLowerCase() === cod.toLowerCase() || z.id.toLowerCase() === cod.toLowerCase());
@@ -5496,7 +5467,7 @@ function prImportaConferma() {
 function pgProcessi() {
   prCarica();
   const p = prCur();
-  const head = pagehead("processi", "Process mapping e controlli", "Gli schemi dei processi della banca collegati al risk assessment: attività, adempimenti, rischi, presidi ex ante ed ex post e i risultati dei controlli.", null);
+  const head = pagehead("processi", "Mappa dei processi e controlli", "Gli schemi dei processi della banca collegati al risk assessment: attività, adempimenti, rischi, presidi ex ante ed ex post e i risultati dei controlli.", null);
   if (!PR.caricati) return head + `</section><div class="wrap work"><div class="loading">Carico i processi…</div></div>`;
   if (!p) return head + `</section><div class="wrap work">${PR.busy ? `<div class="prbusy">${prIco("ia", 20)}${esc(PR.busy)}</div>` : ""}${prElenco()}</div>`;
   const TABS = [["dashboard", "Dashboard", "dashboard"], ["schema", "Schema", "schema"], ["adempimenti", "Adempimenti e rischi", "adempimento"], ["valutazione", "Valutazione del rischio", "rischio"], ["presidi", "Presidi e controlli", "presidio"], ["incidenti", "Eventi e incidenti", "test"]];
@@ -5510,7 +5481,7 @@ function prElenco() {
     return `<button type="button" class="prcard" data-prsel="${esc(p.id)}"><span class="prcardh">${prIco("schema", 20)}<b>${esc(p.nome)}</b></span><small>${esc(p.descrizione || "")}</small>
       <span class="prcardk"><span>${(p.attivita || []).length} attività</span><span>${(p.adempimenti || []).length} adempimenti</span><span>${(p.presidi || []).length} presidi</span></span>
       <span class="prcardf"><span class="prdot" style="background:${c}"></span>rischio residuo ${mx ? lv + " (" + mx + ")" : "da valutare"}${ko ? ` · <b class="ko">${ko} segnali rossi</b>` : ""}</span></button>`; };
-  return `<h2 class="sect">Process library <span>${PR.lista.length ? PR.lista.length + " schemi" : "nessuno schema ancora"}</span></h2>
+  return `<h2 class="sect">Libreria dei processi <span>${PR.lista.length ? PR.lista.length + " schemi" : "nessuno schema ancora"}</span></h2>
     ${PR.lista.length ? `<div class="prgrid">${PR.lista.map(card).join("")}</div>` : ""}
     <h2 class="sect" style="margin-top:22px">New process <span>l'IA propone, tu correggi: ogni elemento proposto resta segnato «IA» finché non lo confermi</span></h2>
     <div class="prnew">
@@ -5594,8 +5565,7 @@ function prVerifica(p) {
 function prStatoSalv() { const el = $("#pr-salv"); if (el) el.outerHTML = prSalvBar(prCur()); }
 function prSalvBar(p) { if (!p) return ""; const d = PR.dirty[p.id], t = PR.salvato[p.id];
   return `<span id="pr-salv" class="prsalv ${d ? "dirty" : ""}"><button type="button" class="btn sm ${d ? "primary" : ""}" data-prsalva="1" ${d ? "" : "disabled"} title="Salva le modifiche allo schema">💾 Salva</button><label class="prauto" title="Con il salvataggio automatico ogni modifica viene salvata subito"><input type="checkbox" data-prauto="1" ${PR.auto ? "checked" : ""}> Salvataggio automatico</label><small>${PR.salvando ? `<span class="prspin" aria-hidden="true"></span>Salvataggio…` : d ? "Modifiche non salvate" : t ? "Salvato alle " + t.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" }) : PR.auto ? "Salvo a ogni modifica" : "Tutto salvato"}</small></span>`; }
-async function prSalvaOra(msg = "Schema salvato.") { const p = prCur(); if (!p) return; clearTimeout(_prT); _prT = null;
-  try { await S.db.doc("processi/" + p.id).set(JSON.parse(JSON.stringify(p))); PR.dirty[p.id] = false; PR.salvato[p.id] = new Date(); toast(msg); } catch (e) { toast("Salvataggio non riuscito: " + (e.message || e.code)); } render(); }
+/* prSalvaOra: la versione valida è più in basso (copia vecchia tolta il 07/12/2026) */
 addEventListener("beforeunload", e => { if (Object.values(PR.dirty || {}).some(Boolean)) { e.preventDefault(); e.returnValue = ""; } });
 /* ---------- frecce dalla barra Collegamenti: partenza (trascinata o cliccata) e poi arrivo ---------- */
 function prFrecciaDa(id, k) {
@@ -5623,7 +5593,7 @@ const prAmbNorm = a => String(a || "").replace(/\s*[›>]\s*/g, "||");
 async function prLIIndice() { if (PR_LI.indice) return PR_LI.indice; try { PR_LI.indice = await (await fetch("dati/legal_indice.json")).json(); } catch (e) { PR_LI.indice = { ambiti: [] }; } return PR_LI.indice; }
 async function prLILib(ambito) {
   const I = await prLIIndice(), x = (I.ambiti || []).find(a => a.ambito === ambito); if (!x) return null;
-  if (!PR_LI.lib[ambito]) PR_LI.lib[ambito] = await (await fetch("dati/" + x.file)).json(); return PR_LI.lib[ambito];
+  if (!PR_LI.lib[ambito]) { try { const r = await fetch("dati/" + x.file); if (!r.ok) throw new Error("HTTP " + r.status); PR_LI.lib[ambito] = await r.json(); } catch (e) { console.warn("Legal inventory " + x.file + ":", e); return null; } } return PR_LI.lib[ambito];
 }
 async function prLILibs(p) { const I = await prLIIndice(), amb = (p.ambiti || []).map(prAmbNorm); return (await Promise.all((I.ambiti || []).filter(a => amb.includes(a.ambito)).map(a => prLILib(a.ambito)))).filter(Boolean); }
 function prLIApplica(p, libs) {                        // gli adempimenti dei testi sostituiscono quelli scritti a mano e si collegano da soli alle attività
@@ -5667,7 +5637,7 @@ function prPIdaTot(M) {                                 // P e I interi coerenti
 const PR_ETI = ["conforme", "parzialmente conforme", "non conforme", "non conforme"];   // etichetta calcolata dal livello residuo
 const PR_ESV = [["conforme", "var(--pr-ok)"], ["parzialmente conforme", "var(--pr-wa)"], ["non conforme", "var(--pr-ko)"], ["non applicabile", "var(--pr-grey)"]];
 const prVal = (p, vid) => (typeof prValMem === "function" ? prValMem(p, vid) : (p.valAde || {})[vid] || {});
-function prValSet(p, vid, patch, msg) { const rec = { ...prVal(p, vid), ...patch, data: oggiISO() }; p.valAde = { ...(p.valAde || {}), [vid]: rec }; try { prMemScrivi(p, vid, rec); } catch (e) {} prSalva(p, msg); }
+/* prValSet: la versione valida è più in basso (copia vecchia tolta il 07/12/2026) */
 const prEsCol = e => (PR_ESV.find(x => x[0] === e) || [, "var(--pr-blue)"])[1];
 function prSintesi(p, x) {                             // l'adempimento unico che racchiude i punti: dalla legal inventory, altrimenti composto dai punti
   if (x.sintesi) return x.sintesi;
@@ -6459,10 +6429,7 @@ function prTestForm(z, ed) {
     ${prTestMetodo("name")}<input name="note" placeholder="Note del test (facoltative)" class="prtnote">
     <small class="sub">Scegli l'esito per registrare il test.</small></div>`;
 }
-function prTestTab(z, ed) {
-  const rs = (z.risultati || []).map((r, i) => ({ ...r, _i: i })).sort((x, y) => String(y.data).localeCompare(String(x.data)));
-  return rs.length ? `<table class="prtt"><thead><tr><th>Data</th><th>Campione</th><th>Eccez.</th><th>Esito</th>${ed ? "<th></th>" : ""}</tr></thead><tbody>${rs.map(r => `<tr><td>${fmtD(r.data)}</td><td>${r.campione ?? ""}</td><td>${r.eccezioni ?? ""}</td><td style="color:${r.esito === "superato" ? "var(--pr-ok)" : r.esito === "non superato" ? "var(--pr-ko)" : "var(--pr-wa)"}"><b>${esc(r.esito || "")}</b></td>${ed ? `<td><button type="button" class="linkbtn" data-prtdel="${esc(z.id)}|${r._i}" title="Elimina questo test">${PR.tdel === z.id + "|" + r._i ? "conferma" : "elimina"}</button></td>` : ""}</tr>${r.note ? `<tr class="prttn"><td colspan="${ed ? 5 : 4}">${esc(r.note)}</td></tr>` : ""}`).join("")}</tbody></table>` : `<div class="prfcm">Mai testato.</div>`;
-}
+/* prTestTab: la versione valida è più in basso (copia vecchia tolta il 07/12/2026) */
 function prPzCard(p, z, ed, modo) {                     // modo: "presidi" (valutazione del disegno) o "test" (risultati)
   const [st, col] = prStatoPz(z), u = prUltimo(z), open = PR.pzOpen === z.id, dis = ed ? "" : "disabled", eff = Math.round(prEfficacia(z) * 100);
   const head = `<button type="button" class="prfopen" data-prpzopen="${esc(z.id)}" aria-expanded="${open}"><span class="prchip ${z.momento === "ex ante" ? "ea" : "ep"}">${esc(z.momento)}</span><b>${esc(z.codice)}</b><span class="prst" style="color:${col}"><span class="prdot" style="background:${col}"></span>${st}</span>${z.nuovo ? `<span class="prchip prnew">nuovo · cliccalo per completarlo</span>` : ""}<span class="prft2">${esc(z.nome)}</span><span class="prcar"></span></button>`;
@@ -6553,7 +6520,7 @@ function prAdeRisForm(p, x, ed) {
   if (R.na) return `<div class="prvl">Rischio di non conformità</div><p class="sub" style="margin:0">Adempimento non applicabile: nessun rischio da valutare.</p>`;
   const scala = (k, val) => `<div class="prvl">${PR_PI[k][0]} <small>${val} · ${PR_PI[k][1][val - 1]}${R.fonte === "valutato" ? "" : R.fonte === "ereditato" ? " · ereditato da " + esc(R.da) : R.fonte === "totale" ? " · dal totale dei livelli sotto" : R.fonte === "da confermare" ? " · da confermare" : " · proposta"}</small></div><div class="prves">${[1, 2, 3, 4].map(n => `<button type="button" class="prve ${val === n ? "on" : ""}" style="--c:var(--pr-sel)" data-prarset="${vid}|${k === "p" ? "rp" : "ri"}|${n}" ${dis}>${n}</button>`).join("")}</div>`;
   const atts = x.attivita || [], cand = (p.presidi || []).filter(z => !R.propri.includes(z.id)).sort((a, b) => atts.includes(b.attivita) - atts.includes(a.attivita));
-  const riga = z => { const [st, c] = prStatoPz(z), mio = R.propri.includes(z.id); return `<div class="prpzmini"><span class="prchip ${z.momento === "ex ante" ? "ea" : "ep"}">${esc(z.momento)}</span><b>${esc(z.codice)}</b> ${esc(z.nome)} <span class="prdot" style="background:${c}" title="${st} · efficacia ${Math.round(prEfficacia(z) * 100)}%"></span>${mio ? (ed ? ` <button type="button" class="prx" data-prarpz="${vid}|${esc(z.id)}|0" title="Togli il presidio da questo adempimento">×</button>` : "") : ` <small class="sub">dal rischio di processo</small>`}</div>`; };
+  const riga = z => { const [st, c] = prStatoPz(z), mio = R.propri.includes(z.id); return `<div class="prpzmini"><span class="prchip ${z.momento === "ex ante" ? "ea" : "ep"}">${esc(z.momento)}</span><b>${esc(z.codice)}</b> ${esc(z.nome)} <span class="prdot" style="background:${c}" title="${st} · efficacia ${Math.round(prEfficacia(z) * 100)}%"></span>${mio ? (ed ? ` <button type="button" class="prx" data-prarpz="${vid}|${esc(z.id)}|0" title="Togli il presidio da questo adempimento" aria-label="Togli il presidio da questo adempimento">×</button>` : "") : ` <small class="sub">dal rischio di processo</small>`}</div>`; };
   return `<div class="prvl">Affina con probabilità e impatto <small>(livello ${PR_LIV[prLivRis(p)][0].toLowerCase()})</small></div>${scala("p", R.rp)}${scala("i", R.ri)}
     ${prPropBox(p, x.id, ed)}<div class="prvl">Presidi che lo coprono</div>${R.pz.length ? R.pz.map(riga).join("") : `<p class="sub prko" style="margin:0">Nessun presidio: associane uno esistente o creane uno nuovo qui sotto.</p>`}
     ${ed ? `<div class="prpzadd"><select data-prarsel="${vid}"><option value="">Associa un presidio esistente…</option>${cand.map(z => `<option value="${esc(z.id)}">${esc(z.codice)} · ${esc(z.nome.slice(0, 60))}${atts.includes(z.attivita) ? "" : " (altra attività)"}</option>`).join("")}</select>
@@ -6598,7 +6565,7 @@ document.addEventListener("click", () => setTimeout(_prVaiNuovo, 0), true);
 const PR_TPOL_DEF = { alto: 12, medioalto: 12, mediobasso: 24, basso: 36, senza: 24, auto: 36, autoAlto: 24, ko: 3, rilievi: 6, primo: 3, preavviso: 30 };
 const PR_TPOL_L = [["alto", "Rischio alto (12–16)"], ["medioalto", "Rischio medio-alto (7–11)"], ["mediobasso", "Rischio medio-basso (4–6)"], ["basso", "Rischio basso (1–3)"], ["senza", "Presidio senza rischi collegati"], ["auto", "Presidio automatico, dopo un test superato"], ["autoAlto", "Presidio automatico su rischio alto"], ["rilievi", "Dopo un test superato con rilievi"], ["ko", "Dopo un test non superato (ritest dopo la correzione)"], ["primo", "Primo test di un presidio nuovo"]];
 const prPolTest = p => ({ ...PR_TPOL_DEF, ...((p && p.politicaTest) || {}) });
-const prAddMesi = (iso, m) => { const d = new Date(iso + "T12:00:00"); d.setMonth(d.getMonth() + m); return d.toISOString().slice(0, 10); };
+const prAddMesi = (iso, m) => { const d = new Date(iso + "T12:00:00"); d.setMonth(d.getMonth() + m); return isoLocale(d); };
 function prRischioPz(p, z) {                           // il rischio più alto che il presidio deve ridurre (inerente, cioè prima dei presidi)
   const rr = (p.rischi || []).filter(r => !r.escluso && ((r.presidi || []).includes(z.id) || (z.rischi || []).includes(r.id))).map(r => (r.p || 1) * (r.i || 1));
   const ar = prAde(p, prLivRis(p)).filter(x => (prVal(p, x.id).presidi || []).includes(z.id)).map(x => prAdeRischio(p, x)).filter(R => !R.escluso && !R.na).map(R => R.inerente);
@@ -6724,23 +6691,11 @@ PR.mem = PR.mem || {};
 function prMemCarica() { if (PR._memSub || !S.db) return; PR._memSub = true;
   try { S.db.collection("memoria").onSnapshot(s => { PR.mem = Object.fromEntries(s.docs.map(d => { const x = JSON.parse(JSON.stringify(d.data())); if (prMemScala4(x) && S.isEditor) S.db.doc("memoria/" + d.id).set(x).catch(() => {}); return [d.id, x]; })); if (S.view === "processi" || S.view === "ra") render(); }, () => {}); } catch (e) {} }
 const prSlug = s => String(s || "senza-ambito").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 120) || "senza-ambito";
-function prMemDove(p, vid) {                           // in quale documento della memoria sta l'adempimento (per ambito) e con quale chiave
-  const L = { sintetico: prAde(p, "sintetico"), standard: prAde(p, "standard"), analitico: prAde(p, "analitico") };
-  let x = null, liv = null; for (const k of Object.keys(L)) { x = L[k].find(y => y.id === vid); if (x) { liv = k; break; } }
-  if (!x) return null;
-  const base = (p.adempimenti || []).find(a => a.id === (x.base || [x.id])[0]), amb = prAmbNorm(base?.ambito || (p.ambiti || [])[0] || "");
-  return { doc: prSlug(amb), amb, key: liv === "sintetico" ? "M:" + x.titolo : x.id, liv, x };
-}
+/* prMemDove: la versione valida è più in basso (copia vecchia tolta il 07/12/2026) */
 PR._memIdx = PR._memIdx || {};
 function prMemRec(p, vid) { const k = p.id + "|" + vid; let d = PR._memIdx[k]; if (d === undefined) { d = PR._memIdx[k] = prMemDove(p, vid); } if (!d) return null; return ((PR.mem[d.doc] || {}).val || {})[d.key] || null; }
-function prMemScrivi(p, vid, rec) {
-  const d = PR._memIdx[p.id + "|" + vid] || prMemDove(p, vid); if (!d || !S.db) return;
-  const cur = JSON.parse(JSON.stringify(PR.mem[d.doc] || { ambito: d.amb, val: {} })); cur.ambito = d.amb; cur.val = cur.val || {}; cur.aggiornato = oggiISO();
-  cur.val[d.key] = { ...rec, livello: d.liv, da: p.nome, daId: p.id, data: oggiISO() }; cur.scala = 4; PR.mem[d.doc] = cur;
-  S.db.doc("memoria/" + d.doc).set(cur).catch(() => toast("La memoria condivisa non si è aggiornata: riprova."));
-}
-// lettura: prima la memoria condivisa, poi la copia nel processo (valutazioni fatte prima della memoria)
-function prValMem(p, vid) { const loc = (p.valAde || {})[vid] || {}, m = prMemRec(p, vid); if (!m) return loc; return String(m.data || "") >= String(loc.data || "") ? { ...loc, ...m } : { ...m, ...loc }; }
+/* prMemScrivi: la versione valida è più in basso (copia vecchia tolta il 07/12/2026) */
+/* prValMem: la versione valida è più in basso (copia vecchia tolta il 07/12/2026) */
 // livello sopra e livelli sotto
 function prPadre(p, x) {
   if (x.padre) return prAde(p, "standard").find(y => y.id === x.padre) || null;                                   // analitico → standard
@@ -7099,9 +7054,9 @@ document.addEventListener("click", e => { const b = e.target.closest?.("[data-pr
 
 /* ---------- eventi e incidenti (DORA: notifiche 4h/24h, 72h, 1 mese) ---------- */
 const PR_INCT = ["incidente ICT grave", "incidente ICT", "evento operativo", "rilievo o segnalazione"];
-const prAddH = (iso, h) => iso ? new Date(new Date(iso).getTime() + h * 36e5).toISOString().slice(0, 16) : "";
-const prAddMese = iso => { if (!iso) return ""; const d = new Date(iso); d.setMonth(d.getMonth() + 1); return d.toISOString().slice(0, 16); };
-const prOra = () => new Date().toISOString().slice(0, 16);
+const prAddH = (iso, h) => iso ? isoLocaleMin(new Date(new Date(iso).getTime() + h * 36e5)) : "";
+const prAddMese = iso => { if (!iso) return ""; const d = new Date(iso); d.setMonth(d.getMonth() + 1); return isoLocaleMin(d); };
+const prOra = () => isoLocaleMin();
 function prIncScad(x) {                                   // scadenze delle notifiche di un incidente grave
   if (x.tipo !== "incidente ICT grave") return [];
   const ini = x.classificato ? [prAddH(x.classificato, 4), prAddH(x.rilevato, 24)].filter(Boolean).sort()[0] : prAddH(x.rilevato, 24);
@@ -7357,7 +7312,7 @@ function calc(ad){const {I,P}=IP(ad),RI=I*P,E=eff(ad),li=lvRI(RI),fp=+R.fp||0,r=
   if(imp>0){r.m4in=p*imp;r.m4v=r.m4in*(1-E);const th=fp>0?[fp*.0001,fp*.001,fp*.01]:[1e4,1e5,1e6];const L=x=>x<th[0]?0:x<th[1]?1:x<th[2]?2:3;r.in4=L(r.m4in);r.m4=L(r.m4v)}else r.m4=null;
   const st=ad.stato??statoAuto(ad,E);r.stato=st;const sp=(ad.pres||[]).some(x=>x.nat!=="Persona"&&ADEG[x.adeg][1]>0);r.m5=Math.max(0,li-(st===0?2:st===1?1:st===2?(sp?1:0):0));
   r.sel=r[R.metodo];r.selIn=R.metodo==="m3"?r.in3:R.metodo==="m4"?(r.in4??null):li;return r}
-  return (Rdoc, ad) => { R = { metodo: "m3", ...(Rdoc || {}) }; try { return calc(ad); } catch (e) { return null; } }; })();
+  return (Rdoc, ad) => { R = { metodo: "m3", ...(Rdoc || {}) }; try { return calc(ad); } catch (e) { raCalcolo.errori = (raCalcolo.errori || 0) + 1; console.warn("Valutazione non calcolabile (" + (ad?._id || ad?.id || "?") + "):", e); return null; } }; })();
 const PR_LVRA = ["basso", "medio-basso", "medio-alto", "alto"];
 PR.raDoc = PR.raDoc || null; PR.raAdem = PR.raAdem || {};
 async function prRaCarica() { if (PR.raDoc || PR._raL || !S.db) return; PR._raL = true;
@@ -8017,7 +7972,7 @@ function persist(subito){clearTimeout(tmr);const f=async()=>{if(!R)return;R.agg=
 (async()=>{try{sample=await window.claude?.use?.("sample")}catch{}})();
 
 /* ================= elenco ================= */
-function renderHome(){
+function raRenderElenco(){
   const corso=HOME.filter(r=>r.stato!=="concluso").sort((a,b)=>String(b.agg).localeCompare(a.agg)), pass=HOME.filter(r=>r.stato==="concluso").sort((a,b)=>String(b.agg).localeCompare(a.agg));
   const card=r=>`<button class="rac" type="button" data-open="${esc(r._id)}"><b>${esc(r.titolo||"Senza titolo")}</b><span>${esc((r.oggetto||"").slice(0,110)||"intero ambito")}</span><span>${Object.values(r.norme||{}).filter(n=>n.sel).length} norme · ${r.nAdem||0} adempimenti (${r.nVal||0} valutati) · ${esc((METODI.find(m=>m[0]===r.metodo)||[0,""])[1].split(" · ")[0]?("metodologia "+r.metodo.slice(1)):"")} · aggiornato ${data(r.agg)}</span></button>`;
   const conDel=r=>`<div class="rw">${card(r)}<button class="btn ghost sm rdel" type="button" data-del="${esc(r._id)}">Elimina</button></div>`;
@@ -8125,7 +8080,7 @@ async function init(){
   const t=setTimeout(()=>{$("#stHome").textContent="L'archivio non risponde: i dati potrebbero non essere aggiornati.";$("#stHome").className="status err"},10000);
   $("#stHome").textContent=DB?"Archivio condiviso attivo.":"Archivio condiviso non disponibile in questa vista: salvo solo in questo browser.";
   daScadenza();
-  kv.watch("ra",l=>{clearTimeout(t);HOME=l;renderHome();$("#stHome").className="status"},e=>{$("#stHome").textContent="Archivio non raggiungibile.";$("#stHome").className="status err"});
+  kv.watch("ra",l=>{clearTimeout(t);HOME=l;raRenderElenco();$("#stHome").className="status"},e=>{$("#stHome").textContent="Archivio non raggiungibile.";$("#stHome").className="status err"});
 }
 
 /* ================= passi ================= */
@@ -8185,7 +8140,7 @@ $("#bAddNorma").onclick=()=>{renderDialogNorma();$("#dNorma").showModal()};$("#c
 function renderDialogNorma(){
   const tems=R.modo==="proc"?[...new Set(Object.keys(IDX).filter(id=>chiavi(IDX[id]).some(([k])=>R.amb.includes(k))).flatMap(id=>IDX[id][4].filter(x=>x[2]==="P").map(x=>x[0])))].slice(0,12):[...new Set(R.amb.map(k=>k.split("||")[0]))];
   $("#tendine").innerHTML=tems.map(t=>{const altri=Object.keys(IDX).filter(id=>!R.norme[id]&&!IDX[id][3]&&!IDX[id][10]&&IDX[id][4].some(x=>x[0]===t));
-    return `<details class="tem"><summary>${esc(t)} <span class="c">${altri.length}</span></summary><div class="win" style="max-height:26vh">${altri.slice(0,300).map(id=>`<div class="parte"><button class="btn ghost sm" type="button" data-add="${esc(id)}">+</button><span>${esc(IDX[id][0])}</span></div>`).join("")}</div></details>`}).join("")||'<p class="status">Scegli prima degli ambiti.</p>'}
+    return `<details class="tem"><summary>${esc(t)} <span class="c">${altri.length}</span></summary><div class="win" style="max-height:26vh">${altri.slice(0,300).map(id=>`<div class="parte"><button class="btn ghost sm" type="button" data-add="${esc(id)}" aria-label="Aggiungi questa parte">+</button><span>${esc(IDX[id][0])}</span></div>`).join("")}</div></details>`}).join("")||'<p class="status">Scegli prima degli ambiti.</p>'}
 $("#tendine").addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(b)aggiungi(b.dataset.add,"aggiunta dall'elenco della tematica")});
 const ALIAS={tub:"385/1993",tuf:"58/1998",cap:"209/2005",dora:"2022/2554",gdpr:"2016/679","ai act":"2024/1689",micar:"2023/1114",mica:"2023/1114",crr:"575/2013",crd:"2013/36",brrd:"2014/59",srmr:"806/2014",psd2:"2015/2366",mifid:"2014/65",mifir:"600/2014",emir:"648/2012",idd:"2016/97",solvency:"2009/138",antiriciclaggio:"231/2007",aml:"231/2007","231":"231/2001",priips:"1286/2014",sfdr:"2019/2088",csrd:"2022/2464",nis2:"2022/2555",mar:"596/2014",ucits:"2009/65",aifmd:"2011/61",ifr:"2019/2033",ifd:"2019/2034"};
 function cerca(q){q=q.toLowerCase().trim();if(q.length<2)return[];let num=null;const m=q.match(/(\d{1,4})\s*\/\s*(\d{2,4})/);if(m)num=m[1]+"/"+m[2];
@@ -8198,7 +8153,7 @@ function cerca(q){q=q.toLowerCase().trim();if(q.length<2)return[];let num=null;c
     for(const w of toks)if(t.includes(w))s+=1;
     if(s>0)out.push([s,id])}
   return out.sort((a,b)=>b[0]-a[0]).slice(0,10).map(x=>x[1])}
-$("#cerca").addEventListener("input",()=>{const r=cerca($("#cerca").value);$("#risCerca").innerHTML=r.map(id=>`<div class="parte"><button class="btn ghost sm" type="button" data-add2="${esc(id)}">+</button><span>${esc(IDX[id][0])} <span class="small">${esc(IDX[id][1])}${R.norme[id]?" · già presente":""}</span></span></div>`).join("")||($("#cerca").value.length>1?'<p class="status">Nessuna norma trovata in biblioteca: puoi caricarla in PDF.</p>':"")});
+$("#cerca").addEventListener("input",()=>{const r=cerca($("#cerca").value);$("#risCerca").innerHTML=r.map(id=>`<div class="parte"><button class="btn ghost sm" type="button" data-add2="${esc(id)}" aria-label="Aggiungi questa parte">+</button><span>${esc(IDX[id][0])} <span class="small">${esc(IDX[id][1])}${R.norme[id]?" · già presente":""}</span></span></div>`).join("")||($("#cerca").value.length>1?'<p class="status">Nessuna norma trovata in biblioteca: puoi caricarla in PDF.</p>':"")});
 $("#risCerca").addEventListener("click",e=>{const b=e.target.closest("[data-add2]");if(b)aggiungi(b.dataset.add2,"aggiunta con la ricerca")});
 $("#pdf").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;const st=$("#stPdf");st.className="status";
   if(window.pdfjsLib&&!pdfjsLib.GlobalWorkerOptions.workerSrc)pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";if(!window.pdfjsLib){st.className="status err";st.textContent="Lettore PDF non disponibile.";return}
@@ -8380,16 +8335,26 @@ $("#bAd").addEventListener("click",e=>{if(e.target.dataset.pdel!=null){W.pres.sp
   if(e.target.dataset.rmadd){const r=calc(W);(W.rimedi=W.rimedi||[]).push({tipo:"Altro",az:"",resp:"Compliance",scad:addGG(GG_PRIO[r.sel??2]),stato:"Da avviare",costo:COSTI.Altro});corpoAd();return}
   if(e.target.dataset.rmdel!=null){W.rimedi.splice(+e.target.dataset.rmdel,1);corpoAd();return}
   if(e.target.dataset.rmprop){const r=calc(W),old=W.rimedi||[],nuove=proposteRimedi(W,r).filter(p=>!old.some(o=>chiaveRim(o)===chiaveRim(p)||o.az===p.az));W.rimedi=old.concat(nuove);$("#stAd").textContent=nuove.length?`Proposte ${nuove.length} azioni: controlla responsabili e date.`:"Nessuna nuova proposta.";corpoAd();return}
-  if(e.target.dataset.tadd!=null){const p=W.pres[+e.target.dataset.tadd];(p.tests=p.tests||[]).push({data:new Date().toISOString().slice(0,10),tipo:2,proc:2,freq:2,tol:0,sist:false,aperti:false,nota:""});corpoAd()}
+  if(e.target.dataset.tadd!=null){const p=W.pres[+e.target.dataset.tadd];(p.tests=p.tests||[]).push({data:isoLocale(),tipo:2,proc:2,freq:2,tol:0,sist:false,aperti:false,nota:""});corpoAd()}
   if(e.target.dataset.dnew!=null){W.pres[+e.target.dataset.dnew].dis={cop:3,nat:3,tem:3,for:3};corpoAd()}
   if(e.target.dataset.tdel!=null){const [i,j]=e.target.dataset.tdel.split(".");W.pres[+i].tests.splice(+j,1);corpoAd()}if(e.target.dataset.padd){adTarget=W;apriPres()}});
 $("#espl").onclick=async()=>{if(!W||!raggruppato(W))return;const b=$("#espl");
   if(!b.dataset.ok){b.dataset.ok="1";b.textContent=`Conferma: sostituisci con ${W.fonti.length} adempimenti${W.val?" (la valutazione fatta andrà persa)":""}`;return}
   delete b.dataset.ok;$("#stAd").textContent="Scompongo…";
-  try{const arr=await(await fetch("data/adem_ramweuq26q.json",{cache:"no-store"})).json(),byId=Object.fromEntries(arr.map(x=>[x._id,x])),padre=W._id;let n=0;
-    for(const f of W.fonti){const p=byId[f.pid];if(!p)continue;const d={...p};delete d._id;d.da=padre;d.lv="puntuali";await kv.set("ra/"+R.id+"/adem/"+padre+"_"+f.pid,d);n++}
-    if(!n)throw new Error("vuoto");{const pd=clone(A.find(x=>x._id===padre)||W);delete pd._id;pd.espl=true;await kv.set("ra/"+R.id+"/adem/"+padre,pd)}$("#stAd").textContent="";$("#dAd").close()}
-  catch{$("#stAd").textContent="Non riesco a scomporre: ricarica la pagina e riprova."}};
+  const padre=W._id,scritti=[];let pdOrig=null;
+  try{// file degli adempimenti puntuali: quello della richiesta, se indicato; altrimenti la libreria comune
+    const fileP=R.richiesta?.filePuntuali||"data/adem_ramweuq26q.json";const rp=await fetch(fileP,{cache:"no-store"});if(!rp.ok)throw new Error("file "+fileP+" non trovato");
+    const arr=await rp.json(),byId=Object.fromEntries(arr.map(x=>[x._id,x]));
+    const figli=W.fonti.map(f=>[f,byId[f.pid]]).filter(x=>x[1]);
+    if(!figli.length){$("#stAd").textContent="Il file degli adempimenti puntuali non contiene le parti di questo adempimento: chiedi al team di rigenerarlo.";return}
+    pdOrig=clone(A.find(x=>x._id===padre)||W);delete pdOrig._id;
+    await kv.set("ra/"+R.id+"/adem/"+padre,{...pdOrig,espl:true});              // prima il padre (non conta più), poi i figli
+    for(const [f,p] of figli){const d={...p};delete d._id;d.da=padre;d.lv="puntuali";const pth="ra/"+R.id+"/adem/"+padre+"_"+f.pid;await kv.set(pth,d);scritti.push(pth)}
+    $("#stAd").textContent=figli.length<W.fonti.length?`Scomposto in ${figli.length} adempimenti su ${W.fonti.length}: alcune parti mancano nel file.`:"";if(figli.length===W.fonti.length)$("#dAd").close()}
+  catch(e){console.warn("Scomponi:",e);                                       // annulla: togli i figli scritti e rimetti il padre com'era
+    for(const pth of scritti){try{await kv.del(pth)}catch{}}
+    if(pdOrig){try{await kv.set("ra/"+R.id+"/adem/"+padre,pdOrig)}catch{}}
+    $("#stAd").textContent="Non riesco a scomporre ("+(e.message||"errore")+"): non ho cambiato nulla, riprova."}};
 $("#risali").onclick=async()=>{if(!W||!W.da)return;const b=$("#risali"),padre=W.da,sib=A.filter(x=>x.da===padre);
   if(!b.dataset.ok){b.dataset.ok="1";b.textContent=`Conferma: ricomponi (le valutazioni di ${sib.length} adempimenti andranno perse)`;return}
   delete b.dataset.ok;$("#stAd").textContent="Ricompongo…";
@@ -8428,7 +8393,7 @@ const UFFICI=["Compliance","Funzione Antiriciclaggio","Risk Management","Interna
 const TIPI_RIM=["Nuovo presidio","Rafforzare un presidio","Testare un presidio","Procedura scritta","Formazione","Chiusura rilievi","Altro"];
 const STATI_RIM=["Da avviare","In corso","Completata"];
 const GG_PRIO=[180,180,90,30];
-const addGG=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+const addGG=n=>{const d=new Date();d.setDate(d.getDate()+n);return isoLocale(d)};
 /* proposte di rimedio ricavate dalle lacune della valutazione */
 /* costo indicativo di un'azione (€, una tantum): modificabile nella riga */
 const COSTI={"Nuovo presidio":25000,"Rafforzare un presidio":10000,"Testare un presidio":3000,"Procedura scritta":6000,"Formazione":4000,"Chiusura rilievi":5000,"Altro":5000};
@@ -8518,7 +8483,7 @@ function proceduraDi(m){const out=[];if(m.noProc)out.push(`Procedura operativa p
   if(m.noTest)out.push(`Piano dei controlli di secondo livello per «${m.t}» (campione, frequenza, soglie di tolleranza, rendicontazione)`);
   if(m.noSis&&m.mx>=2)out.push(`Controllo automatico in procedura per «${m.t}» (blocchi o alert)`);return out}
 function reportHtml(){const X=analisi();if(!X.N)return"";const val=Math.round(X.cop*100),prov=X.cop<.8;
-  const azAperte=X.rim.filter(m=>m.stato!=="Completata"),scadute=azAperte.filter(m=>m.scad&&m.scad<new Date().toISOString().slice(0,10)).length;
+  const azAperte=X.rim.filter(m=>m.stato!=="Completata"),scadute=azAperte.filter(m=>m.scad&&m.scad<isoLocale()).length;
   const fasi=[["Entro 30 giorni",x=>x.liv>=3],["Entro 90 giorni",x=>x.liv===2],["Entro 180 giorni",x=>x.liv<=1]];
   const procs=[...new Set(X.macro.flatMap(proceduraDi))];
   const top=X.fin.slice(0,8);

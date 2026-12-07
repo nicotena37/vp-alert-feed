@@ -28,22 +28,26 @@ for (const f of files) {
   catch (e) { problemi.push(`sintassi ${path.basename(f)}: ${String(e.stderr).split('\n').slice(0, 4).join(' ')}`); }
 }
 console.log(`1. sintassi: ${files.length} script inline controllati`);
+for (const [re2, msg] of [[/toISOString\(\)\.slice\(0, ?10\)/g, 'data in UTC (toISOString().slice(0,10)): usare isoLocale()'], [/una tantum[^\n]{0,400}\.(set|delete)\(/gi, 'possibile migrazione «una tantum» che scrive sul db all\'apertura']]) {
+  const k = (html.match(re2) || []).length; if (k) avvisi.push(`${msg}: ${k} punti`);
+}
 if (!/<html[^>]*\blang=/.test(html)) avvisi.push('manca lang sull\'elemento <html>');
 
 // 2. Lint
 try {
   const {Linter} = await import('/opt/node22/lib/node_modules/eslint/lib/api.js');
   const ts = (await import('/opt/node22/lib/node_modules/typescript/lib/typescript.js')).default;
-  const top = new Set();
+  const top = new Set(); const dove = {};
   for (const f of files) {
     const src = fs.readFileSync(f, 'utf8'); const sf = ts.createSourceFile(f, src, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS);
     for (const st of sf.statements) {
-      if (ts.isFunctionDeclaration(st) && st.name) top.add(st.name.text);
+      if (ts.isFunctionDeclaration(st) && st.name) { top.add(st.name.text); (dove[st.name.text] = dove[st.name.text] || []).push(path.basename(f) + ':' + (sf.getLineAndCharacterOfPosition(st.getStart()).line + 1)); }
       else if (ts.isVariableStatement(st)) for (const d of st.declarationList.declarations) { if (ts.isIdentifier(d.name)) top.add(d.name.text); }
       else if (ts.isClassDeclaration(st) && st.name) top.add(st.name.text);
     }
     const rw = /window\.([A-Za-z_$][\w$]*)\s*=[^=]/g; let k; while ((k = rw.exec(src))) top.add(k[1]);
   }
+  for (const [k, v] of Object.entries(dove)) if (v.length > 1) problemi.push(`funzione definita più volte (vale solo l'ultima): ${k} ${v.join(' | ')}`);
   const globals = {};
   for (const k of Object.getOwnPropertyNames(globalThis)) globals[k] = 'readonly';
   for (const k of 'window document localStorage sessionStorage navigator location history fetch alert confirm prompt requestAnimationFrame cancelAnimationFrame getComputedStyle matchMedia IntersectionObserver ResizeObserver MutationObserver HTMLElement Element Node Event CustomEvent KeyboardEvent FileReader Blob File Image Audio speechSynthesis SpeechSynthesisUtterance XLSX pdfjsLib DOMParser XMLSerializer screen innerWidth innerHeight scrollTo scrollY scrollX open print indexedDB TextDecoder TextEncoder FormData Worker devicePixelRatio outerWidth getSelection NodeFilter Range Option HTMLInputElement HTMLSelectElement HTMLTextAreaElement SVGElement CSS visualViewport top self parent frames opener name status event close focus blur scroll scrollBy caches webkitSpeechRecognition SpeechRecognition MediaRecorder AudioContext webkitAudioContext ClipboardItem PointerEvent MouseEvent TouchEvent WheelEvent DragEvent InputEvent FocusEvent AnimationEvent ImageData OffscreenCanvas Path2D createImageBitmap addEventListener removeEventListener dispatchEvent pageYOffset pageXOffset customElements ShadowRoot DocumentFragment Text Comment HTMLCanvasElement HTMLAnchorElement HTMLImageElement HTMLDetailsElement HTMLDialogElement HTMLButtonElement HTMLFormElement CSSStyleSheet MediaQueryList claude THREE'.split(' ')) globals[k] = 'readonly';
@@ -85,6 +89,8 @@ if (SOLO !== 'statico') {
     page.on('pageerror', e => errs.set('JS ' + e.message.slice(0, 160), vista));
     page.on('console', c => { if (c.type() === 'error' && !/Failed to load resource.*404/.test(c.text())) errs.set('console ' + c.text().slice(0, 160), vista); });
     await page.goto('http://local.test/index.html'); await page.waitForTimeout(2500);
+    const scrAvvio = await page.evaluate(() => (window.__writes || []).filter(w => !/^data\/users\//.test(w[1])));
+    if (scrAvvio.length) problemi.push(`il sito scrive sul db all'apertura senza clic (editor=${editor}, ${vp.width}px): ${JSON.stringify(scrAvvio).slice(0, 200)}`);
     const righe = [];
     for (const v of viste) {
       vista = v || 'home';
