@@ -85,7 +85,7 @@
    "comma": "",
    "ambito": "Gestione dei rischi",
    "macro": "ICAAP e ILAAP",
-   "obbligo": "Nei gruppi bancari la responsabilità di ICAAP e ILAAP è della capogruppo, che determina capitale e presidi di liquidità adeguati per l'intero gruppo su base consolidata. Banche o capogruppo italiane incluse nel perimetro di un'impresa madre UE di altro Stato membro predispongono ICAAP e ILAAP su base individuale o consolidata.",
+   "obbligo": "Nei gruppi bancari la responsabilità di ICAAP e ILAAP fa capo alla capogruppo (identificata ai sensi della Parte Prima, Tit. II, Cap. 2, Sez. II), che determina il capitale e i presidi a fronte del rischio di liquidità adeguati per l'intero gruppo su base consolidata. Per le BCC dei gruppi bancari cooperativi si rinvia alla Parte Terza, Cap. 6 (nota 1).",
    "adempimento": "Svolgere ICAAP e ILAAP consolidati a livello di capogruppo",
    "azioni": [
     "Accentrare in capogruppo il coordinamento di ICAAP/ILAAP",
@@ -106,7 +106,7 @@
     "regolamento di gruppo ICAAP/ILAAP"
    ],
    "termini": "",
-   "destinatari": "capogruppo di gruppo bancario; banche/capogruppo italiane di gruppi con madre UE estera",
+   "destinatari": "capogruppo di gruppo bancario",
    "parole": "icaap|ilaap|consolidat|capogruppo",
    "perimetri": [
     "banca"
@@ -114,6 +114,44 @@
    "perimetri_esclusi": [],
    "condizioni": [
     "capogruppo"
+   ],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "BDI-f915f40e44",
+   "num": "Sezione I (85)",
+   "comma": "",
+   "ambito": "Gestione dei rischi",
+   "macro": "ICAAP e ILAAP",
+   "obbligo": "Le banche o le capogruppo del gruppo italiano ricomprese nel più ampio perimetro di consolidamento di un'impresa madre nell'UE con sede in un altro Stato membro predispongono comunque i processi ICAAP e ILAAP sulla base, rispettivamente, della propria situazione individuale oppure consolidata.",
+   "adempimento": "Predisporre ICAAP e ILAAP individuali o sub-consolidati anche se controllati da madre UE estera",
+   "azioni": [
+    "Svolgere ICAAP/ILAAP sul perimetro italiano (individuale o consolidato)",
+    "Coordinare metodologie e calendario con l'impresa madre UE",
+    "Approvare il processo negli organi della banca/capogruppo italiana"
+   ],
+   "processi": [
+    "P024",
+    "P025"
+   ],
+   "uffici": [
+    "CdA",
+    "Risk management",
+    "Pianificazione e controllo di gestione"
+   ],
+   "evidenze": [
+    "resoconto ICAAP/ILAAP del perimetro italiano",
+    "accordi di coordinamento con l'impresa madre UE"
+   ],
+   "termini": "",
+   "destinatari": "banche e capogruppo italiane incluse nel perimetro di un'impresa madre UE di altro Stato membro",
+   "parole": "icaap|ilaap|impresa madre|consolidat",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "madre_ue_altro_stato"
    ],
    "rischio": ""
   },
@@ -282,7 +320,7 @@
    "azioni": [
     "Inserire la P2G tra i target patrimoniali",
     "Monitorare il buffer rispetto alla P2G",
-    "Informare la Vigilanza in caso di scostamento"
+    "Considerare i risultati degli stress test ICAAP nella pianificazione della P2G"
    ],
    "processi": [
     "P023",
@@ -425,7 +463,7 @@
    "comma": "",
    "ambito": "Gestione dei rischi",
    "macro": "ICAAP e ILAAP",
-   "obbligo": "Le disposizioni delle Sezioni da II a V si applicano su base individuale alle banche italiane non appartenenti a gruppi (anche se escluse dal consolidamento ex art. 19 CRR), alle succursali di banche extracomunitarie non aventi sede nei Paesi dell'Allegato A e alle capogruppo; su base sub-consolidata alle banche e società di partecipazione finanziaria (mista) soggette a requisiti sub-consolidati ex Parte Uno, Tit. II CRR. Sono indicati i termini dei procedimenti di vigilanza (provvedimenti specifici e decisione sul capitale: 90 giorni; misure di intervento precoce: 60 giorni).",
+   "obbligo": "Le disposizioni delle Sezioni da II a V si applicano su base individuale alle banche italiane non appartenenti a gruppi (e comunque a quelle escluse dal consolidamento ex art. 19 CRR, nota 5), alle succursali in Italia di banche extracomunitarie non aventi sede negli Stati dell'Allegato A al Capitolo «Ambito di applicazione» e alle capogruppo (incluse quelle di gruppi ricompresi nel perimetro di un'impresa madre UE di altro Stato membro, nota 6); su base sub-consolidata alle banche, società di partecipazione finanziaria e società di partecipazione finanziaria mista appartenenti a gruppi, se soggette a requisiti sub-consolidati ex Parte Uno, Tit. II CRR. Il testo richiama inoltre i termini dei procedimenti di vigilanza (provvedimenti specifici e decisione sul capitale ex artt. 53-bis/67-ter TUB: 90 giorni; misure di intervento precoce: 60 giorni).",
    "adempimento": "Individuare il livello di applicazione (individuale o sub-consolidato) di ICAAP/ILAAP",
    "azioni": [
     "Verificare il livello di applicazione rispetto alla propria posizione nel gruppo",
@@ -452,9 +490,7 @@
     "banca"
    ],
    "perimetri_esclusi": [],
-   "condizioni": [
-    "capogruppo"
-   ],
+   "condizioni": [],
    "rischio": ""
   },
   {
@@ -531,7 +567,7 @@
    "comma": "par. 2",
    "ambito": "Gestione dei rischi",
    "macro": "ICAAP e ILAAP",
-   "obbligo": "Le banche sono ripartite in tre classi: Classe 1 G-SII e O-SII; Classe 2 banche/gruppi autorizzati a IRB, AMA o modelli interni di mercato oppure con attivo individuale o consolidato superiore a 4 miliardi di euro (FINREP F 01.01, riga 380, col. 10); Classe 3 banche con metodologie standardizzate e attivo pari o inferiore a 4 miliardi. Le banche di classe 2 e 3 possono adottare metodologie più avanzate motivando la scelta.",
+   "obbligo": "Le banche sono ripartite in tre classi: Classe 1 G-SII e O-SII; Classe 2 banche/gruppi, diversi da G-SII e O-SII, autorizzati a IRB (credito e controparte), AMA (operativo) o modelli interni sui rischi di mercato oppure con attivo individuale o consolidato superiore a 4 miliardi di euro (FINREP F 01.01, riga 380, col. 10); Classe 3 banche che utilizzano metodologie standardizzate con attivo pari o inferiore a 4 miliardi. Le banche di classe 2 e 3 possono sviluppare metodologie o processi più avanzati di quelli suggeriti per la propria classe, motivando la scelta.",
    "adempimento": "Determinare e documentare la classe di appartenenza ai fini ICAAP/ILAAP",
    "azioni": [
     "Verificare annualmente qualifica sistemica, modelli autorizzati e attivo FINREP",
@@ -558,11 +594,7 @@
     "banca"
    ],
    "perimetri_esclusi": [],
-   "condizioni": [
-    "classe_1",
-    "classe_2",
-    "classe_3"
-   ],
+   "condizioni": [],
    "rischio": ""
   },
   {
@@ -684,7 +716,7 @@
    "ambito": "Gestione dei rischi",
    "macro": "Governo dei rischi e Risk Appetite Framework",
    "obbligo": "Il resoconto è inviato con le delibere e le relazioni degli organi aziendali su ICAAP e ILAAP e riporta una dichiarazione dell'organo con funzione di supervisione strategica, su proposta dell'organo di gestione e sentito l'organo di controllo, attestante la piena comprensione da parte degli organi dell'adeguatezza patrimoniale e di liquidità, dei rischi e vulnerabilità, dei dati e parametri, delle risultanze e della coerenza con i piani strategici.",
-   "adempimento": "Approvare la dichiarazione degli organi (RAS/LAS) e allegare le delibere al resoconto",
+   "adempimento": "Approvare la dichiarazione di adeguatezza degli organi e allegare le delibere al resoconto",
    "azioni": [
     "Proposta della Direzione generale al CdA",
     "Parere del Collegio sindacale",
@@ -708,7 +740,7 @@
    ],
    "termini": "annuale, con l'invio del resoconto",
    "destinatari": "tutte le banche",
-   "parole": "dichiarazione|delibera|resoconto icaap|ras|las",
+   "parole": "dichiarazione di adeguatezza|delibera|resoconto icaap|resoconto ilaap",
    "perimetri": [
     "banca"
    ],
@@ -930,7 +962,9 @@
     "banca"
    ],
    "perimetri_esclusi": [],
-   "condizioni": [],
+   "condizioni": [
+    "madre_ue_altro_stato"
+   ],
    "rischio": ""
   },
   {
@@ -1122,9 +1156,9 @@
    "ambito": "Gestione dei rischi",
    "macro": "Governo dei rischi e Risk Appetite Framework",
    "obbligo": "Le banche effettuano in autonomia un'accurata identificazione dei rischi a cui sono esposte, avuto riguardo alla propria operatività e ai mercati di riferimento.",
-   "adempimento": "Identificare annualmente tutti i rischi a cui la banca è esposta",
+   "adempimento": "Identificare accuratamente e in autonomia i rischi a cui la banca è esposta",
    "azioni": [
-    "Svolgere il risk assessment annuale",
+    "Svolgere il risk assessment sull'operatività e sui mercati di riferimento",
     "Coinvolgere le strutture di business",
     "Approvare la mappa dei rischi"
    ],
@@ -1142,6 +1176,43 @@
    "termini": "",
    "destinatari": "tutte le banche",
    "parole": "identificazione dei rischi|mappa dei rischi|risk assessment",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "BDI-f915f40e44",
+   "num": "Sezione III - par. 2.1 (2)",
+   "comma": "",
+   "ambito": "Gestione dei rischi",
+   "macro": "ICAAP e ILAAP",
+   "obbligo": "Nota 1: il capitale interno è il fabbisogno di capitale per coprire le perdite eccedenti un dato livello atteso, presupponendo che la perdita attesa sia fronteggiata da rettifiche di valore nette (specifiche e di portafoglio) di pari entità; se le rettifiche sono inferiori, il capitale interno deve coprire anche la differenza. Il capitale interno complessivo include le eventuali esigenze di capitale dovute a considerazioni strategiche.",
+   "adempimento": "Coprire con capitale interno l'eventuale shortfall tra perdita attesa e rettifiche",
+   "azioni": [
+    "Confrontare perdita attesa e rettifiche di valore nette",
+    "Aggiungere lo shortfall al capitale interno",
+    "Includere le esigenze strategiche nel capitale interno complessivo"
+   ],
+   "processi": [
+    "P020",
+    "P024",
+    "P136"
+   ],
+   "uffici": [
+    "Risk management",
+    "Amministrazione/Contabilità",
+    "Crediti"
+   ],
+   "evidenze": [
+    "prospetto di raffronto perdita attesa/rettifiche",
+    "calcolo del capitale interno"
+   ],
+   "termini": "",
+   "destinatari": "tutte le banche",
+   "parole": "capitale interno|perdita attesa|rettifiche di valore",
    "perimetri": [
     "banca"
    ],
@@ -1318,6 +1389,42 @@
     "banca"
    ],
    "perimetri_esclusi": [],
+   "condizioni": [
+    "meno_significative",
+    "ente_piccolo_non_complesso"
+   ],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "BDI-f915f40e44",
+   "num": "Sezione III (60)",
+   "comma": "par. 2.2",
+   "ambito": "Gestione dei rischi",
+   "macro": "Rischi di mercato, tasso di interesse (IRRBB) e leva finanziaria",
+   "obbligo": "Ai fini della determinazione del capitale interno per l'IRRBB le banche applicano la sottosezione 4.2.2 degli Orientamenti ABE/GL/2022/14.",
+   "adempimento": "Determinare il capitale interno IRRBB secondo ABE/GL/2022/14 sottosezione 4.2.2",
+   "azioni": [
+    "Calcolare il capitale interno IRRBB secondo la sottosezione 4.2.2",
+    "Documentare la metodologia nel regolamento ICAAP",
+    "Riportare il capitale interno IRRBB nel resoconto"
+   ],
+   "processi": [
+    "P020",
+    "P024"
+   ],
+   "uffici": [
+    "Risk management"
+   ],
+   "evidenze": [
+    "calcolo del capitale interno IRRBB"
+   ],
+   "termini": "",
+   "destinatari": "tutte le banche",
+   "parole": "irrbb|capitale interno|sistemi interni",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
    "condizioni": [],
    "rischio": ""
   },
@@ -1327,12 +1434,12 @@
    "comma": "par. 2.2",
    "ambito": "Gestione dei rischi",
    "macro": "Rischi di mercato, tasso di interesse (IRRBB) e leva finanziaria",
-   "obbligo": "Obbligo indiretto: la Vigilanza può chiedere di usare la metodologia standardizzata IRRBB se i sistemi interni non sono soddisfacenti (sottosezione 4.4 ABE/GL/2022/14) e la Banca d'Italia può chiedere a un ente piccolo e non complesso di passare dalla metodologia semplificata a quella standardizzata. Per il capitale interno IRRBB le banche applicano la sottosezione 4.2.2 ABE/GL/2022/14.",
-   "adempimento": "Determinare il capitale interno IRRBB secondo ABE/GL/2022/14 sottosezione 4.2.2",
+   "obbligo": "Obbligo indiretto: la BCE e la Banca d'Italia possono chiedere alla banca di utilizzare la metodologia standardizzata IRRBB se i sistemi interni di misurazione non sono soddisfacenti (criteri della sottosezione 4.4 ABE/GL/2022/14); la Banca d'Italia può chiedere a un ente piccolo e non complesso (art. 4, par. 1, punto 145 CRR) di usare la metodologia standardizzata se ritiene non adeguata la metodologia standardizzata semplificata.",
+   "adempimento": "Passare alla metodologia standardizzata IRRBB se richiesto dalla Vigilanza",
    "azioni": [
-    "Calcolare il capitale interno IRRBB secondo la sottosezione 4.2.2",
-    "Valutare l'adeguatezza del sistema interno rispetto ai criteri 4.4",
-    "Predisporre il passaggio alla metodologia standardizzata se richiesto"
+    "Valutare periodicamente il sistema interno IRRBB rispetto ai criteri della sottosezione 4.4",
+    "Predisporre il passaggio alla metodologia standardizzata in caso di richiesta",
+    "Gestire la corrispondenza con l'autorità"
    ],
    "processi": [
     "P020",
@@ -1340,15 +1447,16 @@
     "P046"
    ],
    "uffici": [
-    "Risk management"
+    "Risk management",
+    "Finanza/Tesoreria"
    ],
    "evidenze": [
-    "calcolo del capitale interno IRRBB",
-    "validazione del sistema interno IRRBB"
+    "validazione del sistema interno IRRBB",
+    "corrispondenza con l'autorità di vigilanza"
    ],
    "termini": "",
-   "destinatari": "tutte le banche",
-   "parole": "irrbb|capitale interno|sistemi interni",
+   "destinatari": "tutte le banche (enti piccoli e non complessi per la metodologia semplificata)",
+   "parole": "irrbb|metodologia standardizzata|sistemi interni",
    "perimetri": [
     "banca"
    ],
@@ -1435,7 +1543,7 @@
    "comma": "par. 2.2.1",
    "ambito": "Gestione dei rischi",
    "macro": "Rischi di mercato, tasso di interesse (IRRBB) e leva finanziaria",
-   "obbligo": "Obbligo indiretto: se in uno scenario prudenziale la riduzione del valore economico supera il 15% del capitale di classe 1 (Tier 1) o vi è una forte diminuzione dei proventi da interessi netti, BCE e Banca d'Italia esercitano i poteri di vigilanza (art. 104, par. 1 CRD), salvo che giudichino adeguata la gestione e non eccessiva l'esposizione all'IRRBB.",
+   "obbligo": "Obbligo indiretto: se in uno degli scenari prudenziali di shock si determina una riduzione del valore economico del capitale proprio superiore al 15% del capitale di classe 1 (Tier 1) o una forte diminuzione dei proventi da interessi netti, la BCE e la Banca d'Italia esercitano i poteri di vigilanza (art. 104, par. 1 CRD e potere di specificare ipotesi di modellizzazione e parametriche diverse da quelle del Regolamento ex art. 98, par. 5-bis, lett. b) CRD, nota 11), salvo che ritengano adeguata la gestione dell'IRRBB e non eccessiva l'esposizione.",
    "adempimento": "Gestire il superamento delle soglie del test sui valori anomali IRRBB",
    "azioni": [
     "Definire soglie di allerta interne inferiori al 15% Tier 1",
@@ -1464,7 +1572,7 @@
    ],
    "perimetri_esclusi": [],
    "condizioni": [],
-   "rischio": "esercizio dei poteri di vigilanza ex art. 104, par. 1 CRD"
+   "rischio": "esercizio dei poteri di vigilanza ex art. 104, par. 1 CRD; imposizione di ipotesi di modellizzazione e parametriche diverse"
   },
   {
    "fonte_id": "BDI-f915f40e44",
@@ -1824,7 +1932,8 @@
    "perimetri_esclusi": [],
    "condizioni": [
     "classe_1",
-    "classe_2"
+    "classe_2",
+    "modelli_interni"
    ],
    "rischio": ""
   },
@@ -1889,7 +1998,7 @@
    "evidenze": [
     "prospetto di riconciliazione capitale complessivo/fondi propri"
    ],
-   "termini": "annuale",
+   "termini": "",
    "destinatari": "tutte le banche",
    "parole": "fondi propri|capitale complessivo|riconciliazione",
    "perimetri": [

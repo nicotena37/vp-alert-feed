@@ -215,7 +215,7 @@
     "dossier SREP",
     "report di rispetto dei requisiti prudenziali"
    ],
-   "termini": "annuale (pianificazione SREP)",
+   "termini": "",
    "destinatari": "tutte le banche",
    "parole": "srep|vigilanza|requisiti prudenziali",
    "perimetri": [
@@ -499,12 +499,12 @@
    "comma": "par. 5",
    "ambito": "Gestione dei rischi",
    "macro": "SREP e rapporti con la vigilanza",
-   "obbligo": "Obbligo indiretto: la vigilanza può imporre di pubblicare l'informativa di Parte Otto CRR più di una volta l'anno, con mezzi diversi dal bilancio; alle capogruppo può imporre di pubblicare annualmente, anche in forma sintetica, la struttura giuridica, di governo e organizzativa del gruppo.",
-   "adempimento": "Pubblicare l'informativa al pubblico con la frequenza e i mezzi richiesti",
+   "obbligo": "Obbligo indiretto: tra gli interventi correttivi la vigilanza può imporre di pubblicare le informazioni di cui alla Parte Otto CRR (informativa al pubblico) più di una volta l'anno, fissando anche mezzi di pubblicazione diversi dal bilancio.",
+   "adempimento": "Pubblicare l'informativa Parte Otto CRR con la frequenza e i mezzi imposti",
    "azioni": [
-    "Predisporre processi per produrre l'informativa Pillar 3 con frequenza maggiore",
-    "Preparare la descrizione della struttura giuridica e organizzativa del gruppo (capogruppo)",
-    "Pubblicare sul sito con i mezzi indicati"
+    "Predisporre processi per produrre l'informativa Parte Otto CRR con frequenza infrannuale",
+    "Individuare i canali di pubblicazione diversi dal bilancio indicati dall'autorità",
+    "Pubblicare l'informativa nei tempi e con i mezzi richiesti"
    ],
    "processi": [
     "P026",
@@ -516,12 +516,50 @@
     "Segreteria societaria"
    ],
    "evidenze": [
-    "informativa al pubblico pubblicata",
-    "descrizione struttura del gruppo pubblicata"
+    "informativa al pubblico pubblicata con la frequenza imposta"
    ],
-   "termini": "più di una volta l'anno se imposto; annuale per la struttura del gruppo",
+   "termini": "più di una volta l'anno, se imposto",
    "destinatari": "tutte le banche",
    "parole": "informativa al pubblico|pillar 3|terzo pilastro",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "su_richiesta"
+   ],
+   "rischio": "interventi correttivi e misure di vigilanza della BCE/Banca d'Italia (art. 53-bis e 67-ter TUB), inclusi requisiti patrimoniali aggiuntivi"
+  },
+  {
+   "fonte_id": "BDI-f915f40e44",
+   "num": "Sezione V - par. 5 (3)",
+   "comma": "par. 5",
+   "ambito": "Gestione dei rischi",
+   "macro": "SREP e rapporti con la vigilanza",
+   "obbligo": "Obbligo indiretto: alle banche capogruppo la vigilanza può imporre di pubblicare annualmente, anche in forma sintetica, la descrizione della struttura giuridica, di governo e organizzativa del gruppo, per valutare se nell'assetto proprietario, nella governance, nei dispositivi, processi e meccanismi interni vi siano condizioni ostative all'esercizio della vigilanza.",
+   "adempimento": "Pubblicare annualmente, se imposto, la struttura giuridica, di governo e organizzativa del gruppo",
+   "azioni": [
+    "Predisporre e aggiornare la descrizione della struttura giuridica, di governo e organizzativa del gruppo",
+    "Verificare l'assenza di condizioni ostative alla vigilanza negli assetti del gruppo",
+    "Pubblicare la descrizione con cadenza annuale"
+   ],
+   "processi": [
+    "P026",
+    "P047"
+   ],
+   "uffici": [
+    "Segreteria societaria",
+    "Direzione generale",
+    "Compliance",
+    "CdA"
+   ],
+   "evidenze": [
+    "descrizione della struttura del gruppo pubblicata",
+    "delibera di approvazione della descrizione"
+   ],
+   "termini": "annuale, se imposto",
+   "destinatari": "capogruppo di gruppo bancario",
+   "parole": "struttura del gruppo|assetto organizzativo del gruppo|informativa al pubblico",
    "perimetri": [
     "banca"
    ],
@@ -578,7 +616,7 @@
    "comma": "par. 5",
    "ambito": "Gestione dei rischi",
    "macro": "SREP e rapporti con la vigilanza",
-   "obbligo": "Obbligo indiretto: la vigilanza può fissare limiti alla parte variabile delle remunerazioni, limitare la distribuzione di utili o altri elementi patrimoniali (e vietare il pagamento di interessi su strumenti computabili), vietare determinate operazioni anche societarie, restringere attività o struttura territoriale fino alla dismissione, rimuovere esponenti, imporre una politica di accantonamenti o un trattamento specifico degli attivi ai fini dei fondi propri.",
+   "obbligo": "Obbligo indiretto: la vigilanza può fissare limiti alla parte variabile delle remunerazioni, limitare la distribuzione di utili o altri elementi patrimoniali (e vietare il pagamento di interessi su strumenti computabili), vietare determinate operazioni anche societarie, restringere attività o struttura territoriale fino alla dismissione, rimuovere esponenti, imporre una politica di accantonamenti o un trattamento specifico degli attivi ai fini dei fondi propri; la riduzione dei rischi può includere la riduzione delle esposizioni ritenute eccessive verso controparti centrali per riallinearle all'art. 7-bis del Regolamento (UE) n. 648/2012 (nota 4); la rimozione di esponenti non è disposta se ricorrono gli estremi della decadenza.",
    "adempimento": "Recepire e rispettare le misure restrittive imposte dalla vigilanza",
    "azioni": [
     "Adeguare politiche di remunerazione e distribuzione dei dividendi alle misure imposte",
@@ -764,7 +802,9 @@
     "banca"
    ],
    "perimetri_esclusi": [],
-   "condizioni": [],
+   "condizioni": [
+    "su_richiesta"
+   ],
    "rischio": "interventi con effetti patrimoniali in caso di omissione reiterata"
   },
   {
@@ -774,7 +814,7 @@
    "ambito": "Gestione dei rischi",
    "macro": "SREP e rapporti con la vigilanza",
    "obbligo": "I fondi propri utilizzati per rispettare la P2R devono essere costituiti per il 56% da capitale primario di classe 1 e per il 75% da capitale di classe 1 e non possono essere usati per i requisiti di Primo Pilastro (diversi dalla leva), il requisito combinato di riserva di capitale e la P2G; i fondi propri per la P2R-LR devono essere di classe 1 e non possono essere usati per il requisito di leva di Primo Pilastro, la riserva del coefficiente di leva e la P2G-LR.",
-   "adempimento": "Coprire P2R con almeno 56% CET1 e 75% Tier 1; P2R-LR con Tier 1",
+   "adempimento": "Comporre la P2R con 56% CET1 e 75% Tier 1, P2R-LR con Tier 1",
    "azioni": [
     "Calcolare la composizione qualitativa dei fondi propri a copertura della P2R e P2R-LR",
     "Evitare il doppio utilizzo dei fondi propri tra requisiti diversi",
@@ -809,7 +849,7 @@
    "comma": "par. 5",
    "ambito": "Gestione dei rischi",
    "macro": "SREP e rapporti con la vigilanza",
-   "obbligo": "La P2G deve essere soddisfatta con capitale primario di classe 1 e la P2G-LR con almeno capitale di classe 1; non rilevano per l'Ammontare Massimo Distribuibile (AMD); i fondi propri per la P2G (P2G-LR) non possono essere usati per Primo Pilastro, requisito combinato di riserva (riserva di leva) e P2R (P2R-LR). La vigilanza può chiedere di soddisfare il requisito aggiuntivo con una quota maggiore di Tier 1 o CET1.",
+   "obbligo": "La P2G deve essere soddisfatta con capitale primario di classe 1 e la P2G-LR con almeno capitale di classe 1; non rilevano per l'Ammontare Massimo Distribuibile (AMD); i fondi propri per la P2G (P2G-LR) non possono essere usati per Primo Pilastro, requisito combinato di riserva (riserva di leva) e P2R (P2R-LR). Obbligo indiretto: la vigilanza può comunque chiedere di soddisfare il requisito aggiuntivo con una quota maggiore di capitale di classe 1 o di capitale primario di classe 1, ove necessario e tenuto conto delle circostanze specifiche dell'ente.",
    "adempimento": "Coprire P2G con CET1 e P2G-LR con Tier 1 senza doppi utilizzi",
    "azioni": [
     "Allocare CET1 alla P2G e Tier 1 alla P2G-LR nel capital stack",
@@ -872,7 +912,9 @@
     "banca"
    ],
    "perimetri_esclusi": [],
-   "condizioni": [],
+   "condizioni": [
+    "su_richiesta"
+   ],
    "rischio": "interventi correttivi e misure di vigilanza della BCE/Banca d'Italia (art. 53-bis e 67-ter TUB), inclusi requisiti patrimoniali aggiuntivi"
   },
   {
@@ -909,7 +951,9 @@
     "banca"
    ],
    "perimetri_esclusi": [],
-   "condizioni": [],
+   "condizioni": [
+    "su_richiesta"
+   ],
    "rischio": "interventi correttivi e misure di vigilanza della BCE/Banca d'Italia (art. 53-bis e 67-ter TUB), inclusi requisiti patrimoniali aggiuntivi"
   },
   {
@@ -1058,16 +1102,17 @@
    "perimetri_esclusi": [],
    "condizioni": [
     "capogruppo",
-    "significativi"
+    "impresa_madre_ue",
+    "succursali_significative_ue"
    ],
    "rischio": ""
   },
   {
    "fonte_id": "BDI-f915f40e44",
    "num": "Sezione V - par. 7 (2)",
-   "comma": "par. 7",
+   "comma": "par. 6 (nota 6)",
    "ambito": "Gestione dei rischi",
-   "macro": "Funzione di controllo dei rischi (risk management)",
+   "macro": "SREP e rapporti con la vigilanza",
    "obbligo": "Obbligo indiretto (nota 6): le soglie degli indicatori finanziari e di rischiosità che attivano le misure di intervento precoce, da monitorare periodicamente nell'ambito dello SREP, e le procedure in caso di superamento, sono definite conformemente agli orientamenti ABE sulle condizioni di attivazione ex art. 27, par. 4, direttiva 2014/59/UE.",
    "adempimento": "Monitorare periodicamente gli indicatori di intervento precoce secondo gli orientamenti ABE",
    "azioni": [
@@ -1101,7 +1146,7 @@
   {
    "fonte_id": "BDI-f915f40e44",
    "num": "Sezione V (54)",
-   "comma": "",
+   "comma": "par. 7",
    "ambito": "Gestione dei rischi",
    "macro": "SREP e rapporti con la vigilanza",
    "obbligo": "Obbligo indiretto: per i gruppi e le banche italiane compresi nel perimetro di consolidamento di un'impresa madre europea non vigilata su base consolidata dalla Banca d'Italia, e per le succursali italiane significative di banche comunitarie, la Banca d'Italia partecipa ai Collegi dei Supervisori istituiti dalle autorità degli altri Stati.",
@@ -1128,7 +1173,8 @@
    ],
    "perimetri_esclusi": [],
    "condizioni": [
-    "significativi"
+    "impresa_madre_ue_estera",
+    "succursale_significativa_banca_ue"
    ],
    "rischio": ""
   },
@@ -1312,13 +1358,15 @@
     "resoconto ICAAP"
    ],
    "termini": "annuale (ICAAP)",
-   "destinatari": "tutte le banche",
+   "destinatari": "banche a complessità ridotta che adottano la metodologia semplificata (Granularity Adjustment)",
    "parole": "granularity adjustment|herfindahl|concentrazione single name",
    "perimetri": [
     "banca"
    ],
    "perimetri_esclusi": [],
-   "condizioni": [],
+   "condizioni": [
+    "complessita_ridotta"
+   ],
    "rischio": ""
   },
   {
@@ -1626,7 +1674,7 @@
     "calcolo ΔEVE",
     "report IRRBB al CdA"
    ],
-   "termini": "almeno trimestrale per il monitoraggio; annuale ICAAP",
+   "termini": "",
    "destinatari": "tutte le banche",
    "parole": "valore economico|duration|eve|irrbb",
    "perimetri": [
@@ -2067,7 +2115,7 @@
     "procedura di escalation infragiornaliera",
     "report liquidità intraday"
    ],
-   "termini": "giornaliero (monitoraggio)",
+   "termini": "",
    "destinatari": "tutte le banche",
    "parole": "infragiornalier|intraday|escalation",
    "perimetri": [

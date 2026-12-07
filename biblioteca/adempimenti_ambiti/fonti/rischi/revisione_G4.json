@@ -1,0 +1,136 @@
+{
+ "fetta": "G4",
+ "revisore": "seconda lettura indipendente",
+ "data": "2026-12-07",
+ "correzioni": [
+  {
+   "num": "Sezione III (106)",
+   "tipo": "modificata",
+   "campo": "condizioni",
+   "prima": "['modelli_interni']",
+   "dopo": "['metodologie_interne_liquidita']",
+   "motivo": "'modelli_interni' indica i modelli interni per i requisiti patrimoniali; qui si tratta di metodologie interne di stima dei flussi di cassa di liquidità"
+  },
+  {
+   "num": "Sezione III - par. 3 (16)",
+   "tipo": "modificata",
+   "campo": "condizioni|obbligo",
+   "prima": "['classe_1','classe_2'] su voce che vale per tutte le banche",
+   "dopo": "[] (l'obbligo di prove di stress regolari vale per tutte le banche; la parte classi 1-2 è separata in nuova voce)",
+   "motivo": "Le condizioni classe_1/classe_2 restringevano a torto un obbligo generale; unito obbligo distinto (EBA/GL) separato"
+  },
+  {
+   "num": "Sezione III - par. 3 (16)",
+   "tipo": "aggiunta",
+   "campo": "voce",
+   "prima": "",
+   "dopo": "Applicare alle prove di stress di liquidità gli Orientamenti EBA/GL/2018/04 (classi 1-2)",
+   "motivo": "Obbligo distinto per le banche di classe 1 e 2 ICAAP, prima confuso nella voce generale"
+  },
+  {
+   "num": "Sezione III (107)",
+   "tipo": "modificata",
+   "campo": "condizioni|obbligo",
+   "prima": "['classe_3']; obbligo apriva con la facoltà della classe 3",
+   "dopo": "[]; obbligo riferito a tutte le banche",
+   "motivo": "Gli obblighi di formalizzazione e reporting degli stress valgono per tutte le banche; la semplificazione per la classe 3 è separata in nuova voce"
+  },
+  {
+   "num": "Sezione III (107)",
+   "tipo": "aggiunta",
+   "campo": "voce",
+   "prima": "",
+   "dopo": "Svolgere almeno analisi di sensitività sulla liquidità (banche di classe 3)",
+   "motivo": "Facoltà proporzionale per la classe 3 separata dall'obbligo generale"
+  },
+  {
+   "num": "Sezione III (109)",
+   "tipo": "modificata",
+   "campo": "obbligo|azioni",
+   "prima": "I sistemi informativi devono consentire un accesso tempestivo agli strumenti utilizzabili come garanzia finanziaria ovunque detenuti (banca depositaria, Monte Titoli ecc.). Regime transitorio: gli strumenti stanziabili detenuti al 31 dicembre 2010 non pienamente conformi potevano restare nelle riserve con percentuali decrescenti fino all'entrata in vigore dell'LCR (Reg. delegato 2015/61).",
+   "dopo": "I sistemi informativi devono consentire un accesso tempestivo agli strumenti disponibili come garanzia finanziaria ovunque siano detenuti (es. presso la banca depositaria, presso Monte Titoli).",
+   "motivo": "Il regime transitorio sugli strumenti stanziabili detenuti al 31/12/2010 si è esaurito con la piena entrata in vigore del requisito di copertura della liquidità (Reg. delegato (UE) 2015/61, LCR al 100% dal 1/1/2018): non genera più obblighi ed è escluso (vedi esclusi)"
+  },
+  {
+   "num": "Sezione III - par. 4.2",
+   "tipo": "modificata",
+   "campo": "obbligo",
+   "prima": "Le banche definiscono procedure per il pronto riferimento agli organi aziendali del superamento dei limiti, coerenti con il CFP. Nei gruppi bancari il sistema dei limiti delle controllate deve essere coerente con quello di gruppo, tenendo conto del modello di business delle controllate e dei vincoli al trasferimento infragruppo delle risorse.",
+   "dopo": "Le banche definiscono procedure atte a consentire il pronto riferimento agli organi aziendali del superamento dei limiti fissati; tali procedure devono essere coerenti con il piano d'emergenza (CFP).",
+   "motivo": "La voce univa due obblighi distinti (escalation degli sconfinamenti e coerenza dei limiti di gruppo): separati"
+  },
+  {
+   "num": "Sezione III - par. 4.2",
+   "tipo": "aggiunta",
+   "campo": "voce",
+   "prima": "",
+   "dopo": "Rendere coerenti i limiti di liquidità delle controllate con quelli di gruppo",
+   "motivo": "Obbligo distinto per le banche del gruppo, prima accorpato alla voce sull'escalation"
+  },
+  {
+   "num": "Sezione III - par. 6 (2)",
+   "tipo": "modificata",
+   "campo": "processi",
+   "prima": "['P140', 'P022', 'P027', 'P126']",
+   "dopo": "['P140','P022','P025']",
+   "motivo": "P027 riguarda gli adempimenti BRRD (il 'recovery' del CFRP è il ripianamento delle carenze di liquidità, non il piano di risanamento BRRD) e P126 la business continuity: non pertinenti"
+  },
+  {
+   "num": "Sezione III (112)",
+   "tipo": "modificata",
+   "campo": "condizioni|destinatari",
+   "prima": "['capogruppo'] / gruppi bancari",
+   "dopo": "['gruppo_bancario'] / capogruppo e controllate di gruppo bancario",
+   "motivo": "Il testo pone l'obbligo sul gruppo, sulla capogruppo e sulle singole controllate (in particolare estere), non solo sulla capogruppo"
+  },
+  {
+   "num": "53",
+   "tipo": "modificata",
+   "campo": "rischio",
+   "prima": "sanzioni amministrative ex art. 144 TUB",
+   "dopo": "",
+   "motivo": "L'art. 53 non indica conseguenze dell'inosservanza; le sanzioni ex art. 144 non sono nel testo della fetta"
+  },
+  {
+   "num": "53-bis",
+   "tipo": "modificata",
+   "campo": "rischio",
+   "prima": "requisito di fondi propri aggiuntivo, restrizioni operative, divieti di distribuzione, rimozione degli esponenti",
+   "dopo": "",
+   "motivo": "Le misure elencate sono il contenuto dei poteri d'intervento (già descritte nell'obbligo), non conseguenze dell'inosservanza previste dal testo"
+  },
+  {
+   "num": "53",
+   "tipo": "voce→esclusa",
+   "campo": "ambito",
+   "prima": "comma 4: Rispettare i limiti alle attività di rischio verso soggetti collegati e l'astensione",
+   "dopo": "escluso",
+   "motivo": "Art. 53, commi 4, 4-ter, 4-quater e 4-quinquies (primo periodo) TUB: attività di rischio e conflitti di interesse verso soggetti collegati e astensione di soci e amministratori. Non è gestione dei rischi: appartiene all'ambito «Conflitti di interesse || Conflitti di interesse» (disciplina dei soggetti collegati, Circ. 285 Parte Terza Cap. 11); da mappare lì."
+  },
+  {
+   "num": "53",
+   "tipo": "voce→esclusa",
+   "campo": "ambito",
+   "prima": "comma 4-sexies: Verificare la conformità delle clausole di remunerazione alle disposizioni di vigilanza",
+   "dopo": "escluso",
+   "motivo": "Art. 53, commi 4-sexies e 4-quinquies (secondo periodo) TUB: nullità delle clausole di remunerazione non conformi e decisioni sulle remunerazioni rimesse all'assemblea. Non è gestione dei rischi: appartiene all'ambito «Remunerazione e incentivazione || Disposizioni in materia di remunerazione e incentivazione»; da mappare lì."
+  },
+  {
+   "num": "53-bis",
+   "tipo": "voce→esclusa",
+   "campo": "ambito",
+   "prima": "comma 2: Garantire nei contratti di esternalizzazione l'accesso della Banca d'Italia ai fornitori",
+   "dopo": "escluso",
+   "motivo": "Art. 53-bis, comma 2 TUB: potere della Banca d'Italia di convocare esponenti e personale dei fornitori di funzioni esternalizzate; norma rivolta all'autorità, i riflessi per la banca (clausole contrattuali) appartengono all'ambito «Governance || Outsourcing». La voce della prima lettura aggiungeva un obbligo contrattuale non presente nel testo."
+  },
+  {
+   "num": "53",
+   "tipo": "aggiunta",
+   "campo": "esclusi",
+   "prima": "",
+   "dopo": "escluso parziale commi abrogati e 2-ter",
+   "motivo": "Tracciabilità delle parti dell'art. 53 senza obblighi per la banca"
+  }
+ ],
+ "giudizio": "Prima lettura fedele e completa sul Capitolo 6 della Circolare 285 (soglie, termini e note riportati correttamente). I difetti erano voci che univano più obblighi, condizioni di classe ICAAP assegnate a obblighi generali, il regime transitorio esaurito del 2010, rischi non previsti dal testo e alcune voci dell'art. 53 TUB (soggetti collegati, remunerazioni, outsourcing) che appartengono ad altri ambiti."
+}

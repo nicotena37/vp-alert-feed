@@ -571,14 +571,14 @@
     "relazione di audit sul processo di validazione"
    ],
    "termini": "al primo impianto e a ogni cambiamento significativo; verifica periodica audit",
-   "destinatari": "banche che usano metodologie interne di stima dei flussi",
+   "destinatari": "banche che usano metodologie interne di stima dei flussi e deflussi di cassa",
    "parole": "backtesting|validazione|modell.*comportamental|metodologie interne",
    "perimetri": [
     "banca"
    ],
    "perimetri_esclusi": [],
    "condizioni": [
-    "modelli_interni"
+    "metodologie_interne_liquidita"
    ],
    "rischio": ""
   },
@@ -624,12 +624,11 @@
    "comma": "par. 3",
    "ambito": "Gestione dei rischi",
    "macro": "Stress test",
-   "obbligo": "Le banche effettuano regolarmente prove di stress per valutare l'impatto di eventi negativi su esposizione al rischio e adeguatezza quantitativa e qualitativa delle riserve di liquidità, stimando la modifica dei surplus/sbilanci per fascia di scadenza con varie analisi di scenario e identificando fattori di rischio rilevanti (per prodotto, divisa o controparte). Le banche di classe ICAAP 1 e 2 applicano gli Orientamenti ABE/GL/2018/04 sulle prove di stress.",
+   "obbligo": "Le banche effettuano regolarmente prove di stress per valutare l'impatto di eventi negativi sull'esposizione al rischio e sull'adeguatezza quantitativa e qualitativa delle riserve di liquidità, stimando la modifica dei surplus/sbilanci in ciascuna fascia di scadenza con varie analisi di scenario e identificando i fattori di rischio rilevanti (anche per prodotto, divisa o controparte; possibile riferimento alle ipotesi del Comitato di Basilea).",
    "adempimento": "Svolgere regolarmente prove di stress di liquidità per fascia di scadenza",
    "azioni": [
     "Identificare i fattori di rischio e i punti di vulnerabilità (prodotto, divisa, controparte)",
-    "Simulare scenari e stimarne l'impatto sui gap per fascia di scadenza e sulle riserve",
-    "Per classi 1 e 2, allineare il framework agli Orientamenti EBA/GL/2018/04"
+    "Simulare scenari e stimarne l'impatto sui gap per fascia di scadenza e sulle riserve"
    ],
    "processi": [
     "P020",
@@ -641,12 +640,47 @@
     "Finanza/Tesoreria"
    ],
    "evidenze": [
-    "report periodico delle prove di stress di liquidità",
-    "gap analysis rispetto a EBA/GL/2018/04 (classi 1-2)"
+    "report periodico delle prove di stress di liquidità"
    ],
    "termini": "regolare",
-   "destinatari": "tutte le banche; banche di classe 1/2 per EBA/GL/2018/04",
+   "destinatari": "tutte le banche",
    "parole": "stress test|prove di stress|analisi di scenario",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "BDI-f915f40e44",
+   "num": "Sezione III - par. 3 (16)",
+   "comma": "par. 3",
+   "ambito": "Gestione dei rischi",
+   "macro": "Stress test",
+   "obbligo": "Le banche di maggiori dimensioni, cioè quelle classificate nelle categorie ICAAP 1 e 2, applicano gli Orientamenti ABE relativi alle prove di stress degli enti (EBA/GL/2018/04).",
+   "adempimento": "Applicare alle prove di stress di liquidità gli Orientamenti EBA/GL/2018/04 (classi 1-2)",
+   "azioni": [
+    "Svolgere una gap analysis del framework di stress test rispetto agli Orientamenti EBA/GL/2018/04",
+    "Adeguare governance, scenari e metodologie degli stress test di liquidità agli Orientamenti",
+    "Documentare nel resoconto ILAAP la conformità agli Orientamenti"
+   ],
+   "processi": [
+    "P020",
+    "P025"
+   ],
+   "uffici": [
+    "Risk management",
+    "Finanza/Tesoreria",
+    "CdA"
+   ],
+   "evidenze": [
+    "gap analysis rispetto a EBA/GL/2018/04",
+    "documento metodologico degli stress test aggiornato"
+   ],
+   "termini": "",
+   "destinatari": "banche di classe 1 e 2 ICAAP",
+   "parole": "eba/gl/2018/04|orientamenti.*prove di stress",
    "perimetri": [
     "banca"
    ],
@@ -663,13 +697,13 @@
    "comma": "par. 3",
    "ambito": "Gestione dei rischi",
    "macro": "Stress test",
-   "obbligo": "Le banche di classe 3 ICAAP possono limitarsi a semplici analisi di sensitività. Le banche assicurano la pronta conoscibilità dei risultati delle prove di stress agli organi, per adottare azioni correttive; il processo di stress deve essere formalizzato (frequenza, tecniche, fattori di rischio, scenari, orizzonte), con ipotesi realistiche ma conservative e aggiornate, scenari che riflettano interconnessioni con altri rischi e contagio, revisione periodica delle tecniche, verifica della robustezza delle ipotesi sulle fonti alternative di liquidità e uso dei risultati per gestione delle crisi, pianificazione del funding e revisione dei limiti.",
+   "obbligo": "Le banche adottano un processo che assicura la pronta conoscibilità da parte degli organi aziendali dei risultati delle prove di stress, per evidenziare vulnerabilità o inadeguatezza delle riserve e adottare tempestivamente azioni correttive. Il processo deve essere definito e formalizzato (frequenza, tecniche, fattori di rischio, scenari, orizzonte temporale); le ipotesi devono essere realistiche ma conservative per severità e durata dello shock e aggiornate con adeguata frequenza; gli scenari riflettono interconnessioni con altri rischi ed effetti di contagio; le tecniche di simulazione sono riviste periodicamente; va verificata la robustezza delle ipotesi sulle fonti alternative di liquidità; i risultati sono usati per la gestione delle crisi, la pianificazione del funding e la revisione dei limiti operativi.",
    "adempimento": "Formalizzare il processo di stress test di liquidità e riferirne gli esiti",
    "azioni": [
     "Redigere un documento che fissi frequenza, tecniche, fattori di rischio, scenari e orizzonte",
     "Riferire tempestivamente agli organi i risultati e le vulnerabilità emerse",
     "Usare gli esiti per rivedere limiti operativi, piano di funding e CFP",
-    "Rivedere periodicamente tecniche di simulazione e ipotesi (classe 3: analisi di sensitività)"
+    "Rivedere periodicamente tecniche di simulazione e ipotesi"
    ],
    "processi": [
     "P020",
@@ -689,8 +723,43 @@
     "evidenza della revisione dei limiti sulla base degli stress"
    ],
    "termini": "aggiornamento con adeguata frequenza; revisione periodica",
-   "destinatari": "tutte le banche (classe 3: analisi di sensitività)",
-   "parole": "stress test|prove di stress|sensitivit",
+   "destinatari": "tutte le banche",
+   "parole": "stress test|prove di stress",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "BDI-f915f40e44",
+   "num": "Sezione III (107)",
+   "comma": "par. 3",
+   "ambito": "Gestione dei rischi",
+   "macro": "Stress test",
+   "obbligo": "Le banche di minore dimensione, riconducibili alla classe 3 a fini ICAAP, possono limitarsi a effettuare semplici analisi di sensitività in luogo di prove di stress più articolate.",
+   "adempimento": "Svolgere almeno analisi di sensitività sulla liquidità (banche di classe 3)",
+   "azioni": [
+    "Definire le analisi di sensitività sui principali fattori di rischio di liquidità",
+    "Documentare nella policy di liquidità l'uso della semplificazione proporzionale",
+    "Riferire agli organi gli esiti delle analisi"
+   ],
+   "processi": [
+    "P020",
+    "P025"
+   ],
+   "uffici": [
+    "Risk management",
+    "Finanza/Tesoreria"
+   ],
+   "evidenze": [
+    "report delle analisi di sensitività",
+    "policy di liquidità che richiama la semplificazione"
+   ],
+   "termini": "",
+   "destinatari": "banche di classe 3 ICAAP",
+   "parole": "sensitivit|stress test",
    "perimetri": [
     "banca"
    ],
@@ -857,12 +926,11 @@
    "comma": "par. 4.1",
    "ambito": "Gestione dei rischi",
    "macro": "Rischio di liquidità e funding",
-   "obbligo": "I sistemi informativi devono consentire un accesso tempestivo agli strumenti utilizzabili come garanzia finanziaria ovunque detenuti (banca depositaria, Monte Titoli ecc.). Regime transitorio: gli strumenti stanziabili detenuti al 31 dicembre 2010 non pienamente conformi potevano restare nelle riserve con percentuali decrescenti fino all'entrata in vigore dell'LCR (Reg. delegato 2015/61).",
+   "obbligo": "I sistemi informativi devono consentire un accesso tempestivo agli strumenti disponibili come garanzia finanziaria ovunque siano detenuti (es. presso la banca depositaria, presso Monte Titoli).",
    "adempimento": "Assicurare accesso tempestivo via sistemi informativi agli strumenti stanziabili",
    "azioni": [
     "Integrare nei sistemi la posizione degli strumenti stanziabili presso tutti i depositari",
-    "Verificare la disponibilità immediata del collateral per operazioni con la banca centrale",
-    "Verificare l'esaurimento del regime transitorio sugli strumenti detenuti al 31/12/2010"
+    "Verificare la disponibilità immediata del collateral per operazioni con la banca centrale"
    ],
    "processi": [
     "P140",
@@ -933,12 +1001,11 @@
    "comma": "par. 4.2",
    "ambito": "Gestione dei rischi",
    "macro": "Rischio di liquidità e funding",
-   "obbligo": "Le banche definiscono procedure per il pronto riferimento agli organi aziendali del superamento dei limiti, coerenti con il CFP. Nei gruppi bancari il sistema dei limiti delle controllate deve essere coerente con quello di gruppo, tenendo conto del modello di business delle controllate e dei vincoli al trasferimento infragruppo delle risorse.",
+   "obbligo": "Le banche definiscono procedure atte a consentire il pronto riferimento agli organi aziendali del superamento dei limiti fissati; tali procedure devono essere coerenti con il piano d'emergenza (CFP).",
    "adempimento": "Definire procedure di escalation per il superamento dei limiti di liquidità",
    "azioni": [
     "Formalizzare una procedura di escalation degli sconfinamenti agli organi",
-    "Raccordare l'escalation con le fasi del CFP",
-    "Nei gruppi, armonizzare i limiti delle controllate con quelli di gruppo"
+    "Raccordare l'escalation con le fasi del CFP"
    ],
    "processi": [
     "P021",
@@ -963,6 +1030,45 @@
    ],
    "perimetri_esclusi": [],
    "condizioni": [],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "BDI-f915f40e44",
+   "num": "Sezione III - par. 4.2",
+   "comma": "par. 4.2",
+   "ambito": "Gestione dei rischi",
+   "macro": "Rischio di liquidità e funding",
+   "obbligo": "Il sistema dei limiti a breve e strutturali adottato dalle banche appartenenti al gruppo bancario deve essere coerente con quello del gruppo nel suo complesso e tenere conto delle caratteristiche del modello di business delle controllate e dei vincoli legali e regolamentari al libero trasferimento delle risorse infragruppo.",
+   "adempimento": "Rendere coerenti i limiti di liquidità delle controllate con quelli di gruppo",
+   "azioni": [
+    "Declinare i limiti di gruppo sulle singole controllate in base al loro modello di business",
+    "Considerare nei limiti i vincoli legali e regolamentari al trasferimento infragruppo",
+    "Verificare periodicamente la coerenza tra limiti individuali e consolidati"
+   ],
+   "processi": [
+    "P022",
+    "P021",
+    "P140"
+   ],
+   "uffici": [
+    "Risk management",
+    "Finanza/Tesoreria",
+    "CdA"
+   ],
+   "evidenze": [
+    "policy dei limiti di liquidità di gruppo",
+    "mappa dei limiti per entità"
+   ],
+   "termini": "",
+   "destinatari": "banche appartenenti a gruppo bancario",
+   "parole": "limiti.*gruppo|infragruppo",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "gruppo_bancario"
+   ],
    "rischio": ""
   },
   {
@@ -1134,8 +1240,7 @@
    "processi": [
     "P140",
     "P022",
-    "P027",
-    "P126"
+    "P025"
    ],
    "uffici": [
     "Finanza/Tesoreria",
@@ -1262,14 +1367,14 @@
     "procedure di trasferimento infragruppo"
    ],
    "termini": "",
-   "destinatari": "gruppi bancari",
+   "destinatari": "capogruppo e controllate di gruppo bancario",
    "parole": "infragruppo|consolidat|riserve.*gruppo",
    "perimetri": [
     "banca"
    ],
    "perimetri_esclusi": [],
    "condizioni": [
-    "capogruppo"
+    "gruppo_bancario"
    ],
    "rischio": ""
   },
@@ -1913,7 +2018,7 @@
    "comma": "1",
    "ambito": "Gestione dei rischi",
    "macro": "Governo dei rischi e Risk Appetite Framework",
-   "obbligo": "Obbligo indiretto: la Banca d'Italia emana disposizioni di carattere generale su adeguatezza patrimoniale, contenimento del rischio nelle sue diverse configurazioni, governo societario, organizzazione amministrativa e contabile, controlli interni e remunerazione, e informativa al pubblico; le banche devono conformarvisi (es. Circolare 285).",
+   "obbligo": "Obbligo indiretto: la Banca d'Italia emana disposizioni di carattere generale su adeguatezza patrimoniale, contenimento del rischio nelle sue diverse configurazioni, governo societario, organizzazione amministrativa e contabile, controlli interni e sistemi di remunerazione e incentivazione, e informativa al pubblico (lett. c abrogata dal d.lgs. 208/2025); le banche devono conformarvisi (es. Circolare 285).",
    "adempimento": "Conformarsi alle disposizioni Banca d'Italia su rischi, controlli interni e informativa",
    "azioni": [
     "Monitorare le disposizioni emanate ex art. 53 TUB",
@@ -1942,7 +2047,7 @@
    ],
    "perimetri_esclusi": [],
    "condizioni": [],
-   "rischio": "sanzioni amministrative ex art. 144 TUB"
+   "rischio": ""
   },
   {
    "fonte_id": "IT-DLGS-1993-385",
@@ -1986,83 +2091,6 @@
   },
   {
    "fonte_id": "IT-DLGS-1993-385",
-   "num": "53",
-   "comma": "4",
-   "ambito": "Gestione dei rischi",
-   "macro": "Rischio di credito, controparte e concentrazione",
-   "obbligo": "La Banca d'Italia disciplina condizioni e limiti per l'assunzione di attività di rischio verso chi può influenzare la gestione della banca o del gruppo e i soggetti collegati; soci e amministratori si astengono dalle deliberazioni in conflitto di interessi (fermo l'art. 2391 c.c.). In caso di conflitto concreto la Banca d'Italia può fissare limiti specifici; il mancato rispetto può comportare la sospensione dei diritti amministrativi (comma 4-ter); la Banca d'Italia disciplina anche altri rapporti economici in conflitto (4-quater) e può sottoporre operazioni ad autorizzazione (4-quinquies).",
-   "adempimento": "Rispettare i limiti alle attività di rischio verso soggetti collegati e l'astensione",
-   "azioni": [
-    "Censire i soggetti collegati e le relative esposizioni",
-    "Applicare limiti e procedure deliberative sulle operazioni con soggetti collegati",
-    "Garantire l'astensione di soci e amministratori in conflitto",
-    "Richiedere le autorizzazioni previste per determinate operazioni"
-   ],
-   "processi": [
-    "P081",
-    "P021",
-    "P152"
-   ],
-   "uffici": [
-    "Crediti",
-    "Risk management",
-    "CdA",
-    "Compliance"
-   ],
-   "evidenze": [
-    "anagrafe soggetti collegati",
-    "verbali con astensione degli interessati",
-    "report limiti verso soggetti collegati"
-   ],
-   "termini": "",
-   "destinatari": "tutte le banche",
-   "parole": "soggetti collegati|parti correlate|conflitto di interessi",
-   "perimetri": [
-    "banca"
-   ],
-   "perimetri_esclusi": [],
-   "condizioni": [],
-   "rischio": "limiti specifici della Banca d'Italia; sospensione dei diritti amministrativi connessi alla partecipazione"
-  },
-  {
-   "fonte_id": "IT-DLGS-1993-385",
-   "num": "53",
-   "comma": "4-sexies",
-   "ambito": "Gestione dei rischi",
-   "macro": "Governo dei rischi e Risk Appetite Framework",
-   "obbligo": "È nullo qualunque patto o clausola non conforme alle disposizioni sui sistemi di remunerazione e incentivazione (art. 53, comma 1, lett. d) o agli atti UE direttamente applicabili; la nullità non travolge il contratto e le clausole sono sostituite di diritto con i parametri più prossimi. Le disposizioni possono riservare all'assemblea determinate decisioni sulla remunerazione (comma 4-quinquies).",
-   "adempimento": "Verificare la conformità delle clausole di remunerazione alle disposizioni di vigilanza",
-   "azioni": [
-    "Verificare ex ante la conformità dei contratti e patti remunerativi",
-    "Sottoporre all'assemblea le decisioni riservate",
-    "Correggere le clausole non conformi"
-   ],
-   "processi": [
-    "P130",
-    "P133",
-    "P037"
-   ],
-   "uffici": [
-    "Risorse umane",
-    "Compliance",
-    "CdA"
-   ],
-   "evidenze": [
-    "parere di conformità sulle politiche di remunerazione",
-    "delibera assembleare"
-   ],
-   "termini": "",
-   "destinatari": "tutte le banche",
-   "parole": "remunerazion|incentivazion",
-   "perimetri": [
-    "banca"
-   ],
-   "perimetri_esclusi": [],
-   "condizioni": [],
-   "rischio": "nullità della clausola non conforme"
-  },
-  {
-   "fonte_id": "IT-DLGS-1993-385",
    "num": "53-bis",
    "comma": "1",
    "ambito": "Gestione dei rischi",
@@ -2102,40 +2130,6 @@
    "condizioni": [
     "su_richiesta"
    ],
-   "rischio": "requisito di fondi propri aggiuntivo, restrizioni operative, divieti di distribuzione, rimozione degli esponenti"
-  },
-  {
-   "fonte_id": "IT-DLGS-1993-385",
-   "num": "53-bis",
-   "comma": "2",
-   "ambito": "Gestione dei rischi",
-   "macro": "SREP e rapporti con la vigilanza",
-   "obbligo": "Obbligo indiretto: la Banca d'Italia può convocare amministratori, sindaci e personale dei soggetti cui sono esternalizzate funzioni aziendali.",
-   "adempimento": "Garantire nei contratti di esternalizzazione l'accesso della Banca d'Italia ai fornitori",
-   "azioni": [
-    "Inserire nei contratti di outsourcing l'obbligo del fornitore di rispondere alle convocazioni",
-    "Coordinare con il fornitore la gestione delle richieste dell'autorità"
-   ],
-   "processi": [
-    "P155",
-    "P046"
-   ],
-   "uffici": [
-    "Organizzazione",
-    "Compliance",
-    "Ufficio acquisti"
-   ],
-   "evidenze": [
-    "clausole contrattuali di outsourcing"
-   ],
-   "termini": "",
-   "destinatari": "tutte le banche",
-   "parole": "esternalizzazion|outsourcing",
-   "perimetri": [
-    "banca"
-   ],
-   "perimetri_esclusi": [],
-   "condizioni": [],
    "rischio": ""
   }
  ],
@@ -2189,6 +2183,31 @@
    "fonte_id": "BDI-f915f40e44",
    "num": "Sezione VII (25)",
    "motivo": "Intestazione di sezione ripetuta, vuota"
+  },
+  {
+   "fonte_id": "BDI-f915f40e44",
+   "num": "Sezione III (109)",
+   "motivo": "Solo il secondo capoverso (regime transitorio per gli strumenti stanziabili detenuti al 31/12/2010, con percentuali decrescenti fino all'entrata in vigore dell'LCR ex Reg. delegato (UE) 2015/61): regime esaurito, nessun obbligo attuale. Il primo capoverso resta in voci."
+  },
+  {
+   "fonte_id": "IT-DLGS-1993-385",
+   "num": "53",
+   "motivo": "Art. 53, commi 4, 4-ter, 4-quater e 4-quinquies (primo periodo) TUB: attività di rischio e conflitti di interesse verso soggetti collegati e astensione di soci e amministratori. Non è gestione dei rischi: appartiene all'ambito «Conflitti di interesse || Conflitti di interesse» (disciplina dei soggetti collegati, Circ. 285 Parte Terza Cap. 11); da mappare lì."
+  },
+  {
+   "fonte_id": "IT-DLGS-1993-385",
+   "num": "53",
+   "motivo": "Art. 53, commi 4-sexies e 4-quinquies (secondo periodo) TUB: nullità delle clausole di remunerazione non conformi e decisioni sulle remunerazioni rimesse all'assemblea. Non è gestione dei rischi: appartiene all'ambito «Remunerazione e incentivazione || Disposizioni in materia di remunerazione e incentivazione»; da mappare lì."
+  },
+  {
+   "fonte_id": "IT-DLGS-1993-385",
+   "num": "53-bis",
+   "motivo": "Art. 53-bis, comma 2 TUB: potere della Banca d'Italia di convocare esponenti e personale dei fornitori di funzioni esternalizzate; norma rivolta all'autorità, i riflessi per la banca (clausole contrattuali) appartengono all'ambito «Governance || Outsourcing». La voce della prima lettura aggiungeva un obbligo contrattuale non presente nel testo."
+  },
+  {
+   "fonte_id": "IT-DLGS-1993-385",
+   "num": "53",
+   "motivo": "Art. 53, comma 1 lett. c) (abrogata), commi 2, 3 e 4-bis (abrogati) e comma 2-ter (conservazione dei dati da parte di società esterne di rating/modelli statistici): nessun obbligo per la banca. Commi 1 e 2-bis restano in voci."
   }
  ]
 }

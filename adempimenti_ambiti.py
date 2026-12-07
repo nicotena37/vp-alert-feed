@@ -112,6 +112,7 @@ exec((SP / "adempimenti_reclami_usura_analitica.py").read_text(encoding="utf-8")
 exec((SP / "adempimenti_pagamenti_analitica.py").read_text(encoding="utf-8"))   # 29/11/2026: incassi e pagamenti analitici
 exec((SP / "adempimenti_privacy_analitica.py").read_text(encoding="utf-8"))   # 29/11/2026: privacy analitica
 exec((SP / "adempimenti_dora_analitica.py").read_text(encoding="utf-8"))   # 30/11/2026: DORA analitica (sostituisce genera_dora.py)
+exec((SP / "adempimenti_rischi_analitica.py").read_text(encoding="utf-8"))   # 07/12/2026: Gestione dei rischi analitica (doppia lettura)
 out = SP / "biblioteca" / "adempimenti_ambiti"; out.mkdir(exist_ok=True)
 _SINT = json.loads((out / "sintesi.json").read_text(encoding="utf-8")) if (out / "sintesi.json").exists() else {}
 for _L in LIB.values():

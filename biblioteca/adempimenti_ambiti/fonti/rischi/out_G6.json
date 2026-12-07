@@ -207,11 +207,12 @@
    "comma": "1",
    "ambito": "Gestione dei rischi",
    "macro": "Governo dei rischi e Risk Appetite Framework",
-   "obbligo": "L'organo di gestione deve approvare e riesaminare almeno ogni due anni le strategie e politiche di assunzione, gestione, monitoraggio e attenuazione dei rischi, compresi quelli derivanti dal contesto macroeconomico e dal ciclo economico e dagli impatti attuali e a breve, medio e lungo termine dei fattori ESG; per gli enti piccoli e non complessi gli Stati possono consentire il riesame ogni due anni (CRD, recepita nel TUB e nella Circ. 285).",
-   "adempimento": "Approvare e riesaminare almeno biennalmente le politiche di gestione dei rischi",
+   "obbligo": "L'organo di gestione approva e riesamina almeno ogni due anni (così il testo fonte) le strategie e le politiche di assunzione, gestione, monitoraggio e attenuazione dei rischi cui la banca è o potrebbe essere esposta, compresi quelli del contesto macroeconomico in relazione alla fase del ciclo economico e quelli derivanti dagli impatti attuali e a breve, medio e lungo termine dei fattori ESG. Gli Stati membri, per proporzionalità, possono consentire agli organi di gestione degli enti piccoli e non complessi il riesame ogni due anni (CRD, recepita nel TUB e nella Circ. 285). Nota: il testo fonte è incoerente tra primo e secondo comma; cadenza generale da verificare.",
+   "adempimento": "Approvare e riesaminare periodicamente strategie e politiche di gestione dei rischi",
    "azioni": [
-    "Sottoporre al CdA le politiche di gestione dei rischi includendo contesto macroeconomico e fattori ESG",
-    "Pianificare il calendario di riesame delle politiche (almeno biennale)",
+    "Sottoporre al CdA strategie e politiche dei rischi includendo contesto macroeconomico, ciclo economico e fattori ESG",
+    "Fissare la cadenza di riesame nel regolamento interno, verificando la frequenza prevista da Circ. 285",
+    "Valutare se la banca è ente piccolo e non complesso e può usare la cadenza biennale",
     "Documentare le modifiche nella normativa interna"
    ],
    "processi": [
@@ -229,16 +230,14 @@
     "delibera CdA di approvazione e riesame delle politiche dei rischi",
     "calendario di revisione delle policy"
    ],
-   "termini": "almeno ogni due anni",
+   "termini": "almeno ogni due anni secondo il testo fonte (da verificare: il secondo comma prevede il biennio come deroga per gli enti piccoli e non complessi, quindi la regola generale è presumibilmente più frequente)",
    "destinatari": "enti (CRD) – tutte le banche",
    "parole": "politiche di gestione dei rischi|strategia dei rischi|raf|propensione al rischio",
    "perimetri": [
     "banca"
    ],
    "perimetri_esclusi": [],
-   "condizioni": [
-    "piccoli_non_complessi"
-   ],
+   "condizioni": [],
    "rischio": ""
   },
   {
@@ -393,7 +392,7 @@
     "analisi di pricing risk-adjusted"
    ],
    "termini": "",
-   "destinatari": "banche significative (classe 1/grandi)",
+   "destinatari": "banche significative per dimensioni, organizzazione interna e natura, ampiezza e complessità delle attività (le non significative possono istituire, se l'autorità lo consente, un comitato congiunto rischi/controllo interno e revisione contabile)",
    "parole": "comitato rischi|pricing|propensione al rischio",
    "perimetri": [
     "banca"
@@ -600,7 +599,8 @@
    ],
    "perimetri_esclusi": [],
    "condizioni": [
-    "modelli_interni"
+    "modelli_interni",
+    "metodo_standardizzato_alternativo_500mln"
    ],
    "rischio": ""
   },
@@ -639,7 +639,9 @@
    ],
    "perimetri_esclusi": [],
    "condizioni": [
-    "modelli_interni"
+    "modelli_interni",
+    "enti_pertinenti_elenco_abe",
+    "principi_ias_ifrs"
    ],
    "rischio": ""
   },
@@ -668,15 +670,17 @@
     "ricevuta di invio dei template ABE",
     "check di qualità dei dati"
    ],
-   "termini": "secondo il calendario ABE",
-   "destinatari": "banche che usano modelli interni",
+   "termini": "almeno annuale (par. 1, secondo comma)",
+   "destinatari": "banche tenute al benchmarking del par. 1 (metodi interni, metodo standardizzato alternativo ≥ 500 mln EUR, enti pertinenti per le perdite attese)",
    "parole": "benchmarking|template abe|segnalazioni",
    "perimetri": [
     "banca"
    ],
    "perimetri_esclusi": [],
    "condizioni": [
-    "modelli_interni"
+    "modelli_interni",
+    "metodo_standardizzato_alternativo_500mln",
+    "enti_pertinenti_elenco_abe"
    ],
    "rischio": ""
   },
@@ -1450,14 +1454,14 @@
     "analisi degli ostacoli al trasferimento di liquidità"
    ],
    "termini": "",
-   "destinatari": "enti (CRD) – tutte le banche",
+   "destinatari": "enti (CRD) con più entità o succursali (gruppi, anche transfrontalieri)",
    "parole": "trasferimento di liquidità|infragruppo|trapped liquidity",
    "perimetri": [
     "banca"
    ],
    "perimetri_esclusi": [],
    "condizioni": [
-    "capogruppo"
+    "gruppo_o_succursali"
    ],
    "rischio": ""
   },
@@ -1724,7 +1728,7 @@
    "comma": "3",
    "ambito": "Gestione dei rischi",
    "macro": "Stress test",
-   "obbligo": "La banca mette alla prova la propria resilienza agli impatti negativi di lungo termine dei fattori ESG, in scenari di base e avversi, partendo dai fattori climatici, includendo una serie di scenari ESG sui cambiamenti ambientali e sociali e sulle politiche pubbliche, credibili e basati su quelli delle organizzazioni internazionali (CRD, recepita nel TUB e nella Circ. 285).",
+   "obbligo": "La banca mette alla prova la propria resilienza agli impatti negativi di lungo termine dei fattori ESG, sia in scenari di base sia in scenari avversi lungo un determinato arco di tempo, a partire dai fattori climatici; include una serie di scenari ESG che riflettano i potenziali impatti dei cambiamenti ambientali e sociali e delle politiche pubbliche correlate sul contesto imprenditoriale di lungo termine, usando scenari credibili basati su quelli elaborati dalle organizzazioni internazionali (CRD, recepita nel TUB e nella Circ. 285).",
    "adempimento": "Svolgere prove di resilienza ESG con scenari climatici di base e avversi",
    "azioni": [
     "Selezionare scenari climatici/ESG credibili (es. NGFS) di base e avversi",
@@ -1791,24 +1795,24 @@
    ],
    "perimetri_esclusi": [],
    "condizioni": [],
-   "rischio": "esito SREP e misure di vigilanza"
+   "rischio": ""
   }
  ],
  "esclusi": [
   {
    "fonte_id": "UE-32013L0036",
    "num": "81",
-   "motivo": "tavola di concordanza (riferimenti ad articoli e allegati), nessun contenuto precettivo"
+   "motivo": "Il blocco contiene solo righe di una tavola di concordanza (Art. 81 → Allegato V punto 7; Art. 82-83 → Allegati V, IV, I): il testo dell'art. 81 CRD (rischio di concentrazione) NON è presente nel file fonte (difetto di estrazione). Nessun obbligo traducibile dal testo disponibile; recuperare il testo dell'articolo e tradurlo in voci."
   },
   {
    "fonte_id": "UE-32013L0036",
    "num": "84",
-   "motivo": "tavola di concordanza (riferimenti ad articoli e allegati), nessun contenuto precettivo"
+   "motivo": "Il blocco contiene solo righe di una tavola di concordanza (Art. 84 → Allegato V punto 11; Art. 85-86 → Allegato V punti 12-22): il testo dell'art. 84 CRD (rischio di tasso di interesse del portafoglio bancario, IRRBB) NON è presente nel file fonte (difetto di estrazione). Nessun obbligo traducibile dal testo disponibile; recuperare il testo dell'articolo e tradurlo in voci."
   },
   {
    "fonte_id": "UE-32013L0036",
    "num": "87",
-   "motivo": "tavola di concordanza (riferimenti ad articoli e allegati), nessun contenuto precettivo"
+   "motivo": "Il blocco contiene solo righe di una tavola di concordanza (Art. 87 → Art. 88 par. 1, Allegato V punto 1, Art. 88 par. 2): il testo dell'art. 87 CRD (rischio di leva finanziaria eccessiva) NON è presente nel file fonte (difetto di estrazione). Nessun obbligo traducibile dal testo disponibile; recuperare il testo dell'articolo e tradurlo in voci."
   }
  ]
 }
