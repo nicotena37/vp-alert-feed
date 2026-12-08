@@ -1,0 +1,580 @@
+{
+ "fetta": "N2",
+ "voci": [
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "3",
+   "comma": "1-5, 12",
+   "ambito": "Cybersicurezza",
+   "macro": "Ambito di applicazione, registrazione e rapporti con l'ACN",
+   "obbligo": "Rientrano nel decreto i soggetti pubblici e privati delle tipologie degli allegati I, II, III e IV sottoposti alla giurisdizione nazionale (art. 5); per le tipologie degli allegati I e II (tra cui settore bancario e infrastrutture dei mercati finanziari) il decreto si applica a chi supera i massimali per le piccole imprese (art. 2, par. 2, allegato alla raccomandazione 2003/361/CE: piccola impresa = meno di 50 persone e fatturato o totale di bilancio annuo non superiori a 10 milioni di euro). Non si applica l'art. 3, par. 4, dell'allegato alla raccomandazione; per stabilire se il soggetto è media o grande impresa si applica l'art. 6, par. 2, del medesimo allegato (dati delle imprese collegate), salvo che ciò non sia proporzionato tenuto conto dell'indipendenza dei sistemi informativi e di rete e dei servizi rispetto alle imprese collegate; tale clausola di salvaguardia è applicata dall'ACN secondo i criteri dell'art. 40, comma 1 (comma 12). Indipendentemente dalle dimensioni il decreto si applica anche, tra gli altri, ai soggetti identificati come soggetti critici ai sensi del decreto di recepimento della direttiva (UE) 2022/2557 e ai prestatori di servizi fiduciari (comma 5).",
+   "adempimento": "Valutare e documentare se il soggetto rientra nell'ambito di applicazione NIS2",
+   "azioni": [
+    "Verificare la riconducibilità dell'attività alle tipologie degli allegati I e II (settore bancario, infrastrutture dei mercati finanziari)",
+    "Calcolare dipendenti, fatturato e totale di bilancio secondo la raccomandazione 2003/361/CE, includendo le imprese collegate e associate",
+    "Valutare l'eventuale indipendenza dei sistemi informativi e di rete dalle imprese collegate ai fini della clausola di salvaguardia",
+    "Verificare se il soggetto o società del gruppo sono identificati come soggetti critici o prestano servizi fiduciari (comma 5)",
+    "Formalizzare l'esito in una nota di assessment approvata e aggiornata annualmente"
+   ],
+   "processi": [
+    "P032",
+    "P033",
+    "P123"
+   ],
+   "uffici": [
+    "Compliance",
+    "Legale",
+    "Sicurezza informatica (CISO)",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "nota di assessment sull'applicabilità del d.lgs. 138/2024",
+    "calcolo dei parametri dimensionali con dati di gruppo"
+   ],
+   "termini": "",
+   "destinatari": "soggetti pubblici e privati delle tipologie degli allegati I-IV",
+   "parole": "nis2|ambito di applicazione|perimetro|dimension|piccol[ae] impres|soggett[io] critic|servizi fiduciari",
+   "perimetri": [
+    "banca",
+    "sedi",
+    "ccp_csd"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "3",
+   "comma": "8, 9, 13",
+   "ambito": "Cybersicurezza",
+   "macro": "Ambito di applicazione, registrazione e rapporti con l'ACN",
+   "obbligo": "Obbligo indiretto: l'ACN, su proposta delle Autorità di settore e secondo le modalità dell'art. 40, comma 4, individua, indipendentemente dalle dimensioni, soggetti dei settori o tipologie degli allegati I-IV (e dell'allegato IV, comma 8) qualora ricorra uno dei criteri del comma 9: a) soggetto già identificato come operatore di servizi essenziali ai sensi del d.lgs. 65/2018 prima dell'entrata in vigore del decreto; b) unico fornitore nazionale di un servizio essenziale per attività sociali o economiche fondamentali; c) perturbazione con impatto significativo su sicurezza, incolumità o salute pubblica; d) perturbazione con rischio sistemico significativo, in particolare transfrontaliero; e) criticità per importanza nazionale o regionale; f) elemento sistemico della catena di approvvigionamento, anche digitale, di soggetti essenziali o importanti. L'ACN notifica ai soggetti l'individuazione ai fini della registrazione dell'art. 7, comma 1.",
+   "adempimento": "Gestire l'eventuale notifica ACN di individuazione e attivare la registrazione",
+   "azioni": [
+    "Presidiare le comunicazioni dell'ACN e dell'Autorità di settore sull'individuazione del soggetto",
+    "Verificare se il soggetto era identificato come operatore di servizi essenziali ai sensi del d.lgs. 65/2018",
+    "Valutare i criteri del comma 9 (servizio essenziale, rischio sistemico, criticità nazionale o di filiera)",
+    "Avviare la registrazione sulla piattaforma ACN a seguito della notifica"
+   ],
+   "processi": [
+    "P046",
+    "P032"
+   ],
+   "uffici": [
+    "Compliance",
+    "Legale",
+    "Sicurezza informatica (CISO)"
+   ],
+   "evidenze": [
+    "notifica di individuazione ricevuta dall'ACN",
+    "registrazione sulla piattaforma ACN conseguente"
+   ],
+   "termini": "",
+   "destinatari": "soggetti individuati dall'ACN indipendentemente dalle dimensioni",
+   "parole": "individuazione|acn|notifica|registrazione|rischio sistemico",
+   "perimetri": [
+    "banca",
+    "sedi",
+    "ccp_csd"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "su_individuazione_acn",
+    "indiretto"
+   ],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "3",
+   "comma": "10",
+   "ambito": "Cybersicurezza",
+   "macro": "Ambito di applicazione, registrazione e rapporti con l'ACN",
+   "obbligo": "Il decreto si applica, indipendentemente dalle dimensioni, all'impresa collegata a un soggetto essenziale o importante se soddisfa almeno uno di questi criteri: a) adotta decisioni o esercita un'influenza dominante sulle decisioni relative alle misure di gestione del rischio per la sicurezza informatica del soggetto; b) detiene o gestisce sistemi informativi e di rete da cui dipende la fornitura dei servizi del soggetto; c) effettua operazioni di sicurezza informatica del soggetto; d) fornisce al soggetto servizi TIC o di sicurezza, anche gestiti. L'obbligo grava sull'impresa collegata (es. società di servizi informatici del gruppo bancario); per la banca rileva come onere di mappatura del gruppo. L'ACN può considerare essenziali tali imprese (art. 6, comma 2). La deroga DORA del comma 14 riguarda i soggetti dei settori 3 e 4 dell'allegato I: il testo non la estende espressamente alle imprese collegate.",
+   "adempimento": "Mappare le società del gruppo che rientrano in NIS2 come imprese collegate",
+   "azioni": [
+    "Censire le società collegate che decidono sulla sicurezza informatica, gestiscono sistemi, svolgono operazioni di sicurezza o forniscono servizi TIC al soggetto",
+    "Valutare per ciascuna i criteri delle lettere a)-d) e comunicare l'esito alle società interessate",
+    "Coordinare la registrazione e gli adempimenti NIS2 delle società collegate in scope"
+   ],
+   "processi": [
+    "P153",
+    "P123",
+    "P119"
+   ],
+   "uffici": [
+    "Compliance",
+    "Legale",
+    "IT",
+    "Sicurezza informatica (CISO)",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "mappa delle imprese collegate con valutazione dei criteri art. 3, comma 10",
+    "comunicazioni alle società del gruppo"
+   ],
+   "termini": "",
+   "destinatari": "imprese collegate a soggetti essenziali o importanti",
+   "parole": "impresa collegata|gruppo|servizi tic|servizi gestiti|outsourc",
+   "perimetri": [
+    "banca",
+    "sedi",
+    "ccp_csd"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "3",
+   "comma": "14",
+   "ambito": "Cybersicurezza",
+   "macro": "Coordinamento con DORA e altre norme settoriali",
+   "obbligo": "Le disposizioni dell'art. 17 (accordi di condivisione delle informazioni sulla sicurezza informatica) e dei Capi IV (obblighi degli organi, misure di gestione dei rischi per la sicurezza informatica e notifica degli incidenti) e V (monitoraggio, vigilanza, esecuzione e sanzioni) non si applicano ai soggetti identificati come essenziali o importanti dei settori 3 (settore bancario) e 4 (infrastrutture dei mercati finanziari) dell'allegato I, ai quali si applica la disciplina del regolamento (UE) 2022/2554 (DORA), che opera quindi come disciplina speciale. Il testo non esclude le altre disposizioni del decreto: restano dovuti in particolare l'identificazione/classificazione (artt. 3 e 6), la registrazione e l'aggiornamento delle informazioni sulla piattaforma ACN (art. 7) e il trattamento dei dati personali conforme (art. 8).",
+   "adempimento": "Documentare il regime DORA e gli obblighi NIS2 che restano dovuti",
+   "azioni": [
+    "Redigere una nota di raccordo NIS2-DORA che indichi le disposizioni escluse (art. 17, Capi IV e V) e quelle applicabili (es. art. 7)",
+    "Ricondurre gestione del rischio ICT e notifica degli incidenti al framework DORA",
+    "Inserire gli adempimenti NIS2 residui (registrazione, aggiornamenti) nel calendario di compliance",
+    "Aggiornare la mappatura in caso di variazioni del perimetro DORA"
+   ],
+   "processi": [
+    "P032",
+    "P037",
+    "P123",
+    "P046"
+   ],
+   "uffici": [
+    "Compliance",
+    "Legale",
+    "Sicurezza informatica (CISO)",
+    "Risk management"
+   ],
+   "evidenze": [
+    "nota di raccordo NIS2-DORA approvata",
+    "calendario degli adempimenti NIS2 residui"
+   ],
+   "termini": "",
+   "destinatari": "soggetti identificati come essenziali o importanti dei settori 3 e 4 dell'allegato I",
+   "parole": "dora|2022/2554|lex specialis|disciplina speciale|nis2|settore bancario|infrastrutture dei mercati",
+   "perimetri": [
+    "banca",
+    "sedi",
+    "ccp_csd"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "soggetto_dora"
+   ],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "3",
+   "comma": "15",
+   "ambito": "Cybersicurezza",
+   "macro": "Coordinamento con DORA e altre norme settoriali",
+   "obbligo": "Ai sensi dell'art. 2, comma 10, della direttiva (UE) 2022/2555, il decreto non si applica ai soggetti esentati dall'ambito di applicazione del regolamento (UE) 2022/2554 (DORA): l'esclusione dal DORA comporta anche l'esclusione dalla NIS2.",
+   "adempimento": "Verificare l'eventuale esenzione DORA e la conseguente esclusione da NIS2",
+   "azioni": [
+    "Verificare se il soggetto rientra tra gli esentati dal regolamento (UE) 2022/2554",
+    "Documentare l'esito e la conseguente non applicazione del d.lgs. 138/2024",
+    "Rivedere la valutazione al variare dei presupposti dell'esenzione"
+   ],
+   "processi": [
+    "P032",
+    "P033"
+   ],
+   "uffici": [
+    "Compliance",
+    "Legale"
+   ],
+   "evidenze": [
+    "nota di valutazione dell'esenzione DORA e della non applicabilità NIS2"
+   ],
+   "termini": "",
+   "destinatari": "soggetti esentati da DORA",
+   "parole": "esenzione|esentat|dora|2022/2554",
+   "perimetri": [
+    "banca"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "non_dora"
+   ],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "5",
+   "comma": "1",
+   "ambito": "Cybersicurezza",
+   "macro": "Ambito di applicazione, registrazione e rapporti con l'ACN",
+   "obbligo": "Sono sottoposti alla giurisdizione nazionale i soggetti dell'art. 3 stabiliti sul territorio nazionale, salvo: a) fornitori di reti o servizi di comunicazione elettronica (giurisdizione dello Stato membro in cui forniscono i servizi); b) fornitori di servizi DNS, registri TLD, servizi di registrazione dei nomi di dominio, cloud computing, data center, reti di distribuzione dei contenuti, servizi gestiti e di sicurezza gestiti, mercati online, motori di ricerca e social network (Stato membro dello stabilimento principale nell'UE, cioè dove sono prevalentemente adottate le decisioni sulle misure di gestione del rischio informatico, comma 2); c) enti pubblici (Stato membro che li ha istituiti).",
+   "adempimento": "Determinare la giurisdizione NIS applicabile alle entità del gruppo",
+   "azioni": [
+    "Verificare lo stabilimento sul territorio nazionale di ciascuna entità in scope",
+    "Individuare le entità del gruppo stabilite in altri Stati membri e la relativa autorità competente",
+    "Registrare l'esito nella nota di applicabilità NIS2"
+   ],
+   "processi": [
+    "P032",
+    "P153"
+   ],
+   "uffici": [
+    "Compliance",
+    "Legale"
+   ],
+   "evidenze": [
+    "nota di applicabilità con indicazione della giurisdizione per entità"
+   ],
+   "termini": "",
+   "destinatari": "soggetti essenziali e importanti",
+   "parole": "giurisdizione|stabilimento|stato membro|sede",
+   "perimetri": [
+    "banca",
+    "sedi",
+    "ccp_csd"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "6",
+   "comma": "1, 3",
+   "ambito": "Cybersicurezza",
+   "macro": "Ambito di applicazione, registrazione e rapporti con l'ACN",
+   "obbligo": "Sono soggetti essenziali, tra gli altri: i soggetti dell'allegato I (tra cui settore bancario e infrastrutture dei mercati finanziari) che superano i massimali per le medie imprese (art. 2, par. 1, allegato alla raccomandazione 2003/361/CE: sono PMI le imprese con meno di 250 persone e fatturato annuo non superiore a 50 milioni di euro oppure totale di bilancio annuo non superiore a 43 milioni di euro); indipendentemente dalle dimensioni, i soggetti identificati come soggetti critici ai sensi del decreto di recepimento della direttiva (UE) 2022/2557. Sono soggetti importanti i soggetti dell'art. 3 non considerati essenziali ai sensi dei commi 1 e 2.",
+   "adempimento": "Classificare il soggetto come essenziale o importante",
+   "azioni": [
+    "Confrontare i parametri dimensionali con i massimali per le medie imprese",
+    "Verificare l'eventuale qualifica di soggetto critico ai sensi della direttiva (UE) 2022/2557",
+    "Formalizzare la classificazione (essenziale/importante) e riportarla agli organi"
+   ],
+   "processi": [
+    "P032",
+    "P033",
+    "P123"
+   ],
+   "uffici": [
+    "Compliance",
+    "Sicurezza informatica (CISO)",
+    "Legale"
+   ],
+   "evidenze": [
+    "nota di classificazione come soggetto essenziale o importante"
+   ],
+   "termini": "",
+   "destinatari": "soggetti essenziali e importanti",
+   "parole": "soggetto essenziale|soggetto importante|classificazione|media impresa",
+   "perimetri": [
+    "banca",
+    "sedi",
+    "ccp_csd"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "soggetto_essenziale",
+    "soggetto_importante"
+   ],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "6",
+   "comma": "2",
+   "ambito": "Cybersicurezza",
+   "macro": "Ambito di applicazione, registrazione e rapporti con l'ACN",
+   "obbligo": "Obbligo indiretto: l'ACN individua, secondo le modalità dell'art. 40, comma 5, i soggetti dell'art. 3, commi 6, 8, 9 e 10 (tra cui le imprese collegate e i soggetti individuati per criticità) che, indipendentemente dalle dimensioni, sono considerati essenziali.",
+   "adempimento": "Recepire l'eventuale qualifica di soggetto essenziale attribuita dall'ACN",
+   "azioni": [
+    "Monitorare le determinazioni dell'ACN sulla qualifica di soggetto essenziale",
+    "Aggiornare la classificazione interna e il perimetro degli adempimenti conseguenti"
+   ],
+   "processi": [
+    "P046",
+    "P032"
+   ],
+   "uffici": [
+    "Compliance",
+    "Sicurezza informatica (CISO)"
+   ],
+   "evidenze": [
+    "comunicazione ACN di qualifica",
+    "classificazione interna aggiornata"
+   ],
+   "termini": "",
+   "destinatari": "soggetti dell'art. 3, commi 6, 8, 9 e 10",
+   "parole": "soggetto essenziale|acn|individuazione",
+   "perimetri": [
+    "banca",
+    "sedi",
+    "ccp_csd"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "su_individuazione_acn",
+    "indiretto"
+   ],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "7",
+   "comma": "1",
+   "ambito": "Cybersicurezza",
+   "macro": "Ambito di applicazione, registrazione e rapporti con l'ACN",
+   "obbligo": "Dal 1° gennaio al 28 febbraio di ogni anno successivo all'entrata in vigore del decreto, i soggetti di cui all'art. 3 si registrano o aggiornano la propria registrazione sulla piattaforma digitale resa disponibile dall'ACN, fornendo o aggiornando almeno: a) la ragione sociale; b) l'indirizzo e i recapiti aggiornati, compresi indirizzi e-mail e numeri di telefono; c) la designazione di un punto di contatto, con ruolo presso il soggetto e recapiti aggiornati; d) ove applicabile, settori, sottosettori e tipologie di soggetto degli allegati I-IV. L'ACN stabilisce termini, modalità e procedimenti di utilizzo della piattaforma e le eventuali ulteriori informazioni da fornire (comma 6). L'obbligo non rientra tra quelli esclusi dall'art. 3, comma 14: vale anche per banche e infrastrutture di mercato soggette a DORA.",
+   "adempimento": "Registrarsi o aggiornare la registrazione sulla piattaforma ACN entro il 28 febbraio",
+   "azioni": [
+    "Pianificare ogni anno la registrazione/aggiornamento nella finestra 1° gennaio - 28 febbraio",
+    "Raccogliere e validare ragione sociale, recapiti, settore/sottosettore/tipologia",
+    "Verificare le ulteriori informazioni e modalità stabilite dall'ACN (comma 6)",
+    "Conservare la ricevuta di registrazione"
+   ],
+   "processi": [
+    "P046",
+    "P137",
+    "P032"
+   ],
+   "uffici": [
+    "Compliance",
+    "Sicurezza informatica (CISO)",
+    "Legale"
+   ],
+   "evidenze": [
+    "registrazione sulla piattaforma ACN",
+    "ricevuta/attestazione di aggiornamento annuale"
+   ],
+   "termini": "dal 1° gennaio al 28 febbraio di ogni anno",
+   "destinatari": "soggetti di cui all'art. 3 (nell'ambito di applicazione, compresi i soggetti DORA)",
+   "parole": "registrazione|piattaforma acn|piattaforma digitale|punto di contatto|portale acn",
+   "perimetri": [
+    "banca",
+    "sedi",
+    "ccp_csd"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "7",
+   "comma": "1, 4",
+   "ambito": "Cybersicurezza",
+   "macro": "Governance e responsabilità degli organi",
+   "obbligo": "Il soggetto designa un punto di contatto, indicandone ruolo presso il soggetto e recapiti aggiornati (comma 1, lett. c); i soggetti che hanno ricevuto la comunicazione di inserimento o permanenza nell'elenco indicano anche un sostituto del punto di contatto e i responsabili di cui all'art. 38, comma 5 (persone fisiche responsabili o rappresentanti legali del soggetto), con ruolo e recapiti aggiornati (comma 4, lett. c e d).",
+   "adempimento": "Nominare il punto di contatto NIS, il sostituto e i responsabili art. 38",
+   "azioni": [
+    "Individuare e formalizzare con atto interno il punto di contatto NIS e il suo sostituto",
+    "Individuare i responsabili di cui all'art. 38, comma 5 (persone fisiche responsabili/rappresentanti legali)",
+    "Formalizzare ruoli, deleghe e recapiti nel funzionigramma",
+    "Aggiornare le designazioni e la piattaforma ACN in caso di cambio dei titolari"
+   ],
+   "processi": [
+    "P114",
+    "P151",
+    "P123"
+   ],
+   "uffici": [
+    "Organizzazione",
+    "Sicurezza informatica (CISO)",
+    "Compliance",
+    "Legale"
+   ],
+   "evidenze": [
+    "atto di designazione del punto di contatto e del sostituto",
+    "funzionigramma aggiornato con i referenti NIS"
+   ],
+   "termini": "",
+   "destinatari": "soggetti essenziali e importanti",
+   "parole": "punto di contatto|sostituto|nomina|responsabil",
+   "perimetri": [
+    "banca",
+    "sedi",
+    "ccp_csd"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "7",
+   "comma": "2, 3",
+   "ambito": "Cybersicurezza",
+   "macro": "Ambito di applicazione, registrazione e rapporti con l'ACN",
+   "obbligo": "Obbligo indiretto: entro il 31 marzo di ogni anno l'ACN redige, secondo le modalità dell'art. 40, comma 5, l'elenco dei soggetti essenziali e importanti sulla base delle registrazioni e delle decisioni adottate ai sensi degli artt. 3, 4 e 6 (comma 2), e comunica tramite la piattaforma ai soggetti registrati l'inserimento, la permanenza o l'espunzione dall'elenco (comma 3). La comunicazione di inserimento o permanenza fa scattare gli obblighi dei commi 4 e 7.",
+   "adempimento": "Verificare sulla piattaforma ACN la comunicazione di inserimento nell'elenco",
+   "azioni": [
+    "Controllare dopo il 31 marzo le comunicazioni ACN sulla piattaforma",
+    "Registrare l'esito (inserimento, permanenza, espunzione) e informare le funzioni interessate",
+    "Avviare gli adempimenti conseguenti (comma 4)"
+   ],
+   "processi": [
+    "P046",
+    "P032"
+   ],
+   "uffici": [
+    "Compliance",
+    "Sicurezza informatica (CISO)"
+   ],
+   "evidenze": [
+    "comunicazione ACN di inserimento/permanenza archiviata"
+   ],
+   "termini": "elenco ACN entro il 31 marzo di ogni anno",
+   "destinatari": "soggetti essenziali e importanti",
+   "parole": "elenco|inserimento|permanenza|espunzione|piattaforma acn",
+   "perimetri": [
+    "banca",
+    "sedi",
+    "ccp_csd"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "indiretto"
+   ],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "7",
+   "comma": "4",
+   "ambito": "Cybersicurezza",
+   "macro": "Ambito di applicazione, registrazione e rapporti con l'ACN",
+   "obbligo": "Dal 15 aprile al 31 maggio di ogni anno i soggetti che hanno ricevuto la comunicazione di inserimento o permanenza forniscono o aggiornano sulla piattaforma almeno: lo spazio di indirizzamento IP pubblico e i nomi di dominio in uso o nella disponibilità; ove applicabile, gli Stati membri in cui forniscono servizi in ambito; i responsabili di cui all'art. 38, comma 5; un sostituto del punto di contatto.",
+   "adempimento": "Comunicare all'ACN IP pubblici, domini e referenti entro il 31 maggio",
+   "azioni": [
+    "Mantenere un inventario aggiornato degli spazi IP pubblici e dei nomi di dominio",
+    "Censire gli Stati membri in cui sono forniti servizi in ambito",
+    "Caricare e aggiornare i dati sulla piattaforma nella finestra 15 aprile - 31 maggio"
+   ],
+   "processi": [
+    "P121",
+    "P046",
+    "P123"
+   ],
+   "uffici": [
+    "IT",
+    "Sicurezza informatica (CISO)",
+    "Compliance"
+   ],
+   "evidenze": [
+    "inventario IP pubblici e domini",
+    "ricevuta dell'aggiornamento sulla piattaforma ACN"
+   ],
+   "termini": "dal 15 aprile al 31 maggio di ogni anno",
+   "destinatari": "soggetti essenziali e importanti inseriti nell'elenco",
+   "parole": "indirizz[io] ip|ip pubblic|spazio di indirizzamento|nomi di dominio|domini|piattaforma acn",
+   "perimetri": [
+    "banca",
+    "sedi",
+    "ccp_csd"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "7",
+   "comma": "7",
+   "ambito": "Cybersicurezza",
+   "macro": "Ambito di applicazione, registrazione e rapporti con l'ACN",
+   "obbligo": "I soggetti inseriti o confermati nell'elenco notificano all'ACN, tramite la piattaforma, qualsiasi modifica delle informazioni trasmesse ai sensi dell'art. 7 tempestivamente e comunque entro quattordici giorni dalla data della modifica.",
+   "adempimento": "Notificare all'ACN ogni modifica dei dati entro 14 giorni",
+   "azioni": [
+    "Definire una procedura di rilevazione delle modifiche (recapiti, referenti, IP, domini, settori)",
+    "Assegnare la responsabilità dell'aggiornamento della piattaforma",
+    "Tenere un registro delle modifiche con data dell'evento e della notifica"
+   ],
+   "processi": [
+    "P046",
+    "P116",
+    "P123"
+   ],
+   "uffici": [
+    "Compliance",
+    "Sicurezza informatica (CISO)",
+    "IT",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "procedura interna di aggiornamento dati ACN",
+    "registro delle modifiche notificate con date"
+   ],
+   "termini": "tempestivamente e comunque entro 14 giorni dalla modifica",
+   "destinatari": "soggetti essenziali e importanti inseriti nell'elenco",
+   "parole": "modifica|aggiornamento|piattaforma acn|14 giorni",
+   "perimetri": [
+    "banca",
+    "sedi",
+    "ccp_csd"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "8",
+   "comma": "1",
+   "ambito": "Cybersicurezza",
+   "macro": "Coordinamento con DORA e altre norme settoriali",
+   "obbligo": "I soggetti dell'art. 3 trattano i dati personali nella misura necessaria ai fini del decreto e conformemente al d.lgs. 196/2003 e al regolamento (UE) 2016/679 (GDPR); resta ferma la disciplina sulla protezione dei dati personali (art. 3, comma 11).",
+   "adempimento": "Trattare i dati personali per finalità NIS2 nel rispetto del GDPR",
+   "azioni": [
+    "Censire nel registro dei trattamenti i trattamenti svolti per gli adempimenti NIS2 (registrazione, referenti, incidenti)",
+    "Applicare minimizzazione e limitazione della finalità ai dati comunicati all'ACN",
+    "Coinvolgere il DPO nella definizione delle procedure NIS2"
+   ],
+   "processi": [
+    "P037",
+    "P125",
+    "P159"
+   ],
+   "uffici": [
+    "Compliance",
+    "Legale",
+    "Sicurezza informatica (CISO)"
+   ],
+   "evidenze": [
+    "registro dei trattamenti aggiornato",
+    "parere del DPO sulle procedure NIS2"
+   ],
+   "termini": "",
+   "destinatari": "soggetti essenziali e importanti",
+   "parole": "dati personali|gdpr|privacy|dpo|trattamento",
+   "perimetri": [
+    "banca",
+    "sedi",
+    "ccp_csd"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": ""
+  }
+ ],
+ "esclusi": [
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "4",
+   "motivo": "Tutela della sicurezza nazionale; esclusione di Parlamento, Autorità giudiziaria, Banca d'Italia e UIF dal novero delle PA (commi 6-7 art. 3); esclusione delle PA di sicurezza/difesa e dei fornitori in via esclusiva (che devono comunque assicurare un livello di sicurezza coerente con il Capo IV, comma 6: non riguarda gli intermediari finanziari); limiti alla fornitura di informazioni contrarie alla sicurezza nazionale e riservatezza delle informazioni scambiate tra autorità: nessun obbligo per banca, sedi o controparti centrali."
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "9",
+   "motivo": "Contenuti della Strategia nazionale di cybersicurezza e suo aggiornamento da parte dell'ACN: compiti delle sole autorità senza obblighi diretti per i soggetti."
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "10",
+   "motivo": "Designazione dell'ACN come Autorità nazionale competente e Punto di contatto unico NIS e autorizzazione di spesa: compiti dell'autorità e disposizione finanziaria; gli obblighi che l'ACN definisce (art. 7, comma 6, Capo IV) e i poteri di vigilanza (Capo V) sono trattati negli articoli pertinenti."
+  }
+ ]
+}

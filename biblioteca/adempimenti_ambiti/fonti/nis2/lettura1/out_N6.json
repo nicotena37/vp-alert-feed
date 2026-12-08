@@ -1,0 +1,88 @@
+{
+ "fetta": "N6",
+ "voci": [
+  {
+   "fonte_id": "UE-32022L2555",
+   "num": "32",
+   "comma": "10",
+   "ambito": "Cybersicurezza",
+   "macro": "Coordinamento con DORA e altre norme settoriali",
+   "obbligo": "Obbligo indiretto. Le autorità competenti NIS cooperano con le autorità competenti a norma del Reg. (UE) 2022/2554 (DORA) e informano il forum di sorveglianza istituito dall'art. 32, par. 1, DORA quando esercitano poteri di vigilanza ed esecuzione su un soggetto essenziale (art. 32, par. 10) o importante (art. 33, par. 6) designato come fornitore terzo critico di servizi TIC a norma dell'art. 31 DORA. Questa parte della direttiva non esenta i soggetti finanziari dagli obblighi NIS2 (la clausola di specialità è nell'art. 4, fuori da questa fetta): prevede solo il coordinamento tra autorità; nel d.lgs. 138/2024 corrisponde all'art. 14, commi 3-4.",
+   "adempimento": "Coordinare i presidi NIS2 e DORA e gestire la vigilanza coordinata tra le autorità",
+   "azioni": [
+    "Mappare nella normativa interna le sovrapposizioni tra obblighi NIS2 e DORA e l'autorità competente per ciascuno",
+    "Definire un punto di contatto unico interno per le richieste di ACN e delle autorità di vigilanza DORA (Banca d'Italia, Consob, IVASS)",
+    "Rendere coerenti le informazioni fornite alle diverse autorità (registro delle comunicazioni inviate)",
+    "Verificare nel registro dei fornitori TIC quali sono designati fornitori terzi critici ai sensi dell'art. 31 DORA"
+   ],
+   "processi": ["P046", "P032", "P123", "P155"],
+   "uffici": ["Compliance", "Sicurezza informatica (CISO)", "Risk management", "Legale", "Acquisti"],
+   "evidenze": [
+    "mappatura NIS2-DORA approvata",
+    "registro delle comunicazioni con ACN e autorità di vigilanza",
+    "registro di informazioni sui fornitori TIC con indicazione dei fornitori terzi critici"
+   ],
+   "termini": "",
+   "destinatari": "soggetti essenziali e importanti (obbligo diretto delle autorità competenti; riflessi indiretti per i soggetti finanziari soggetti a DORA)",
+   "parole": "dora|2022/2554|vigilanz|autorit|fornitor.*critic|ict|tic",
+   "perimetri": ["banca", "sedi", "ccp_csd"],
+   "perimetri_esclusi": [],
+   "condizioni": ["indiretto", "soggetto_dora"],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32022L2555",
+   "num": "Allegato II",
+   "comma": "",
+   "ambito": "Cybersicurezza",
+   "macro": "Ambito di applicazione, registrazione e rapporti con l'ACN",
+   "obbligo": "L'Allegato II (altri settori critici) elenca: servizi postali e di corriere; gestione dei rifiuti; fabbricazione, produzione e distribuzione di sostanze chimiche; produzione, trasformazione e distribuzione di alimenti; fabbricazione (dispositivi medici e medico-diagnostici in vitro, computer ed elettronica, apparecchiature elettriche, macchinari, autoveicoli, altri mezzi di trasporto, sezione C divisioni 26-30 NACE Rev. 2); fornitori di servizi digitali (mercati online, motori di ricerca online, piattaforme di social network); ricerca. Nessun settore o tipo di soggetto finanziario è compreso nell'Allegato II: i soggetti finanziari rientrano nella direttiva solo in base all'Allegato I (settori ad alta criticità, il cui testo non è presente in questa fetta).",
+   "adempimento": "Verificare se il soggetto o società del gruppo svolgono attività dell'Allegato II",
+   "azioni": [
+    "Censire le attività del soggetto e delle società del gruppo e confrontarle con i settori dell'Allegato II",
+    "Documentare la valutazione di classificazione NIS2 (settore, sottosettore, tipo di soggetto)",
+    "Aggiornare la valutazione in caso di nuove attività o partecipazioni (es. piattaforme online, servizi digitali)"
+   ],
+   "processi": ["P032", "P033", "P153"],
+   "uffici": ["Compliance", "Legale", "Organizzazione", "Sicurezza informatica (CISO)"],
+   "evidenze": [
+    "nota di valutazione dell'ambito di applicazione NIS2 per il soggetto e il gruppo",
+    "elenco delle società del gruppo con il settore NIS2 attribuito"
+   ],
+   "termini": "",
+   "destinatari": "soggetti essenziali e importanti",
+   "parole": "nis2|ambito di applicazione|settor|classificazion|partecipaz",
+   "perimetri": ["tutti"],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": ""
+  }
+ ],
+ "esclusi": [
+  {"fonte_id": "UE-32022L2555", "num": "23", "motivo": "Recepito dal d.lgs. 138/2024, art. 25 (notifica al CSIRT Italia: pre-notifica entro 24 ore, notifica entro 72 ore, relazione intermedia su richiesta, relazione finale entro un mese, criteri di significatività, comunicazioni ai destinatari dei servizi, informazione al pubblico) e art. 37, comma 3, lett. i); i parr. 6, 8-11 riguardano solo CSIRT, punti di contatto unici, ENISA e Commissione."},
+  {"fonte_id": "UE-32022L2555", "num": "24", "motivo": "Recepito dal d.lgs. 138/2024, art. 27 (uso di schemi di certificazione della cybersicurezza imponibile dall'ACN) e art. 40; i parr. 2-3 riguardano atti delegati della Commissione ed ENISA."},
+  {"fonte_id": "UE-32022L2555", "num": "25", "motivo": "Recepito dal d.lgs. 138/2024, art. 28 (specifiche tecniche); compiti di promozione degli Stati membri e dell'ENISA senza obblighi diretti per il soggetto."},
+  {"fonte_id": "UE-32022L2555", "num": "26", "motivo": "Recepito dal d.lgs. 138/2024 (giurisdizione e rappresentante, art. 5); le eccezioni riguardano fornitori di comunicazioni elettroniche, fornitori digitali e PA, non i soggetti finanziari."},
+  {"fonte_id": "UE-32022L2555", "num": "27", "motivo": "Registro ENISA dei fornitori di servizi DNS, cloud, data center, servizi gestiti e piattaforme digitali; non riguarda i soggetti finanziari; la registrazione dei soggetti è recepita nel d.lgs. 138/2024, art. 7."},
+  {"fonte_id": "UE-32022L2555", "num": "28", "motivo": "Obblighi dei soli registri TLD e fornitori di servizi di registrazione dei nomi di dominio; recepito dal d.lgs. 138/2024, art. 29."},
+  {"fonte_id": "UE-32022L2555", "num": "29", "motivo": "Recepito dal d.lgs. 138/2024, art. 17 (accordi di condivisione volontari e notifica all'ACN della partecipazione o del ritiro) e art. 40 per le modalità."},
+  {"fonte_id": "UE-32022L2555", "num": "30", "motivo": "Recepito dal d.lgs. 138/2024, art. 26 (notifica volontaria di incidenti, minacce informatiche e quasi incidenti)."},
+  {"fonte_id": "UE-32022L2555", "num": "31", "motivo": "Recepito dal d.lgs. 138/2024, art. 34 (principi generali della vigilanza, approccio basato sul rischio) e art. 14 (cooperazione con il Garante privacy); compiti delle sole autorità."},
+  {"fonte_id": "UE-32022L2555", "num": "33", "motivo": "Recepito dal d.lgs. 138/2024, artt. 34-38 (vigilanza ex post sui soggetti importanti, ispezioni solo con indizi di violazione, divieto di audit periodici, misure di esecuzione); il coordinamento con le autorità DORA del par. 6 è nella voce dell'art. 32, comma 10."},
+  {"fonte_id": "UE-32022L2555", "num": "34", "motivo": "Recepito dal d.lgs. 138/2024, art. 38 (sanzioni fino a 10.000.000 euro o 2% del fatturato mondiale annuo per i soggetti essenziali, 7.000.000 euro o 1,4% per gli importanti, penalità di mora); la direttiva fissa solo massimi minimi per gli Stati membri."},
+  {"fonte_id": "UE-32022L2555", "num": "35", "motivo": "Recepito dal d.lgs. 138/2024, art. 14 (informazione al Garante privacy e divieto di doppia sanzione pecuniaria NIS/GDPR per lo stesso comportamento); compiti delle sole autorità."},
+  {"fonte_id": "UE-32022L2555", "num": "36", "motivo": "Obbligo degli Stati membri di stabilire le sanzioni e comunicarle alla Commissione entro il 17 gennaio 2025; recepito dal d.lgs. 138/2024, art. 38."},
+  {"fonte_id": "UE-32022L2555", "num": "37", "motivo": "Assistenza reciproca tra autorità competenti di Stati membri diversi; recepito dal d.lgs. 138/2024, art. 39; nessun obbligo diretto per il soggetto."},
+  {"fonte_id": "UE-32022L2555", "num": "38", "motivo": "Esercizio della delega da parte della Commissione; nessun obbligo per il soggetto."},
+  {"fonte_id": "UE-32022L2555", "num": "39", "motivo": "Procedura di comitato (Reg. (UE) n. 182/2011); nessun obbligo per il soggetto."},
+  {"fonte_id": "UE-32022L2555", "num": "40", "motivo": "Riesame della direttiva da parte della Commissione entro il 17 ottobre 2027 e poi ogni 36 mesi; nessun obbligo per il soggetto."},
+  {"fonte_id": "UE-32022L2555", "num": "41", "motivo": "Recepimento da parte degli Stati membri entro il 17 ottobre 2024 e applicazione dal 18 ottobre 2024; attuato con il d.lgs. 138/2024."},
+  {"fonte_id": "UE-32022L2555", "num": "42", "motivo": "Modifica di altra norma (soppressione dell'art. 19 del Reg. (UE) n. 910/2014 dal 18 ottobre 2024)."},
+  {"fonte_id": "UE-32022L2555", "num": "43", "motivo": "Modifica di altra norma (soppressione degli artt. 40 e 41 della direttiva (UE) 2018/1972 dal 18 ottobre 2024)."},
+  {"fonte_id": "UE-32022L2555", "num": "44", "motivo": "Abrogazione della direttiva (UE) 2016/1148 (NIS1) dal 18 ottobre 2024 e rinvio alla tavola di concordanza."},
+  {"fonte_id": "UE-32022L2555", "num": "45", "motivo": "Entrata in vigore della direttiva; nessun obbligo per il soggetto."},
+  {"fonte_id": "UE-32022L2555", "num": "46", "motivo": "Il blocco non contiene l'articolo 46 (destinatari) ma solo righe finali della tavola di concordanza NIS1/NIS2 (Allegato III); nessun contenuto precettivo."},
+  {"fonte_id": "UE-32022L2555", "num": "Allegato I", "motivo": "Il blocco non riporta il testo dell'Allegato I (settori ad alta criticità, tra cui settore bancario e infrastrutture dei mercati finanziari) ma solo righe della tavola di concordanza e note a piè di pagina relative ad altri atti (direttive 2011/93/UE, 2013/40/UE, 2015/1535, 2005/29/CE, regolamenti 1025/2012 e 2019/1150); nessun obbligo ricavabile dal testo fornito. L'ambito dei soggetti finanziari è disciplinato dal d.lgs. 138/2024, art. 3 e Allegato I."},
+  {"fonte_id": "UE-32022L2555", "num": "Allegato III", "motivo": "Tavola di concordanza tra direttiva (UE) 2016/1148 e direttiva (UE) 2022/2555; nessun contenuto precettivo."}
+ ]
+}

@@ -115,6 +115,7 @@ exec((SP / "adempimenti_dora_analitica.py").read_text(encoding="utf-8"))   # 30/
 exec((SP / "adempimenti_vigilanza_comune.py").read_text(encoding="utf-8"))   # 07/12/2026: funzione comune per gli ambiti a doppia lettura
 exec((SP / "adempimenti_rischi_analitica.py").read_text(encoding="utf-8"))   # 07/12/2026: Gestione dei rischi analitica (doppia lettura)
 exec((SP / "adempimenti_obg_analitica.py").read_text(encoding="utf-8"))   # 07/12/2026: Obbligazioni garantite analitica (doppia lettura)
+exec((SP / "adempimenti_nis2_231_analitica.py").read_text(encoding="utf-8"))   # 08/12/2026: NIS2 e Modello 231 analitici (doppia lettura, A6)
 out = SP / "biblioteca" / "adempimenti_ambiti"; out.mkdir(exist_ok=True)
 _SINT = json.loads((out / "sintesi.json").read_text(encoding="utf-8")) if (out / "sintesi.json").exists() else {}
 for _L in LIB.values():

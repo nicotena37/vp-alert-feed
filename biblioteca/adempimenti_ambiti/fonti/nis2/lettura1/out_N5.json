@@ -1,0 +1,193 @@
+{
+ "fetta": "N5",
+ "voci": [
+  {
+   "fonte_id": "UE-32022L2555",
+   "num": "4",
+   "comma": "1",
+   "ambito": "Cybersicurezza",
+   "macro": "Coordinamento con DORA e altre norme settoriali",
+   "obbligo": "Se un atto giuridico settoriale dell'Unione (per il settore finanziario il Reg. (UE) 2022/2554 - DORA) obbliga i soggetti essenziali o importanti ad adottare misure di gestione dei rischi di cibersicurezza o a notificare gli incidenti significativi con effetti almeno equivalenti a quelli della direttiva, a tali soggetti non si applicano le pertinenti disposizioni della direttiva, comprese vigilanza ed esecuzione (capo VII). L'equivalenza sussiste se le misure hanno effetti almeno equivalenti all'art. 21, par. 1 e 2, oppure se l'atto settoriale prevede l'accesso immediato (se del caso automatico e diretto) di CSIRT, autorità competenti o punti di contatto unici alle notifiche degli incidenti e obblighi di notifica almeno equivalenti all'art. 23, par. 1-6; i soggetti di un settore non contemplati dall'atto settoriale restano soggetti alla direttiva. Nel d.lgs. 138/2024 la regola è attuata dall'art. 3, comma 14 (esclusione dell'art. 17 e dei Capi IV e V per i settori 3 e 4 dell'allegato I soggetti a DORA): restano dovuti gli adempimenti non esclusi, come la registrazione e l'aggiornamento sulla piattaforma ACN (art. 7).",
+   "adempimento": "Documentare l'applicazione di DORA come norma speciale e gli obblighi NIS2 residui",
+   "azioni": [
+    "Mappare per ciascuna entità del gruppo se rientra in DORA o resta soggetta alle misure e notifiche NIS2",
+    "Redigere una nota legale di coordinamento NIS2/DORA con gli obblighi residui (registrazione ACN, aggiornamenti, collaborazione)",
+    "Verificare che il framework DORA di gestione dei rischi ICT e notifica incidenti copra almeno i contenuti dell'art. 21, par. 1-2 e dell'art. 23, par. 1-6 NIS2",
+    "Monitorare gli orientamenti della Commissione sull'applicazione dell'art. 4 e aggiornare la mappatura"
+   ],
+   "processi": [
+    "P032",
+    "P033",
+    "P046",
+    "P123"
+   ],
+   "uffici": [
+    "Compliance",
+    "Legale",
+    "Sicurezza informatica (CISO)",
+    "Risk management"
+   ],
+   "evidenze": [
+    "nota legale di coordinamento NIS2/DORA",
+    "mappatura delle entità e degli obblighi applicabili",
+    "matrice di corrispondenza tra requisiti DORA e artt. 21 e 23 NIS2"
+   ],
+   "termini": "",
+   "destinatari": "soggetti essenziali e importanti",
+   "parole": "dora|nis2|nis|norma speciale|settoriale|equivalen|2022/2554",
+   "perimetri": [
+    "banca",
+    "sedi",
+    "ccp_csd"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "soggetto_essenziale",
+    "soggetto_importante",
+    "soggetto_dora"
+   ],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "UE-32022L2555",
+   "num": "12",
+   "comma": "2",
+   "ambito": "Cybersicurezza",
+   "macro": "Condivisione delle informazioni e vulnerabilità",
+   "obbligo": "L'ENISA elabora e mantiene una banca dati europea delle vulnerabilità in cui i soggetti, rientranti o meno nell'ambito della direttiva, e i loro fornitori di sistemi informativi e di rete possono divulgare e registrare su base volontaria le vulnerabilità pubblicamente note dei prodotti e servizi TIC; tutti i portatori di interessi vi hanno accesso. La banca dati contiene la descrizione della vulnerabilità, i prodotti o servizi TIC interessati e la gravità, la disponibilità di patch o, in mancanza, gli orientamenti delle autorità competenti o dei CSIRT per mitigare i rischi. Obbligo indiretto/facoltativo: strumento a supporto della gestione e divulgazione delle vulnerabilità richiesta dalle misure di sicurezza (art. 21, par. 2, lett. e; art. 24, comma 2, lett. e, d.lgs. 138/2024).",
+   "adempimento": "Integrare la banca dati europea delle vulnerabilità ENISA nella gestione delle vulnerabilità",
+   "azioni": [
+    "Inserire la banca dati europea delle vulnerabilità tra le fonti di threat intelligence della procedura di vulnerability management",
+    "Collegare le vulnerabilità registrate all'inventario degli asset TIC e alle priorità di patching",
+    "Applicare gli orientamenti di mitigazione dei CSIRT quando la patch non è disponibile",
+    "Definire se e come segnalare volontariamente vulnerabilità note dei propri prodotti o servizi TIC"
+   ],
+   "processi": [
+    "P124",
+    "P128",
+    "P122"
+   ],
+   "uffici": [
+    "Sicurezza informatica (CISO)",
+    "IT"
+   ],
+   "evidenze": [
+    "procedura di vulnerability management con elenco delle fonti consultate",
+    "registro delle vulnerabilità e delle patch applicate o delle mitigazioni adottate"
+   ],
+   "termini": "",
+   "destinatari": "soggetti essenziali e importanti",
+   "parole": "vulnerabil|patch|enisa|euvd|cve",
+   "perimetri": [
+    "tutti"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "facoltativo"
+   ],
+   "rischio": ""
+  }
+ ],
+ "esclusi": [
+  {
+   "fonte_id": "UE-32022L2555",
+   "num": "1",
+   "motivo": "Oggetto della direttiva, senza contenuto precettivo per i soggetti; recepito dal d.lgs. 138/2024, art. 1"
+  },
+  {
+   "fonte_id": "UE-32022L2555",
+   "num": "2",
+   "motivo": "recepito dal d.lgs. 138/2024, art. 3 (ambito di applicazione; par. 10 sui soggetti esentati da DORA = art. 3, comma 15) e art. 4 (interessi nazionali, riservatezza); par. 14 sul trattamento dei dati personali recepito dall'art. 8"
+  },
+  {
+   "fonte_id": "UE-32022L2555",
+   "num": "3",
+   "motivo": "recepito dal d.lgs. 138/2024, artt. 6 (soggetti essenziali e importanti) e 7 (registrazione e informazioni da fornire all'ACN, comprese serie IP e modifiche entro 14 giorni); par. 5-6 compiti delle sole autorità"
+  },
+  {
+   "fonte_id": "UE-32022L2555",
+   "num": "5",
+   "motivo": "Armonizzazione minima: facoltà degli Stati membri, nessun obbligo per i soggetti"
+  },
+  {
+   "fonte_id": "UE-32022L2555",
+   "num": "6",
+   "motivo": "Il blocco non riporta il testo dell'art. 6 (definizioni) ma solo righe di una tavola di concordanza tra articoli: nessun contenuto precettivo; definizioni recepite dal d.lgs. 138/2024, art. 2"
+  },
+  {
+   "fonte_id": "UE-32022L2555",
+   "num": "7",
+   "motivo": "Strategia nazionale per la cibersicurezza: compito degli Stati membri; recepito dal d.lgs. 138/2024, art. 9"
+  },
+  {
+   "fonte_id": "UE-32022L2555",
+   "num": "8",
+   "motivo": "Designazione di autorità competenti e punti di contatto unici: compito degli Stati membri; recepito dal d.lgs. 138/2024, art. 10"
+  },
+  {
+   "fonte_id": "UE-32022L2555",
+   "num": "9",
+   "motivo": "Quadri nazionali di gestione delle crisi informatiche: compito degli Stati membri; recepito dal d.lgs. 138/2024, art. 13"
+  },
+  {
+   "fonte_id": "UE-32022L2555",
+   "num": "10",
+   "motivo": "Designazione e risorse dei CSIRT: compito degli Stati membri; recepito dal d.lgs. 138/2024, art. 15"
+  },
+  {
+   "fonte_id": "UE-32022L2555",
+   "num": "11",
+   "motivo": "Requisiti e compiti dei CSIRT (inclusa la scansione proattiva su richiesta e quella non intrusiva dei sistemi esposti); recepito dal d.lgs. 138/2024, art. 15"
+  },
+  {
+   "fonte_id": "UE-32022L2555",
+   "num": "13",
+   "motivo": "Cooperazione tra autorità a livello nazionale (anche con le autorità DORA): compito delle sole autorità; recepito dal d.lgs. 138/2024, art. 14"
+  },
+  {
+   "fonte_id": "UE-32022L2555",
+   "num": "14",
+   "motivo": "Gruppo di cooperazione: compiti delle autorità UE e nazionali; recepito dal d.lgs. 138/2024, art. 18"
+  },
+  {
+   "fonte_id": "UE-32022L2555",
+   "num": "15",
+   "motivo": "Rete di CSIRT: compiti delle sole autorità; recepito dal d.lgs. 138/2024, art. 20"
+  },
+  {
+   "fonte_id": "UE-32022L2555",
+   "num": "16",
+   "motivo": "EU-CyCLONe: compiti delle sole autorità; recepito dal d.lgs. 138/2024, art. 19"
+  },
+  {
+   "fonte_id": "UE-32022L2555",
+   "num": "17",
+   "motivo": "Il blocco non riporta il testo dell'art. 17 della direttiva ma solo righe di una tavola di concordanza (NIS1 - NIS2): nessun contenuto precettivo"
+  },
+  {
+   "fonte_id": "UE-32022L2555",
+   "num": "18",
+   "motivo": "Relazione ENISA sullo stato della cibersicurezza nell'Unione: compito delle sole autorità UE"
+  },
+  {
+   "fonte_id": "UE-32022L2555",
+   "num": "19",
+   "motivo": "Revisioni tra pari tra Stati membri: compito delle sole autorità; recepito dal d.lgs. 138/2024, art. 21"
+  },
+  {
+   "fonte_id": "UE-32022L2555",
+   "num": "20",
+   "motivo": "recepito dal d.lgs. 138/2024, art. 23 (approvazione delle misure da parte degli organi, supervisione, responsabilità e formazione obbligatoria)"
+  },
+  {
+   "fonte_id": "UE-32022L2555",
+   "num": "21",
+   "motivo": "recepito dal d.lgs. 138/2024, art. 24 (misure di gestione dei rischi, elenco minimo lett. a-l, catena di approvvigionamento e misure correttive); par. 5 riguarda atti di esecuzione della Commissione per fornitori digitali, non per i soggetti finanziari; per banche e infrastrutture di mercato prevale DORA (art. 3, comma 14)"
+  },
+  {
+   "fonte_id": "UE-32022L2555",
+   "num": "22",
+   "motivo": "Valutazioni coordinate dei rischi delle catene di approvvigionamento critiche: compito del gruppo di cooperazione e della Commissione; il riflesso per i soggetti (tenerne conto) è recepito dal d.lgs. 138/2024, art. 24, comma 3"
+  }
+ ]
+}

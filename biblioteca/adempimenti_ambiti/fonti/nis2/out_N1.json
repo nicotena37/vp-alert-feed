@@ -1,0 +1,108 @@
+{
+ "fetta": "N1",
+ "voci": [
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "2",
+   "comma": "1",
+   "ambito": "Cybersicurezza",
+   "macro": "Gestione e notifica degli incidenti",
+   "obbligo": "L'art. 2, comma 1, definisce i concetti su cui poggiano gli obblighi di gestione e notifica: «incidente» (lett. t: evento che compromette disponibilità, autenticità, integrità o riservatezza di dati conservati, trasmessi o elaborati o dei servizi offerti dai sistemi informativi e di rete o accessibili attraverso di essi), «quasi-incidente» (lett. u: near-miss, evento che avrebbe potuto configurare un incidente senza che si sia verificato, incluso il caso in cui sia stato efficacemente evitato), «incidente di sicurezza informatica su vasta scala» (lett. v: perturbazione superiore alla capacità di uno Stato membro di rispondervi o impatto significativo su almeno due Stati membri), «gestione degli incidenti» (lett. z: azioni e procedure per prevenire, rilevare, analizzare, contenere, rispondere e recuperare), «minaccia informatica» (lett. bb) e «minaccia informatica significativa» (lett. cc: minaccia che, in base alle caratteristiche tecniche, si presume possa avere un grave impatto sui sistemi del soggetto o sugli utenti dei suoi servizi causando perdite materiali o immateriali considerevoli); il CSIRT Italia (lett. i) opera all'interno dell'ACN. Obbligo indiretto: le definizioni non impongono da sole adempimenti, ma vanno applicate nel classificare gli eventi. Le definizioni servono ad applicare gli obblighi del capo IV del decreto; per enti creditizi e infrastrutture dei mercati finanziari (settori 3 e 4 dell'allegato I) il capo IV non si applica perché vale il Reg. (UE) 2022/2554 (DORA) (art. 3, comma 14), quindi la voce rileva solo se DORA non si applica.",
+   "adempimento": "Allineare la tassonomia interna di incidenti e quasi-incidenti alle definizioni del decreto",
+   "azioni": [
+    "Aggiornare la procedura di gestione degli incidenti con le definizioni di incidente, quasi-incidente, incidente su vasta scala e gestione degli incidenti",
+    "Prevedere nel sistema di ticketing/registro la classificazione separata dei quasi-incidenti (near-miss), anche se evitati",
+    "Definire criteri interni per riconoscere una minaccia informatica significativa secondo la lett. cc)",
+    "Formare il personale IT e di sicurezza sulle nuove definizioni"
+   ],
+   "processi": [
+    "P128",
+    "P125",
+    "P121"
+   ],
+   "uffici": [
+    "Sicurezza informatica (CISO)",
+    "IT",
+    "Organizzazione",
+    "Compliance"
+   ],
+   "evidenze": [
+    "procedura di gestione degli incidenti aggiornata con le definizioni del d.lgs. 138/2024",
+    "registro degli incidenti e dei quasi-incidenti con campi di classificazione",
+    "materiale e presenze della formazione"
+   ],
+   "termini": "",
+   "destinatari": "soggetti essenziali e importanti",
+   "parole": "incident|near.miss|quasi.incident|minacc|csirt",
+   "perimetri": [
+    "banca",
+    "sedi",
+    "ccp_csd"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "soggetto_essenziale",
+    "soggetto_importante",
+    "non_dora",
+    "indiretto"
+   ],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "2",
+   "comma": "1",
+   "ambito": "Cybersicurezza",
+   "macro": "Misure di gestione dei rischi per la sicurezza informatica",
+   "obbligo": "L'art. 2, comma 1, definisce i concetti su cui poggiano le misure di gestione del rischio: «sistema informativo e di rete» (lett. p: reti di comunicazione elettronica, dispositivi che trattano automaticamente dati digitali e i dati stessi), «sicurezza dei sistemi informativi e di rete» (lett. q), «rischio» (lett. aa: combinazione dell'entità dell'impatto di un incidente, in termini di danno o perturbazione, e della probabilità che si verifichi), «approccio multi-rischio» (lett. dd: all-hazards, tutte le minacce ai sistemi e al loro contesto fisico, quali furti, incendi, inondazioni, interruzioni anche parziali di telecomunicazioni e corrente elettrica, accessi fisici non autorizzati), «singoli punti di malfunzionamento» (lett. ee), «vulnerabilità» (lett. ii), prodotto, servizio e processo TIC (lett. ff-hh), «fornitore di servizi gestiti» e «di sicurezza gestiti» (lett. iii-lll) e «audit» (lett. nnn: verifica sistematica, documentata e indipendente, a distanza o in loco, della conformità agli obblighi del capo IV, svolta da organismo indipendente qualificato o dall'ACN). Obbligo indiretto: le definizioni orientano perimetro e metodo della valutazione dei rischi. Le definizioni servono ad applicare gli obblighi del capo IV del decreto; per enti creditizi e infrastrutture dei mercati finanziari (settori 3 e 4 dell'allegato I) il capo IV non si applica perché vale il Reg. (UE) 2022/2554 (DORA) (art. 3, comma 14), quindi la voce rileva solo se DORA non si applica.",
+   "adempimento": "Impostare l'analisi dei rischi ICT secondo le definizioni del decreto e l'approccio multi-rischio",
+   "azioni": [
+    "Censire nel perimetro di analisi reti, dispositivi e dati secondo la definizione di sistema informativo e di rete",
+    "Adottare nella metodologia di risk assessment la misura del rischio come impatto per probabilità e l'approccio multi-rischio, inclusi rischi fisici e ambientali",
+    "Individuare e trattare i singoli punti di malfunzionamento (single points of failure)",
+    "Mappare i fornitori che rientrano tra i fornitori di servizi gestiti e di sicurezza gestiti",
+    "Predisporre la documentazione per audit, a distanza o in loco, di conformità al capo IV"
+   ],
+   "processi": [
+    "P019",
+    "P020",
+    "P124",
+    "P126"
+   ],
+   "uffici": [
+    "Sicurezza informatica (CISO)",
+    "Risk management",
+    "IT",
+    "Acquisti"
+   ],
+   "evidenze": [
+    "metodologia di analisi dei rischi ICT con approccio multi-rischio",
+    "inventario degli asset e dei single points of failure",
+    "elenco dei fornitori di servizi gestiti e di sicurezza gestiti"
+   ],
+   "termini": "",
+   "destinatari": "soggetti essenziali e importanti",
+   "parole": "rischi|risk|multi.rischio|all.hazards|single point|vulnerab|fornitor|audit",
+   "perimetri": [
+    "banca",
+    "sedi",
+    "ccp_csd"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "soggetto_essenziale",
+    "soggetto_importante",
+    "non_dora",
+    "indiretto"
+   ],
+   "rischio": ""
+  }
+ ],
+ "esclusi": [
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "1",
+   "motivo": "Premesse del decreto e art. 1 (Oggetto): descrive finalità e contenuti del decreto (Strategia nazionale, ACN come Autorità competente NIS, Punto di contatto unico e CSIRT Italia, Autorità di settore, criteri di individuazione dei soggetti, cooperazione UE) senza contenuto precettivo per i soggetti; le note riportano solo testi di rinvio."
+  }
+ ]
+}

@@ -1,0 +1,1579 @@
+{
+ "fetta": "N4",
+ "voci": [
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "26",
+   "comma": "1",
+   "ambito": "Cybersicurezza",
+   "macro": "Gestione e notifica degli incidenti",
+   "obbligo": "In aggiunta all'obbligo di notifica dell'art. 25, possono essere trasmesse su base volontaria al CSIRT Italia notifiche: a) dai soggetti essenziali e importanti, per incidenti diversi da quelli dell'art. 25, comma 1, minacce informatiche e quasi-incidenti; b) da qualunque altro soggetto, rientri o no nel decreto, per incidenti con impatto significativo sulla fornitura dei suoi servizi, minacce e quasi-incidenti. Il CSIRT tratta le notifiche volontarie con la procedura dell'art. 25, dopo quelle obbligatorie e solo se non è un onere sproporzionato o eccessivo; salvo esigenze di indagine penale, la notifica volontaria non impone al notificante obblighi a cui non sarebbe stato altrimenti sottoposto (comma 3). L'art. 26 è nel Capo IV, non applicabile ai soggetti DORA (art. 3, comma 14), che restano però liberi di notificare come «soggetti diversi» (lett. b).",
+   "adempimento": "Definire i criteri per le notifiche volontarie al CSIRT Italia di minacce e quasi-incidenti",
+   "azioni": [
+    "Inserire nella procedura di gestione incidenti i criteri per decidere la notifica volontaria di incidenti minori, minacce e quasi-incidenti",
+    "Attribuire al CISO la decisione e la trasmissione della notifica volontaria",
+    "Registrare nel registro incidenti le notifiche volontarie inviate e i riscontri del CSIRT"
+   ],
+   "processi": [
+    "P128",
+    "P046"
+   ],
+   "uffici": [
+    "Sicurezza informatica (CISO)",
+    "IT",
+    "Compliance"
+   ],
+   "evidenze": [
+    "procedura di gestione degli incidenti con sezione sulle notifiche volontarie",
+    "registro delle notifiche volontarie inviate al CSIRT Italia"
+   ],
+   "termini": "",
+   "destinatari": "soggetti essenziali e importanti",
+   "parole": "notific|csirt|minacc|quasi.incident|incident",
+   "perimetri": [
+    "banca",
+    "sedi",
+    "ccp_csd"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "facoltativo"
+   ],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "27",
+   "comma": "1",
+   "ambito": "Cybersicurezza",
+   "macro": "Catena di approvvigionamento e fornitori",
+   "obbligo": "Obbligo indiretto: per dimostrare il rispetto di obblighi dell'art. 24, l'ACN, con determinazione ex art. 40, comma 5, può imporre ai soggetti essenziali e importanti di utilizzare categorie di prodotti, servizi e processi TIC, sviluppati internamente o acquistati da terzi, certificati nei sistemi europei di certificazione (art. 49 Reg. (UE) 2019/881); nelle more di tali sistemi, certificati in schemi riconosciuti a livello nazionale o europeo (comma 2). L'ACN promuove inoltre l'uso di servizi fiduciari qualificati. Ai sensi dell'art. 3, comma 14, l'art. 17 e i Capi IV (artt. 23-33) e V (artt. 34-39) non si applicano ai soggetti essenziali o importanti dei settori 3 (bancario) e 4 (infrastrutture dei mercati finanziari) dell'allegato I, soggetti al Reg. (UE) 2022/2554 (DORA): per banche, sedi di negoziazione e controparti centrali la disposizione vale solo se DORA non si applica.",
+   "adempimento": "Usare prodotti, servizi e processi TIC certificati quando imposto dall'ACN",
+   "azioni": [
+    "Monitorare le determinazioni ACN che impongono categorie di prodotti/servizi/processi TIC certificati",
+    "Inserire nei requisiti di acquisto e nei contratti con i fornitori ICT il possesso delle certificazioni richieste",
+    "Censire nell'inventario ICT gli asset soggetti a obbligo di certificazione e il relativo stato",
+    "Valutare l'adozione di servizi fiduciari qualificati"
+   ],
+   "processi": [
+    "P155",
+    "P124",
+    "P119"
+   ],
+   "uffici": [
+    "Acquisti",
+    "IT",
+    "Sicurezza informatica (CISO)",
+    "Compliance"
+   ],
+   "evidenze": [
+    "clausole contrattuali sulle certificazioni di cybersicurezza",
+    "inventario degli asset TIC con stato di certificazione",
+    "certificati dei prodotti/servizi TIC acquistati"
+   ],
+   "termini": "secondo i termini fissati dalla determinazione ACN",
+   "destinatari": "soggetti essenziali e importanti",
+   "parole": "certificaz|fornitor|acquist|prodott.*tic|servizi fiduciari",
+   "perimetri": [
+    "banca",
+    "sedi",
+    "ccp_csd"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "soggetto_essenziale",
+    "soggetto_importante",
+    "non_dora",
+    "indiretto"
+   ],
+   "rischio": "sanzione fino allo 0,1% del fatturato annuo mondiale (soggetti essenziali) o allo 0,07% (soggetti importanti), fermi i minimi dell'art. 38, comma 9 (art. 38, commi 10, lett. d, e 11)"
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "30",
+   "comma": "1",
+   "ambito": "Cybersicurezza",
+   "macro": "Ambito di applicazione, registrazione e rapporti con l'ACN",
+   "obbligo": "Ai fini dell'art. 24, comma 1, dal 1° maggio al 30 giugno di ogni anno, a partire dalla ricezione della prima comunicazione di cui all'art. 7, comma 3, lett. a), i soggetti essenziali e importanti comunicano e aggiornano sulla piattaforma digitale ACN l'elenco delle proprie attività e dei propri servizi, con tutti gli elementi di caratterizzazione e l'attribuzione di una categoria di rilevanza, secondo categorie, processo, modalità e criteri stabiliti dall'ACN (comma 2). L'obbligo si applica dal 1° gennaio 2026 (art. 42, comma 2). Ai sensi dell'art. 3, comma 14, l'art. 17 e i Capi IV (artt. 23-33) e V (artt. 34-39) non si applicano ai soggetti essenziali o importanti dei settori 3 (bancario) e 4 (infrastrutture dei mercati finanziari) dell'allegato I, soggetti al Reg. (UE) 2022/2554 (DORA): per banche, sedi di negoziazione e controparti centrali la disposizione vale solo se DORA non si applica. Resta invece dovuta dai soggetti DORA la registrazione e l'aggiornamento delle informazioni dell'art. 7, che non è nel Capo IV.",
+   "adempimento": "Comunicare ogni anno all'ACN l'elenco categorizzato di attività e servizi",
+   "azioni": [
+    "Mantenere un censimento di attività e servizi supportati dai sistemi informativi e di rete, con la relativa caratterizzazione",
+    "Attribuire a ciascuna attività/servizio la categoria di rilevanza secondo i criteri ACN",
+    "Caricare e aggiornare l'elenco sulla piattaforma digitale ACN tra il 1° maggio e il 30 giugno",
+    "Far validare l'elenco dal referente NIS e dal CISO prima dell'invio"
+   ],
+   "processi": [
+    "P119",
+    "P123",
+    "P046"
+   ],
+   "uffici": [
+    "Sicurezza informatica (CISO)",
+    "IT",
+    "Organizzazione",
+    "Compliance"
+   ],
+   "evidenze": [
+    "elenco delle attività e dei servizi con categoria di rilevanza",
+    "ricevuta di trasmissione sulla piattaforma ACN"
+   ],
+   "termini": "dal 1° maggio al 30 giugno di ogni anno; dal 1° gennaio 2026",
+   "destinatari": "soggetti essenziali e importanti",
+   "parole": "categor|rilevanz|elenco.*attivit|piattaforma|acn",
+   "perimetri": [
+    "banca",
+    "sedi",
+    "ccp_csd"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "soggetto_essenziale",
+    "soggetto_importante",
+    "non_dora"
+   ],
+   "rischio": "sanzione fino allo 0,1% del fatturato annuo mondiale (soggetti essenziali) o allo 0,07% (soggetti importanti), fermi i minimi dell'art. 38, comma 9 (art. 38, commi 10, lett. c, e 11)"
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "30",
+   "comma": "3",
+   "ambito": "Cybersicurezza",
+   "macro": "Ambito di applicazione, registrazione e rapporti con l'ACN",
+   "obbligo": "Entro 90 giorni dalla comunicazione l'ACN dà riscontro sulla conformità dell'elenco ai criteri (termine prorogabile una sola volta fino a ulteriori 60 giorni); se l'ACN chiede integrazioni e informazioni aggiuntive, il soggetto le rende entro 30 giorni dalla richiesta e i termini restano interrotti fino al ricevimento. In assenza di riscontro nei termini la conformità si intende convalidata (comma 4). Ai sensi dell'art. 3, comma 14, l'art. 17 e i Capi IV (artt. 23-33) e V (artt. 34-39) non si applicano ai soggetti essenziali o importanti dei settori 3 (bancario) e 4 (infrastrutture dei mercati finanziari) dell'allegato I, soggetti al Reg. (UE) 2022/2554 (DORA): per banche, sedi di negoziazione e controparti centrali la disposizione vale solo se DORA non si applica.",
+   "adempimento": "Fornire all'ACN le integrazioni sull'elenco attività entro 30 giorni dalla richiesta",
+   "azioni": [
+    "Monitorare sulla piattaforma ACN i riscontri e le richieste di integrazione sull'elenco",
+    "Predisporre e inviare le integrazioni entro 30 giorni",
+    "Archiviare il riscontro di conformità o la data di convalida per silenzio"
+   ],
+   "processi": [
+    "P046",
+    "P123"
+   ],
+   "uffici": [
+    "Sicurezza informatica (CISO)",
+    "Compliance",
+    "IT"
+   ],
+   "evidenze": [
+    "richieste di integrazione ACN e risposte inviate con data",
+    "riscontro di conformità dell'ACN"
+   ],
+   "termini": "integrazioni entro 30 giorni dalla richiesta; riscontro ACN entro 90 giorni (+60)",
+   "destinatari": "soggetti essenziali e importanti",
+   "parole": "integrazion|riscontro|elenco.*attivit|acn",
+   "perimetri": [
+    "banca",
+    "sedi",
+    "ccp_csd"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "soggetto_essenziale",
+    "soggetto_importante",
+    "non_dora",
+    "su_richiesta"
+   ],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "31",
+   "comma": "2",
+   "ambito": "Cybersicurezza",
+   "macro": "Ambito di applicazione, registrazione e rapporti con l'ACN",
+   "obbligo": "Obbligo indiretto: l'ACN stabilisce obblighi proporzionati per gli artt. 23, 24, 25, 27, 28 e 29, tenendo conto dell'esposizione ai rischi, delle dimensioni del soggetto, della probabilità e gravità degli incidenti e del loro impatto sociale ed economico (comma 1), e fissa termini, modalità, specifiche e tempi graduali di attuazione, differenziati per categoria di rilevanza delle attività e dei servizi, settore/sottosettore/tipologia di soggetto (considerando la maturità iniziale) e qualifica di essenziale o importante (comma 2); può individuare cause di sospensione dei termini (comma 3), emanare linee guida vincolanti (comma 4) e raccomandazioni (comma 5). Il soggetto deve recepire e applicare tali determinazioni. Ai sensi dell'art. 3, comma 14, l'art. 17 e i Capi IV (artt. 23-33) e V (artt. 34-39) non si applicano ai soggetti essenziali o importanti dei settori 3 (bancario) e 4 (infrastrutture dei mercati finanziari) dell'allegato I, soggetti al Reg. (UE) 2022/2554 (DORA): per banche, sedi di negoziazione e controparti centrali la disposizione vale solo se DORA non si applica.",
+   "adempimento": "Recepire le determinazioni e le linee guida vincolanti ACN sugli obblighi proporzionati",
+   "azioni": [
+    "Monitorare la pubblicazione di determinazioni, linee guida vincolanti e raccomandazioni ACN",
+    "Effettuare la gap analysis rispetto agli obblighi applicabili alla propria categoria e qualifica",
+    "Pianificare l'attuazione rispettando i tempi graduali fissati dall'ACN",
+    "Aggiornare la normativa interna di sicurezza"
+   ],
+   "processi": [
+    "P032",
+    "P116",
+    "P123"
+   ],
+   "uffici": [
+    "Compliance",
+    "Sicurezza informatica (CISO)",
+    "Organizzazione"
+   ],
+   "evidenze": [
+    "gap analysis sulle determinazioni ACN",
+    "piano di adeguamento con scadenze",
+    "normativa interna aggiornata"
+   ],
+   "termini": "secondo i tempi graduali stabiliti dall'ACN",
+   "destinatari": "soggetti essenziali e importanti",
+   "parole": "determinaz|linee guida|acn|proporzion|gradual",
+   "perimetri": [
+    "banca",
+    "sedi",
+    "ccp_csd"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "soggetto_essenziale",
+    "soggetto_importante",
+    "non_dora",
+    "indiretto"
+   ],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "31",
+   "comma": "7",
+   "ambito": "Cybersicurezza",
+   "macro": "Ambito di applicazione, registrazione e rapporti con l'ACN",
+   "obbligo": "Le comunicazioni e le interazioni dei soggetti con l'ACN avvengono in via prioritaria tramite la piattaforma digitale di cui all'art. 7, comma 1 (lo stesso principio è ripetuto per le attività di vigilanza dall'art. 34, comma 9). Ai sensi dell'art. 3, comma 14, l'art. 17 e i Capi IV (artt. 23-33) e V (artt. 34-39) non si applicano ai soggetti essenziali o importanti dei settori 3 (bancario) e 4 (infrastrutture dei mercati finanziari) dell'allegato I, soggetti al Reg. (UE) 2022/2554 (DORA): per banche, sedi di negoziazione e controparti centrali la disposizione vale solo se DORA non si applica.",
+   "adempimento": "Gestire le comunicazioni con l'ACN tramite la piattaforma digitale",
+   "azioni": [
+    "Nominare gli utenti abilitati alla piattaforma digitale ACN e gestirne le credenziali",
+    "Definire una procedura per il presidio delle comunicazioni ricevute e inviate sulla piattaforma",
+    "Conservare copia delle comunicazioni scambiate"
+   ],
+   "processi": [
+    "P046",
+    "P127"
+   ],
+   "uffici": [
+    "Sicurezza informatica (CISO)",
+    "Compliance",
+    "IT"
+   ],
+   "evidenze": [
+    "elenco utenti abilitati alla piattaforma ACN",
+    "archivio delle comunicazioni con l'ACN"
+   ],
+   "termini": "",
+   "destinatari": "soggetti essenziali e importanti",
+   "parole": "piattaforma|acn|comunicaz",
+   "perimetri": [
+    "banca",
+    "sedi",
+    "ccp_csd"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "soggetto_essenziale",
+    "soggetto_importante",
+    "non_dora"
+   ],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "32",
+   "comma": "1",
+   "ambito": "Cybersicurezza",
+   "macro": "Catena di approvvigionamento e fornitori",
+   "obbligo": "Obbligo indiretto: considerati gli impatti sociali ed economici di un incidente significativo nella catena di approvvigionamento della pubblica amministrazione, l'ACN, con determinazione ex art. 40, comma 5, può imporre obblighi specifici, proporzionati e graduali ai soggetti essenziali e importanti che forniscono servizi, anche digitali, alla pubblica amministrazione. La designazione o meno del rappresentante di cui all'art. 5, comma 3, non pregiudica gli obblighi del capo (comma 4). Ai sensi dell'art. 3, comma 14, l'art. 17 e i Capi IV (artt. 23-33) e V (artt. 34-39) non si applicano ai soggetti essenziali o importanti dei settori 3 (bancario) e 4 (infrastrutture dei mercati finanziari) dell'allegato I, soggetti al Reg. (UE) 2022/2554 (DORA): per banche, sedi di negoziazione e controparti centrali la disposizione vale solo se DORA non si applica.",
+   "adempimento": "Applicare gli obblighi ACN specifici per i servizi forniti alla pubblica amministrazione",
+   "azioni": [
+    "Censire i servizi, anche digitali, forniti a pubbliche amministrazioni",
+    "Monitorare le determinazioni ACN con obblighi specifici per i fornitori della PA",
+    "Attuare le misure aggiuntive sui sistemi che supportano tali servizi"
+   ],
+   "processi": [
+    "P032",
+    "P124",
+    "P119"
+   ],
+   "uffici": [
+    "Sicurezza informatica (CISO)",
+    "IT",
+    "Compliance",
+    "Commerciale enti pubblici"
+   ],
+   "evidenze": [
+    "elenco dei servizi forniti alla PA",
+    "piano di attuazione degli obblighi specifici ACN"
+   ],
+   "termini": "secondo i termini fissati dalla determinazione ACN",
+   "destinatari": "soggetti essenziali e importanti che forniscono servizi alla PA",
+   "parole": "pubblica amministrazione|tesoreria|enti pubblici|fornitor",
+   "perimetri": [
+    "banca",
+    "sedi",
+    "ccp_csd"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "soggetto_essenziale",
+    "soggetto_importante",
+    "non_dora",
+    "indiretto"
+   ],
+   "rischio": "sanzione fino allo 0,1% del fatturato annuo mondiale (soggetti essenziali) o allo 0,07% (soggetti importanti), fermi i minimi dell'art. 38, comma 9 (art. 38, commi 10, lett. d, e 11)"
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "33",
+   "comma": "1",
+   "ambito": "Cybersicurezza",
+   "macro": "Coordinamento con DORA e altre norme settoriali",
+   "obbligo": "Ai fini dell'art. 4 (atti settoriali), gli obblighi di gestione del rischio e di notifica degli incidenti del d.l. 105/2019 (perimetro di sicurezza nazionale cibernetica) sono considerati almeno equivalenti a quelli del decreto (lett. a); alle reti, ai sistemi e ai servizi inseriti nell'elenco del perimetro (art. 1, comma 2, lett. b, d.l. 105/2019) il decreto non si applica, ma restano fermi gli obblighi NIS per gli altri sistemi informativi e di rete (lett. b); le informazioni sui soggetti del perimetro possono essere escluse dalle comunicazioni dell'art. 22 (lett. d). Il testo di questo articolo non tratta il coordinamento con DORA, ma solo con il perimetro. Ai sensi dell'art. 3, comma 14, l'art. 17 e i Capi IV (artt. 23-33) e V (artt. 34-39) non si applicano ai soggetti essenziali o importanti dei settori 3 (bancario) e 4 (infrastrutture dei mercati finanziari) dell'allegato I, soggetti al Reg. (UE) 2022/2554 (DORA): per banche, sedi di negoziazione e controparti centrali la disposizione vale solo se DORA non si applica.",
+   "adempimento": "Separare i sistemi del perimetro cibernetico da quelli soggetti agli obblighi NIS",
+   "azioni": [
+    "Verificare l'eventuale inclusione della banca nel perimetro di sicurezza nazionale cibernetica",
+    "Mappare quali asset ICT sono nell'elenco del perimetro e quali restano soggetti al d.lgs. 138/2024",
+    "Coordinare in un unico framework misure e notifiche perimetro/NIS/DORA evitando sovrapposizioni"
+   ],
+   "processi": [
+    "P119",
+    "P123",
+    "P032"
+   ],
+   "uffici": [
+    "Sicurezza informatica (CISO)",
+    "IT",
+    "Compliance",
+    "Legale"
+   ],
+   "evidenze": [
+    "mappatura degli asset perimetro vs NIS",
+    "documento di coordinamento dei regimi normativi applicabili"
+   ],
+   "termini": "",
+   "destinatari": "soggetti essenziali e importanti inclusi nel perimetro di sicurezza nazionale cibernetica",
+   "parole": "perimetro|psnc|105/2019|asset|sistemi",
+   "perimetri": [
+    "banca",
+    "sedi",
+    "ccp_csd"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "soggetto_essenziale",
+    "soggetto_importante",
+    "non_dora"
+   ],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "33",
+   "comma": "1",
+   "ambito": "Cybersicurezza",
+   "macro": "Gestione e notifica degli incidenti",
+   "obbligo": "I soggetti inclusi nel perimetro di sicurezza nazionale cibernetica (art. 1, comma 2-bis, d.l. 105/2019) non sono sottoposti all'obbligo di notifica dell'art. 25 per gli incidenti riconducibili a una notifica già effettuata ai sensi dell'art. 1, comma 3, del d.l. 105/2019 (lett. c). Ai sensi dell'art. 3, comma 14, l'art. 17 e i Capi IV (artt. 23-33) e V (artt. 34-39) non si applicano ai soggetti essenziali o importanti dei settori 3 (bancario) e 4 (infrastrutture dei mercati finanziari) dell'allegato I, soggetti al Reg. (UE) 2022/2554 (DORA): per banche, sedi di negoziazione e controparti centrali la disposizione vale solo se DORA non si applica.",
+   "adempimento": "Raccordare le notifiche perimetro e NIS evitando doppie notifiche",
+   "azioni": [
+    "Prevedere nella procedura incidenti un albero decisionale perimetro/NIS",
+    "Documentare per ogni incidente il canale di notifica utilizzato e il motivo dell'esenzione dall'art. 25"
+   ],
+   "processi": [
+    "P128",
+    "P046"
+   ],
+   "uffici": [
+    "Sicurezza informatica (CISO)",
+    "Compliance"
+   ],
+   "evidenze": [
+    "procedura di notifica con raccordo perimetro/NIS",
+    "registro incidenti con canale di notifica"
+   ],
+   "termini": "",
+   "destinatari": "soggetti inclusi nel perimetro di sicurezza nazionale cibernetica",
+   "parole": "notific|perimetro|incident|csirt",
+   "perimetri": [
+    "banca",
+    "sedi",
+    "ccp_csd"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "soggetto_essenziale",
+    "soggetto_importante",
+    "non_dora"
+   ],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "34",
+   "comma": "6",
+   "ambito": "Cybersicurezza",
+   "macro": "Vigilanza, esecuzione e sanzioni",
+   "obbligo": "Obbligo indiretto: nell'esercizio dei poteri di vigilanza ed esecuzione l'ACN considera la gravità della violazione (gravi in particolare: violazioni ripetute, mancata notifica o mancato rimedio a incidenti significativi, mancato rimedio a carenze dopo istruzioni vincolanti, ostacolo alla vigilanza, informazioni false o gravemente inesatte), la durata, i precedenti, il danno, il dolo o la negligenza, le misure adottate per prevenire o attenuare il danno, l'adesione a codici di condotta o certificazioni approvati e il livello di collaborazione con l'ACN. Ai sensi dell'art. 3, comma 14, l'art. 17 e i Capi IV (artt. 23-33) e V (artt. 34-39) non si applicano ai soggetti essenziali o importanti dei settori 3 (bancario) e 4 (infrastrutture dei mercati finanziari) dell'allegato I, soggetti al Reg. (UE) 2022/2554 (DORA): per banche, sedi di negoziazione e controparti centrali la disposizione vale solo se DORA non si applica.",
+   "adempimento": "Documentare misure di mitigazione e collaborazione con l'ACN come fattori attenuanti",
+   "azioni": [
+    "Tracciare le azioni correttive e di contenimento adottate dopo ogni incidente o rilievo",
+    "Garantire accuratezza e verifica a doppio controllo delle informazioni trasmesse all'ACN",
+    "Valutare l'adesione a codici di condotta o certificazioni approvati",
+    "Monitorare la chiusura dei rilievi per evitare violazioni ripetute"
+   ],
+   "processi": [
+    "P035",
+    "P046",
+    "P128"
+   ],
+   "uffici": [
+    "Compliance",
+    "Sicurezza informatica (CISO)",
+    "Legale"
+   ],
+   "evidenze": [
+    "registro delle azioni correttive",
+    "tracciatura delle comunicazioni con l'ACN",
+    "certificazioni o adesioni a codici di condotta"
+   ],
+   "termini": "",
+   "destinatari": "soggetti essenziali e importanti",
+   "parole": "rilievi|azioni correttive|vigilanza|acn|certificaz",
+   "perimetri": [
+    "banca",
+    "sedi",
+    "ccp_csd"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "soggetto_essenziale",
+    "soggetto_importante",
+    "non_dora",
+    "indiretto"
+   ],
+   "rischio": "elementi di cui l'ACN tiene conto nell'esercizio dei poteri e nella determinazione delle sanzioni dell'art. 38 (art. 34, comma 6; art. 38, comma 2)"
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "34",
+   "comma": "7",
+   "ambito": "Cybersicurezza",
+   "macro": "Vigilanza, esecuzione e sanzioni",
+   "obbligo": "Gli audit sulla sicurezza, periodici e mirati, e le scansioni di sicurezza degli artt. 35 e 37 sono svolti da organismi indipendenti, sulla base di valutazioni del rischio dell'ACN o del soggetto o di altre informazioni; l'ACN può chiedere di acquisirne gli esiti anche in parte. I costi sono a carico del soggetto sottoposto ad audit, salvo casi debitamente giustificati decisi dall'ACN. Ai sensi dell'art. 3, comma 14, l'art. 17 e i Capi IV (artt. 23-33) e V (artt. 34-39) non si applicano ai soggetti essenziali o importanti dei settori 3 (bancario) e 4 (infrastrutture dei mercati finanziari) dell'allegato I, soggetti al Reg. (UE) 2022/2554 (DORA): per banche, sedi di negoziazione e controparti centrali la disposizione vale solo se DORA non si applica.",
+   "adempimento": "Affidare audit e scansioni di sicurezza a organismi indipendenti, sostenendone i costi",
+   "azioni": [
+    "Qualificare e selezionare organismi indipendenti per audit e scansioni di sicurezza",
+    "Prevedere a budget i costi degli audit e delle scansioni richiesti",
+    "Conservare esiti e rapporti per la trasmissione all'ACN su richiesta"
+   ],
+   "processi": [
+    "P155",
+    "P030",
+    "P013"
+   ],
+   "uffici": [
+    "Sicurezza informatica (CISO)",
+    "Internal audit",
+    "Acquisti",
+    "Amministrazione"
+   ],
+   "evidenze": [
+    "contratti con organismi indipendenti di audit",
+    "rapporti di audit e scansioni",
+    "trasmissioni degli esiti all'ACN"
+   ],
+   "termini": "",
+   "destinatari": "soggetti essenziali e importanti",
+   "parole": "audit|scansion|penetration|vulnerability assessment|indipendent",
+   "perimetri": [
+    "banca",
+    "sedi",
+    "ccp_csd"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "soggetto_essenziale",
+    "soggetto_importante",
+    "non_dora",
+    "su_richiesta"
+   ],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "35",
+   "comma": "3",
+   "ambito": "Cybersicurezza",
+   "macro": "Vigilanza, esecuzione e sanzioni",
+   "obbligo": "Obbligo indiretto: per il monitoraggio dell'attuazione, l'ACN può chiedere ai soggetti, dichiarandone la finalità, una rendicontazione anche periodica dello stato di attuazione degli obblighi, incluse autovalutazioni e piani di implementazione, e le informazioni necessarie ai suoi compiti (lett. a); può emanare raccomandazioni e avvertimenti su presunte violazioni (lett. d). L'ACN indica modalità e termini ragionevoli e proporzionati per adempiere e riferire (comma 4). Ai sensi dell'art. 3, comma 14, l'art. 17 e i Capi IV (artt. 23-33) e V (artt. 34-39) non si applicano ai soggetti essenziali o importanti dei settori 3 (bancario) e 4 (infrastrutture dei mercati finanziari) dell'allegato I, soggetti al Reg. (UE) 2022/2554 (DORA): per banche, sedi di negoziazione e controparti centrali la disposizione vale solo se DORA non si applica.",
+   "adempimento": "Rendicontare all'ACN autovalutazioni e piani di implementazione entro i termini richiesti",
+   "azioni": [
+    "Predisporre e aggiornare un'autovalutazione di conformità NIS e un piano di implementazione",
+    "Definire una procedura di risposta alle richieste ACN con responsabili e tempi",
+    "Gestire raccomandazioni e avvertimenti ACN con piani di rimedio tracciati"
+   ],
+   "processi": [
+    "P046",
+    "P035",
+    "P123"
+   ],
+   "uffici": [
+    "Sicurezza informatica (CISO)",
+    "Compliance",
+    "Risk management"
+   ],
+   "evidenze": [
+    "autovalutazioni e piani di implementazione trasmessi",
+    "risposte alle richieste ACN con data"
+   ],
+   "termini": "entro i termini indicati dall'ACN",
+   "destinatari": "soggetti essenziali e importanti",
+   "parole": "autovalutaz|rendicontaz|piano di implementaz|acn|raccomandaz",
+   "perimetri": [
+    "banca",
+    "sedi",
+    "ccp_csd"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "soggetto_essenziale",
+    "soggetto_importante",
+    "non_dora",
+    "su_richiesta"
+   ],
+   "rischio": "mancata collaborazione con l'ACN: sanzione fino allo 0,1% del fatturato annuo mondiale (essenziali) o allo 0,07% (importanti) (art. 38, commi 10, lett. e, e 11)"
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "35",
+   "comma": "3",
+   "ambito": "Cybersicurezza",
+   "macro": "Vigilanza, esecuzione e sanzioni",
+   "obbligo": "Obbligo indiretto: l'ACN può chiedere ai soggetti l'esecuzione, periodica o mirata, di audit sulla sicurezza, in particolare in caso di incidente significativo o di violazione del decreto (lett. b), e di scansioni di sicurezza basate su criteri di valutazione dei rischi obiettivi, non discriminatori, equi e trasparenti, se necessario in cooperazione con il soggetto (lett. c), indicando modalità e termini (comma 4). Ai sensi dell'art. 3, comma 14, l'art. 17 e i Capi IV (artt. 23-33) e V (artt. 34-39) non si applicano ai soggetti essenziali o importanti dei settori 3 (bancario) e 4 (infrastrutture dei mercati finanziari) dell'allegato I, soggetti al Reg. (UE) 2022/2554 (DORA): per banche, sedi di negoziazione e controparti centrali la disposizione vale solo se DORA non si applica.",
+   "adempimento": "Eseguire gli audit e le scansioni di sicurezza richiesti dall'ACN",
+   "azioni": [
+    "Attivare l'organismo indipendente incaricato entro i termini indicati dall'ACN",
+    "Pianificare le scansioni concordando finestre e perimetro con l'IT",
+    "Trasmettere gli esiti e il piano di rimedio all'ACN"
+   ],
+   "processi": [
+    "P128",
+    "P030",
+    "P046"
+   ],
+   "uffici": [
+    "Sicurezza informatica (CISO)",
+    "IT",
+    "Internal audit"
+   ],
+   "evidenze": [
+    "rapporti di audit e scansione",
+    "piano di rimedio delle vulnerabilità"
+   ],
+   "termini": "entro i termini indicati dall'ACN",
+   "destinatari": "soggetti essenziali e importanti",
+   "parole": "audit|scansion|vulnerab|acn",
+   "perimetri": [
+    "banca",
+    "sedi",
+    "ccp_csd"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "soggetto_essenziale",
+    "soggetto_importante",
+    "non_dora",
+    "su_richiesta"
+   ],
+   "rischio": "mancata collaborazione con l'ACN: sanzione fino allo 0,1% del fatturato annuo mondiale (essenziali) o allo 0,07% (importanti) (art. 38, commi 10, lett. e, e 11)"
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "36",
+   "comma": "1",
+   "ambito": "Cybersicurezza",
+   "macro": "Vigilanza, esecuzione e sanzioni",
+   "obbligo": "Obbligo indiretto: l'ACN può sottoporre i soggetti a verifiche della documentazione e delle informazioni trasmesse, a ispezioni in loco e a distanza, compresi controlli casuali, e a richieste di accesso a dati, documenti e informazioni, dichiarando la finalità e specificando le informazioni richieste. Per i soggetti importanti tali poteri si applicano solo se l'ACN acquisisce elementi di prova, indicazioni o informazioni su possibili violazioni (comma 2). Ai sensi dell'art. 3, comma 14, l'art. 17 e i Capi IV (artt. 23-33) e V (artt. 34-39) non si applicano ai soggetti essenziali o importanti dei settori 3 (bancario) e 4 (infrastrutture dei mercati finanziari) dell'allegato I, soggetti al Reg. (UE) 2022/2554 (DORA): per banche, sedi di negoziazione e controparti centrali la disposizione vale solo se DORA non si applica.",
+   "adempimento": "Predisporre la gestione delle ispezioni ACN e l'accesso rapido alla documentazione",
+   "azioni": [
+    "Definire una procedura di gestione delle ispezioni ACN (referenti, logistica, accessi da remoto)",
+    "Mantenere un repository documentale NIS aggiornato e pronto all'esibizione",
+    "Tracciare le richieste di accesso ricevute e i documenti consegnati"
+   ],
+   "processi": [
+    "P046",
+    "P037",
+    "P156"
+   ],
+   "uffici": [
+    "Compliance",
+    "Sicurezza informatica (CISO)",
+    "Legale",
+    "IT"
+   ],
+   "evidenze": [
+    "procedura di gestione delle ispezioni",
+    "verbali di ispezione",
+    "registro dei documenti consegnati all'ACN"
+   ],
+   "termini": "",
+   "destinatari": "soggetti essenziali; soggetti importanti solo in presenza di elementi su possibili violazioni (comma 2)",
+   "parole": "ispezion|verific|accesso.*document|acn",
+   "perimetri": [
+    "banca",
+    "sedi",
+    "ccp_csd"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "soggetto_essenziale",
+    "soggetto_importante",
+    "non_dora",
+    "indiretto"
+   ],
+   "rischio": "ostacolo alla vigilanza o mancata collaborazione: sanzione fino allo 0,1% (essenziali) o 0,07% (importanti) del fatturato annuo mondiale (art. 38, commi 10, lett. e, e 11); circostanza grave ex art. 34, comma 6"
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "37",
+   "comma": "2",
+   "ambito": "Cybersicurezza",
+   "macro": "Vigilanza, esecuzione e sanzioni",
+   "obbligo": "Obbligo indiretto: nell'esercizio dei poteri di esecuzione l'ACN può chiedere, dichiarandone la finalità, i dati che dimostrano l'attuazione delle politiche di sicurezza informatica, come i risultati degli audit e i relativi elementi di prova, e le informazioni utili a valutare le misure di gestione dei rischi e il rispetto degli obblighi di trasmissione, comunicazione e notifica. L'ACN indica modalità e termini (comma 7); in caso di inadempimento diffida il soggetto (comma 6). Ai sensi dell'art. 3, comma 14, l'art. 17 e i Capi IV (artt. 23-33) e V (artt. 34-39) non si applicano ai soggetti essenziali o importanti dei settori 3 (bancario) e 4 (infrastrutture dei mercati finanziari) dell'allegato I, soggetti al Reg. (UE) 2022/2554 (DORA): per banche, sedi di negoziazione e controparti centrali la disposizione vale solo se DORA non si applica.",
+   "adempimento": "Fornire all'ACN le prove di attuazione delle politiche di sicurezza su richiesta",
+   "azioni": [
+    "Conservare in modo ordinato evidenze di attuazione di policy, audit e notifiche",
+    "Rispondere alle richieste ACN entro i termini indicati, con validazione del CISO",
+    "Gestire eventuali diffide con piano di adempimento tracciato"
+   ],
+   "processi": [
+    "P046",
+    "P125",
+    "P030"
+   ],
+   "uffici": [
+    "Sicurezza informatica (CISO)",
+    "Compliance",
+    "Internal audit"
+   ],
+   "evidenze": [
+    "dossier di evidenze sulle politiche di sicurezza",
+    "risposte alle richieste ACN con data"
+   ],
+   "termini": "entro i termini indicati dall'ACN",
+   "destinatari": "soggetti essenziali e importanti",
+   "parole": "evidenz|audit|politiche di sicurezza|acn|diffida",
+   "perimetri": [
+    "banca",
+    "sedi",
+    "ccp_csd"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "soggetto_essenziale",
+    "soggetto_importante",
+    "non_dora",
+    "su_richiesta"
+   ],
+   "rischio": "mancata collaborazione con l'ACN: fino allo 0,1% (soggetti essenziali) o allo 0,07% (soggetti importanti) del fatturato annuo mondiale dell'esercizio precedente, fermi i minimi edittali del comma 9 (art. 38, commi 10, lett. e, e 11); sospensione temporanea di certificati/autorizzazioni (solo soggetti essenziali, art. 38, comma 4) e incapacità a svolgere funzioni dirigenziali per organi e vertici (art. 38, comma 6) se non si adempie alla diffida"
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "37",
+   "comma": "3",
+   "ambito": "Cybersicurezza",
+   "macro": "Vigilanza, esecuzione e sanzioni",
+   "obbligo": "Obbligo indiretto: l'ACN può intimare ai soggetti di eseguire audit sulla sicurezza periodici o mirati (non periodici per i soggetti importanti), di eseguire scansioni di sicurezza, di attuare le raccomandazioni di un audit, di adempiere agli obblighi del decreto, di cessare e non ripetere comportamenti illeciti, di attuare istruzioni vincolanti o rimediare alle carenze e alle conseguenze delle violazioni, e di rendere pubbliche le violazioni (lett. a-f, l). Prima del provvedimento l'ACN notifica le conclusioni preliminari (comma 8); se il soggetto non adempie, lo diffida (comma 6) indicando termini per adempiere e riferire (comma 7). Ai sensi dell'art. 3, comma 14, l'art. 17 e i Capi IV (artt. 23-33) e V (artt. 34-39) non si applicano ai soggetti essenziali o importanti dei settori 3 (bancario) e 4 (infrastrutture dei mercati finanziari) dell'allegato I, soggetti al Reg. (UE) 2022/2554 (DORA): per banche, sedi di negoziazione e controparti centrali la disposizione vale solo se DORA non si applica.",
+   "adempimento": "Ottemperare alle intimazioni ACN e riferire sullo stato di attuazione nei termini",
+   "azioni": [
+    "Registrare ogni intimazione ACN con responsabile e scadenza",
+    "Predisporre ed eseguire il piano di rimedio e riferire all'ACN nei termini",
+    "Informare il CdA delle intimazioni ricevute e del loro stato",
+    "Pubblicare le violazioni quando intimato"
+   ],
+   "processi": [
+    "P046",
+    "P035",
+    "P123"
+   ],
+   "uffici": [
+    "Sicurezza informatica (CISO)",
+    "Compliance",
+    "CdA",
+    "Legale"
+   ],
+   "evidenze": [
+    "registro delle intimazioni e dei piani di rimedio",
+    "relazioni di stato inviate all'ACN",
+    "informative al CdA"
+   ],
+   "termini": "entro i termini indicati dall'ACN o dalla diffida",
+   "destinatari": "soggetti essenziali e importanti",
+   "parole": "intimaz|diffida|rimedio|carenz|istruzioni vincolanti",
+   "perimetri": [
+    "banca",
+    "sedi",
+    "ccp_csd"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "soggetto_essenziale",
+    "soggetto_importante",
+    "non_dora",
+    "su_richiesta"
+   ],
+   "rischio": "inottemperanza alle intimazioni e alle diffide: soggetti essenziali: fino a 10.000.000 euro o al 2% del fatturato annuo mondiale dell'esercizio precedente, se superiore, minimo 1/20 del massimo edittale; soggetti importanti: fino a 7.000.000 euro o all'1,4%, se superiore, minimo 1/30 del massimo (art. 38, commi 8 e 9, lett. a-b); sospensione temporanea di certificati/autorizzazioni (solo soggetti essenziali, art. 38, comma 4) e incapacità a svolgere funzioni dirigenziali per organi e vertici (art. 38, comma 6) se non si adempie alla diffida"
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "37",
+   "comma": "3",
+   "ambito": "Cybersicurezza",
+   "macro": "Gestione e notifica degli incidenti",
+   "obbligo": "Obbligo indiretto: ai fini dell'art. 25, commi 9, 10 e 11, l'ACN può intimare di comunicare senza ingiustificato ritardo ai destinatari dei servizi gli incidenti significativi che possono ripercuotersi negativamente sulla fornitura dei servizi (lett. g), di comunicare ai destinatari potenzialmente interessati da una minaccia informatica significativa le misure o azioni correttive che possono adottare ed eventualmente la minaccia stessa (lett. h) e di informare il pubblico sugli incidenti (lett. i). Ai sensi dell'art. 3, comma 14, l'art. 17 e i Capi IV (artt. 23-33) e V (artt. 34-39) non si applicano ai soggetti essenziali o importanti dei settori 3 (bancario) e 4 (infrastrutture dei mercati finanziari) dell'allegato I, soggetti al Reg. (UE) 2022/2554 (DORA): per banche, sedi di negoziazione e controparti centrali la disposizione vale solo se DORA non si applica.",
+   "adempimento": "Comunicare a clienti e pubblico incidenti e minacce significative su intimazione ACN",
+   "azioni": [
+    "Predisporre modelli di comunicazione a clienti e pubblico su incidenti e minacce",
+    "Definire nel piano di comunicazione di crisi ruoli e canali per le comunicazioni intimate",
+    "Coordinare le comunicazioni con Legale e Comunicazione"
+   ],
+   "processi": [
+    "P128",
+    "P048",
+    "P126"
+   ],
+   "uffici": [
+    "Sicurezza informatica (CISO)",
+    "Comunicazione",
+    "Legale",
+    "Compliance"
+   ],
+   "evidenze": [
+    "modelli di comunicazione ai clienti",
+    "comunicazioni inviate e relative date"
+   ],
+   "termini": "senza ingiustificato ritardo",
+   "destinatari": "soggetti essenziali e importanti",
+   "parole": "comunicaz.*clienti|minacc|incident|pubblico|crisi",
+   "perimetri": [
+    "banca",
+    "sedi",
+    "ccp_csd"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "soggetto_essenziale",
+    "soggetto_importante",
+    "non_dora",
+    "su_richiesta"
+   ],
+   "rischio": "inottemperanza: soggetti essenziali: fino a 10.000.000 euro o al 2% del fatturato annuo mondiale dell'esercizio precedente, se superiore, minimo 1/20 del massimo edittale; soggetti importanti: fino a 7.000.000 euro o all'1,4%, se superiore, minimo 1/30 del massimo (art. 38, commi 8 e 9, lett. a-b); sospensione temporanea di certificati/autorizzazioni (solo soggetti essenziali, art. 38, comma 4) e incapacità a svolgere funzioni dirigenziali per organi e vertici (art. 38, comma 6) se non si adempie alla diffida"
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "37",
+   "comma": "4",
+   "ambito": "Cybersicurezza",
+   "macro": "Gestione e notifica degli incidenti",
+   "obbligo": "Obbligo indiretto: l'ACN, nell'esercizio dei poteri di esecuzione, può intimare l'osservanza di istruzioni vincolanti per evitare il verificarsi di un incidente o per porvi rimedio; indica modalità e termini ragionevoli e proporzionati per adempiere e riferire (comma 7) e, in caso di inadempimento, diffida il soggetto (comma 6). Ai sensi dell'art. 3, comma 14, l'art. 17 e i Capi IV (artt. 23-33) e V (artt. 34-39) non si applicano ai soggetti essenziali o importanti dei settori 3 (bancario) e 4 (infrastrutture dei mercati finanziari) dell'allegato I, soggetti al Reg. (UE) 2022/2554 (DORA): per banche, sedi di negoziazione e controparti centrali la disposizione vale solo se DORA non si applica.",
+   "adempimento": "Attuare tempestivamente le istruzioni vincolanti ACN per prevenire o rimediare incidenti",
+   "azioni": [
+    "Prevedere nella procedura incidenti la ricezione e l'esecuzione urgente delle istruzioni vincolanti ACN",
+    "Tracciare le istruzioni ricevute, le azioni eseguite e i tempi",
+    "Riferire all'ACN sull'attuazione"
+   ],
+   "processi": [
+    "P128",
+    "P121",
+    "P046"
+   ],
+   "uffici": [
+    "Sicurezza informatica (CISO)",
+    "IT",
+    "Compliance"
+   ],
+   "evidenze": [
+    "registro delle istruzioni vincolanti e delle azioni eseguite"
+   ],
+   "termini": "entro i termini indicati dall'ACN",
+   "destinatari": "soggetti essenziali e importanti",
+   "parole": "istruzioni vincolanti|incident|rimedio|acn",
+   "perimetri": [
+    "banca",
+    "sedi",
+    "ccp_csd"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "soggetto_essenziale",
+    "soggetto_importante",
+    "non_dora",
+    "su_richiesta"
+   ],
+   "rischio": "inottemperanza: soggetti essenziali: fino a 10.000.000 euro o al 2% del fatturato annuo mondiale dell'esercizio precedente, se superiore, minimo 1/20 del massimo edittale; soggetti importanti: fino a 7.000.000 euro o all'1,4%, se superiore, minimo 1/30 del massimo (art. 38, commi 8 e 9, lett. a-b); sospensione temporanea di certificati/autorizzazioni (solo soggetti essenziali, art. 38, comma 4) e incapacità a svolgere funzioni dirigenziali per organi e vertici (art. 38, comma 6) se non si adempie alla diffida"
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "37",
+   "comma": "5",
+   "ambito": "Cybersicurezza",
+   "macro": "Vigilanza, esecuzione e sanzioni",
+   "obbligo": "L'ACN può designare un proprio funzionario per supportare il soggetto nell'adempimento degli obblighi, con compiti definiti e per un periodo determinato, anche con visite in loco e a distanza; il soggetto interessato assicura la piena collaborazione con il funzionario designato. In caso di inadempimento l'ACN diffida il soggetto (comma 6). Ai sensi dell'art. 3, comma 14, l'art. 17 e i Capi IV (artt. 23-33) e V (artt. 34-39) non si applicano ai soggetti essenziali o importanti dei settori 3 (bancario) e 4 (infrastrutture dei mercati finanziari) dell'allegato I, soggetti al Reg. (UE) 2022/2554 (DORA): per banche, sedi di negoziazione e controparti centrali la disposizione vale solo se DORA non si applica.",
+   "adempimento": "Assicurare piena collaborazione al funzionario designato dall'ACN",
+   "azioni": [
+    "Individuare un referente interno per il funzionario ACN",
+    "Garantire accessi fisici e logici, documenti e interlocutori richiesti",
+    "Verbalizzare le attività svolte e le indicazioni ricevute"
+   ],
+   "processi": [
+    "P046",
+    "P127"
+   ],
+   "uffici": [
+    "Sicurezza informatica (CISO)",
+    "Compliance",
+    "IT"
+   ],
+   "evidenze": [
+    "verbali degli incontri con il funzionario ACN",
+    "registro degli accessi concessi"
+   ],
+   "termini": "per il periodo stabilito dall'ACN",
+   "destinatari": "soggetti essenziali e importanti",
+   "parole": "funzionario|acn|collaboraz|visite",
+   "perimetri": [
+    "banca",
+    "sedi",
+    "ccp_csd"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "soggetto_essenziale",
+    "soggetto_importante",
+    "non_dora",
+    "indiretto"
+   ],
+   "rischio": "mancata collaborazione con l'ACN: fino allo 0,1% (soggetti essenziali) o allo 0,07% (soggetti importanti) del fatturato annuo mondiale dell'esercizio precedente, fermi i minimi edittali del comma 9 (art. 38, commi 10, lett. e, e 11); sospensione temporanea di certificati/autorizzazioni (solo soggetti essenziali, art. 38, comma 4) e incapacità a svolgere funzioni dirigenziali per organi e vertici (art. 38, comma 6) se non si adempie alla diffida"
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "37",
+   "comma": "8",
+   "ambito": "Cybersicurezza",
+   "macro": "Vigilanza, esecuzione e sanzioni",
+   "obbligo": "Prima di adottare intimazioni (comma 3) o diffide (comma 6), l'ACN notifica al soggetto le conclusioni preliminari e concede un termine ragionevole, non inferiore a 15 giorni, per presentare osservazioni; la notifica può essere omessa, con motivazione, se impedirebbe azioni immediate per prevenire o rispondere a un incidente (comma 9) e, per più provvedimenti sulla stessa fattispecie, vale solo per il primo (comma 10). Ai sensi dell'art. 3, comma 14, l'art. 17 e i Capi IV (artt. 23-33) e V (artt. 34-39) non si applicano ai soggetti essenziali o importanti dei settori 3 (bancario) e 4 (infrastrutture dei mercati finanziari) dell'allegato I, soggetti al Reg. (UE) 2022/2554 (DORA): per banche, sedi di negoziazione e controparti centrali la disposizione vale solo se DORA non si applica.",
+   "adempimento": "Presentare osservazioni sulle conclusioni preliminari ACN entro il termine assegnato",
+   "azioni": [
+    "Analizzare con Legale e CISO le conclusioni preliminari ricevute",
+    "Predisporre e inviare le osservazioni entro il termine (non inferiore a 15 giorni)",
+    "Informare l'alta direzione delle contestazioni preliminari"
+   ],
+   "processi": [
+    "P148",
+    "P046"
+   ],
+   "uffici": [
+    "Legale",
+    "Compliance",
+    "Sicurezza informatica (CISO)"
+   ],
+   "evidenze": [
+    "osservazioni trasmesse all'ACN con data"
+   ],
+   "termini": "termine assegnato dall'ACN, non inferiore a 15 giorni",
+   "destinatari": "soggetti essenziali e importanti",
+   "parole": "conclusioni preliminari|osservazion|contestaz",
+   "perimetri": [
+    "banca",
+    "sedi",
+    "ccp_csd"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "soggetto_essenziale",
+    "soggetto_importante",
+    "non_dora",
+    "facoltativo"
+   ],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "38",
+   "comma": "5",
+   "ambito": "Cybersicurezza",
+   "macro": "Governance e responsabilità degli organi",
+   "obbligo": "Qualsiasi persona fisica responsabile di un soggetto essenziale o che agisce come suo rappresentante legale, con potere di rappresentarlo, decidere per suo conto o controllarlo, assicura il rispetto delle disposizioni del decreto; tali persone possono essere ritenute responsabili dell'inadempimento in caso di violazione da parte del soggetto. Ai sensi dell'art. 3, comma 14, l'art. 17 e i Capi IV (artt. 23-33) e V (artt. 34-39) non si applicano ai soggetti essenziali o importanti dei settori 3 (bancario) e 4 (infrastrutture dei mercati finanziari) dell'allegato I, soggetti al Reg. (UE) 2022/2554 (DORA): per banche, sedi di negoziazione e controparti centrali la disposizione vale solo se DORA non si applica.",
+   "adempimento": "Assicurare la responsabilità dei vertici sul rispetto del decreto NIS",
+   "azioni": [
+    "Attribuire formalmente con delibera le responsabilità NIS ad amministratori e legale rappresentante",
+    "Prevedere flussi informativi periodici al CdA sullo stato di conformità NIS",
+    "Includere la conformità NIS nelle verifiche dei controlli interni"
+   ],
+   "processi": [
+    "P151",
+    "P152",
+    "P036"
+   ],
+   "uffici": [
+    "CdA",
+    "Compliance",
+    "Sicurezza informatica (CISO)",
+    "Legale"
+   ],
+   "evidenze": [
+    "delibera di attribuzione delle responsabilità",
+    "flussi informativi al CdA sulla conformità NIS"
+   ],
+   "termini": "",
+   "destinatari": "organi di amministrazione e direttivi dei soggetti essenziali",
+   "parole": "cda|consiglio|legale rappresentante|responsabilit",
+   "perimetri": [
+    "banca",
+    "sedi",
+    "ccp_csd"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "soggetto_essenziale",
+    "non_dora"
+   ],
+   "rischio": "responsabilità personale delle persone fisiche per l'inadempimento del soggetto"
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "38",
+   "comma": "6",
+   "ambito": "Cybersicurezza",
+   "macro": "Governance e responsabilità degli organi",
+   "obbligo": "Se il soggetto non adempie nei termini della diffida (art. 37, commi 6 e 7), l'ACN può applicare alle persone fisiche responsabili, compresi gli organi di amministrazione e direttivi (art. 23) dei soggetti essenziali e importanti e chi svolge funzioni di amministratore delegato o rappresentante legale, la sanzione accessoria dell'incapacità a svolgere funzioni dirigenziali nel medesimo soggetto, finché il soggetto non rimedia alle carenze o si conforma alla diffida. Ai sensi dell'art. 3, comma 14, l'art. 17 e i Capi IV (artt. 23-33) e V (artt. 34-39) non si applicano ai soggetti essenziali o importanti dei settori 3 (bancario) e 4 (infrastrutture dei mercati finanziari) dell'allegato I, soggetti al Reg. (UE) 2022/2554 (DORA): per banche, sedi di negoziazione e controparti centrali la disposizione vale solo se DORA non si applica.",
+   "adempimento": "Informare gli organi del rischio di interdizione e presidiare l'esecuzione delle diffide",
+   "azioni": [
+    "Portare in CdA ogni diffida ACN con piano e scadenze",
+    "Monitorare a livello di organo l'esecuzione delle misure richieste",
+    "Valutare gli impatti sui requisiti degli esponenti aziendali"
+   ],
+   "processi": [
+    "P151",
+    "P152",
+    "P046"
+   ],
+   "uffici": [
+    "CdA",
+    "Legale",
+    "Compliance",
+    "Sicurezza informatica (CISO)"
+   ],
+   "evidenze": [
+    "verbali di CdA con esame delle diffide",
+    "piani di adempimento approvati"
+   ],
+   "termini": "entro i termini della diffida",
+   "destinatari": "organi di amministrazione e direttivi",
+   "parole": "diffida|cda|amministratore delegato|interdiz|incapacit",
+   "perimetri": [
+    "banca",
+    "sedi",
+    "ccp_csd"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "soggetto_essenziale",
+    "soggetto_importante",
+    "non_dora"
+   ],
+   "rischio": "sanzione amministrativa accessoria dell'incapacità a svolgere funzioni dirigenziali nel medesimo soggetto, finché il soggetto non rimedia o non si conforma alla diffida (art. 38, comma 6)"
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "38",
+   "comma": "4",
+   "ambito": "Cybersicurezza",
+   "macro": "Vigilanza, esecuzione e sanzioni",
+   "obbligo": "Se il soggetto essenziale non adempie nei termini della diffida (art. 37, commi 6 e 7), l'ACN può sospendere temporaneamente, o chiedere all'organismo di certificazione o autorizzazione o al giudice di sospendere, un certificato o un'autorizzazione relativi a una parte o a tutti i servizi o le attività pertinenti, finché il soggetto non rimedia alle carenze o si conforma alla diffida. Ai sensi dell'art. 3, comma 14, l'art. 17 e i Capi IV (artt. 23-33) e V (artt. 34-39) non si applicano ai soggetti essenziali o importanti dei settori 3 (bancario) e 4 (infrastrutture dei mercati finanziari) dell'allegato I, soggetti al Reg. (UE) 2022/2554 (DORA): per banche, sedi di negoziazione e controparti centrali la disposizione vale solo se DORA non si applica.",
+   "adempimento": "Rispettare i termini delle diffide ACN per evitare sospensioni di certificazioni o autorizzazioni",
+   "azioni": [
+    "Censire certificazioni e autorizzazioni esposte al rischio di sospensione",
+    "Monitorare con priorità le scadenze delle diffide",
+    "Predisporre piani di continuità in caso di sospensione"
+   ],
+   "processi": [
+    "P046",
+    "P126",
+    "P035"
+   ],
+   "uffici": [
+    "Compliance",
+    "Legale",
+    "Sicurezza informatica (CISO)",
+    "CdA"
+   ],
+   "evidenze": [
+    "scadenzario delle diffide e stato di adempimento"
+   ],
+   "termini": "entro i termini della diffida",
+   "destinatari": "soggetti essenziali",
+   "parole": "diffida|sospension|autorizzaz|certificat",
+   "perimetri": [
+    "banca",
+    "sedi",
+    "ccp_csd"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "soggetto_essenziale",
+    "non_dora"
+   ],
+   "rischio": "sospensione temporanea di certificati o autorizzazioni relativi ai servizi o alle attività"
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "38",
+   "comma": "8",
+   "ambito": "Cybersicurezza",
+   "macro": "Vigilanza, esecuzione e sanzioni",
+   "obbligo": "Sono punite con le sanzioni del comma 9 la mancata osservanza degli obblighi dell'art. 23 per gli organi di amministrazione e direttivi e degli obblighi di gestione del rischio (art. 24) e di notifica di incidente (art. 25), come disciplinati ex art. 31, e l'inottemperanza alle disposizioni ACN ex art. 37, commi 3 e 4, e alle relative diffide (comma 8). Soggetti essenziali (escluse le PA): fino a 10.000.000 euro o al 2% del fatturato annuo mondiale dell'esercizio precedente (calcolato secondo la raccomandazione 2003/361/CE), se superiore, con minimo pari a un ventesimo del massimo edittale; soggetti importanti (escluse le PA): fino a 7.000.000 euro o all'1,4%, se superiore, con minimo pari a un trentesimo del massimo (comma 9). L'ACN può specificare i criteri di determinazione dell'importo (comma 2) e l'esercizio dei poteri dell'art. 37 non impedisce la contestazione (comma 3). Ai sensi dell'art. 3, comma 14, l'art. 17 e i Capi IV (artt. 23-33) e V (artt. 34-39) non si applicano ai soggetti essenziali o importanti dei settori 3 (bancario) e 4 (infrastrutture dei mercati finanziari) dell'allegato I, soggetti al Reg. (UE) 2022/2554 (DORA): per banche, sedi di negoziazione e controparti centrali la disposizione vale solo se DORA non si applica.",
+   "adempimento": "Valutare l'esposizione sanzionatoria NIS per governance, misure e notifiche",
+   "azioni": [
+    "Inserire le sanzioni NIS nella valutazione dei rischi di non conformità",
+    "Riportare periodicamente al CdA lo stato di conformità agli artt. 23, 24, 25 e alle disposizioni ACN",
+    "Verificare con controlli di secondo livello il rispetto di misure e notifiche"
+   ],
+   "processi": [
+    "P033",
+    "P034",
+    "P036"
+   ],
+   "uffici": [
+    "Compliance",
+    "Risk management",
+    "CdA",
+    "Sicurezza informatica (CISO)"
+   ],
+   "evidenze": [
+    "risk assessment di conformità con le sanzioni NIS",
+    "reporting al CdA"
+   ],
+   "termini": "",
+   "destinatari": "soggetti essenziali e importanti",
+   "parole": "sanzion|non conformit|misure di sicurezza|notific",
+   "perimetri": [
+    "banca",
+    "sedi",
+    "ccp_csd"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "soggetto_essenziale",
+    "soggetto_importante",
+    "non_dora"
+   ],
+   "rischio": "soggetti essenziali: fino a 10.000.000 euro o al 2% del fatturato annuo mondiale dell'esercizio precedente, se superiore, minimo 1/20 del massimo edittale; soggetti importanti: fino a 7.000.000 euro o all'1,4%, se superiore, minimo 1/30 del massimo (art. 38, commi 8 e 9, lett. a-b)"
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "38",
+   "comma": "10",
+   "ambito": "Cybersicurezza",
+   "macro": "Vigilanza, esecuzione e sanzioni",
+   "obbligo": "Sono punite con le sanzioni del comma 11 la mancata registrazione, comunicazione o aggiornamento delle informazioni ex art. 7, commi 1, 3, 4, 5 e 7, l'inosservanza delle modalità stabilite dall'ACN ex art. 7, la mancata comunicazione o aggiornamento dell'elenco delle attività e dei servizi e della loro categorizzazione (art. 30, comma 1), la mancata attuazione degli obblighi degli artt. 27, 29 e 32, la mancata collaborazione con l'ACN e con il CSIRT Italia. Fermi i minimi del comma 9: soggetti essenziali fino allo 0,1% e soggetti importanti fino allo 0,07% del fatturato annuo mondiale dell'esercizio precedente (comma 11). Ai sensi dell'art. 3, comma 14, l'art. 17 e i Capi IV (artt. 23-33) e V (artt. 34-39) non si applicano ai soggetti essenziali o importanti dei settori 3 (bancario) e 4 (infrastrutture dei mercati finanziari) dell'allegato I, soggetti al Reg. (UE) 2022/2554 (DORA): per banche, sedi di negoziazione e controparti centrali la disposizione vale solo se DORA non si applica. Per i soggetti DORA resta dovuta la registrazione dell'art. 7, ma la sanzione dell'art. 38 (Capo V) non si applica loro per effetto del medesimo art. 3, comma 14.",
+   "adempimento": "Presidiare registrazione, aggiornamenti e collaborazione con ACN e CSIRT Italia",
+   "azioni": [
+    "Tenere uno scadenzario delle registrazioni e comunicazioni annuali sulla piattaforma ACN",
+    "Definire regole di collaborazione con ACN e CSIRT Italia nella procedura incidenti e vigilanza",
+    "Verificare annualmente con la Compliance l'avvenuto adempimento"
+   ],
+   "processi": [
+    "P046",
+    "P035",
+    "P032"
+   ],
+   "uffici": [
+    "Compliance",
+    "Sicurezza informatica (CISO)"
+   ],
+   "evidenze": [
+    "scadenzario e ricevute delle comunicazioni ACN",
+    "verifiche di compliance"
+   ],
+   "termini": "",
+   "destinatari": "soggetti essenziali e importanti",
+   "parole": "registraz|piattaforma|acn|csirt|collaboraz",
+   "perimetri": [
+    "banca",
+    "sedi",
+    "ccp_csd"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "soggetto_essenziale",
+    "soggetto_importante",
+    "non_dora"
+   ],
+   "rischio": "soggetti essenziali: fino allo 0,1% del fatturato annuo mondiale dell'esercizio precedente; soggetti importanti: fino allo 0,07%; fermi restando i minimi edittali del comma 9 (art. 38, comma 11, lett. a-b)"
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "38",
+   "comma": "13",
+   "ambito": "Cybersicurezza",
+   "macro": "Vigilanza, esecuzione e sanzioni",
+   "obbligo": "In caso di mancata o tardiva registrazione ex art. 7 sono contestate comunque tutte le violazioni dei commi 8 e 10 e si applica la sanzione della violazione più grave aumentata fino al triplo. Si ha reiterazione nei casi dell'art. 8-bis l. 689/1981 (nuova violazione della stessa indole entro cinque anni): reiterazione specifica, sanzione aumentata fino al doppio; non specifica, sanzione della violazione più grave aumentata fino al triplo (comma 12). La reiterazione non opera in caso di pagamento in misura ridotta (art. 8-bis l. 689/1981, in nota). Ai sensi dell'art. 3, comma 14, l'art. 17 e i Capi IV (artt. 23-33) e V (artt. 34-39) non si applicano ai soggetti essenziali o importanti dei settori 3 (bancario) e 4 (infrastrutture dei mercati finanziari) dell'allegato I, soggetti al Reg. (UE) 2022/2554 (DORA): per banche, sedi di negoziazione e controparti centrali la disposizione vale solo se DORA non si applica.",
+   "adempimento": "Registrarsi tempestivamente ed evitare la reiterazione delle violazioni NIS",
+   "azioni": [
+    "Verificare e documentare la tempestività della registrazione sulla piattaforma ACN",
+    "Tenere un registro delle violazioni accertate negli ultimi cinque anni",
+    "Prevedere azioni correttive strutturali dopo ogni violazione accertata"
+   ],
+   "processi": [
+    "P035",
+    "P046",
+    "P147"
+   ],
+   "uffici": [
+    "Compliance",
+    "Legale",
+    "Sicurezza informatica (CISO)"
+   ],
+   "evidenze": [
+    "ricevuta di registrazione",
+    "registro delle violazioni e delle azioni correttive"
+   ],
+   "termini": "reiterazione: nei cinque anni successivi",
+   "destinatari": "soggetti essenziali e importanti",
+   "parole": "registraz|reiteraz|violaz|sanzion",
+   "perimetri": [
+    "banca",
+    "sedi",
+    "ccp_csd"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "soggetto_essenziale",
+    "soggetto_importante",
+    "non_dora"
+   ],
+   "rischio": "aumento fino al triplo (registrazione mancata o tardiva, reiterazione non specifica) o fino al doppio (reiterazione specifica)"
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "38",
+   "comma": "15",
+   "ambito": "Cybersicurezza",
+   "macro": "Vigilanza, esecuzione e sanzioni",
+   "obbligo": "Strumenti deflattivi del procedimento sanzionatorio (modalità stabilite con DPCM ex art. 40, comma 1, lett. c): invito a conformarsi con termine perentorio congruo, il cui rispetto chiude il procedimento (non per chi ha già ricevuto una diffida ex art. 37, comma 6, né in caso di reiterazione); estinzione con pagamento in misura ridotta pari a un terzo del massimo o, se più favorevole e stabilito, al doppio del minimo, entro il termine perentorio di 60 giorni dalla notifica della contestazione. Il DPCM individua anche i casi in cui non è prevista la pubblicità delle sanzioni (lett. c). Ai sensi dell'art. 3, comma 14, l'art. 17 e i Capi IV (artt. 23-33) e V (artt. 34-39) non si applicano ai soggetti essenziali o importanti dei settori 3 (bancario) e 4 (infrastrutture dei mercati finanziari) dell'allegato I, soggetti al Reg. (UE) 2022/2554 (DORA): per banche, sedi di negoziazione e controparti centrali la disposizione vale solo se DORA non si applica.",
+   "adempimento": "Gestire contestazioni NIS: conformarsi all'invito o pagare in misura ridotta entro 60 giorni",
+   "azioni": [
+    "Definire un iter interno per valutare contestazioni e inviti a conformarsi",
+    "Rispettare il termine perentorio assegnato per conformare la condotta",
+    "Valutare con il Legale il pagamento in misura ridotta entro 60 giorni dalla contestazione"
+   ],
+   "processi": [
+    "P147",
+    "P148",
+    "P046"
+   ],
+   "uffici": [
+    "Legale",
+    "Compliance",
+    "Amministrazione",
+    "CdA"
+   ],
+   "evidenze": [
+    "fascicolo del procedimento sanzionatorio",
+    "prova di conformazione o di pagamento in misura ridotta"
+   ],
+   "termini": "pagamento in misura ridotta entro 60 giorni dalla notifica della contestazione; invito a conformarsi entro il termine perentorio assegnato",
+   "destinatari": "soggetti essenziali e importanti",
+   "parole": "contestaz|invito a conformarsi|misura ridotta|sanzion",
+   "perimetri": [
+    "banca",
+    "sedi",
+    "ccp_csd"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "soggetto_essenziale",
+    "soggetto_importante",
+    "non_dora"
+   ],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "40",
+   "comma": "5",
+   "ambito": "Cybersicurezza",
+   "macro": "Ambito di applicazione, registrazione e rapporti con l'ACN",
+   "obbligo": "Obbligo indiretto (rinvio): con determinazioni ACN sono stabiliti tra l'altro l'elenco dei soggetti essenziali e importanti (lett. a), le ulteriori informazioni da fornire in registrazione e i termini e modalità della piattaforma (art. 7; lett. b), le modalità di notifica della partecipazione agli accordi di condivisione delle informazioni (art. 17, comma 4; lett. f), l'eventuale obbligo di prodotti TIC certificati (lett. h), le categorie di rilevanza (art. 30; lett. i), gli obblighi proporzionati e graduali (art. 31; lett. l) e i criteri per le sanzioni (lett. m). I DPCM attuativi sono aggiornati periodicamente e comunque ogni tre anni, le determinazioni ACN ogni due anni (commi 10 e 11); gli atti sulle notifiche degli incidenti sono esclusi dall'accesso (comma 6). Per i soggetti DORA restano rilevanti le determinazioni sull'elenco e sulla registrazione (lett. a-b), mentre quelle su art. 17 e Capi IV-V non si applicano (art. 3, comma 14).",
+   "adempimento": "Monitorare DPCM e determinazioni ACN attuativi e i loro aggiornamenti periodici",
+   "azioni": [
+    "Inserire DPCM e determinazioni ACN nel monitoraggio normativo di compliance",
+    "Recepire le determinazioni su elenco, registrazione e informazioni da fornire sulla piattaforma ACN",
+    "Rivalutare il framework NIS a ogni aggiornamento (almeno biennale per le determinazioni ACN)",
+    "Valutare l'applicabilità delle determinazioni su art. 17 e Capi IV-V alla luce di DORA"
+   ],
+   "processi": [
+    "P032",
+    "P116",
+    "P046"
+   ],
+   "uffici": [
+    "Compliance",
+    "Sicurezza informatica (CISO)",
+    "Legale"
+   ],
+   "evidenze": [
+    "registro del monitoraggio normativo NIS",
+    "gap analysis sugli aggiornamenti ACN"
+   ],
+   "termini": "aggiornamento determinazioni ACN almeno ogni due anni; DPCM almeno ogni tre anni",
+   "destinatari": "soggetti essenziali e importanti",
+   "parole": "determinaz|dpcm|acn|monitoraggio normativ",
+   "perimetri": [
+    "banca",
+    "sedi",
+    "ccp_csd"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "indiretto"
+   ],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "41",
+   "comma": "1, 2",
+   "ambito": "Cybersicurezza",
+   "macro": "Ambito di applicazione, registrazione e rapporti con l'ACN",
+   "obbligo": "Le disposizioni del decreto si applicano dal 18 ottobre 2024; dalla stessa data è abrogato il d.lgs. 65/2018 (NIS 1), salvo l'art. 7, comma 8, e l'art. 8, comma 10, abrogati dal 1° gennaio 2025.",
+   "adempimento": "Aggiornare la normativa interna sostituendo i riferimenti al d.lgs. 65/2018",
+   "azioni": [
+    "Sostituire nella normativa interna i riferimenti al d.lgs. 65/2018 con il d.lgs. 138/2024",
+    "Aggiornare la mappatura delle norme applicabili nel registro di compliance"
+   ],
+   "processi": [
+    "P116",
+    "P032"
+   ],
+   "uffici": [
+    "Compliance",
+    "Organizzazione",
+    "Sicurezza informatica (CISO)"
+   ],
+   "evidenze": [
+    "normativa interna aggiornata",
+    "registro normativo aggiornato"
+   ],
+   "termini": "dal 18 ottobre 2024",
+   "destinatari": "soggetti essenziali e importanti",
+   "parole": "65/2018|nis 1|normativa interna|operatore di servizi essenziali",
+   "perimetri": [
+    "banca",
+    "sedi",
+    "ccp_csd"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "41",
+   "comma": "2",
+   "ambito": "Cybersicurezza",
+   "macro": "Ambito di applicazione, registrazione e rapporti con l'ACN",
+   "obbligo": "I capi IV (sicurezza della rete e dei sistemi informativi degli operatori di servizi essenziali) e V del d.lgs. 65/2018 continuano ad applicarsi ai soli soggetti dell'art. 3, comma 9, lett. a) (già identificati come operatori di servizi essenziali NIS 1 e individuati dall'ACN), fino all'adozione dei provvedimenti attuativi dell'art. 40, commi 1, 2, 3, 4 e 5, lett. a), b), e) e f).",
+   "adempimento": "Mantenere gli obblighi NIS 1 da operatore di servizi essenziali fino agli attuativi",
+   "azioni": [
+    "Verificare se il soggetto era operatore di servizi essenziali ai sensi del d.lgs. 65/2018",
+    "Mantenere misure e notifiche NIS 1 fino all'adozione degli attuativi dell'art. 40",
+    "Monitorare l'adozione dei provvedimenti attuativi indicati dal comma 2"
+   ],
+   "processi": [
+    "P116",
+    "P032"
+   ],
+   "uffici": [
+    "Compliance",
+    "Sicurezza informatica (CISO)",
+    "Legale"
+   ],
+   "evidenze": [
+    "provvedimento di identificazione come OSE",
+    "analisi del regime transitorio applicabile"
+   ],
+   "termini": "fino all'adozione dei provvedimenti attuativi dell'art. 40, commi 1-4 e 5, lett. a), b), e), f)",
+   "destinatari": "soggetti già operatori di servizi essenziali (art. 3, comma 9, lett. a)",
+   "parole": "65/2018|nis 1|operatore di servizi essenziali|transitori",
+   "perimetri": [
+    "banca",
+    "sedi",
+    "ccp_csd"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "su_individuazione_acn"
+   ],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "42",
+   "comma": "1",
+   "ambito": "Cybersicurezza",
+   "macro": "Misure di gestione dei rischi per la sicurezza informatica",
+   "obbligo": "In prima applicazione, sino al 31 dicembre 2025, il termine per adempiere agli obblighi di notifica dell'art. 25 è di nove mesi dalla ricezione della comunicazione di cui all'art. 7, comma 3, lett. a) e b), e quello per gli obblighi degli artt. 23 (organi), 24 (misure) e 29 è di diciotto mesi dalla stessa comunicazione; l'ACN può stabilire modalità e specifiche di base per la conformità dei soggetti essenziali e importanti (lett. c). Ai sensi dell'art. 3, comma 14, l'art. 17 e i Capi IV (artt. 23-33) e V (artt. 34-39) non si applicano ai soggetti essenziali o importanti dei settori 3 (bancario) e 4 (infrastrutture dei mercati finanziari) dell'allegato I, soggetti al Reg. (UE) 2022/2554 (DORA): per banche, sedi di negoziazione e controparti centrali la disposizione vale solo se DORA non si applica.",
+   "adempimento": "Pianificare l'adeguamento: notifiche entro 9 mesi, governance e misure entro 18 mesi",
+   "azioni": [
+    "Registrare la data di ricezione della comunicazione ACN ex art. 7, comma 3",
+    "Calcolare le scadenze a 9 e 18 mesi e inserirle nel piano di adeguamento",
+    "Adottare le specifiche di base stabilite dall'ACN",
+    "Riferire al CdA lo stato di avanzamento rispetto alle scadenze"
+   ],
+   "processi": [
+    "P123",
+    "P124",
+    "P015",
+    "P151"
+   ],
+   "uffici": [
+    "Sicurezza informatica (CISO)",
+    "Compliance",
+    "CdA",
+    "IT"
+   ],
+   "evidenze": [
+    "comunicazione ACN ricevuta con data",
+    "piano di adeguamento con scadenze a 9 e 18 mesi",
+    "report di avanzamento al CdA"
+   ],
+   "termini": "9 mesi (art. 25) e 18 mesi (artt. 23, 24, 29) dalla comunicazione ex art. 7, comma 3",
+   "destinatari": "soggetti essenziali e importanti",
+   "parole": "piano di adeguamento|specifiche di base|notific|misure di sicurezza",
+   "perimetri": [
+    "banca",
+    "sedi",
+    "ccp_csd"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "soggetto_essenziale",
+    "soggetto_importante",
+    "non_dora"
+   ],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "42",
+   "comma": "2",
+   "ambito": "Cybersicurezza",
+   "macro": "Ambito di applicazione, registrazione e rapporti con l'ACN",
+   "obbligo": "L'obbligo di comunicare e aggiornare l'elenco delle attività e dei servizi con la categoria di rilevanza (art. 30, comma 1) si applica dal 1° gennaio 2026. Ai sensi dell'art. 3, comma 14, l'art. 17 e i Capi IV (artt. 23-33) e V (artt. 34-39) non si applicano ai soggetti essenziali o importanti dei settori 3 (bancario) e 4 (infrastrutture dei mercati finanziari) dell'allegato I, soggetti al Reg. (UE) 2022/2554 (DORA): per banche, sedi di negoziazione e controparti centrali la disposizione vale solo se DORA non si applica.",
+   "adempimento": "Predisporre per il 2026 la prima comunicazione dell'elenco attività e servizi",
+   "azioni": [
+    "Pianificare la prima finestra di comunicazione (1° maggio - 30 giugno 2026)",
+    "Completare il censimento e la categorizzazione di attività e servizi prima della finestra"
+   ],
+   "processi": [
+    "P123",
+    "P119"
+   ],
+   "uffici": [
+    "Sicurezza informatica (CISO)",
+    "Compliance",
+    "IT"
+   ],
+   "evidenze": [
+    "ricevuta della prima comunicazione dell'elenco"
+   ],
+   "termini": "dal 1° gennaio 2026",
+   "destinatari": "soggetti essenziali e importanti",
+   "parole": "elenco.*attivit|categor|rilevanz",
+   "perimetri": [
+    "banca",
+    "sedi",
+    "ccp_csd"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "soggetto_essenziale",
+    "soggetto_importante",
+    "non_dora"
+   ],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "42",
+   "comma": "3",
+   "ambito": "Cybersicurezza",
+   "macro": "Ambito di applicazione, registrazione e rapporti con l'ACN",
+   "obbligo": "Ai sensi dell'art. 7, comma 1, i soggetti essenziali e importanti possono registrarsi sulla piattaforma digitale ACN a partire dalla data di pubblicazione della piattaforma. La registrazione (art. 7) non è nel Capo IV né nel Capo V e vale anche per banche, sedi di negoziazione e controparti centrali soggette a DORA. (Il comma 1, lett. a, fissa al 17 gennaio 2025 la registrazione dei soli fornitori di servizi digitali e DNS, non dei soggetti finanziari.)",
+   "adempimento": "Registrarsi sulla piattaforma ACN dalla sua pubblicazione",
+   "azioni": [
+    "Presidiare la pubblicazione della piattaforma digitale ACN",
+    "Effettuare la registrazione e conservarne la ricevuta",
+    "Coordinare la registrazione con le finestre annuali dell'art. 7"
+   ],
+   "processi": [
+    "P046",
+    "P035"
+   ],
+   "uffici": [
+    "Compliance",
+    "Sicurezza informatica (CISO)"
+   ],
+   "evidenze": [
+    "ricevuta di registrazione sulla piattaforma ACN"
+   ],
+   "termini": "dalla data di pubblicazione della piattaforma",
+   "destinatari": "soggetti essenziali e importanti",
+   "parole": "registraz|piattaforma|acn",
+   "perimetri": [
+    "banca",
+    "sedi",
+    "ccp_csd"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "soggetto_essenziale",
+    "soggetto_importante",
+    "facoltativo"
+   ],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "43",
+   "comma": "2",
+   "ambito": "Cybersicurezza",
+   "macro": "Coordinamento con DORA e altre norme settoriali",
+   "obbligo": "Modifica dell'art. 1, comma 8, d.l. 105/2019: la notifica d'incidente effettuata ai sensi del comma 3, lett. a), del perimetro di sicurezza nazionale cibernetica dai soggetti del perimetro che rientrano nel decreto NIS assolve gli obblighi di notifica dell'art. 25 (comma 2, lett. b). Abrogati i commi 3-bis e 17 dell'art. 1 d.l. 105/2019. Ai sensi dell'art. 3, comma 14, l'art. 17 e i Capi IV (artt. 23-33) e V (artt. 34-39) non si applicano ai soggetti essenziali o importanti dei settori 3 (bancario) e 4 (infrastrutture dei mercati finanziari) dell'allegato I, soggetti al Reg. (UE) 2022/2554 (DORA): per banche, sedi di negoziazione e controparti centrali la disposizione vale solo se DORA non si applica.",
+   "adempimento": "Applicare il raccordo perimetro-NIS per notifiche e sistemi fuori elenco",
+   "azioni": [
+    "Utilizzare la notifica perimetro come assolvimento della notifica NIS e documentarlo",
+    "Se nel perimetro ma non soggetto NIS, applicare gli obblighi dei soggetti essenziali ai sistemi fuori elenco",
+    "Monitorare la determina ACN sui tempi graduali"
+   ],
+   "processi": [
+    "P128",
+    "P123",
+    "P032"
+   ],
+   "uffici": [
+    "Sicurezza informatica (CISO)",
+    "Compliance",
+    "Legale"
+   ],
+   "evidenze": [
+    "procedura di notifica con raccordo perimetro/NIS",
+    "mappatura dei sistemi fuori elenco"
+   ],
+   "termini": "secondo la determina ACN",
+   "destinatari": "soggetti inclusi nel perimetro di sicurezza nazionale cibernetica",
+   "parole": "perimetro|notific|105/2019",
+   "perimetri": [
+    "banca",
+    "sedi",
+    "ccp_csd"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "soggetto_essenziale",
+    "soggetto_importante",
+    "non_dora"
+   ],
+   "rischio": ""
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "43",
+   "comma": "2",
+   "ambito": "Cybersicurezza",
+   "macro": "Coordinamento con DORA e altre norme settoriali",
+   "obbligo": "Nuovo art. 1, comma 8-bis, d.l. 105/2019: ai soggetti inclusi nel perimetro di sicurezza nazionale cibernetica non individuati come soggetti essenziali o importanti si applicano gli obblighi del Capo IV e le attività ispettive e sanzionatorie del Capo V previste per i soggetti essenziali, limitatamente ai sistemi informativi e di rete diversi da quelli inseriti nell'elenco del perimetro (art. 1, comma 2, lett. b); l'ACN, sentito il tavolo interministeriale del perimetro, fissa con determina termini, modalità, specifiche e tempi graduali (comma 2, lett. c).",
+   "adempimento": "Applicare gli obblighi da soggetto essenziale ai sistemi fuori elenco del perimetro",
+   "azioni": [
+    "Verificare l'inclusione nel perimetro di sicurezza nazionale cibernetica e la qualifica NIS",
+    "Mappare i sistemi informativi e di rete non inseriti nell'elenco del perimetro",
+    "Applicare a tali sistemi misure e notifiche previste per i soggetti essenziali",
+    "Monitorare la determina ACN sui tempi graduali"
+   ],
+   "processi": [
+    "P128",
+    "P123",
+    "P032"
+   ],
+   "uffici": [
+    "Sicurezza informatica (CISO)",
+    "Compliance",
+    "Legale"
+   ],
+   "evidenze": [
+    "mappatura dei sistemi fuori elenco",
+    "piano di applicazione degli obblighi NIS"
+   ],
+   "termini": "secondo la determina ACN",
+   "destinatari": "soggetti inclusi nel perimetro di sicurezza nazionale cibernetica non individuati come essenziali o importanti",
+   "parole": "perimetro|psnc|105/2019|sistemi fuori elenco",
+   "perimetri": [
+    "tutti"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [],
+   "rischio": "sanzioni del Capo V previste per i soggetti essenziali: fino a 10.000.000 euro o al 2% del fatturato annuo mondiale, se superiore, minimo 1/20 del massimo (art. 38, comma 9, lett. a); fino allo 0,1% del fatturato per le violazioni del comma 10 (art. 38, comma 11, lett. a)"
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "43",
+   "comma": "1",
+   "ambito": "Cybersicurezza",
+   "macro": "Gestione e notifica degli incidenti",
+   "obbligo": "Obbligo indiretto: con la modifica dell'art. 7, comma 1, lett. n-bis), del d.l. 82/2021 (comma 1, lett. b, n. 1.3), l'ACN svolge attività di analisi e supporto per il contenimento e il ripristino dei sistemi compromessi con la collaborazione dei soggetti che hanno subito incidenti, tra cui i soggetti essenziali e importanti dell'art. 6 del decreto NIS; secondo il testo riportato in nota, la mancata collaborazione è valutata ai fini delle sanzioni dell'art. 1, commi 10 e 14, del d.l. 105/2019. La disposizione modifica il d.l. 82/2021 e non è inclusa nell'esclusione dell'art. 3, comma 14.",
+   "adempimento": "Collaborare con l'ACN nel contenimento e ripristino dopo un incidente",
+   "azioni": [
+    "Prevedere nel piano di risposta agli incidenti l'interazione con ACN/CSIRT Italia per contenimento e ripristino",
+    "Garantire accesso a log, evidenze forensi e referenti tecnici",
+    "Tracciare le richieste dell'ACN e le attività svolte"
+   ],
+   "processi": [
+    "P128",
+    "P126",
+    "P121"
+   ],
+   "uffici": [
+    "Sicurezza informatica (CISO)",
+    "IT",
+    "Compliance"
+   ],
+   "evidenze": [
+    "piano di risposta agli incidenti con ruolo ACN",
+    "registro delle interazioni con ACN/CSIRT durante gli incidenti"
+   ],
+   "termini": "",
+   "destinatari": "soggetti essenziali e importanti",
+   "parole": "contenimento|ripristino|incident|csirt|acn",
+   "perimetri": [
+    "banca",
+    "sedi",
+    "ccp_csd"
+   ],
+   "perimetri_esclusi": [],
+   "condizioni": [
+    "indiretto"
+   ],
+   "rischio": "mancata collaborazione valutata ai fini delle sanzioni dell'art. 1, commi 10 e 14, d.l. 105/2019 (importi non riportati nel testo)"
+  }
+ ],
+ "esclusi": [
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "28",
+   "motivo": "compiti dell'ACN (promozione di specifiche tecniche europee e internazionali, elenco non vincolante né esaustivo delle tecnologie pubblicato sul sito ACN): nessun obbligo per il soggetto"
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "29",
+   "motivo": "obblighi rivolti solo ai gestori di registri TLD e ai fornitori di servizi di registrazione dei nomi di dominio: non applicabile agli intermediari finanziari"
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "39",
+   "motivo": "assistenza reciproca tra autorità degli Stati membri; i poteri esercitabili verso i soggetti sono quelli degli artt. 35-37, già mappati"
+  },
+  {
+   "fonte_id": "IT-decreto.legislativo-2024-09-04-138",
+   "num": "44",
+   "motivo": "disposizioni finanziarie (spese ICT della PA e copertura degli oneri): nessun obbligo per il soggetto"
+  }
+ ]
+}

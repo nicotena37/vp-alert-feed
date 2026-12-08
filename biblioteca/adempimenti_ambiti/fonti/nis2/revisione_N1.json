@@ -1,0 +1,72 @@
+{
+ "fetta": "N1",
+ "revisore": "seconda lettura indipendente",
+ "data": "2026-12-07",
+ "correzioni": [
+  {
+   "num": "2",
+   "tipo": "modificata",
+   "campo": "perimetri",
+   "prima": "[\"tutti\"]",
+   "dopo": "[\"banca\", \"sedi\", \"ccp_csd\"]",
+   "motivo": "voce 1: nel settore finanziario la NIS2 riguarda solo enti creditizi, sedi di negoziazione e controparti centrali (uniformità NIS2)"
+  },
+  {
+   "num": "2",
+   "tipo": "modificata",
+   "campo": "condizioni",
+   "prima": "[\"soggetto_essenziale\", \"soggetto_importante\"]",
+   "dopo": "[\"soggetto_essenziale\", \"soggetto_importante\", \"non_dora\", \"indiretto\"]",
+   "motivo": "voce 1: aggiunti 'indiretto' (definizioni senza obbligo autonomo) e 'non_dora' (art. 3, c. 14: capo IV non si applica ai settori 3 e 4 soggetti a DORA)"
+  },
+  {
+   "num": "2",
+   "tipo": "modificata",
+   "campo": "obbligo",
+   "prima": "La norma definisce i concetti che delimitano gli obblighi di gestione e notifica: «incidente» (evento che compromette disponibilità, autenticità, integrità o ri…",
+   "dopo": "L'art. 2, comma 1, definisce i concetti su cui poggiano gli obblighi di gestione e notifica: «incidente» (lett. t: evento che compromette disponibilità, autenti…",
+   "motivo": "voce 1: resa più fedele al testo (lettere citate, 'in termini di danno o perturbazione', 'in base alle caratteristiche tecniche', definizione di minaccia informatica e CSIRT Italia) e aggiunta la nota sul rapporto con DORA"
+  },
+  {
+   "num": "2",
+   "tipo": "modificata",
+   "campo": "perimetri",
+   "prima": "[\"tutti\"]",
+   "dopo": "[\"banca\", \"sedi\", \"ccp_csd\"]",
+   "motivo": "voce 2: nel settore finanziario la NIS2 riguarda solo enti creditizi, sedi di negoziazione e controparti centrali (uniformità NIS2)"
+  },
+  {
+   "num": "2",
+   "tipo": "modificata",
+   "campo": "condizioni",
+   "prima": "[\"soggetto_essenziale\", \"soggetto_importante\"]",
+   "dopo": "[\"soggetto_essenziale\", \"soggetto_importante\", \"non_dora\", \"indiretto\"]",
+   "motivo": "voce 2: aggiunti 'indiretto' (definizioni senza obbligo autonomo) e 'non_dora' (art. 3, c. 14: capo IV non si applica ai settori 3 e 4 soggetti a DORA)"
+  },
+  {
+   "num": "2",
+   "tipo": "modificata",
+   "campo": "obbligo",
+   "prima": "La norma definisce i concetti che delimitano gli obblighi di gestione del rischio: «sistema informativo e di rete» (reti di comunicazione elettronica, dispositi…",
+   "dopo": "L'art. 2, comma 1, definisce i concetti su cui poggiano le misure di gestione del rischio: «sistema informativo e di rete» (lett. p: reti di comunicazione elett…",
+   "motivo": "voce 2: resa più fedele al testo (lettere citate, 'in termini di danno o perturbazione', 'in base alle caratteristiche tecniche', definizione di minaccia informatica e CSIRT Italia) e aggiunta la nota sul rapporto con DORA"
+  },
+  {
+   "num": "2",
+   "tipo": "modificata",
+   "campo": "azioni",
+   "prima": "Predisporre la documentazione per audit di conformità agli obblighi del capo IV",
+   "dopo": "Predisporre la documentazione per audit, a distanza o in loco, di conformità al capo IV",
+   "motivo": "voce 2: allineata alla definizione di audit (lett. nnn)"
+  },
+  {
+   "num": "2",
+   "tipo": "modificata",
+   "campo": "parole",
+   "prima": "incident|near.miss|quasi.incident|minacc|sicurezza informatica",
+   "dopo": "incident|near.miss|quasi.incident|minacc|csirt",
+   "motivo": "voce 1: tolto 'sicurezza informatica' troppo generico, aggiunto 'csirt'"
+  }
+ ],
+ "giudizio": "Prima lettura corretta nella sostanza: copertura completa (art. 1 escluso a ragione, art. 2 ridotto alle sole definizioni utili agli obblighi operativi), ma perimetri 'tutti' e condizioni incomplete (mancavano 'indiretto' e 'non_dora', decisivo per banche, sedi e CCP soggette a DORA)."
+}
