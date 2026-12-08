@@ -220,6 +220,10 @@ ROOT.addEventListener("click",e=>{const b=e.target.closest("[data-leggi]");if(b)
 /* ---- apertura da una scadenza del sito (link con #ra-norma-<id> o #ra-ambito-<id>) ---- */
 const SCAD_RA={"ccd2": {"t": "Si applicano le nuove regole sul credito ai consumatori", "d": "2026-11-20", "norme": ["IT-decreto.legislativo-2025-12-31-212", "UE-DIR-2023-2225"], "amb": ["Credito||Credito al consumo"], "an": "Credito al consumo"}, "aiact-marcatura": {"t": "AI Act: contenuti generati riconoscibili anche per i sistemi già in uso", "d": "2026-12-02", "norme": ["UE-32024R1689", "IT-decreto.legislativo-2026-09-09-160"], "amb": ["IT e Digital||Intelligenza artificiale"], "an": "Intelligenza artificiale"}, "csdr-rts": {"t": "Nuove norme tecniche CSDR contro i mancati regolamenti", "d": "2026-12-07", "norme": ["UE-32026R1536", "UE-32023R2845"], "amb": ["Mercati finanziari||Obblighi di informazione/comunicazione/conservazione", "Mercati finanziari||Disposizioni in materia di gestione dei mercati"], "an": "Mercati finanziari (post-trading)"}, "frtb": {"t": "Rischio di mercato: parte la FRTB con le misure temporanee", "d": "2027-01-01", "norme": ["UE-32024R1623"], "amb": ["Vigilanza prudenziale||Requisiti patrimoniali e di liquidità"], "an": "Requisiti patrimoniali e di liquidità"}, "csrd-omnibus": {"t": "Termine per recepire in Italia la CSRD semplificata (Omnibus I)", "d": "2027-03-19", "norme": ["UE-32026L0470", "UE-32022L2464", "IT-decreto.legislativo-2024-09-06-125"], "amb": ["ESG e Sostenibilità||Disposizioni in materia ambientale e sostenibilità"], "an": "ESG e sostenibilità"}, "amlr": {"t": "Si applica il regolamento europeo antiriciclaggio (AMLR)", "d": "2027-07-10", "norme": ["UE-32024R1624", "IT-decreto.legislativo-2007-11-21-231"], "amb": ["Antiriciclaggio||Gestione di adeguata verifica", "Antiriciclaggio||Contrasto al finanziamento del terrorismo"], "an": "Antiriciclaggio"}, "t1": {"t": "Il regolamento dei titoli passa a T+1", "d": "2027-10-11", "norme": ["UE-32023R2845", "UE-32026R1536"], "amb": ["Mercati finanziari||Disposizioni in materia di gestione dei mercati"], "an": "Mercati finanziari (post-trading)"}, "aiact-altorischio": {"t": "AI Act: obblighi per i sistemi ad alto rischio, tra cui il merito di credito", "d": "2027-12-02", "norme": ["UE-32024R1689", "IT-decreto.legislativo-2026-09-09-160"], "amb": ["IT e Digital||Intelligenza artificiale"], "an": "Intelligenza artificiale"}};
 function daScadenza(){
+  const mk=/^#ra-k-(.+)$/.exec(location.hash||"");
+  if(mk&&IDX){ let k=""; try{k=decodeURIComponent(mk[1])}catch{} try{history.replaceState(null,"",location.pathname+location.search+"#ra")}catch{}
+    if(k&&k.includes("||")){ R=nuovoRA();A=[]; const an=k.split("||")[1]; R.titolo="Ambito "+an; R.oggetto="Rischio di non conformità sull'intero ambito "+an; R.amb=[k]; R.origine={percorso:k,perimetro:"ambito"}; entra(); vai(1); setTimeout(()=>$("#go3")?.click(),0); }
+    return; }
   const m=/^#ra-(norma|ambito)-([a-z0-9-]+)$/.exec(location.hash||""); if(!m)return; if(!IDX)return;
   const x=SCAD_RA[m[2]]; try{history.replaceState(null,"",location.pathname+location.search+"#ra")}catch{}
   if(!x)return;
@@ -722,7 +726,7 @@ let RA_HOST=null;
 function raTema(){ if(!RA_HOST) return; const t=document.documentElement.getAttribute("data-theme"); if(t) RA_HOST.setAttribute("data-theme",t); else RA_HOST.removeAttribute("data-theme"); }
 function renderRA(){
   pageNav("ra");
-  const app=$("#app"), deep=/^#ra-(norma|ambito)-/.test(location.hash);
+  const app=$("#app"), deep=/^#ra-(norma|ambito|k)-/.test(location.hash);
   if(RA_HOST && app.contains(RA_HOST)){ if(deep) window.__raScad?.(); return; }
   app.innerHTML=`<div class="wrap rawrap"></div><div id="raslot"></div>`;
   if(RA_HOST){ $("#raslot").appendChild(RA_HOST); if(deep) window.__raScad?.(); return; }

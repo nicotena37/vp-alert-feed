@@ -228,3 +228,22 @@ html body .cl-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding
 html body .cl-row>div{flex:1 1 180px;min-width:0}
 html body .cl-row input,html body .cl-row select{height:32px;padding:0 8px;min-width:0;flex:1 1 160px}
 html body .prbanca{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px 14px;margin:0 0 12px;border:1px solid var(--l-line2);border-radius:12px;background:var(--l1)}
+/* ---------- 15. Percorso del rischio (A8, 08/12/2026) ---------- */
+html body .rp-passi{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+html body .rp-passi button{width:100%;height:100%;text-align:left;display:grid;gap:2px;padding:10px 12px;border-radius:10px;border:1px solid var(--l-line2);background:var(--l1);color:var(--l-ink);cursor:pointer;font:inherit}
+html body .rp-passi button b{font-size:13.5px;font-weight:600}
+html body .rp-passi button span{font-size:12px;color:var(--l-mut)}
+html body .rp-passi button[aria-current="step"]{background:var(--l-ink);color:#0A0A0A;border-color:var(--l-ink)}
+html body .rp-passi button[aria-current="step"] span{color:#333}
+html body .rp-passi button:disabled{opacity:.45;cursor:not-allowed}
+html body .rp-body{padding-top:6px}
+html body .rp-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px;margin:12px 0}
+html body .rp-tab tr.rp-r{cursor:pointer}
+html body .rp-tab tr.rp-r:hover td{background:var(--l2)}
+html body .rp-cell{display:flex;align-items:center;gap:8px;min-width:90px}
+html body .rp-cell i{flex:1;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--l-mut) var(--v),var(--l2) var(--v))}
+html body .rp-cell b{font:500 12px var(--f-mono);min-width:22px;text-align:right}
+html body .rp-ind{font:600 16px var(--f-mono)}
+html body .rp-prova{border-left:2px solid var(--l-mid);padding-left:10px}
+html body .chip.lo{color:var(--l-ok)} html body .chip.mid{color:var(--l-mid)} html body .chip.hi{color:var(--l-hi)}
+@media (max-width:760px){ html body .rp-passi{grid-template-columns:1fr 1fr} html body .rp-passi li:last-child{grid-column:1/-1} }

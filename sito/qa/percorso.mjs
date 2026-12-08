@@ -1,0 +1,24 @@
+// Prova del Percorso del rischio (A8, 08/12/2026). Uso: node sito/qa/percorso.mjs <cartella_dati> [larghezza] [cartella_foto]; serve dati/quadro del db in /tmp/claude-0/fix/dati/quadro.json
+import fs from 'fs'; import path from 'path';
+const {chromium} = await import('/opt/npm-tools/node_modules/playwright/index.mjs');
+const SITO=path.resolve('sito'), DATI=process.argv[2], W=+process.argv[3]||1366, F=process.argv[4];
+const stub=fs.readFileSync('sito/qa/stub.js','utf8'); const Q=JSON.parse(fs.readFileSync('/tmp/claude-0/fix/dati/quadro.json','utf8')); const QQ=Q.data||Q.doc||Q;
+const proc=JSON.parse(fs.readFileSync(DATI+'/dati/processo_adeguata_verifica.json','utf8')); proc.id='lib-av';
+proc.presidi[0].risultati=[{data:'2026-10-31',esito:'non superato'}]; proc.azioni=[{id:'AZ-1',testo:'Rimediare',stato:'aperta',chi:'Compliance'}];
+const b=await chromium.launch(); const ctx=await b.newContext({viewport:{width:W,height:900},timezoneId:'Europe/Rome'});
+await ctx.addInitScript(`window.__EDITOR__=true;window.__FIX__=${JSON.stringify({'processi/lib-av':proc,'dati/quadro':QQ})};`+stub);
+await ctx.route('**/*',async r=>{const u=new URL(r.request().url()); if(u.hostname!=='local.test') return r.fulfill({status:200,contentType:'application/javascript',body:''}); const rel=decodeURIComponent(u.pathname).replace(/^\/+/,''); for(const x of [SITO,DATI]){const f=path.join(x,rel); if(fs.existsSync(f)&&fs.statSync(f).isFile()) return r.fulfill({path:f});} return r.fulfill({status:404,body:''});});
+const p=await ctx.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message)); p.on('console',m=>{if(m.type()==='error'&&!/404/.test(m.text()))errs.push(m.text().slice(0,200))});
+const ov=async n=>{ if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth+2)) errs.push('overflow '+n); if(F) await p.screenshot({path:`${F}/rp_${W}_${n}.png`}); };
+await p.goto('http://local.test/index.html#percorso'); await p.waitForTimeout(3500); await ov('1');
+await p.click('[data-rpper="banca"]'); await p.click('[data-rpgo="2"]'); await p.waitForTimeout(800); await ov('2');
+await p.click('.rp-top [data-rpsel]'); await p.waitForTimeout(500); await ov('3');
+await p.click('[data-rpgo="4"] >> nth=-1'); await p.waitForTimeout(2500); await ov('4');
+await p.evaluate(()=>{RP.sel='a:IT e Digital||Resilienza operativa digitale (DORA)';RP.passo=4;render();}); await p.waitForTimeout(3000); await ov('4dora');
+console.log('4dora:', (await p.textContent('.rp-body')).slice(0,200));
+await p.click('[data-rpgo="5"] >> nth=-1'); await p.waitForTimeout(5000); await ov('5'); console.log('5:', (await p.textContent('.rp-body')).slice(0,160));
+await p.evaluate(()=>{RP.passo=2;RP.modo='processi';render();}); await p.waitForTimeout(800); await ov('2p'); await p.click('[data-rpsel^="p:"]'); await p.waitForTimeout(400); await ov('3p'); await p.click('[data-rpgo="4"] >> nth=-1'); await p.waitForTimeout(400); await ov('4p');
+await p.goto('http://local.test/index.html#ra-k-'+encodeURIComponent('Antiriciclaggio||Gestione di adeguata verifica')); await p.waitForTimeout(4000); await ov('ra');
+await p.goto('http://local.test/index.html#percorso'); await p.waitForTimeout(3000); await p.evaluate(()=>{RP.per='banca';RP.sel='a:Antiriciclaggio||Gestione di adeguata verifica';RP.passo=4;render();}); await p.waitForTimeout(3000);
+await p.click('[data-rplink^="#ra-k-"]'); await p.waitForTimeout(4000); console.log('ra hash', await p.evaluate(()=>location.hash)); await ov('ra2');
+console.log('errori',errs); await b.close();

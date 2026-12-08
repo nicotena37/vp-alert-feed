@@ -179,7 +179,8 @@ function route(){
   if(!S.isEditor) S.modo="cliente";
   if(h && h.startsWith("banca-")){ S.view="banca"; if(S.bankAmb!==h){ S.bankAmb=h; S.bankProf=null; S.sel={}; S.q=""; } return; }
   S.bankAmb=null;
-  if(h==="ra"||/^ra-(norma|ambito)-/.test(h)){ S.view="ra"; return; }
+  if(h==="ra"||/^ra-(norma|ambito|k)-/.test(h)){ S.view="ra"; return; }
+  if(h==="percorso"){ S.view="percorso"; return; }
   const mc=h.match(/^(dora|nis2|m231|aml)(?:-(.*))?$/);
   if(mc){ consAttiva(mc[1]); S.view="dora"; const tb=mc[2]||""; DX.tab=(tb==="profilo"||cxTools().some(x=>x[0]===tb))?tb:"panoramica"; return; }
   if(h==="qualita"){ S.view = S.isEditor ? "qualita" : "home"; if(S.isEditor) S.modo="team"; return; }
@@ -273,6 +274,7 @@ function render(){
   else if(S.view==="strumenti"){ pageNav("strumenti"); renderStrumenti(); }
   else if(S.view==="qualita"){ pageNav("qualita"); renderQualita(); }
   else if(S.view==="clienti") renderClienti();
+  else if(S.view==="percorso") renderPercorso();
   else if(S.view==="ra"){ if(typeof renderRA==="function") renderRA(); }
   else if(S.view==="dora") renderDora();
   else if(PAGINE[S.view]||ALTRE[S.view]) renderPagina(S.view);
@@ -3029,7 +3031,7 @@ document.addEventListener("click",async e=>{
   if(d.close){ closeDrawer(); return; }
   if(d.go==="team"||d.home){ closeDrawer(true); if(location.hash){ location.hash=""; history.replaceState(null,"",location.pathname+location.search); } route(); render(); window.scrollTo(0,0); return; }
   if(d.raapri){ closeDrawer(true); if(location.hash==="#ra"){ route(); render(); } else location.hash="ra"; window.scrollTo(0,0); return; }
-  if(d.door){ if(d.at){ S.alertTipo=d.at; } if(S.view===d.door) S.pg={q:"",f:{},open:null,ev:null}; if(d.door==="alert"&&teamMode()) S.teamTab="attesa"; const h=(PAGINE[d.door]||ALTRE[d.door]||d.door==="strumenti"||d.door==="qualita")?d.door:"team-"+d.door; if(location.hash==="#"+h){ route(); render(); } else location.hash=h; window.scrollTo(0,0); return; }
+  if(d.door){ if(d.at){ S.alertTipo=d.at; } if(S.view===d.door) S.pg={q:"",f:{},open:null,ev:null}; if(d.door==="alert"&&teamMode()) S.teamTab="attesa"; const h=(PAGINE[d.door]||ALTRE[d.door]||["strumenti","qualita","clienti","percorso"].includes(d.door))?d.door:"team-"+d.door; if(location.hash==="#"+h){ route(); render(); } else location.hash=h; window.scrollTo(0,0); return; }
   if(d.setmodo){ setModo(d.setmodo); return; }
   if(d.atipo){ S.alertTipo=d.atipo; S.confirmBulk=false; S.confirmScarta=false; render(); return; }
   if(d.evsel!=null){ const i=+d.evsel; if(!isNaN(i)&&i>=0){ S.pg.ev=i; render(); } return; }
@@ -3177,13 +3179,13 @@ function setModo(v){ if(!S.isEditor||(v!=="team"&&v!=="cliente")) return; S.modo
    Ogni voce usa gli stessi attributi di prima (data-door, data-raapri, data-dxgo, data-home): il gestore dei clic non cambia. */
 const MENU_E=[
   ["novita","Novità",[["alert","Alert della settimana","Le norme nuove, classificate e con impatto"],["notizie","Notizie dalle autorità","Pubblicazioni e comunicati delle autorità"],["iter","Iter normativi","Proposte e consultazioni: a che punto sono"],["scadenzario","Scadenzario","Date di applicazione e termini di legge"]]],
-  ["rischio","Rischio",[["ra","Valutazione guidata","Risk assessment per ambito o per processo"],["sanzioni","Sanzioni del settore","Provvedimenti delle autorità, importi e motivi"],["statistiche","Indicatori e previsioni","Pressione normativa e dati esterni per tema"]]],
+  ["rischio","Rischio",[["percorso","Percorso del rischio","In 5 passi: perimetro, mappa, scheda, presidi e piano d'azione"],["ra","Valutazione guidata","Risk assessment per ambito o per processo"],["sanzioni","Sanzioni del settore","Provvedimenti delle autorità, importi e motivi"],["statistiche","Indicatori e previsioni","Pressione normativa e dati esterni per tema"]]],
   ["processi","Processi e controlli",[["processi","Libreria dei processi","Schemi, rischi, presidi, test ed eventi"]]],
   ["adeguamento","Adeguamento",[["policy","Policy interne","Inventario e modifiche in sospeso"],["framework","Temi e framework","Matrice dei temi e rischio per ambito"],["guida","Guida operativa","Come si usa il sito, funzione per funzione"]]],
   ["consulenza","Consulenza",[["dora","DORA","Resilienza operativa digitale: strumenti e obblighi"],["nis2","NIS2","Cybersicurezza: cosa resta accanto a DORA, registrazione ACN"],["m231","Modello 231","Modello organizzativo, reati presupposto e whistleblowing"],["aml","Antiriciclaggio","Adeguata verifica, operazioni sospette, conservazione e altro"]]],
   ["redazione","Redazione",[["team","Approvazione alert","Bozze da controllare e pubblicare"],["strumenti","Importa e strumenti","Import settimanale, tassonomia, nuove voci"],["qualita","Qualità dei dati","Controlli sui dati del sito"],["clienti","Clienti e accessi","Banche clienti, richieste e utenti collegati"]]]
 ];
-const MENU_ATTR=k=>k==="clienti"?'data-door="clienti"':k==="ra"?'data-raapri="1"':CONS[k]?`data-dxgo="panoramica" data-dxamb="${k}"`:k==="team"?'data-door="alert"':`data-door="${k}"`;
+const MENU_ATTR=k=>k==="clienti"||k==="percorso"?`data-door="${k}"`:k==="ra"?'data-raapri="1"':CONS[k]?`data-dxgo="panoramica" data-dxamb="${k}"`:k==="team"?'data-door="alert"':`data-door="${k}"`;
 const menuCur=(k,cur)=>k===cur||(k==="team"&&cur==="alert"&&teamMode())||(k==="alert"&&cur==="alert"&&!teamMode());
 const gruppoDi=k=>{ const g=MENU_E.find(([,,v])=>v.some(([x])=>x===k)); return g?g[1]:""; };
 const MENU={ open:null, q:"" };
@@ -3421,6 +3423,135 @@ document.addEventListener("click",async e=>{ const t=e.target.closest("[data-clt
 function prEd(p){ if(S.isEditor) return true; const a=S.acc; if(!a||!a.banca) return false; if(p===undefined) p=typeof prCur==="function"?prCur():null; return !p||p.banca===a.banca; }
 const prBanca=p=>{ if(!S.isEditor&&S.acc) p.banca=S.acc.banca; return p; };
 const prVisibile=x=>S.isEditor||!x.banca||(S.acc&&x.banca===S.acc.banca);
+/* ===================== Percorso del rischio in 5 passi (A8, 08/12/2026) =====================
+   Perimetro → mappa → scheda dell'ambito o del processo → obblighi, presidi ed evidenze → piano d'azione.
+   Non sostituisce gli strumenti: li collega. Valutazione guidata (#ra) e valutazione dei processi restano due strumenti distinti,
+   ma qui si leggono sulla STESSA SCALA 1-4 (Basso, Medio-basso, Medio-alto, Alto). */
+const RP_LIV=["","Basso","Medio-basso","Medio-alto","Alto"], RP_LCL=["","lo","mid","mid","hi"];
+const RP_PASSI=[["Perimetro","Chi siete"],["Mappa","Dove siete più esposti"],["Scheda","Perché è in alto"],["Presidi","Obblighi, presidi, evidenze"],["Piano","Cosa fare"]];
+const RP_COL=[["ris","Rischio valutato",[["rischio",.25]]],["est","Segnali esterni",[["sanz",.15],["press",.12]]],["int","Segnali interni",[["evid",.20],["cli",.10],["camb",.05]]],["cop","Copertura e adeguamento",[["adeg",.10],["cop",.03]]]];
+const RP={passo:1,modo:"ambiti",sel:null,tutti:false,li:{},cons:{},piano:null};
+try{ RP.per=localStorage.getItem("vp_rp_per")||localStorage.getItem("vp_dora_per")||""; }catch(e){ RP.per=""; }
+const rpScala=res=>fwLivDi(res);                                 // RA: residuo medio 1-4 → livello 1-4
+const rpScalaPr=v=>v>=12?4:v>=7?3:v>=4?2:1;                     // processi: residuo 1-16 → livello 1-4 (soglie di prLiv)
+const rpLivChip=l=>`<span class="chip ${RP_LCL[l]||""}">${l?l+" · "+RP_LIV[l]:"—"}</span>`;
+const RP_CONS_AMB=k=>/DORA/.test(k)?"dora":/Cybersicurezza/.test(k)?"nis2":/Modello Organizzativo 231/.test(k)?"m231":/^Antiriciclaggio\|\|/.test(k)?"aml":null;
+function rpRighe(){ const R=fwRighe("ambiti"); R.forEach(r=>{ r.c={}; for(const [id,,G] of RP_COL){ const w=G.reduce((s,[,x])=>s+x,0); r.c[id]=Math.round(G.reduce((s,[g,x])=>s+(r.g[g]||0)*x,0)/w); } }); return R; }
+function rpProcRighe(){ return (PR.lista||[]).map(p=>{ const rs=(p.rischi||[]).map(r=>prResiduo(p,r)); const mx=rs.length?Math.max(...rs.map(x=>x.residuo)):0, mi=rs.length?Math.max(...rs.map(x=>x.inerente)):0;
+  const pz=p.presidi||[], tes=pz.filter(z=>prUltimo(z)), ko=pz.filter(z=>prUltimo(z)?.esito==="non superato").length;
+  return {p,res:mx?rpScalaPr(mx):0,ine:mi?rpScalaPr(mi):0,n:rs.length,pz:pz.length,tes:tes.length,ko,az:(p.azioni||[]).filter(a=>a.stato!=="chiusa").length}; }).sort((a,b)=>b.res-a.res||b.ko-a.ko); }
+async function rpLegal(k){
+  if(RP.li[k]!==undefined) return RP.li[k]; RP.li[k]=null;
+  try{ const I=await (await fetch("dati/legal_indice.json")).json(); const a=(I.ambiti||[]).find(x=>x.ambito===k); if(a){ RP.li[k]=await (await fetch("dati/"+a.file)).json(); } }catch(e){}
+  if(!RP.li[k]) RP.li[k]=false; render(); return RP.li[k];
+}
+async function rpConsStato(id){                                  // lo stato salvato della Consulenza (banca o personale), senza aprire la pagina
+  if(RP.cons[id]!==undefined) return RP.cons[id]; RP.cons[id]=null; const cfg=CONS[id]; let st=null;
+  if(CX.id===id&&DX.st) st=DX.st; else if(CONS_ST[id]?.dx?.st) st=CONS_ST[id].dx.st;
+  if(!st&&S.acc&&S.db){ try{ const s=await S.db.doc(`banche/${S.acc.banca}/cons/${cfg.db}`).get(); if(s.exists) st=dxPulisci(s.data()); }catch(e){} }
+  if(!st&&!S.acc){ try{ st=JSON.parse(localStorage.getItem(cfg.ls)||"null"); }catch(e){} if(!st&&S.db&&S.uid){ try{ const s=await S.db.doc("data/users/"+S.uid+"/"+cfg.db).get(); if(s.exists) st=s.data(); }catch(e){} } }
+  let D=(CX.id===id?DORA_D:CONS_ST[id]?.D)||null;
+  if(!D&&st&&Object.keys(st.val||{}).length){ try{ const L=await Promise.all(cfg.files.map(f=>fetch(f).then(r=>r.json()))); D=L.length===1?L[0]:consUnisci(cfg,L); }catch(e){} }
+  RP.cons[id]={st:st||{},D}; render(); return RP.cons[id];
+}
+function renderPercorso(){
+  pageNav("percorso");
+  const passi=`<ol class="rp-passi">${RP_PASSI.map(([t,d],i)=>`<li><button type="button" data-rpgo="${i+1}" aria-current="${RP.passo===i+1?"step":"false"}" ${i>0&&!RP.per?"disabled":""}${i>1&&!RP.sel?" disabled":""}><b>${i+1} · ${t}</b><span>${d}</span></button></li>`).join("")}</ol>`;
+  const body=[rpPerimetro,rpMappa,rpScheda,rpPresidi,rpPiano][RP.passo-1]();
+  $("#app").innerHTML=`<section class="wrap head"><div class="eyebrow"><span>Rischio</span><span class="bcsep">/</span><span>Percorso del rischio</span></div><h1>Percorso del rischio</h1>
+    <p class="lede">Scegliete chi siete, guardate dove siete più esposti, aprite quel punto, verificate se è presidiato e decidete cosa fare. Valutazione guidata e valutazione dei processi restano strumenti distinti, ma qui si leggono sulla stessa scala da 1 a 4.</p>${passi}</section>
+    <section class="wrap rp-body">${body}</section>`;
+}
+function rpPerimetro(){
+  const nome=(PERIMETRI_SITO.find(x=>x[0]===RP.per)||[])[1];
+  return `<h2 class="dx-h2">1 · Che tipo di intermediario siete?</h2><p class="sub">Si sceglie una volta: vale per la mappa, gli obblighi e il piano.${S.acc?` È il perimetro della banca ${esc(accNome())}, condiviso con i colleghi.`:""}</p>
+    <div class="dx-pergrid">${PERIMETRI_SITO.map(([id,n])=>`<button type="button" class="dx-per" data-rpper="${esc(id)}" aria-pressed="${RP.per===id}"><b>${esc(n)}</b></button>`).join("")}</div>
+    ${RP.per?`<div class="dx-fine"><button type="button" class="btn primary" data-rpgo="2">Vai alla mappa</button><span class="sub">Perimetro: ${esc(nome||RP.per)}</span></div>`:""}`;
+}
+function rpMappa(){
+  const P=S.dati.ra_prova;
+  const sw=`<div class="seg" role="group" aria-label="Vista della mappa"><button type="button" data-rpmodo="ambiti" aria-pressed="${RP.modo==="ambiti"}">Per ambito normativo</button><button type="button" data-rpmodo="processi" aria-pressed="${RP.modo==="processi"}">Per processo</button></div>`;
+  if(RP.modo==="processi"){ prCarica(); if(!PR.caricati) return sw+`<div class="loading">Carico i processi…</div>`;
+    const R=rpProcRighe(); if(!R.length) return sw+`<div class="empty"><strong>Nessun processo</strong>Create o copiate un processo nella libreria dei processi.</div>`;
+    return `${sw}<p class="sub">Rischio residuo più alto di ogni processo, sulla scala 1-4 (valutazione del processo: probabilità × impatto, ridotta dai presidi).</p>
+      <div class="dx-tablewrap"><table class="dx-table rp-tab"><thead><tr><th>Processo</th><th>Residuo</th><th>Inerente</th><th>Presidi testati</th><th>Esiti negativi</th><th>Azioni aperte</th></tr></thead><tbody>${R.map(r=>`<tr class="rp-r" data-rpsel="p:${esc(r.p.id)}" tabindex="0"><td><b>${esc(r.p.nome)}</b><div class="doram">${r.n} rischi · ${r.p.banca?"banca "+esc(r.p.banca):"libreria"}</div></td><td>${rpLivChip(r.res)}</td><td>${rpLivChip(r.ine)}</td><td>${r.tes}/${r.pz}</td><td>${r.ko}</td><td>${r.az}</td></tr>`).join("")}</tbody></table></div>`; }
+  if(!P) return sw+`<div class="loading">Carico i risultati del risk assessment…</div>`;
+  const R=rpRighe(), top=R.slice(0,3), L=RP.tutti?R:R.slice(0,15);
+  const bar=v=>`<span class="rp-cell" style="--v:${v}%"><i></i><b>${v}</b></span>`;
+  return `${sw}${P.prova&&S.isEditor?`<p class="sub rp-prova">Team: i risultati del risk assessment sono ancora di prova (simulati); novità, scadenze e sanzioni sono i dati veri del sito.</p>`:""}
+    <div class="rp-top">${top.map((r,i)=>`<button type="button" class="dx-tool" data-rpsel="a:${esc(r.id)}"><b>${i+1}. ${esc(r.nome)} · ${r.ind}</b><span>${esc(r.sub)} · residuo ${RP_LIV[rpScala(r.k.res)]}</span></button>`).join("")}</div>
+    <p class="sub">Indice di attenzione 0-100 per ambito, scomposto in quattro colonne (percentili rispetto agli altri ambiti). Il dettaglio degli 8 componenti e dei pesi è nella pagina <a href="#framework">Temi e framework</a>, con il grafico 3D.</p>
+    <div class="dx-tablewrap"><table class="dx-table rp-tab"><thead><tr><th>Ambito</th><th>Indice</th>${RP_COL.map(c=>`<th>${c[1]}</th>`).join("")}<th>Residuo (1-4)</th></tr></thead><tbody>
+    ${L.map(r=>`<tr class="rp-r" data-rpsel="a:${esc(r.id)}" tabindex="0"><td><b>${esc(r.nome)}</b><div class="doram">${esc(r.sub)}</div></td><td><b class="rp-ind">${r.ind}</b></td>${RP_COL.map(([id])=>`<td>${bar(r.c[id])}</td>`).join("")}<td>${rpLivChip(rpScala(r.k.res))}</td></tr>`).join("")}</tbody></table></div>
+    ${R.length>15?`<button type="button" class="btn sm" data-rptutti="1">${RP.tutti?"Mostra solo i primi 15":`Mostra tutti i ${R.length} ambiti`}</button>`:""}`;
+}
+function rpSelRiga(){ if(!RP.sel) return null; if(RP.sel.startsWith("a:")){ const r=rpRighe().find(x=>x.id===RP.sel.slice(2)); return r?{tipo:"a",r}:null; } prCarica(); const r=rpProcRighe().find(x=>x.p.id===RP.sel.slice(2)); return r?{tipo:"p",r}:null; }
+function rpScheda(){
+  const x=rpSelRiga(); if(!x) return `<div class="empty"><strong>Scegliete un ambito o un processo dalla mappa</strong><button type="button" class="btn sm" data-rpgo="2">Torna alla mappa</button></div>`;
+  if(x.tipo==="p"){ const {p,res,ine,n,pz,tes,ko,az}=x.r; const R=(p.rischi||[]).map(r=>({r,v:prResiduo(p,r)})).sort((a,b)=>b.v.residuo-a.v.residuo);
+    return `<h2 class="dx-h2">3 · ${esc(p.nome)}</h2><p class="sub">${esc(p.descrizione||"")}</p>
+      <div class="stats"><div class="stat"><div class="n">${RP_LIV[res]||"—"}</div><div class="l">Rischio residuo più alto (scala 1-4)</div></div><div class="stat"><div class="n">${RP_LIV[ine]||"—"}</div><div class="l">Rischio inerente più alto</div></div><div class="stat"><div class="n">${tes}/${pz}</div><div class="l">Presidi con un test</div></div><div class="stat"><div class="n">${ko}</div><div class="l">Esiti negativi</div></div><div class="stat"><div class="n">${az}</div><div class="l">Azioni aperte</div></div></div>
+      <h2 class="dx-h2">Perché è in alto</h2><div class="dx-sc">${R.slice(0,3).map(({r,v})=>`<div class="dx-scr"><b>${esc(r.titolo||r.id)}</b><span>Inerente ${RP_LIV[rpScalaPr(v.inerente)]}, residuo ${RP_LIV[rpScalaPr(v.residuo)]}: i presidi riducono il rischio del ${Math.round(v.mitigazione*100)}%.</span></div>`).join("")||"<p class='sub'>Nessun rischio mappato.</p>"}</div>
+      <div class="dx-fine"><button type="button" class="btn primary" data-rpgo="4">Obblighi, presidi ed evidenze</button><button type="button" class="btn" data-rpproc="${esc(p.id)}|dashboard">Apri il processo</button></div>`; }
+  const r=x.r, k=r.k, contr=FW_GRUPPI.map(([g,l,w])=>[l,(r.g[g]||0)*w]).sort((a,b)=>b[1]-a[1]).slice(0,3), A=S.dati.ra_prova?.ambiti?.[r.id]||{};
+  const cons=RP_CONS_AMB(r.id);
+  return `<h2 class="dx-h2">3 · ${esc(r.nome)}</h2><p class="sub">${esc(r.sub)} · ${esc(r.tema||"")}</p>
+    <div class="stats"><div class="stat"><div class="n">${r.ind}</div><div class="l">Indice di attenzione (0-100)</div></div><div class="stat"><div class="n">${RP_LIV[rpScala(k.res)]}</div><div class="l">Rischio residuo (scala 1-4) · inerente ${RP_LIV[rpScala(k.ine)]}</div></div><div class="stat"><div class="n">${Math.round(k.enf)}</div><div class="l">Sanzioni al settore (36 mesi)</div></div><div class="stat"><div class="n">${Math.round(k.nov)}</div><div class="l">Novità (12 settimane)</div></div><div class="stat"><div class="n">${Math.round(k.scad)}</div><div class="l">Scadenze entro 180 giorni</div></div></div>
+    <h2 class="dx-h2">Perché è in alto</h2><div class="dx-sc">${contr.map(([l,v])=>`<div class="dx-scr"><b>${esc(l)}</b><span>pesa ${Math.round(v)} punti sull'indice</span></div>`).join("")}
+      ${(A.rischi||[]).slice(0,3).map(z=>`<div class="dx-scr"><b>${esc(z.t)}</b><span>Rischio valutato ${RP_LIV[z.liv]||""} · presidio: ${esc(z.pres||"—")}</span></div>`).join("")}</div>
+    <div class="dx-fine"><button type="button" class="btn primary" data-rpgo="4">Obblighi, presidi ed evidenze</button>${cons?`<button type="button" class="btn" data-dxgo="panoramica" data-dxamb="${cons}">Apri la Consulenza ${esc(CONS[cons].nome)}</button>`:""}<a class="btn" href="#framework">Dettagli nel framework</a></div>`;
+}
+function rpPresidi(){
+  const x=rpSelRiga(); if(!x) return rpScheda();
+  if(x.tipo==="p"){ const p=x.r.p; const R=(p.rischi||[]);
+    const righe=R.flatMap(r=>{ const pz=(r.presidi||[]).map(id=>(p.presidi||[]).find(z=>z.id===id)).filter(Boolean); if(!pz.length) return [{r,z:null}]; return pz.map(z=>({r,z})); });
+    const stato=z=>{ if(!z) return ["hi","scoperto"]; const u=prUltimo(z); if(!u) return ["mid","mai testato"]; return u.esito==="non superato"?["hi","esito negativo"]:u.esito==="superato con rilievi"?["mid","con rilievi"]:["lo","coperto"]; };
+    return `<h2 class="dx-h2">4 · ${esc(p.nome)}: rischi, presidi, ultimo test, evidenza</h2>
+      <div class="dx-tablewrap"><table class="dx-table"><thead><tr><th>Rischio</th><th>Presidio</th><th>Ultimo test</th><th>Evidenza</th><th>Stato</th></tr></thead><tbody>${righe.map(({r,z})=>{ const [c,t]=stato(z), u=z&&prUltimo(z); return `<tr><td>${esc(r.titolo||r.id)}</td><td>${z?`<b>${esc(z.codice||z.id)}</b> ${esc(z.nome||"")}`:"—"}</td><td>${u?`${fmtD(u.data)} · ${esc(u.esito||"")}`:"—"}</td><td>${esc(z?.evidenza||"—")}</td><td><span class="chip ${c}">${t}</span></td></tr>`; }).join("")}</tbody></table></div>
+      <div class="dx-fine"><button type="button" class="btn primary" data-rpproc="${esc(p.id)}|valutazione">Valuta o aggiorna il processo</button><button type="button" class="btn" data-rpproc="${esc(p.id)}|presidi">Presidi e controlli</button><button type="button" class="btn" data-rpgo="5">Piano d'azione</button></div>`; }
+  const r=x.r, L=RP.li[r.id], cons=RP_CONS_AMB(r.id);
+  if(L===undefined){ rpLegal(r.id); return `<div class="loading">Carico gli obblighi dell'ambito…</div>`; }
+  if(cons&&RP.cons[cons]===undefined){ rpConsStato(cons); return `<div class="loading">Carico l'autovalutazione…</div>`; }
+  const val=cons?(RP.cons[cons]?.st?.val||{}):{}, ob=L?(L.adempimenti||[]).filter(a=>!RP.per||doraVale(a,RP.per)):[];
+  const st=a=>{ const v=val[a.id]?.s; return v==="si"?["lo","coperto"]:v==="parz"?["mid","parziale"]:v==="no"?["hi","scoperto"]:v==="na"?["info","non applicabile"]:["info","da valutare"]; };
+  const cnt=k=>ob.filter(a=>st(a)[1]===k).length;
+  return `<h2 class="dx-h2">4 · ${esc(r.nome)}: obblighi, presidi, evidenze</h2>
+    ${L?`<p class="sub">${ob.length} obblighi della legal inventory per il vostro perimetro · coperti ${cnt("coperto")} · parziali ${cnt("parziale")} · scoperti ${cnt("scoperto")} · da valutare ${cnt("da valutare")}${cons?` (stato dall'autovalutazione della Consulenza ${esc(CONS[cons].nome)})`:" (lo stato si valuta con la valutazione guidata)"}.</p>
+    <div class="dx-tablewrap"><table class="dx-table"><thead><tr><th>Obbligo</th><th>Presidio o azione attesa</th><th>Evidenza</th><th>Stato</th></tr></thead><tbody>${ob.slice(0,RP.tuttiO?ob.length:40).map(a=>{ const [c,t]=st(a); return `<tr><td><b>${esc(a.titolo)}</b><div class="doram">${esc(a.punti?.[0]?.norma||a.norma||"")} · ${esc(a.punti?.[0]?.rif||a.articolo||"")} · ${esc(a.id)}</div></td><td>${esc((a.azioni||[])[0]||"—")}</td><td>${esc((a.evidenze||[]).slice(0,2).join("; ")||"—")}</td><td><span class="chip ${c}">${t}</span></td></tr>`; }).join("")}</tbody></table></div>
+    ${ob.length>40?`<button type="button" class="btn sm" data-rptuttio="1">${RP.tuttiO?"Mostra i primi 40":`Mostra tutti i ${ob.length} obblighi`}</button>`:""}`
+    :`<p class="sub">Per questo ambito la legal inventory analitica non è ancora pronta (è nella coda della doppia lettura): usate la valutazione guidata, che propone norme e parti dalla biblioteca.</p>`}
+    <div class="dx-fine"><button type="button" class="btn primary" data-rplink="#ra-k-${esc(encodeURIComponent(r.id))}">Valuta o aggiorna con la valutazione guidata</button>${cons?`<button type="button" class="btn" data-dxgo="autovalutazione" data-dxamb="${cons}">Autovalutazione ${esc(CONS[cons].nome)}</button>`:""}<button type="button" class="btn" data-rpgo="5">Piano d'azione</button></div>`;
+}
+function rpPiano(){
+  if(!RP.piano){ RP.piano="carico"; (async()=>{ prCarica(); for(const id of Object.keys(CONS)) await rpConsStato(id); RP.piano="pronto"; render(); })(); }
+  if(RP.piano!=="pronto") return `<div class="loading">Raccolgo le azioni da valutazione guidata, Consulenza e processi…</div>`;
+  const oggi=oggiISO(), righe=[];
+  for(const [k,a] of Object.entries(S.dati.ra_prova?.ambiti||{})) for(const z of a.rimedi||[]) if(z.stato!=="completato") righe.push({fonte:S.dati.ra_prova?.prova?"Valutazione guidata (dati di prova)":"Valutazione guidata",dove:a.ambito,az:z.az,resp:z.resp||"",scad:z.scad||"",stato:z.stato||"",link:"#framework"});
+  for(const id of Object.keys(CONS)){ const c=RP.cons[id]; if(!c||!c.st) continue; const tit=Object.fromEntries((c.D?.adempimenti||[]).map(a=>[a.id,a.titolo]));
+    for(const [oid,v] of Object.entries(c.st.val||{})) if(v&&(v.s==="no"||v.s==="parz")){ const x=(c.st.piano||{})[oid]||{}; if(x.stato==="fatto") continue; righe.push({fonte:"Consulenza "+CONS[id].nome,dove:tit[oid]||oid,az:v.s==="no"?"Colmare il gap":"Completare il presidio",resp:x.resp||"",scad:x.scad||"",stato:x.stato||"da fare",link:"#"+id+"-piano"}); } }
+  for(const p of PR.lista||[]) for(const a of p.azioni||[]) if(a.stato!=="chiusa") righe.push({fonte:"Processo",dove:p.nome,az:a.testo||"",resp:a.chi||"",scad:a.scad||a.entro||"",stato:a.stato||"aperta",link:"#processi"});
+  righe.sort((x,y)=>{ const l=r=>r.scad&&r.scad<oggi?0:1; return l(x)-l(y)||String(x.scad||"9").localeCompare(String(y.scad||"9")); });
+  RP._righe=righe; const tardi=righe.filter(r=>r.scad&&r.scad<oggi).length;
+  return `<h2 class="dx-h2">5 · Piano d'azione unico</h2><p class="sub">${righe.length} azioni aperte${tardi?` · <b>${tardi} in ritardo</b>`:""}. Si modificano nello strumento di origine (link a destra); qui si vedono insieme e si scaricano per CdA e audit.</p>
+    <div class="dx-btns"><button type="button" class="btn" data-rpcsv="1">Scarica il piano (CSV per Excel)</button></div>
+    ${righe.length?`<div class="dx-tablewrap"><table class="dx-table"><thead><tr><th>Azione</th><th>Fonte</th><th>Responsabile</th><th>Scadenza</th><th>Stato</th><th></th></tr></thead><tbody>${righe.slice(0,RP.tuttiP?righe.length:60).map(r=>`<tr class="${r.scad&&r.scad<oggi?"dx-late":""}"><td><b>${esc(r.az)}</b><div class="doram">${esc(r.dove)}</div></td><td>${esc(r.fonte)}</td><td>${esc(r.resp||"—")}</td><td>${r.scad?fmtD(r.scad):"—"}</td><td>${esc(r.stato)}</td><td><button type="button" class="linkbtn" data-rplink="${esc(r.link)}">Apri</button></td></tr>`).join("")}</tbody></table></div>
+    ${righe.length>60?`<button type="button" class="btn sm" data-rptuttip="1">${RP.tuttiP?"Mostra le prime 60":`Mostra tutte le ${righe.length}`}</button>`:""}`:`<div class="empty"><strong>Nessuna azione aperta</strong></div>`}`;
+}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-rpgo],[data-rpper],[data-rpmodo],[data-rpsel],[data-rptutti],[data-rptuttio],[data-rptuttip],[data-rpproc],[data-rpcsv],[data-rplink]"); if(!t||S.view!=="percorso") return; const d=t.dataset;
+  if(d.rpgo){ RP.passo=+d.rpgo; if(RP.passo===5) RP.piano=null; render(); window.scrollTo(0,0); return; }
+  if(d.rpper){ RP.per=d.rpper; try{ localStorage.setItem("vp_rp_per",RP.per); }catch(er){} if(S.acc&&S.db) S.db.doc("banche/"+S.acc.banca).update({perimetro:RP.per}).catch(()=>{}); render(); return; }
+  if(d.rpmodo){ RP.modo=d.rpmodo; render(); return; }
+  if(d.rpsel){ RP.sel=d.rpsel; RP.passo=3; render(); window.scrollTo(0,0); return; }
+  if(d.rptutti){ RP.tutti=!RP.tutti; render(); return; }
+  if(d.rptuttio){ RP.tuttiO=!RP.tuttiO; render(); return; }
+  if(d.rptuttip){ RP.tuttiP=!RP.tuttiP; render(); return; }
+  if(d.rpproc){ const [id,tab]=d.rpproc.split("|"); PR.sel=id; PR.tab=tab; location.hash="processi"; return; }
+  if(d.rplink){ if(/^#[\w%.|-]+$/.test(d.rplink)) location.hash=d.rplink.slice(1); return; }
+  if(d.rpcsv){ dxScarica("piano_azione_rischio.csv",[["Azione","Riferimento","Fonte","Responsabile","Scadenza","Stato"],...(RP._righe||[]).map(r=>[r.az,r.dove,r.fonte,r.resp,r.scad?fmtD(r.scad):"",r.stato])]); return; }
+});
+document.addEventListener("keydown",e=>{ if(e.key!=="Enter"||S.view!=="percorso") return; const r=e.target.closest?.("tr[data-rpsel]"); if(r){ e.preventDefault(); r.click(); } });
+
 /* ===================== PROCESSI E CONTROLLI (24/11/2026) =====================
    Schemi dei processi a corsie collegati al risk assessment: creazione da PDF, da descrizione (IA) o da zero,
    adempimenti e rischi dettagliati (unibili), presidi ex ante / ex post con test ed esiti, valutazione in 4 passi,
@@ -4624,7 +4755,7 @@ document.addEventListener("change", e => { if (e.target.dataset?.radiorate == nu
 /* ===================== Ordine in tutto il sito: sezioni che si aprono con un clic e tasto indietro (27/11/2026) ===================== */
 const VP_ACC = (() => { try { return JSON.parse(localStorage.getItem("vp_acc2") || "{}"); } catch (e) { return {}; } })();
 const vpAccSalva = () => { try { localStorage.setItem("vp_acc2", JSON.stringify(VP_ACC)); } catch (e) {} };
-const VP_NOACC = ".prstage,.prside,.radio,.prmodal,.drawer,#prmenu,.acc-b,.acc-h";
+const VP_NOACC = ".prstage,.prside,.radio,.prmodal,.drawer,#prmenu,.acc-b,.acc-h,.rp-body,.cl-grid,.dx-body";
 function vpSezioni() {
   const app = $("#app"); if (!app || ["alert", "banca"].includes(S.view)) return 0;
   const units = [];
