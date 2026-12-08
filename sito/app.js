@@ -146,6 +146,7 @@ async function boot(){
   if(user){ try{ S.isEditor = await user.canEdit(); }catch(e){} try{ S.uid = await user.id(); }catch(e){} }
   route();
   subscribe();
+  accAvvia();
 }
 function finishNoDb(){ S.ready=true; S.dbOk=false; clearTimeout(readyTimer); render(); }
 const loaded = {voci:false,ambienti:false,bozze:false};
@@ -182,6 +183,7 @@ function route(){
   const mc=h.match(/^(dora|nis2|m231|aml)(?:-(.*))?$/);
   if(mc){ consAttiva(mc[1]); S.view="dora"; const tb=mc[2]||""; DX.tab=(tb==="profilo"||cxTools().some(x=>x[0]===tb))?tb:"panoramica"; return; }
   if(h==="qualita"){ S.view = S.isEditor ? "qualita" : "home"; if(S.isEditor) S.modo="team"; return; }
+  if(h==="clienti"){ S.view = S.isEditor ? "clienti" : "home"; if(S.isEditor) S.modo="team"; if(S.isEditor) CL.letto=false; return; }
   if(h==="strumenti"||h==="team-strumenti"){ S.view = S.isEditor ? "strumenti" : "home"; if(S.isEditor) S.modo="team"; return; }
   if(h.startsWith("team")){                                    // #team-attesa, #team-approvate, #team-scartate: alert in modalità team
     const tab=h.replace(/^team-?/,"")||"attesa";
@@ -270,6 +272,7 @@ function render(){
   else if(S.view==="alert") renderAlert();
   else if(S.view==="strumenti"){ pageNav("strumenti"); renderStrumenti(); }
   else if(S.view==="qualita"){ pageNav("qualita"); renderQualita(); }
+  else if(S.view==="clienti") renderClienti();
   else if(S.view==="ra"){ if(typeof renderRA==="function") renderRA(); }
   else if(S.view==="dora") renderDora();
   else if(PAGINE[S.view]||ALTRE[S.view]) renderPagina(S.view);
@@ -661,19 +664,31 @@ const dxNuovo=()=>({tab:"panoramica",st:null,loaded:false,saveT:null,q:"",soloVu
 let DX=dxNuovo();
 const dxE=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const dxDef=()=>({v:1,per:null,micro:false,tlpt:"no",cond:{},sc:{},val:{},piano:{},contratti:[],test:[],tlptUltimo:"",incidenti:[],doc:{},reati:{},segn:[],reg:{},agg:null});
+function dxPulisci(v){ if(Array.isArray(v)) return v.map(dxPulisci); if(v&&typeof v==="object"){ const o={}; for(const [k,x] of Object.entries(v)) if(x!==null&&x!==undefined) o[k]=dxPulisci(x); return o; } return v; }
+function dxDiff(a,b){ const ob=v=>v&&typeof v==="object"&&!Array.isArray(v), o={}; for(const k of new Set([...Object.keys(a||{}),...Object.keys(b||{})])){ const x=a?.[k], y=b?.[k]; if(JSON.stringify(x)===JSON.stringify(y)) continue; if(y===undefined) o[k]=null; else if(ob(x)&&ob(y)) o[k]=dxDiff(x,y); else o[k]=y; } return o; }
+const dxBancaRef=cfg=>S.acc&&S.db?S.db.doc(`banche/${S.acc.banca}/cons/${cfg.db}`):null;
 async function dxLoad(){
   const dx=DX, cfg=CX; if(dx.loaded) return; dx.loaded=true;
   let st=null; try{ st=JSON.parse(localStorage.getItem(cfg.ls)||"null"); }catch(e){}
   if(S.db&&S.uid){ try{ const s=await S.db.doc("data/users/"+S.uid+"/"+cfg.db).get(); if(s.exists){ const d=s.data(); if(!st||String(d.agg||"")>String(st.agg||"")) st=d; } }catch(e){} }
+  const ref=dxBancaRef(cfg);
+  if(ref){ dx.banca=S.acc.banca; try{ const s=await ref.get(); if(s.exists){ st=dxPulisci(s.data()); dx.esiste=true; } }catch(e){ dx.banca=null; } }
   const base=dxDef(); for(const k of (DORA_D&&CX===cfg?DORA_D.condizioni_spente:null)||[]) base.cond[k]=false;
   if(cfg.id!=="dora"&&!st&&(DORA_D?.perimetri||[]).length===1) base.per=DORA_D.perimetri[0].id;
   dx.st=Object.assign(base,st||{});
+  if(dx.banca){ dx.base=JSON.parse(JSON.stringify(dx.esiste?dx.st:{}));
+    try{ dx.unsub=ref.onSnapshot(s=>{ if(!s.exists||dx.saveT||dx.salva) return; const r=dxPulisci(s.data()); if(JSON.stringify(r)===JSON.stringify(dx.base)) return;
+      dx.base=JSON.parse(JSON.stringify(r)); dx.st=Object.assign(dxDef(),r); dx.esiste=true; const a=document.activeElement; if(DX===dx&&S.view==="dora"&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.closest(".dx-body"))) render(); }, ()=>{}); }catch(e){} }
   render();
 }
 function dxSave(){
   const dx=DX, cfg=CX; dx.st.agg=new Date().toISOString();
-  try{ localStorage.setItem(cfg.ls,JSON.stringify(dx.st)); }catch(e){}
+  if(!dx.banca){ try{ localStorage.setItem(cfg.ls,JSON.stringify(dx.st)); }catch(e){} }
   clearTimeout(dx.saveT);
+  if(dx.banca){ dx.saveT=setTimeout(async()=>{ dx.saveT=null; const ref=dxBancaRef(cfg); if(!ref||dx.salva) { if(dx.salva) dxSave(); return; } dx.salva=true;
+      try{ const nuovo=JSON.parse(JSON.stringify(dx.st)); if(!dx.esiste){ await ref.set(nuovo); dx.esiste=true; } else { const patch=dxDiff(dx.base,nuovo); if(Object.keys(patch).length) await ref.update(patch); } dx.base=nuovo; dx.saveErr=false; }
+      catch(e){ if(!dx.saveErr){ dx.saveErr=true; toast("Non riesco a salvare nello spazio della banca: riprovate tra poco."); } }
+      dx.salva=false; },900); return; }
   dx.saveT=setTimeout(async()=>{ if(!(S.db&&S.uid)) return; try{ await S.db.doc("data/users/"+S.uid+"/"+cfg.db).set(JSON.parse(JSON.stringify(dx.st))); dx.saveErr=false; }catch(e){ if(!dx.saveErr){ dx.saveErr=true; toast("Le risposte restano salvate solo su questo dispositivo."); } } },900);
 }
 const dxRiservate=()=>{ const r=new Set(CX.id==="dora"?["tlpt","micro","non_micro"]:[]); for(const g of CX.scelte||[]) for(const [k] of g.opz) r.add(k); return r; };
@@ -699,10 +714,12 @@ const dxId=()=>Math.random().toString(36).slice(2,9);
 function dxHash(s){ let h=0; for(const c of String(s)) h=(h*31+c.charCodeAt(0))|0; return "h"+(h>>>0).toString(36); }
 
 
+const dxPrivTesto=()=>`<p class="sub dx-priv">${DX.banca?`Profilo e risposte sono della banca ${dxE(accNome())}: li vedono e li modificano i colleghi collegati alla stessa banca.`:"Le risposte che date negli strumenti restano private al vostro account (e una copia su questo dispositivo): non le vedono altri utenti del sito. Collegandovi alla vostra banca (area utente) diventano condivise con i colleghi."}</p>`;
 function dxProfRiga(){
   const st=DX.st, P=(DORA_D.perimetri||[]).find(p=>p.id===st.per);
-  if(CX.id==="dora") return `<b>${dxE(P?P.nome:st.per)}</b> · ${P&&P.regime==="semplificato"?"quadro semplificato (art. 16)":"quadro completo (artt. 5-15)"}${st.micro?" · microimpresa":""}${st.tlpt==="si"?" · identificata per il TLPT":""}`;
-  return `<b>${dxE(P?P.nome:st.per)}</b>${(CX.scelte||[]).map(g=>" · "+dxE((g.opz.find(o=>o[0]===dxScelta(g))||[])[1]||"")).join("")}`;
+  const bk=DX.banca?` · <span class="chip">condivisa con la banca ${dxE(accNome())}</span>`:"";
+  if(CX.id==="dora") return bk.replace(/^ · /,"")+(bk?" ":"")+`<b>${dxE(P?P.nome:st.per)}</b> · ${P&&P.regime==="semplificato"?"quadro semplificato (art. 16)":"quadro completo (artt. 5-15)"}${st.micro?" · microimpresa":""}${st.tlpt==="si"?" · identificata per il TLPT":""}`;
+  return `<b>${dxE(P?P.nome:st.per)}</b>${(CX.scelte||[]).map(g=>" · "+dxE((g.opz.find(o=>o[0]===dxScelta(g))||[])[1]||"")).join("")}${bk}`;
 }
 function renderDora(){
   pageNav(CX.id);
@@ -739,7 +756,7 @@ function dxProfilo(){
   <div class="dx-step"><div class="dx-stepn">3</div><div><h2>Siete stati identificati per il TLPT?</h2><p class="sub">I test di penetrazione guidati dalla minaccia (art. 26) valgono solo per le entità identificate dall'autorità (Banca d'Italia o BCE).</p>${yn("data-dxtlpt",st.tlpt,[["no","No"],["si","Sì"],["nonso","Non lo so"]])}</div></div>
   ${conds.length?`<div class="dx-step"><div class="dx-stepn">4</div><div><h2>Quali di queste situazioni vi riguardano?</h2><p class="sub">Togliete la spunta a quelle che non vi riguardano: gli obblighi collegati escono dagli strumenti.</p><div class="dx-conds">${conds.map(k=>`<label class="opt"><input type="checkbox" data-dxcond="${k}" ${st.cond[k]===false?"":"checked"}> ${dxE(C[k]||k)} <span class="c">${tmp.filter(a=>(a.condizioni||[]).includes(k)).length}</span></label>`).join("")}</div></div></div>`:""}
   ${st.per?`<div class="dx-fine"><button type="button" class="btn primary" data-dxgo="panoramica">Vai agli strumenti</button><span class="sub">${dxObb().length} obblighi vi riguardano con questo profilo.</span></div>`:""}
-  <p class="sub dx-priv">Le risposte che date negli strumenti restano private al vostro account (e una copia su questo dispositivo): non le vedono altri utenti del sito.</p>`;
+  ${dxPrivTesto()}`;
 }
 
 /* ---------- Profilo degli altri ambiti (NIS2, 231, Antiriciclaggio) ---------- */
@@ -757,7 +774,7 @@ function dxProfiloGen(){
   ${sc.map(g=>`<div class="dx-step"><div class="dx-stepn">${n++}</div><div><h2>${dxE(g.d)}</h2><p class="sub">${dxE(g.s)}</p><div class="seg dx-seg" role="group">${g.opz.map(([v,t])=>`<button type="button" data-dxsc="${g.id}|${v}" aria-pressed="${dxScelta(g)===v}">${dxE(t)}</button>`).join("")}</div></div></div>`).join("")}
   ${conds.length?`<div class="dx-step"><div class="dx-stepn">${n++}</div><div><h2>Quali di queste situazioni vi riguardano?</h2><p class="sub">Togliete la spunta a quelle che non vi riguardano: gli obblighi collegati escono dagli strumenti. Le situazioni legate a un evento (procedimenti, operazioni straordinarie…) partono spente.</p><div class="dx-conds">${conds.map(k=>`<label class="opt"><input type="checkbox" data-dxcond="${dxE(k)}" ${st.cond[k]===false?"":"checked"}> ${dxE(C[k]||k)}</label>`).join("")}</div></div></div>`:""}
   ${st.per?`<div class="dx-fine"><button type="button" class="btn primary" data-dxgo="panoramica">Vai agli strumenti</button><span class="sub">${dxObb().length} obblighi vi riguardano con questo profilo.</span></div>`:""}
-  <p class="sub dx-priv">Le risposte che date negli strumenti restano private al vostro account (e una copia su questo dispositivo): non le vedono altri utenti del sito.</p>`;
+  ${dxPrivTesto()}`;
 }
 
 /* ---------- Panoramica ---------- */
@@ -3113,7 +3130,7 @@ document.addEventListener("click",async e=>{
   if(t.id==="n-reset"){ S.nuova=null; render(); return; }
 });
 document.addEventListener("change",e=>{
-  if(e.target.dataset&&e.target.dataset.prper!=null){ const p=typeof prCur==="function"?prCur():null; if(!p||!S.isEditor) return; p.perimetro=e.target.value; const fatto=()=>prSalva(p,`Perimetro del processo: ${doraPerNome(p.perimetro)}.`); if(p.legalInventory){ prLILibs(p).then(libs=>{ if(libs.length) prLIApplica(p,libs); fatto(); }); } else fatto(); return; }
+  if(e.target.dataset&&e.target.dataset.prper!=null){ const p=typeof prCur==="function"?prCur():null; if(!p||!prEd(p)) return; p.perimetro=e.target.value; const fatto=()=>prSalva(p,`Perimetro del processo: ${doraPerNome(p.perimetro)}.`); if(p.legalInventory){ prLILibs(p).then(libs=>{ if(libs.length) prLIApplica(p,libs); fatto(); }); } else fatto(); return; }
   const t=e.target, d=t.dataset;
   if(d.f){ const s=S.sel[d.f]=S.sel[d.f]||new Set(); t.checked?s.add(t.value):s.delete(t.value); S.confirmBulk=false; S.confirmScarta=false; render(); return; }
   if(d.pgf){ S.pg.f[d.pgf]=t.value; render(); return; }
@@ -3164,9 +3181,9 @@ const MENU_E=[
   ["processi","Processi e controlli",[["processi","Libreria dei processi","Schemi, rischi, presidi, test ed eventi"]]],
   ["adeguamento","Adeguamento",[["policy","Policy interne","Inventario e modifiche in sospeso"],["framework","Temi e framework","Matrice dei temi e rischio per ambito"],["guida","Guida operativa","Come si usa il sito, funzione per funzione"]]],
   ["consulenza","Consulenza",[["dora","DORA","Resilienza operativa digitale: strumenti e obblighi"],["nis2","NIS2","Cybersicurezza: cosa resta accanto a DORA, registrazione ACN"],["m231","Modello 231","Modello organizzativo, reati presupposto e whistleblowing"],["aml","Antiriciclaggio","Adeguata verifica, operazioni sospette, conservazione e altro"]]],
-  ["redazione","Redazione",[["team","Approvazione alert","Bozze da controllare e pubblicare"],["strumenti","Importa e strumenti","Import settimanale, tassonomia, nuove voci"],["qualita","Qualità dei dati","Controlli sui dati del sito"]]]
+  ["redazione","Redazione",[["team","Approvazione alert","Bozze da controllare e pubblicare"],["strumenti","Importa e strumenti","Import settimanale, tassonomia, nuove voci"],["qualita","Qualità dei dati","Controlli sui dati del sito"],["clienti","Clienti e accessi","Banche clienti, richieste e utenti collegati"]]]
 ];
-const MENU_ATTR=k=>k==="ra"?'data-raapri="1"':CONS[k]?`data-dxgo="panoramica" data-dxamb="${k}"`:k==="team"?'data-door="alert"':`data-door="${k}"`;
+const MENU_ATTR=k=>k==="clienti"?'data-door="clienti"':k==="ra"?'data-raapri="1"':CONS[k]?`data-dxgo="panoramica" data-dxamb="${k}"`:k==="team"?'data-door="alert"':`data-door="${k}"`;
 const menuCur=(k,cur)=>k===cur||(k==="team"&&cur==="alert"&&teamMode())||(k==="alert"&&cur==="alert"&&!teamMode());
 const gruppoDi=k=>{ const g=MENU_E.find(([,,v])=>v.some(([x])=>x===k)); return g?g[1]:""; };
 const MENU={ open:null, q:"" };
@@ -3329,9 +3346,81 @@ function renderHome(){
 function sideFoot(){
   const el=$("#sidefoot"); if(!el) return;
   const ult=S.voci.map(v=>v.campi?.Data||"").filter(Boolean).sort().at(-1);
-  el.innerHTML=`<b>Compliance dyAInamic</b> · compliance normativa con l'intelligenza artificiale${ult?`<br>Ultima voce pubblicata: ${fmtD(ult)}`:""}`;
+  el.innerHTML=accBox()+`<b>Compliance dyAInamic</b> · compliance normativa con l'intelligenza artificiale${ult?`<br>Ultima voce pubblicata: ${fmtD(ult)}`:""}`;
 }
 
+/* ===================== Banche, accessi e spazio dati della banca (A7, 08/12/2026) =====================
+   accessi/<uid> = {banca, ruolo, quando} lo scrive solo il team (Redazione → Clienti e accessi); banche/<id> = {nome}.
+   Chi appartiene a una banca condivide con i colleghi le autovalutazioni della Consulenza (banche/<id>/cons/<ambito>) e crea e
+   modifica i processi della propria banca (campo «banca» del processo). Richiesta di accesso: richieste/<uid>.
+   Limite accettato da Nicola: l'Artifact non separa davvero i dati tra banche (chi ha accesso in scrittura può scrivere ovunque in banche/). */
+S.acc=null; S.banche=[];
+function accAvvia(){
+  if(!S.db||!S.uid||accAvvia.fatto) return; accAvvia.fatto=true;
+  try{ S.db.doc("accessi/"+S.uid).onSnapshot(async s=>{ const d=s.exists?s.data():null; const prima=S.acc?.banca||null;
+    S.acc=d&&d.banca?{banca:String(d.banca),ruolo:d.ruolo||"cliente",nome:d.banca}:null;
+    if(S.acc){ try{ const b=await S.db.doc("banche/"+S.acc.banca).get(); if(b.exists&&b.data().nome) S.acc.nome=String(b.data().nome); }catch(e){} }
+    if((S.acc?.banca||null)!==prima){ const via=x=>{ try{ x&&x.unsub&&x.unsub(); }catch(e){} }; via(DX); for(const id of Object.keys(CONS_ST)){ via(CONS_ST[id].dx); CONS_ST[id].dx=dxNuovo(); } DX=dxNuovo(); if(PR._unsub){ try{ PR._unsub(); }catch(e){} PR._sub=false; PR._unsub=null; if(S.view==="processi") prCarica(); } }
+    scheduleRender(); }, ()=>{}); }catch(e){}
+  try{ S.db.doc("richieste/"+S.uid).onSnapshot(s=>{ S.miaRich=s.exists?s.data():null; }, ()=>{}); }catch(e){}
+}
+const accNome=()=>S.acc?(S.acc.nome||S.acc.banca):"";
+function accBox(){
+  if(!S.dbOk) return "";
+  if(S.acc) return `<div class="acc-box"><b>Banca: ${esc(accNome())}</b><span>Le autovalutazioni della Consulenza e i processi della banca sono condivisi con i colleghi della stessa banca.</span></div>`;
+  return `<div class="acc-box"><b>Nessuna banca collegata</b><span>${S.miaRich?`Richiesta inviata per «${esc(S.miaRich.banca_nome||"")}»: il team la deve approvare.`:"Collegatevi alla vostra banca per condividere autovalutazioni e processi con i colleghi."}</span>
+    ${S.isEditor?"":`<form class="acc-form" data-accrich="1"><input name="banca" required maxlength="80" placeholder="Nome della banca" aria-label="Nome della banca"><button class="btn sm" type="submit">${S.miaRich?"Aggiorna la richiesta":"Chiedi l'accesso"}</button></form>`}
+    ${S.uid?`<span class="acc-uid">Codice utente: <code>${esc(S.uid)}</code></span>`:""}</div>`;
+}
+document.addEventListener("submit",async e=>{ const f=e.target; if(!f.dataset||!f.dataset.accrich) return; e.preventDefault(); const nome=f.banca.value.trim().slice(0,80); if(!nome||!S.db||!S.uid) return;
+  try{ await S.db.doc("richieste/"+S.uid).set({uid:S.uid,banca_nome:nome,quando:new Date().toISOString()}); toast("Richiesta inviata al team."); }catch(er){ toast("Non riesco a inviare la richiesta: chiedete al team di aggiungervi con il vostro codice utente."); } });
+
+/* ---------- Redazione → Clienti e accessi (solo team) ---------- */
+const CL={ban:null,acc:null,rich:null,cons:{},carica:false,conf:null};
+async function clCarica(){
+  if(CL.carica||!S.db) return; CL.carica=true;
+  const leggi=async c=>{ try{ const s=await S.db.collection(c).get(); return s.docs.map(d=>({id:d.id,...d.data()})); }catch(e){ return []; } };
+  [CL.ban,CL.acc,CL.rich]=await Promise.all([leggi("banche"),leggi("accessi"),leggi("richieste")]);
+  CL.ban.sort((a,b)=>String(a.nome).localeCompare(String(b.nome)));
+  for(const b of CL.ban){ CL.cons[b.id]={}; for(const k of Object.keys(CONS)){ try{ const s=await S.db.doc(`banche/${b.id}/cons/${CONS[k].db}`).get(); if(s.exists){ const d=dxPulisci(s.data()); const v=Object.values(d.val||{}); CL.cons[b.id][k]={risp:v.filter(x=>x&&x.s).length,gap:v.filter(x=>x&&(x.s==="no"||x.s==="parz")).length,agg:d.agg||""}; } }catch(e){} } }
+  CL.carica=false; CL.letto=true; render();
+}
+function renderClienti(){
+  pageNav("clienti");
+  if(!S.isEditor){ $("#app").innerHTML=`<div class="wrap"><div class="empty" style="margin-top:30px"><strong>Pagina riservata al team</strong></div></div>`; return; }
+  if(!CL.letto){ clCarica(); $("#app").innerHTML=`<div class="wrap loading">Carico banche e accessi…</div>`; return; }
+  const bn=id=>(CL.ban.find(b=>b.id===id)||{}).nome||id, opt=sel=>CL.ban.map(b=>`<option value="${esc(b.id)}" ${b.id===sel?"selected":""}>${esc(b.nome||b.id)}</option>`).join("");
+  $("#app").innerHTML=`<section class="wrap head"><div class="eyebrow"><span>Redazione</span><span class="bcsep">/</span><span>Clienti e accessi</span></div><h1>Clienti e accessi</h1>
+    <p class="lede">Le banche clienti e chi vi appartiene. Gli utenti di una banca condividono le autovalutazioni della Consulenza e creano e modificano i processi della banca. Attenzione: l'Artifact non separa davvero i dati tra banche; va bene per il team o una banca di prova.</p></section>
+  <section class="wrap cl-grid">
+    <div class="panel"><h2>Banche</h2>
+      <form class="acc-form" data-clform="banca"><input name="nome" required maxlength="80" placeholder="Nome della nuova banca" aria-label="Nome della nuova banca"><button class="btn sm primary" type="submit">Aggiungi</button></form>
+      ${CL.ban.length?`<div class="dx-tablewrap"><table class="dx-table"><thead><tr><th>Banca</th><th>Utenti</th><th>Autovalutazioni (risposte · gap)</th></tr></thead><tbody>${CL.ban.map(b=>`<tr><td><b>${esc(b.nome||b.id)}</b><div class="doram">${esc(b.id)}</div></td><td>${CL.acc.filter(a=>a.banca===b.id).length}</td><td>${Object.entries(CL.cons[b.id]||{}).map(([k,x])=>`${esc(CONS[k].nome)}: ${x.risp} · ${x.gap}`).join("<br>")||"—"}</td></tr>`).join("")}</tbody></table></div>`:`<p class="sub">Nessuna banca.</p>`}</div>
+    <div class="panel"><h2>Richieste di accesso</h2>
+      ${CL.rich.length?CL.rich.map(r=>`<form class="cl-row" data-clform="approva" data-uid="${esc(r.id)}"><div><b>${esc(r.banca_nome||"")}</b><div class="doram">${esc(r.id)} · ${r.quando?fmtD(String(r.quando).slice(0,10)):""}</div></div>
+        <select name="banca" aria-label="Banca da assegnare" ${CL.ban.length?"":"disabled"}>${opt("")}</select><button class="btn sm primary" type="submit" ${CL.ban.length?"":"disabled"}>Approva</button><button class="btn sm" type="button" data-clrif="${esc(r.id)}">Rifiuta</button></form>`).join(""):`<p class="sub">Nessuna richiesta in attesa.</p>`}
+      <h2 style="margin-top:18px">Aggiungi con il codice utente</h2>
+      <form class="cl-row" data-clform="manuale"><input name="uid" required maxlength="120" placeholder="Codice utente (lo vede nell'area utente)" aria-label="Codice utente"><select name="banca" aria-label="Banca" ${CL.ban.length?"":"disabled"}>${opt("")}</select><button class="btn sm primary" type="submit" ${CL.ban.length?"":"disabled"}>Aggiungi</button></form></div>
+    <div class="panel"><h2>Utenti collegati</h2>
+      ${CL.acc.length?`<div class="dx-tablewrap"><table class="dx-table"><thead><tr><th>Utente</th><th>Banca</th><th></th></tr></thead><tbody>${CL.acc.map(a=>`<tr><td><code>${esc(a.id)}</code>${a.id===S.uid?" (voi)":""}</td><td>${esc(bn(a.banca))}</td><td class="dx-rb"><button type="button" class="btn sm" data-cltogli="${esc(a.id)}">${CL.conf===a.id?"Conferma":"Togli"}</button></td></tr>`).join("")}</tbody></table></div>`:`<p class="sub">Nessun utente collegato.</p>`}</div>
+  </section>`;
+}
+document.addEventListener("submit",async e=>{ const f=e.target, k=f.dataset&&f.dataset.clform; if(!k) return; e.preventDefault(); if(!S.isEditor) return;
+  try{
+    if(k==="banca"){ const nome=f.nome.value.trim().slice(0,80); if(!nome) return; let id=nome.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)||"banca"; if(CL.ban.some(b=>b.id===id)) id+="-"+Date.now().toString(36).slice(-4); await S.db.doc("banche/"+id).set({nome,creata:new Date().toISOString()}); toast("Banca aggiunta."); }
+    if(k==="approva"||k==="manuale"){ const uid=(k==="approva"?f.dataset.uid:f.uid.value.trim()); const b=f.banca.value; if(!uid||!b||/[\/\s]/.test(uid)){ toast("Codice utente non valido."); return; } await S.db.doc("accessi/"+uid).set({banca:b,ruolo:"cliente",quando:new Date().toISOString(),da:S.uid||""}); if(k==="approva"){ try{ await S.db.doc("richieste/"+uid).delete(); }catch(er){} } toast("Accesso assegnato."); }
+  }catch(er){ toast("Operazione non riuscita: "+(er.message||er.code||"")); }
+  CL.letto=false; render(); });
+document.addEventListener("click",async e=>{ const t=e.target.closest("[data-cltogli],[data-clrif]"); if(!t||!S.isEditor) return;
+  try{ if(t.dataset.clrif){ await S.db.doc("richieste/"+t.dataset.clrif).delete(); }
+    else { const id=t.dataset.cltogli; if(CL.conf!==id){ CL.conf=id; render(); return; } CL.conf=null; await S.db.doc("accessi/"+id).delete(); toast("Accesso tolto."); } }catch(er){ toast("Operazione non riuscita."); }
+  CL.letto=false; render(); });
+
+/* Chi può modificare un processo (A7): il team sempre; chi è collegato a una banca solo i processi della propria banca
+   (e può crearne di nuovi). I processi senza «banca» sono la libreria del team: per i clienti si copiano, non si modificano. */
+function prEd(p){ if(S.isEditor) return true; const a=S.acc; if(!a||!a.banca) return false; if(p===undefined) p=typeof prCur==="function"?prCur():null; return !p||p.banca===a.banca; }
+const prBanca=p=>{ if(!S.isEditor&&S.acc) p.banca=S.acc.banca; return p; };
+const prVisibile=x=>S.isEditor||!x.banca||(S.acc&&x.banca===S.acc.banca);
 /* ===================== PROCESSI E CONTROLLI (24/11/2026) =====================
    Schemi dei processi a corsie collegati al risk assessment: creazione da PDF, da descrizione (IA) o da zero,
    adempimenti e rischi dettagliati (unibili), presidi ex ante / ex post con test ed esiti, valutazione in 4 passi,
@@ -3467,10 +3556,10 @@ function prSvg(p, o = {}) {
   const A = fz ? ALL.filter(a => (a.fase || "") === fz || (fz === "_" && !(p.fasi || []).some(f => f.id === a.fase))) : ALL;
   const ids = new Set(A.map(a => a.id));
   const shift = fz && A.length ? Math.min(...A.map(a => L.col[a.id])) : 0, col = {}; A.forEach(a => col[a.id] = L.col[a.id] - shift);
-  const lanes = fz && !(PR.lock === false && S.isEditor) ? L.lanes.filter(l => A.some(a => a.corsia === l)) : L.lanes;
+  const lanes = fz && !(PR.lock === false && prEd()) ? L.lanes.filter(l => A.some(a => a.corsia === l)) : L.lanes;
   const E = L.E.filter(([a, b]) => ids.has(a) && ids.has(b)), fuori = fz ? L.E.filter(([a, b]) => ids.has(a) !== ids.has(b)) : [];
   const LW = 150, CW = 460, BW = 172, BH = 86, LH = 128, TOP = 40, STUB = fz ? 150 : 0;
-  const libero0 = PR.lock === false && S.isEditor, NR = lanes.map(l => (L.righe[l] || 1) + (libero0 ? 1 : 0)), LT = []; lanes.forEach((l, i) => LT.push(i ? LT[i - 1] + NR[i - 1] * LH : TOP));
+  const libero0 = PR.lock === false && prEd(), NR = lanes.map(l => (L.righe[l] || 1) + (libero0 ? 1 : 0)), LT = []; lanes.forEach((l, i) => LT.push(i ? LT[i - 1] + NR[i - 1] * LH : TOP));
   const LHi = i => NR[i] * LH, laneBot = i => LT[i] + LHi(i);
   const nc = Math.max(1, ...Object.values(col).map(c => c + 1)), W = LW + nc * CW + 30 + STUB, yGr = (lanes.length ? laneBot(lanes.length - 1) : TOP + LH), GR = prGrSvg(p, { A, col, nc, LW, CW, BW, W, y0: yGr }), H = yGr + GR.h + 16;
   const X = id => LW + col[id] * CW + 16, Y = id => { const i = lanes.indexOf(prAtt(p, id)?.corsia); return (LT[i] ?? TOP) + (L.riga[id] || 0) * LH + (LH - BH) / 2; };
@@ -3478,7 +3567,7 @@ function prSvg(p, o = {}) {
   const adeC = id => { const Rs = AV.filter(a => (a.attivita || []).includes(id)).map(a => prAdeRischio(p, a)).filter(R => !R.escluso && !R.na && R.valutato); if (Rs.length) { const m = Math.max(...Rs.map(R => R.livRes)); return m >= 2 ? "var(--pr-ko)" : m === 1 ? "var(--pr-wa)" : "var(--pr-ok)"; } const es = []; if (es.includes("non conforme")) return "var(--pr-ko)"; if (es.includes("parzialmente conforme")) return "var(--pr-wa)"; if (es.length && es.every(e => e === "conforme" || e === "non applicabile")) return "var(--pr-ok)"; return "var(--pr-blue)"; };
   const riskOf = id => [...(p.rischi || []).filter(r => !r.escluso && (r.attivita || []).includes(id)).map(r => prResiduo(p, r).residuo), ...AVR.filter(x => (x.attivita || []).includes(id)).map(x => prAdeRischio(p, x)).filter(R => R.valutato && !R.escluso && !R.na).map(R => R.residuo)];
   const pzOf = id => (p.presidi || []).filter(z => z.attivita === id);
-  const libero = PR.lock === false && S.isEditor;
+  const libero = PR.lock === false && prEd();
   PR._GS = PR._GS || {}; PR._GS[fz || ""] = { LW, CW, TOP, LH, lanes, col, shift, W, H, faseR: {}, LT, NR }; const G = PR._GS[fz || ""];
   if (!fz) { PR._W = W; PR._H = H; PR._G = G; PR._faseR = G.faseR; PR._faseX = {}; }
   if (!PR.zl) PR.zl = innerWidth < 700 ? .6 : .7; const z = PR.zl;
@@ -3501,9 +3590,9 @@ function prSvg(p, o = {}) {
   const prDots = (a, xi, xo, cy) => { const fine = a.tipo === "fine", stop = !fine && (a.uscite || []).length && !(a.uscite || []).some(u => u.a || u.rotta);
     const di = a.tipo === "inizio" ? "" : `<circle class="prdotc ${INN.has(a.id) ? "ok" : "no"}" cx="${xi}" cy="${cy}" r="6"><title>${INN.has(a.id) ? "Collegata in entrata" : "Nessuna freccia in entrata"}</title></circle>`;
     const dout = fine ? "" : stop ? `<rect class="prdotc stop" x="${xo - 2}" y="${cy - 7}" width="4" height="14" rx="1.5"><title>Qui il percorso finisce</title></rect>`
-      : `<circle class="prdotc ${OUT.has(a.id) ? "ok" : "no"} ${S.isEditor ? "port" : ""}" ${S.isEditor ? `data-prport="${esc(a.id)}"` : ""} cx="${xo}" cy="${cy}" r="6.5"><title>${OUT.has(a.id) ? "Collegata in uscita" : "Nessuna freccia in uscita"}${S.isEditor ? " · trascina da qui per tirare una nuova freccia" : ""}</title></circle>`;
+      : `<circle class="prdotc ${OUT.has(a.id) ? "ok" : "no"} ${prEd() ? "port" : ""}" ${prEd() ? `data-prport="${esc(a.id)}"` : ""} cx="${xo}" cy="${cy}" r="6.5"><title>${OUT.has(a.id) ? "Collegata in uscita" : "Nessuna freccia in uscita"}${prEd() ? " · trascina da qui per tirare una nuova freccia" : ""}</title></circle>`;
     let dv = "";
-    if (S.isEditor && !fine) { const dec = a.tipo === "decisione", vx = dec ? (xi + xo) / 2 + BW * 0.2 : xi + BW * 0.7, yt = dec ? cy - 15 : cy - BH / 2, yb2 = dec ? cy + 15 : cy + BH / 2;
+    if (prEd() && !fine) { const dec = a.tipo === "decisione", vx = dec ? (xi + xo) / 2 + BW * 0.2 : xi + BW * 0.7, yt = dec ? cy - 15 : cy - BH / 2, yb2 = dec ? cy + 15 : cy + BH / 2;
       dv = [yt, yb2].map(yy => `<circle class="prdotc port prdotv" data-prport="${esc(a.id)}" cx="${vx}" cy="${yy}" r="5.5"><title>Trascina da qui per collegare un'attività sopra o sotto</title></circle>`).join(""); }
     return di + dout + dv; };
   const inX = id => X(id) + (prAtt(p, id)?.tipo === "decisione" ? 28 : 0), outX = id => X(id) + BW - (prAtt(p, id)?.tipo === "decisione" ? 28 : 0), LI = id => lanes.indexOf(prAtt(p, id)?.corsia);
@@ -3535,7 +3624,7 @@ function prSvg(p, o = {}) {
     else { const gx = r.gS + GM + r.oS, yb = r.yb + TRY[r.tH]; d = `M${x1} ${y1}H${gx}V${yb}H${mx}V${y2}H${x2 - 7}`; lx = Math.min(gx, mx) + 6; ly = yb - 5; }
     const nIn = r.nIn, ex = r.vert ? r.tx : x2 - 6 - (nIn - 1) * 15, ey = r.vert ? r.ty + (r.giu ? -6 : 6) : y2, on = eSel === `${a}|${k}`;
     s += `<g class="predge ${on ? "on" : ""}" data-predge="${esc(a)}|${k}"><path d="${d}" fill="none" stroke="transparent" stroke-width="14" class="prehit"/><path d="${d}" fill="none" class="prehalo"/><path d="${d}" fill="none" class="preline" stroke="${on ? "var(--pr-sel)" : "var(--pr-edge)"}" stroke-width="${on ? 2.6 : 1.5}" marker-end="url(#${on ? "prars" : "prar"})"/>${lab ? `<text x="${lx}" y="${ly}" class="prel">${esc(lab)}</text>` : ""}</g>`;
-    if (S.isEditor && (on || PR.lock === false)) MANIGLIE.push(`<circle class="pre-end ${on ? "on" : ""}" data-predgeend="${esc(a)}|${k}" data-predge="${esc(a)}|${k}" data-x1="${x1}" data-y1="${y1}" cx="${ex}" cy="${ey}" r="6.5"><title>Trascina per staccare la freccia e attaccarla a un'altra attività</title></circle>`); });
+    if (prEd() && (on || PR.lock === false)) MANIGLIE.push(`<circle class="pre-end ${on ? "on" : ""}" data-predgeend="${esc(a)}|${k}" data-predge="${esc(a)}|${k}" data-x1="${x1}" data-y1="${y1}" cx="${ex}" cy="${ey}" r="6.5"><title>Trascina per staccare la freccia e attaccarla a un'altra attività</title></circle>`); });
   { const fin = {}; R.forEach(r => { if (r.vert) return; const mx = r.gT + GM + r.oT; (fin[r.b] = fin[r.b] || []).push({ x0: mx, y: r.y2 }); });
     Object.values(fin).forEach(L0 => { if (L0.length < 2) return; const xs = [...new Set(L0.map(q => Math.round(q.x0)))].sort((u, v) => u - v);
       xs.slice(1).forEach(x => { const q = L0.find(z => Math.round(z.x0) === x); if (L0.some(z => z.x0 < x - 1 && Math.abs(z.y - q.y) < 1)) s += `<circle cx="${x}" cy="${q.y}" r="4" class="prjoin"><title>Qui le frecce si uniscono e proseguono insieme verso l'attività</title></circle>`; }); }); }
@@ -3608,7 +3697,7 @@ function prEdgeAzione(p, key, cmd, val) {
 function prEdgeMenu(key, x, y) {
   const p = prCur(); if (!p) return; const [src, k] = key.split("|"), s = prAtt(p, src), U = s ? prUscite(p, s) : [], u = U[+k < 0 ? 0 : +k]; if (!u) return;
   prMenuChiudi(); PR.selEdge = key; document.querySelectorAll(".predge.on").forEach(g => g.classList.remove("on")); document.querySelectorAll(`.predge[data-predge="${CSS.escape(key)}"]`).forEach(g => g.classList.add("on"));
-  const ed = S.isEditor, t = prAtt(p, u.a), opts = v => (p.attivita || []).map(a => `<option value="${esc(a.id)}" ${a.id === v ? "selected" : ""}>${esc(a.id)} · ${esc(a.nome.slice(0, 48))}</option>`).join("");
+  const ed = prEd(), t = prAtt(p, u.a), opts = v => (p.attivita || []).map(a => `<option value="${esc(a.id)}" ${a.id === v ? "selected" : ""}>${esc(a.id)} · ${esc(a.nome.slice(0, 48))}</option>`).join("");
   const el = document.createElement("div"); el.id = "prmenu"; el.className = "prmenu wide"; el.setAttribute("role", "menu"); PR.menu = { edge: key };
   el.innerHTML = `<div class="prmh">${prIco("collega", 16)}<b>${esc(s.nome.slice(0, 30))} → ${esc((t?.nome || "").slice(0, 30))}</b></div>
     ${ed ? `<div class="prmf"><label>Etichetta<input id="pre-lab" value="${esc(u.etichetta || "")}" placeholder="sì, no, se manca un dato…"></label><button type="button" class="btn sm" data-pre="label">Salva</button></div>
@@ -3621,7 +3710,7 @@ function prEdgeMenu(key, x, y) {
   el.style.left = Math.max(6, Math.min(x, innerWidth - r.width - 6)) + "px"; el.style.top = Math.max(6, y + r.height > innerHeight - 6 ? y - r.height : y) + "px";
 }
 document.addEventListener("click", e => {
-  const b = e.target.closest?.("#prmenu [data-pre]"); if (!b || !PR.menu?.edge) return; const p = prCur(); if (!p || !S.isEditor) return;
+  const b = e.target.closest?.("#prmenu [data-pre]"); if (!b || !PR.menu?.edge) return; const p = prCur(); if (!p || !prEd()) return;
   const c = b.dataset.pre, v = { label: $("#pre-lab")?.value.trim(), dest: $("#pre-dest")?.value, orig: $("#pre-orig")?.value, dup: $("#pre-dup")?.value }[c];
   const key = PR.menu.edge; prMenuChiudi(); prEdgeAzione(p, key, c, v);
 });
@@ -3637,7 +3726,7 @@ function prCella(svg, cx, cy) {
   return { xs, ys, li, row, ry: LT[li] + row * G.LH, c: Math.max(0, Math.floor((xs - G.LW) / G.CW)), G, k };
 }
 document.addEventListener("pointerdown", e => {
-  if (S.view !== "processi" || !S.isEditor || e.button !== 0 || PR.link) return;
+  if (S.view !== "processi" || !prEd() || e.button !== 0 || PR.link) return;
   const end = e.target.closest?.(".prsvg [data-predgeend]"), port = !end && e.target.closest?.(".prsvg [data-prport]"), node = !end && !port && PR.lock === false && e.target.closest?.(".prsvg .prnode"); if (!end && !port && !node) return;
   const svg = e.target.closest("svg.prsvg");
   PR._pd = { kind: end ? "edge" : port ? "port" : "node", id: end ? end.dataset.predgeend.split("|")[0] : port ? port.dataset.prport : node.dataset.pratt, key: end?.dataset.predgeend, x0: e.clientX, y0: e.clientY, svg, g: node || end?.closest(".predge"), port: port || end, moved: false };
@@ -3736,17 +3825,17 @@ async function prGeneraIA(testo, origine, fileNome) {
       rischi: (j.rischi || []).map(r => ({ ...r, p: +r.p || 3, i: +r.i || 3, presidi: r.presidi || [], adempimenti: r.adempimenti || [], attivita: r.attivita || [], origine: [] })),
       presidi: (j.presidi || []).map(z => ({ ...z, codice: z.codice || z.id, rischi: z.rischi || [], disegno: "adeguato", risultati: [] })), valutazione: { passo: 1 }, azioni: [] };
     p.corsie.forEach(c => { if (!c.id) c.id = "c" + Math.random().toString(36).slice(2, 6); });
-    await prLIAuto(p); await S.db.doc("processi/" + p.id).set(JSON.parse(JSON.stringify(p))); PR.sel = p.id; PR.tab = "schema"; toast("Processo creato dall'IA: controlla le attività segnate «IA».");
+    await prLIAuto(p); prBanca(p); await S.db.doc("processi/" + p.id).set(JSON.parse(JSON.stringify(p))); PR.sel = p.id; PR.tab = "schema"; toast("Processo creato dall'IA: controlla le attività segnate «IA».");
   } catch (e) { toast(e.code === "not_granted" ? "Serve il consenso all'assistente IA per questa pagina." : "Non sono riuscito a ricostruire il processo: " + (e.message || e.code)); }
   PR.busy = false; render();
 }
 async function prNuovoVuoto(modello) {
-  if (modello === "esempio") { try { const r = await fetch("dati/processo_adeguata_verifica.json"); const p = await r.json(); p.id = "adeguata-verifica-" + Date.now().toString(36).slice(-4); await prLIAuto(p); await S.db.doc("processi/" + p.id).set(p); PR.sel = p.id; PR.tab = "dashboard"; render(); return; } catch (e) { toast("Modello non disponibile."); return; } }
+  if (modello === "esempio") { try { const r = await fetch("dati/processo_adeguata_verifica.json"); const p = await r.json(); p.id = "adeguata-verifica-" + Date.now().toString(36).slice(-4); await prLIAuto(p); prBanca(p); await S.db.doc("processi/" + p.id).set(p); PR.sel = p.id; PR.tab = "dashboard"; render(); return; } catch (e) { toast("Modello non disponibile."); return; } }
   const p = { id: "processo-" + Date.now().toString(36), nome: "Nuovo processo", owner: "", descrizione: "", versione: "0.1", stato: "bozza", aggiornato: oggiISO(), origine: { tipo: "zero" }, ambiti: [],
     corsie: [{ id: "c1", nome: "Prima funzione" }, { id: "c2", nome: "Seconda funzione" }], fasi: [{ id: "f1", nome: "Fase 1" }],
     attivita: [{ id: "a1", nome: "Inizio del processo", corsia: "c1", fase: "f1", tipo: "inizio", uscite: [] }, { id: "a2", nome: "Prima attività", corsia: "c1", fase: "f1", tipo: "manuale", uscite: [] }, { id: "a3", nome: "Fine", corsia: "c2", fase: "f1", tipo: "fine", uscite: [] }],
     adempimenti: [], rischi: [], presidi: [], valutazione: { passo: 1 }, azioni: [], scala: 4 };
-  try { await prLIAuto(p); await S.db.doc("processi/" + p.id).set(p); PR.sel = p.id; PR.tab = "schema"; PR.selAtt = "a2"; render(); } catch (e) { toast("Non hai i permessi per creare processi."); }
+  try { await prLIAuto(p); prBanca(p); await S.db.doc("processi/" + p.id).set(p); PR.sel = p.id; PR.tab = "schema"; PR.selAtt = "a2"; render(); } catch (e) { toast("Non hai i permessi per creare processi."); }
 }
 
 /* ---------- importazione dei risultati dei controlli (CSV / Excel) ---------- */
@@ -3782,8 +3871,17 @@ function pgProcessi() {
   const sg = prSegnali(p);
   return head + `<div class="prtop"><button type="button" class="linkbtn" data-prback="1">← Tutti i processi</button><div class="prtitle"><h2>${esc(p.nome)}</h2><span class="prchip ${p.stato === "approvato" ? "ok" : ""}">${p.stato === "approvato" ? "approvato" : "bozza"}</span><span class="prmeta">v${esc(p.versione || "0.1")} · ${esc(p.owner || "owner da indicare")} · aggiornato il ${fmtD(p.aggiornato)}${p.origine?.file ? ` · da ${esc(p.origine.file)}` : ""}</span></div>
     <div class="prtopact">${prTopAzioni(p)}</div><nav class="prtabs" role="tablist">${TABS.map(([k, l, ic]) => `<button type="button" role="tab" aria-selected="${PR.tab === k}" data-prtab="${k}">${prIco(ic, 16)}${l}${k === "dashboard" && sg.filter(x => x.liv === "ko").length ? `<span class="navbadge">${sg.filter(x => x.liv === "ko").length}</span>` : ""}</button>`).join("")}</nav></div></section>
-    <div class="wrap work">${PR.modal ? prModal(p) : ""}${prRuoliDL(p)}${prFornDL(p)}${prStorico(p)}${["dashboard", "presidi", "schema"].includes(PR.tab) ? prScadStrip(p) : ""}${PR.tab === "dashboard" ? prScadNorm(p) + prIntegrita(p, S.isEditor) + prProfiloBox(p) + prOwnerPanel(p, S.isEditor) + prEntitaBox(p, S.isEditor) : ""}${{ dashboard: prDash, schema: prSchema, adempimenti: prAdeRischi, valutazione: (q, g) => prValuta(q, g) + ((q.valutazione || {}).passo === 4 ? prApprBox(q) : ""), presidi: prPresidi, incidenti: prIncidenti }[PR.tab](p, sg)}${PR.tab === "dashboard" ? prTraccia(p) : ""}</div>`;
+    <div class="wrap work">${prBancaAvviso(p)}${PR.modal ? prModal(p) : ""}${prRuoliDL(p)}${prFornDL(p)}${prStorico(p)}${["dashboard", "presidi", "schema"].includes(PR.tab) ? prScadStrip(p) : ""}${PR.tab === "dashboard" ? prScadNorm(p) + prIntegrita(p, prEd()) + prProfiloBox(p) + prOwnerPanel(p, prEd()) + prEntitaBox(p, prEd()) : ""}${{ dashboard: prDash, schema: prSchema, adempimenti: prAdeRischi, valutazione: (q, g) => prValuta(q, g) + ((q.valutazione || {}).passo === 4 ? prApprBox(q) : ""), presidi: prPresidi, incidenti: prIncidenti }[PR.tab](p, sg)}${PR.tab === "dashboard" ? prTraccia(p) : ""}</div>`;
 }
+function prBancaAvviso(p) {
+  if (S.isEditor) return p.banca ? `<div class="prbanca sub">Processo della banca «${esc(p.banca)}»: lo modificano anche gli utenti di quella banca.</div>` : "";
+  if (prEd(p)) return S.acc ? `<div class="prbanca sub">Processo della vostra banca (${esc(accNome())}): lo modificano anche i colleghi collegati alla banca.</div>` : "";
+  return `<div class="prbanca"><span>Processo della libreria del team: si consulta ma non si modifica.${S.acc ? " Create una copia per la vostra banca e lavorate su quella." : " Collegatevi alla vostra banca (area utente) per crearne una copia modificabile."}</span>${S.acc ? `<button type="button" class="btn sm primary" data-prcopia="1">Copia per la banca ${esc(accNome())}</button>` : ""}</div>`;
+}
+document.addEventListener("click", async e => { const b = e.target.closest?.("[data-prcopia]"); if (!b || S.view !== "processi" || !S.acc) return; const p = prCur(); if (!p) return;
+  const c = JSON.parse(JSON.stringify(p)); c.id = String(p.id).slice(0, 50) + "-" + S.acc.banca.slice(0, 20) + "-" + Date.now().toString(36).slice(-4); c.banca = S.acc.banca; c.copiaDa = p.id; c.stato = "bozza"; c.aggiornato = oggiISO();
+  c.storia = [...(c.storia || []), { data: oggiISO(), cosa: `Copia per la banca ${accNome()} dal processo della libreria «${p.nome}»` }];
+  try { await S.db.doc("processi/" + c.id).set(c); PR.sel = c.id; toast("Copia creata: ora potete modificarla."); render(); } catch (er) { toast("Non riesco a creare la copia: " + (er.message || er.code || "")); } });
 function prElenco() {
   const card = p => { const sg = prSegnali(p), ko = sg.filter(x => x.liv === "ko").length, rs = (p.rischi || []).map(r => prResiduo(p, r).residuo), mx = rs.length ? Math.max(...rs) : 0, [lv, c] = prLiv(mx || 1);
     return `<button type="button" class="prcard" data-prsel="${esc(p.id)}"><span class="prcardh">${prIco("schema", 20)}<b>${esc(p.nome)}</b></span><small>${esc(p.descrizione || "")}</small>
@@ -3877,7 +3975,7 @@ function prSalvBar(p) { if (!p) return ""; const d = PR.dirty[p.id], t = PR.salv
 addEventListener("beforeunload", e => { if (Object.values(PR.dirty || {}).some(Boolean)) { e.preventDefault(); e.returnValue = ""; } });
 /* ---------- frecce dalla barra Collegamenti: partenza (trascinata o cliccata) e poi arrivo ---------- */
 function prFrecciaDa(id, k) {
-  const p = prCur(), a = p && prAtt(p, id); if (!a || !S.isEditor) return;
+  const p = prCur(), a = p && prAtt(p, id); if (!a || !prEd()) return;
   if (k === "fine") { const U = prUscite(p, a).filter(u => u.a); if (U.length) { toast("Questa attività ha già delle uscite: togli prima le frecce, poi segna la fine del percorso."); return; } a.uscite = [{ a: "", etichetta: "" }]; PR.link = null; prSalva(p, "Qui il percorso finisce."); return; }
   if (a.tipo === "fine") { toast("Un elemento «Fine» non ha frecce in uscita."); return; }
   PR.link = { from: id, et: k }; PR.selAtt = id; PR.pal = null; render(); toast("Ora clicca l'attività di arrivo (Esc per annullare).");
@@ -3929,8 +4027,8 @@ function prLIBox(p) {
   const amb = (p.ambiti || []).map(prAmbNorm), disp = (I.ambiti || []).filter(a => amb.includes(a.ambito)), li = p.legalInventory;
   if (!disp.length) return `<div class="prlibox">${prIco("norma", 18)}<div><b>Legal inventory</b><span class="sub">Per gli ambiti di questo processo (${esc(amb.map(a => a.replace("||", " › ")).join(", ") || "nessuno indicato")}) gli adempimenti dai testi non sono ancora pronti: per ora restano quelli inseriti a mano.</span></div></div>`;
   const n = disp.reduce((t, a) => t + a.n, 0), pt = disp.reduce((t, a) => t + a.punti, 0), fonti = [...new Set(disp.flatMap(a => a.fonti || []))];
-  const perSel = `<label class="prper">Perimetro <select data-prper="1" ${S.isEditor ? "" : "disabled"} aria-label="Perimetro del processo">${PERIMETRI_SITO.map(([id, nm]) => `<option value="${id}" ${(p.perimetro || "banca") === id ? "selected" : ""}>${esc(nm)}</option>`).join("")}</select></label>`;
-  return `<div class="prlibox">${prIco("norma", 18)}<div>${perSel}<b>Legal inventory · ${disp.map(a => esc(a.ambito.split("||")[1])).join(" · ")}</b><span class="sub">${li ? `Importata il ${fmtD(li.importato)}: ${li.n} adempimenti e ${li.punti} punti normativi presi dai testi vigenti; ${li.collegati} collegati da soli alle attività.` : `Pronti ${n} adempimenti e ${pt} punti normativi dai testi vigenti. Importandoli sostituiscono quelli scritti a mano e si collegano da soli alle attività.`} Fonti: ${esc(fonti.join(", "))}.</span>${(() => { const da = [...new Set(disp.flatMap(a => a.da_analizzare || []))]; return da.length ? `<details class="prest prda"><summary>Da analizzare (${da.length})</summary><ul>${da.map(x => `<li>${esc(x)}</li>`).join("")}</ul></details>` : ""; })()}</div>${S.isEditor ? `<button type="button" class="btn sm" data-prli="1">${li ? "Aggiorna" : "Importa e collega"}</button>` : ""}</div>`;
+  const perSel = `<label class="prper">Perimetro <select data-prper="1" ${prEd() ? "" : "disabled"} aria-label="Perimetro del processo">${PERIMETRI_SITO.map(([id, nm]) => `<option value="${id}" ${(p.perimetro || "banca") === id ? "selected" : ""}>${esc(nm)}</option>`).join("")}</select></label>`;
+  return `<div class="prlibox">${prIco("norma", 18)}<div>${perSel}<b>Legal inventory · ${disp.map(a => esc(a.ambito.split("||")[1])).join(" · ")}</b><span class="sub">${li ? `Importata il ${fmtD(li.importato)}: ${li.n} adempimenti e ${li.punti} punti normativi presi dai testi vigenti; ${li.collegati} collegati da soli alle attività.` : `Pronti ${n} adempimenti e ${pt} punti normativi dai testi vigenti. Importandoli sostituiscono quelli scritti a mano e si collegano da soli alle attività.`} Fonti: ${esc(fonti.join(", "))}.</span>${(() => { const da = [...new Set(disp.flatMap(a => a.da_analizzare || []))]; return da.length ? `<details class="prest prda"><summary>Da analizzare (${da.length})</summary><ul>${da.map(x => `<li>${esc(x)}</li>`).join("")}</ul></details>` : ""; })()}</div>${prEd() ? `<button type="button" class="btn sm" data-prli="1">${li ? "Aggiorna" : "Importa e collega"}</button>` : ""}</div>`;
 }
 
 /* ---------- valutazione degli adempimenti, al livello scelto (27/11/2026) ---------- */
@@ -3995,12 +4093,12 @@ function prAdeCard(p, x, ed) {
       <button type="button" class="prfopen" data-pradeopen="${esc(x.id)}" aria-expanded="${open}"><b>${esc(x.id)}</b><span class="prft2">${esc(x.titolo)}</span>${escl ? `<span class="prchip">escluso</span>` : na ? `<span class="prchip">non applicabile</span>` : RA4.valutato ? `<span class="prchip" style="color:${PR_LV4[RA4.livRes][1]};border-color:${PR_LV4[RA4.livRes][1]}" title="inerente ${PR_LV4[RA4.livIn][0]} · residuo ${PR_LV4[RA4.livRes][0]}">${RA4.fonte === "da confermare" ? "da confermare · " : ""}residuo ${PR_LV4[RA4.livRes][0]}</span>` : RA4.fonte !== "proposta" ? `<span class="prchip prered" style="color:${PR_LV4[RA4.livRes][1]};border-color:${PR_LV4[RA4.livRes][1]}">${PR_LV4[RA4.livRes][0]} · ${RA4.fonte === "ereditato" ? "da " + esc(RA4.da) : "totale"}</span>` : `<span class="prchip">da valutare</span>`}<span class="prcar"></span></button></div>
     ${open ? det + (escl ? `<p class="sub" style="margin:0">Escluso dalla valutazione. Rimetti la spunta per valutarlo.</p>` : form) : ""}</div>`;
 }
-function prLivSegRis(p, att) { const liv = prLivRis(p), nn = k => prAde(p, k).filter(x => !att || (x.attivita || []).includes(att)).length; return `<div class="prlivlab">Livello dei rischi${liv !== prLivAde(p) ? ` <small>(gli adempimenti sono al livello ${PR_LIV[prLivAde(p)][0].toLowerCase()})</small>` : ""}</div><div class="prlivseg" role="radiogroup" aria-label="Livello dei rischi">${Object.entries(PR_LIV).map(([k, [l]]) => `<button type="button" role="radio" aria-checked="${liv === k}" class="${liv === k ? "on" : ""}" data-prlivris="${k}" ${S.isEditor ? "" : "disabled"}>${l}<b>${nn(k)}</b></button>`).join("")}</div>`; }
-function prLivSeg(p, att) { const liv = prLivAde(p), nn = k => prAde(p, k).filter(x => !att || (x.attivita || []).includes(att)).length; return `<div class="prlivseg" role="radiogroup" aria-label="Livello degli adempimenti">${Object.entries(PR_LIV).map(([k, [l]]) => `<button type="button" role="radio" aria-checked="${liv === k}" class="${liv === k ? "on" : ""}" data-prliv="${k}" ${S.isEditor ? "" : "disabled"}>${l}<b>${nn(k)}</b></button>`).join("")}</div>`; }
+function prLivSegRis(p, att) { const liv = prLivRis(p), nn = k => prAde(p, k).filter(x => !att || (x.attivita || []).includes(att)).length; return `<div class="prlivlab">Livello dei rischi${liv !== prLivAde(p) ? ` <small>(gli adempimenti sono al livello ${PR_LIV[prLivAde(p)][0].toLowerCase()})</small>` : ""}</div><div class="prlivseg" role="radiogroup" aria-label="Livello dei rischi">${Object.entries(PR_LIV).map(([k, [l]]) => `<button type="button" role="radio" aria-checked="${liv === k}" class="${liv === k ? "on" : ""}" data-prlivris="${k}" ${prEd() ? "" : "disabled"}>${l}<b>${nn(k)}</b></button>`).join("")}</div>`; }
+function prLivSeg(p, att) { const liv = prLivAde(p), nn = k => prAde(p, k).filter(x => !att || (x.attivita || []).includes(att)).length; return `<div class="prlivseg" role="radiogroup" aria-label="Livello degli adempimenti">${Object.entries(PR_LIV).map(([k, [l]]) => `<button type="button" role="radio" aria-checked="${liv === k}" class="${liv === k ? "on" : ""}" data-prliv="${k}" ${prEd() ? "" : "disabled"}>${l}<b>${nn(k)}</b></button>`).join("")}</div>`; }
 
 /* ---------- schema: tela, lucchetto, vista completa per fasi, tavolozza sopra (27/11/2026) ---------- */
 function prSchema(p) {
-  const a = PR.selAtt && prAtt(p, PR.selAtt), ed = S.isEditor, comp = PR.vista === "completa";
+  const a = PR.selAtt && prAtt(p, PR.selAtt), ed = prEd(), comp = PR.vista === "completa";
   const opt = (arr, v) => arr.map(x => `<option value="${esc(x.id)}" ${x.id === v ? "selected" : ""}>${esc(x.nome)}</option>`).join("");
   const side = a ? prSideAtt(p, a, ed, opt) : PR.graf ? prSideGraf(p, ed) : "";
   let tela;
@@ -4089,7 +4187,7 @@ function prPalette(p, a, ed) {
       <div class="prrow2"><label>Data<input id="pp-td" type="date" value="${oggiISO()}"></label><label>Esito<select id="pp-to">${PR_ESITI.map(x => `<option>${x}</option>`).join("")}</select></label></div>
       <div class="prrow2"><label>Pratiche controllate<input id="pp-tc" type="number" min="0" placeholder="es. 30"></label><label>Eccezioni trovate<input id="pp-te" type="number" min="0" placeholder="es. 1"></label></div>
       <label>Note<input id="pp-tn" placeholder="es. 1 pratica senza firma del cliente"></label><button type="button" class="btn sm" data-prpa="test-new">Registra esito</button>`, "wide2")}
-      ${prCard("t-reg", "calendario", "Regole di rinnovo dei test", "", prPolCard(p, S.isEditor), "wide2")}
+      ${prCard("t-reg", "calendario", "Regole di rinnovo dei test", "", prPolCard(p, prEd()), "wide2")}
       ${prCard("t-file", "upload", "Importa da file", "", `<p class="sub">Carica i risultati dei controlli ex ante ed ex post (Excel o CSV) dalla scheda Presidi.</p><button type="button" class="btn sm" data-prtab="presidi">Importa un file</button> <a class="linkbtn" href="dati/Esempio_risultati_controlli_AV.csv" download>file di esempio</a>`)}
       ${prCard("t-ult", "calendario", "Ultimi esiti", ult.length, ult.slice(0, 8).map(r => `<div class="prpzmini"><b>${esc(r.z.codice)}</b> ${fmtD(r.data)} · <span style="color:${r.esito === "superato" ? "var(--pr-ok)" : r.esito === "non superato" ? "var(--pr-ko)" : "var(--pr-wa)"}">${esc(r.esito)}</span></div>`).join("") || `<p class="sub">Nessun esito ancora.</p>`)}</div>`;
   }
@@ -4106,7 +4204,7 @@ function prPalette(p, a, ed) {
 }
 
 function prLivSel(p, liv = prLivAde(p)) {
-  return `<div class="prliv" role="radiogroup" aria-label="Livello degli adempimenti">${Object.entries(PR_LIV).map(([k, [l, d]]) => `<button type="button" role="radio" aria-checked="${liv === k}" class="prlivb ${liv === k ? "on" : ""}" data-prliv="${k}" ${S.isEditor ? "" : "disabled"}><span class="prlivt"><b>${l}</b><span class="n">${prAde(p, k).length}</span></span><small>${d}</small></button>`).join("")}</div>`;
+  return `<div class="prliv" role="radiogroup" aria-label="Livello degli adempimenti">${Object.entries(PR_LIV).map(([k, [l, d]]) => `<button type="button" role="radio" aria-checked="${liv === k}" class="prlivb ${liv === k ? "on" : ""}" data-prliv="${k}" ${prEd() ? "" : "disabled"}><span class="prlivt"><b>${l}</b><span class="n">${prAde(p, k).length}</span></span><small>${d}</small></button>`).join("")}</div>`;
 }
 function prInserisci(p, tipo, pos = {}) {
   const A = p.attivita = p.attivita || [], base = pos.dopo ? prAtt(p, pos.dopo) : null, id = prNuovoId(A, tipo === "decisione" ? "d" : "a");
@@ -4139,7 +4237,7 @@ document.addEventListener("dragend", () => { PR._dragF = null; document.querySel
 document.addEventListener("dragover", e => { if (PR._dragF != null && e.target.closest?.(".prcanvas")) { e.preventDefault(); e.dataTransfer.dropEffect = "link"; const g = e.target.closest?.(".prnode"); document.querySelectorAll(".prnode.meta").forEach(x => x !== g && x.classList.remove("meta")); g?.classList.add("meta"); return; }
   const c = PR._drag && e.target.closest?.(".prcanvas"); if (!c) return; e.preventDefault(); e.dataTransfer.dropEffect = "copy"; prGhost(e.clientX, e.clientY); });
 document.addEventListener("drop", e => { document.body.classList.remove("prdragging"); document.querySelectorAll(".prnode.meta").forEach(x => x.classList.remove("meta"));
-  if (PR._dragF != null) { const k = PR._dragF; PR._dragF = null; const g = e.target.closest?.(".prsvg .prnode"); if (!g) return; e.preventDefault(); prFrecciaDa(g.dataset.pratt, k); return; } const c = PR._drag && e.target.closest?.(".prcanvas"); if (!c) return; e.preventDefault(); const t = PR._drag; PR._drag = null; $("#prghost")?.remove(); const p = prCur(); if (p && S.isEditor) { PR.pal = null; prDrop(p, t, e.clientX, e.clientY); }; });
+  if (PR._dragF != null) { const k = PR._dragF; PR._dragF = null; const g = e.target.closest?.(".prsvg .prnode"); if (!g) return; e.preventDefault(); prFrecciaDa(g.dataset.pratt, k); return; } const c = PR._drag && e.target.closest?.(".prcanvas"); if (!c) return; e.preventDefault(); const t = PR._drag; PR._drag = null; $("#prghost")?.remove(); const p = prCur(); if (p && prEd()) { PR.pal = null; prDrop(p, t, e.clientX, e.clientY); }; });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && PR.pal && S.view === "processi" && !$("#prmenu") && !e.target.closest?.("input,select,textarea")) { e.preventDefault(); PR.pal = null; render(); return; } if (e.key === "Escape" && PR.espanso && S.view === "processi" && !$("#prmenu") && !e.target.closest?.("input,select,textarea")) { e.preventDefault(); PR.espanso = false; render(); } });
 
 function prAzionePal(p, cmd) {
@@ -4198,7 +4296,7 @@ function prConti(p, id) {
 function prMenuChiudi() { $("#prmenu")?.remove(); PR.menu = null; PR.selEdge = null; document.querySelectorAll(".predge.on").forEach(g => g.classList.remove("on")); }
 function prMenuApri(id, x, y) {
   const p = prCur(), a = p && prAtt(p, id); if (!a) return; prMenuChiudi(); PR.menu = { id, conf: false };
-  const n = prConti(p, id), ed = S.isEditor, i = p.attivita.indexOf(a);
+  const n = prConti(p, id), ed = prEd(), i = p.attivita.indexOf(a);
   const it = (k, ico, txt, extra = "", cls = "") => `<button type="button" role="menuitem" class="prmi ${cls}" data-prm="${k}">${prIco(ico, 17)}<span>${txt}</span>${extra !== "" ? `<kbd>${extra}</kbd>` : ""}</button>`;
   const el = document.createElement("div"); el.id = "prmenu"; el.className = "prmenu"; el.setAttribute("role", "menu"); el.setAttribute("aria-label", "Azioni sull'attività " + a.nome);
   el.innerHTML = `<div class="prmh">${prIco(a.tipo in PR_IC ? a.tipo : "manuale", 16)}<b>${esc(a.nome)}</b></div>
@@ -4218,13 +4316,13 @@ document.addEventListener("click", e => {
   const k = t.dataset.prm, id = PR.menu?.id, p = prCur(); if (!p || !id) return;
   if (k === "elimina" && !PR.menu.conf) { PR.menu.conf = true; t.querySelector("span").textContent = "Conferma: elimina l'attività"; t.classList.add("conf"); return; }
   prMenuChiudi(); PR.selAtt = id; PR._scrollTo = id;
-  if (k.startsWith("corsia|")) { const a = prAtt(p, id), c = k.slice(7); if (a && S.isEditor && a.corsia !== c) { a.corsia = c; a.riga = prPosto(p, c, a.col, 0, a.id); prSalva(p, `Spostata in «${(p.corsie.find(x => x.id === c) || {}).nome}».`); } return; }
+  if (k.startsWith("corsia|")) { const a = prAtt(p, id), c = k.slice(7); if (a && prEd() && a.corsia !== c) { a.corsia = c; a.riga = prPosto(p, c, a.col, 0, a.id); prSalva(p, `Spostata in «${(p.corsie.find(x => x.id === c) || {}).nome}».`); } return; }
   if (["scheda", "adempimenti", "rischi", "presidi", "test", "collega"].includes(k)) { PR.focus = k === "scheda" ? null : k; render(); return; }
   if (k === "dopo" || k === "presidio-ea" || k === "presidio-ep") { PR.focus = k === "dopo" ? null : "presidi"; prFinto("data-pradd", k); return; }
   if (k === "su" || k === "giu") { prFinto("data-prmove", k === "su" ? "-1" : "1"); return; }
   if (k === "conf") { prFinto("data-prconf", id); return; }
   if (k === "elimina") { PR.confDel = id; prFinto("data-prdel", id); return; }
-  if (k === "duplica") { if (!S.isEditor) return; const A = p.attivita, a = prAtt(p, id), nid = prNuovoId(A, "a"); const c = JSON.parse(JSON.stringify(a)); c.id = nid; c.nome = a.nome + " (copia)"; delete c.ia; c.uscite = [{ a: "", etichetta: "", rotta: true }]; const ix = A.indexOf(a) + 1; prFissaPrima(p, ix); A.splice(ix, 0, c); c.col = prColLibera(p, c.corsia, (Number.isFinite(a.col) ? a.col : 0) + 1, c.id); PR.selAtt = nid; PR.focus = null; prSalva(p, "Attività duplicata, ancora scollegata: collegala dove serve."); return; }
+  if (k === "duplica") { if (!prEd()) return; const A = p.attivita, a = prAtt(p, id), nid = prNuovoId(A, "a"); const c = JSON.parse(JSON.stringify(a)); c.id = nid; c.nome = a.nome + " (copia)"; delete c.ia; c.uscite = [{ a: "", etichetta: "", rotta: true }]; const ix = A.indexOf(a) + 1; prFissaPrima(p, ix); A.splice(ix, 0, c); c.col = prColLibera(p, c.corsia, (Number.isFinite(a.col) ? a.col : 0) + 1, c.id); PR.selAtt = nid; PR.focus = null; prSalva(p, "Attività duplicata, ancora scollegata: collegala dove serve."); return; }
 });
 document.addEventListener("contextmenu", e => { const g = S.view === "processi" && e.target.closest(".prsvg .prnode"); if (!g) return; e.preventDefault(); prMenuApri(g.dataset.pratt, e.clientX, e.clientY); });
 document.addEventListener("keydown", e => {
@@ -4266,7 +4364,7 @@ function prSideAtt(p, a, ed, opt) {
     <div class="prfbody">${body}</div></div>`;
 }
 function prAdeRischi(p) {
-  const ed = S.isEditor, nA = PR.chk.adempimenti.size, nR = PR.chk.rischi.size, att = id => prAtt(p, id)?.nome || id;
+  const ed = prEd(), nA = PR.chk.adempimenti.size, nR = PR.chk.rischi.size, att = id => prAtt(p, id)?.nome || id;
   const liv = prLivAde(p), AV = prAde(p, liv), groups = [...new Set((p.adempimenti || []).map(prMacro))];
   const attChips = v => (v.attivita || []).length ? v.attivita.map(x => `<span class="prchip">${esc(att(x))}</span>`).join("") : `<span class="prchip ko">scoperto</span>`;
   let righe;
@@ -4296,7 +4394,7 @@ function prAdeRischi(p) {
   return tabA + tabR;
 }
 function prValuta(p) {
-  const v = p.valutazione = p.valutazione || { passo: 1 }, ed = S.isEditor, P = v.passo || 1;
+  const v = p.valutazione = p.valutazione || { passo: 1 }, ed = prEd(), P = v.passo || 1;
   const steps = ["Rischio inerente", "Presidi", "Rischio residuo", "Giudizio e azioni"];
   const nav = `<ol class="prsteps">${steps.map((s, i) => `<li class="${i + 1 === P ? "on" : i + 1 < P ? "done" : ""}"><button type="button" data-prpasso="${i + 1}"><span>${i + 1}</span>${s}</button></li>`).join("")}</ol>`;
   let body = "";
@@ -4325,7 +4423,7 @@ function prValuta(p) {
 }
 const prScala = (key, v, ed, lab) => `<div class="prscala">${[1, 2, 3, 4].map(n => `<button type="button" class="${n === v ? "on" : ""}" data-prscala="${esc(key)}|${n}" ${ed ? "" : "disabled"} title="${esc(lab[n - 1])}">${n}</button>`).join("")}<small>${esc(lab[(v || 1) - 1])}</small></div>`;
 function prPresidi(p) {
-  const ed = S.isEditor, I = PR.imp;
+  const ed = prEd(), I = PR.imp;
   const imp = I ? `<div class="panel primp"><h2>${prIco("upload", 18)} Anteprima importazione · ${esc(I.file)}</h2><p class="sub">${I.ok.length} righe abbinate a un presidio${I.ko.length ? `, ${I.ko.length} da abbinare a mano` : ""}. Gli esiti «non superato» aprono un'azione correttiva.</p>
       <div class="tbl flat"><table class="prtbl"><thead><tr><th>Data</th><th>Presidio</th><th>Campione</th><th>Eccezioni</th><th>Esito</th><th>Note</th></tr></thead><tbody>${[...I.ok, ...I.ko].map((x, i) => `<tr><td>${fmtD(x.data)}</td><td>${x.pz && I.ok.includes(x) ? `<b>${esc(x.codice)}</b>` : `<select data-primpabb="${i - I.ok.length}"><option value="">${esc(x.codice || "?")} – scegli il presidio</option>${p.presidi.map(z => `<option value="${esc(z.id)}" ${x.pz === z.id ? "selected" : ""}>${esc(z.codice + " " + z.nome)}</option>`).join("")}</select>`}</td><td>${x.campione}</td><td>${x.eccezioni}</td><td>${esc(x.esito)}</td><td class="cosa">${esc(x.note)}</td></tr>`).join("")}</tbody></table></div>
       <div class="prrow"><button type="button" class="btn" data-primpok="1">Importa ${I.ok.length + I.ko.filter(x => x.pz).length} risultati</button><button type="button" class="btn sm" data-primpno="1">Annulla</button></div></div>` : "";
@@ -4374,12 +4472,12 @@ document.addEventListener("click", async e => {
   if (d.pratt != null) { prMenuChiudi(); if (d.pratt && t.closest(".prsvg")) { PR.selAtt = d.pratt; PR._scrollTo = d.pratt; PR.focus = PR.focus || "adempimenti"; render(); setTimeout(() => $(".prschema .prside")?.scrollIntoView({ block: "nearest", behavior: "smooth" }), 60); return; } PR.selAtt = d.pratt || null; PR.focus = null; render(); return; }
   if (d.prgo) { const [k, id] = d.prgo.split("|"); if (k === "attivita") { PR.tab = "schema"; PR.selAtt = id; PR.focus = null; } else PR.tab = ["presidi", "schema", "valutazione", "incidenti", "dashboard"].includes(k) ? k : "adempimenti"; render(); return; }
   if (d.prpasso) { p.valutazione = { ...(p.valutazione || {}), passo: +d.prpasso }; render(); return; }
-  if (!S.isEditor) { toast("Solo il team può modificare i processi."); return; }
+  if (!prEd()) { toast("Solo il team può modificare i processi."); return; }
   if (d.prundo) { prAnnulla(); return; }
   if (d.prlinkno) { PR.link = null; render(); return; }
   if (d.prsalva) { prSalvaOra(); return; }
-  if (d.prfreccia != null) { if (!S.isEditor) return; PR.link = { from: null, et: d.prfreccia }; PR.pal = null; render(); toast(d.prfreccia === "fine" ? "Clicca l'attività dove finisce il percorso." : "Clicca l'attività di partenza, poi quella di arrivo."); return; }
-  if (d.prign || d.prunign) { if (!S.isEditor) return; const [k, id] = (d.prign || d.prunign).split("|"), a = prAtt(p, id); if (!a) return; const s0 = new Set(a.ignora || []); d.prign ? s0.add(k) : s0.delete(k); a.ignora = [...s0]; prSalva(p, d.prign ? "Errore forzato: non viene più segnalato." : "Errore ripristinato."); return; }
+  if (d.prfreccia != null) { if (!prEd()) return; PR.link = { from: null, et: d.prfreccia }; PR.pal = null; render(); toast(d.prfreccia === "fine" ? "Clicca l'attività dove finisce il percorso." : "Clicca l'attività di partenza, poi quella di arrivo."); return; }
+  if (d.prign || d.prunign) { if (!prEd()) return; const [k, id] = (d.prign || d.prunign).split("|"), a = prAtt(p, id); if (!a) return; const s0 = new Set(a.ignora || []); d.prign ? s0.add(k) : s0.delete(k); a.ignora = [...s0]; prSalva(p, d.prign ? "Errore forzato: non viene più segnalato." : "Errore ripristinato."); return; }
   if (d.prerr) { const [k, id] = d.prerr.split("|"); PR.selAtt = id; PR._scrollTo = null; PR.pal = "flussi"; PR.pf.add("f-link"); PR._linkDa = k === "out" ? id : null; PR._linkA = k === "in" ? id : null; prMenuChiudi(); render(); setTimeout(() => $(".prpop")?.scrollIntoView({ block: "nearest", behavior: "smooth" }), 60); return; }
   if (d.prli) { prLIImporta(p); return; }
   if (d.prvallv) { const [vid, i] = d.prvallv.split("|"), [rp, ri] = PR_LV4PI[+i]; prValSet(p, vid, { rp, ri, esito: "", daConf: false }, `${vid}: rischio inerente ${PR_LV4[+i][0]}.`); return; }
@@ -4425,7 +4523,7 @@ document.addEventListener("change", e => {
   if (t.id === "pr-imp" && t.files[0]) { prImporta(t.files[0]); t.value = ""; return; }
   if (d.prchk) { t.checked ? PR.chk[d.prchk].add(t.value) : PR.chk[d.prchk].delete(t.value); render(); return; }
   if (d.primpabb != null) { const x = PR.imp?.ko[+d.primpabb]; if (x) x.pz = t.value || undefined; render(); return; }
-  if (!S.isEditor) return;
+  if (!prEd()) return;
   if (d.prf) { const a = prAtt(p, PR.selAtt); if (!a) return; if (d.prf === "uscite") a.uscite = t.value.split(",").map(s => s.trim()).filter(Boolean).map(s => { const [x, ...l] = s.split(":"); return { a: x.trim(), etichetta: l.join(":").trim() }; }); else a[d.prf] = t.value; if (d.prf === "corsia") a.riga = prPosto(p, a.corsia, a.col, a.riga || 0, a.id); prSalva(p); return; }
   if (d.prauto) { PR.auto = t.checked; try { localStorage.setItem("vp_pr_auto", t.checked ? "1" : "0"); } catch (er) {} if (t.checked && PR.dirty[p.id]) prSalvaOra("Salvataggio automatico attivo: modifiche salvate."); else { toast(t.checked ? "Salvataggio automatico attivo." : "Salvataggio automatico spento: usa «Salva»."); render(); } return; }
   if (d.prvalna) { prValSet(p, d.prvalna, { esito: t.checked ? "non applicabile" : "" }, t.checked ? `${d.prvalna}: non applicabile.` : `${d.prvalna}: di nuovo da valutare.`); return; }
@@ -4699,7 +4797,7 @@ document.addEventListener("click", e => {
 });
 document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches?.("g[data-prgraf]")) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent("click", { bubbles: true })); } });
 document.addEventListener("change", e => {
-  const t = e.target; if (!t.dataset?.prgc || !S.isEditor) return; const p = prCur(); if (!p) return;
+  const t = e.target; if (!t.dataset?.prgc || !prEd()) return; const p = prCur(); if (!p) return;
   const k = t.dataset.prgc, C = prGrCfg(p);
   if (t.type === "checkbox") C[k] = t.checked; else if (k === "tollerato") { const v = Math.max(1, Math.min(25, parseFloat(String(t.value).replace(",", ".")) || 9)); C[k] = v; } else C[k] = t.value;
   p.grafRischio = C; PR.graf = true; prSalva(p, "Impostazioni del grafico salvate.");
@@ -4761,8 +4859,8 @@ document.addEventListener("click", e => {
   const p = prCur(); if (!p) return; const d = t.dataset;
   if (d.prstopen) { PR.stOpen = !prStAperto(); render(); return; }
   if (d.prropen) { PR.risOpen = PR.risOpen === d.prropen ? null : d.prropen; render(); return; }
-  if (d.prpzopen) { PR.pzOpen = PR.pzOpen === d.prpzopen ? null : d.prpzopen; const z = (p.presidi || []).find(x => x.id === d.prpzopen); if (z?.nuovo && S.isEditor) { delete z.nuovo; prSalva(p); return; } render(); return; }
-  if (!S.isEditor) return;
+  if (d.prpzopen) { PR.pzOpen = PR.pzOpen === d.prpzopen ? null : d.prpzopen; const z = (p.presidi || []).find(x => x.id === d.prpzopen); if (z?.nuovo && prEd()) { delete z.nuovo; prSalva(p); return; } render(); return; }
+  if (!prEd()) return;
   if (d.prrset) { const [id, k, v] = d.prrset.split("|"), r = (p.rischi || []).find(x => x.id === id); if (!r) return; r[k] = +v; r.valData = oggiISO(); prSalva(p, `${id}: ${PR_PI[k][0].toLowerCase()} ${v}, residuo ${prResiduo(p, r).residuo}.`); return; }
   if (d.przset) { const [id, k, v] = d.przset.split("|"), z = (p.presidi || []).find(x => x.id === id); if (!z) return; z[k] = v; z.valData = oggiISO(); prSalva(p, `${z.codice}: disegno ${v}.`); return; }
   if (d.prtesito) { const [id, esito] = d.prtesito.split("|"), z = (p.presidi || []).find(x => x.id === id), box = t.closest("[data-prtform]"); if (!z || !box) return;
@@ -4772,7 +4870,7 @@ document.addEventListener("click", e => {
   if (d.prtdel) { if (PR.tdel !== d.prtdel) { PR.tdel = d.prtdel; render(); return; } PR.tdel = null; const [id, i] = d.prtdel.split("|"), z = (p.presidi || []).find(x => x.id === id); if (!z) return; z.risultati = (z.risultati || []).filter((_, k) => k !== +i); prSalva(p, `${z.codice}: test eliminato.`); return; }
 });
 document.addEventListener("change", e => {
-  const t = e.target, d = t.dataset || {}; if (!(d.prrchk || d.prrpz || d.prrnote || d.przf || d.prstda) || S.view !== "processi" || !S.isEditor) return;
+  const t = e.target, d = t.dataset || {}; if (!(d.prrchk || d.prrpz || d.prrnote || d.przf || d.prstda) || S.view !== "processi" || !prEd()) return;
   const p = prCur(); if (!p) return;
   if (d.prstda) { p.valutazione = { ...(p.valutazione || {}), aperta: t.value }; prSalva(p, "Data di apertura della valutazione salvata."); return; }
   if (d.prrchk) { const r = (p.rischi || []).find(x => x.id === d.prrchk); if (!r) return; r.escluso = !t.checked; prSalva(p, t.checked ? `${r.id} da valutare.` : `${r.id} escluso dalla valutazione.`); return; }
@@ -4803,7 +4901,7 @@ function prStorico(p) {
   const nNorme = ev.filter(x => x.tipo === "norma").length, open = prStAperto(), ICO = { norma: "norma", li: "norma", ade: "adempimento", nota: "modifica", lavoro: "modifica", test: "test", evento: "rischio" };
   return `<div class="prstorico ${open ? "open" : ""}"><button type="button" class="prsth" data-prstopen="1" aria-expanded="${open}">${prIco("norma", 16)}<b>Storico degli aggiornamenti</b><span class="sub">dal ${fmtD(da)} · ${nTot} voci</span>${nNorme ? `<span class="navbadge" title="normative nuove negli ambiti del processo">${nNorme}</span>` : ""}<span class="prcar" aria-hidden="true"></span></button>
     ${open ? `<div class="prstfil">${[["tutto", "Tutto"], ["normative", "Normative"], ["lavoro", "Lavoro sul processo"], ["ra", "Risk assessment"]].map(([k, l]) => `<button type="button" class="${F === k ? "on" : ""}" data-prstfil="${k}">${l}</button>`).join("")}<button type="button" class="linkbtn" data-prstreg="1">Registro completo delle modifiche →</button></div>${F === "ra" ? `<div class="sub prraalt">${PR.raDoc ? `${ev.length} risk assessment sugli ambiti del processo` : "Carico i risk assessment…"} · <button type="button" class="linkbtn" data-praltri="1">${PR.raAltri ? "solo gli ambiti del processo" : "mostra anche gli altri ambiti"}</button></div>` : ""}<div class="prstl" tabindex="0" aria-label="Storico degli aggiornamenti">${ev.length ? ev.map(x => x.tipo === "ra" ? prRaStoricoRiga(x) : `<div class="prsti ${x.tipo}" title="${esc(x.desc || x.t)}"><span class="prstd">${fmtD(x.data)}</span>${prIco(ICO[x.tipo] || "norma", 14)}<span class="prstt">${x.tipo === "norma" ? `<span class="prchip info">normativa aggiunta</span> ` : x.tipo === "test" ? `<span class="prchip ${x.ko ? "ko" : ""}">test</span> ` : x.tipo === "evento" ? `<span class="prchip ${x.ko ? "ko" : ""}">evento</span> ` : ""}${esc(x.t)}${x.sub ? ` <small>· ${esc(x.sub)}</small>` : ""}${x.scad ? ` <small class="prko">· scadenza ${fmtD(x.scad)}</small>` : ""}</span></div>`).join("") : `<p class="sub" style="margin:6px 0">Nessuna normativa nuova negli ambiti di questo processo da quando è aperta la valutazione.</p>`}</div>
-      <div class="prstf"><span class="sub">Ambiti seguiti: ${esc([...amb].map(a => a.split("||")[1]).join(", ") || "nessuno")}</span>${S.isEditor ? `<label class="sub">Valutazione aperta il <input type="date" data-prstda="1" value="${esc(p.valutazione?.aperta || da)}"></label>` : ""}</div>` : ""}</div>`;
+      <div class="prstf"><span class="sub">Ambiti seguiti: ${esc([...amb].map(a => a.split("||")[1]).join(", ") || "nessuno")}</span>${prEd() ? `<label class="sub">Valutazione aperta il <input type="date" data-prstda="1" value="${esc(p.valutazione?.aperta || da)}"></label>` : ""}</div>` : ""}</div>`;
 }
 
 
@@ -4848,7 +4946,7 @@ document.addEventListener("click", e => {
   const t = e.target.closest?.("[data-praropen],[data-prarset],[data-prarpz],[data-prarcrea]"); if (!t || S.view !== "processi") return;
   const p = prCur(); if (!p) return; const d = t.dataset;
   if (d.praropen) { PR.arOpen = PR.arOpen === d.praropen ? null : d.praropen; render(); return; }
-  if (!S.isEditor) return;
+  if (!prEd()) return;
   if (d.prarset) { const [vid, k, n] = d.prarset.split("|"); const all = Object.keys(PR_LIV).flatMap(L => prAde(p, L)), cur = prAdeRischio(p, all.find(y => y.id === vid) || { id: vid }); prValSet(p, vid, { rp: cur.rp, ri: cur.ri, [k]: +n, esito: prVal(p, vid).esito === "non applicabile" ? "non applicabile" : "", daConf: false }, `${vid}: rischio aggiornato.`); return; }
   if (d.prarpz) { const [vid, zid] = d.prarpz.split("|"), v = prVal(p, vid); prValSet(p, vid, { presidi: (v.presidi || []).filter(z => z !== zid) }, `${vid}: presidio tolto.`); return; }
   if (d.prarcrea) { const vid = d.prarcrea, box = t.closest("[data-prarnew]"); if (!box) return; const val = n => box.querySelector(`[name="${n}"]`)?.value?.trim() || "";
@@ -4858,7 +4956,7 @@ document.addEventListener("click", e => {
     const v = prVal(p, vid); prValSet(p, vid, { presidi: [...new Set([...(v.presidi || []), id])] }, `Presidio ${id} creato e associato a ${vid}.`); return; }
 });
 document.addEventListener("change", e => {
-  const t = e.target; if (!t.dataset?.prarsel || !t.value || S.view !== "processi" || !S.isEditor) return; const p = prCur(); if (!p) return;
+  const t = e.target; if (!t.dataset?.prarsel || !t.value || S.view !== "processi" || !prEd()) return; const p = prCur(); if (!p) return;
   const vid = t.dataset.prarsel, v = prVal(p, vid); prValSet(p, vid, { presidi: [...new Set([...(v.presidi || []), t.value])] }, `${vid}: presidio associato.`);
 });
 
@@ -4905,8 +5003,8 @@ function prPolCard(p, ed) {
     <table class="prtt prpol"><tbody>${PR_TPOL_L.map(([k, l]) => `<tr><td>${l}</td><td><input type="number" min="1" max="60" data-prpol="${k}" value="${P[k]}" ${dis}> mesi</td></tr>`).join("")}<tr><td>Avviso «in scadenza» prima della data</td><td><input type="number" min="0" max="120" data-prpol="preavviso" value="${P.preavviso}" ${dis}> giorni</td></tr></tbody></table>
     ${ed ? `<button type="button" class="linkbtn" data-prpolreset="1">Torna ai valori consigliati</button>` : ""}`;
 }
-document.addEventListener("change", e => { const t = e.target; if (!t.dataset?.prpol || !S.isEditor || S.view !== "processi") return; const p = prCur(); if (!p) return; const v = Math.max(0, Math.min(120, parseInt(t.value, 10) || 0)); p.politicaTest = { ...(p.politicaTest || {}), [t.dataset.prpol]: v }; prSalva(p, "Regola di rinnovo dei test salvata."); });
-document.addEventListener("click", e => { if (!e.target.closest?.("[data-prpolreset]") || !S.isEditor) return; const p = prCur(); if (!p) return; delete p.politicaTest; prSalva(p, "Regole di rinnovo dei test riportate ai valori consigliati."); });
+document.addEventListener("change", e => { const t = e.target; if (!t.dataset?.prpol || !prEd() || S.view !== "processi") return; const p = prCur(); if (!p) return; const v = Math.max(0, Math.min(120, parseInt(t.value, 10) || 0)); p.politicaTest = { ...(p.politicaTest || {}), [t.dataset.prpol]: v }; prSalva(p, "Regola di rinnovo dei test salvata."); });
+document.addEventListener("click", e => { if (!e.target.closest?.("[data-prpolreset]") || !prEd()) return; const p = prCur(); if (!p) return; delete p.politicaTest; prSalva(p, "Regole di rinnovo dei test riportate ai valori consigliati."); });
 
 
 /* ---------- le scadenze dei test più importanti, in orizzontale ---------- */
@@ -4971,7 +5069,7 @@ function prOwnerPanel(p, ed) {
     ${prRuoliDL(p)}</div>`;
 }
 document.addEventListener("change", e => {
-  const t = e.target, d = t.dataset || {}; if (!(d.prown || d.praz) || !S.isEditor || S.view !== "processi") return; const p = prCur(); if (!p) return; const v = String(t.value || "").trim();
+  const t = e.target, d = t.dataset || {}; if (!(d.prown || d.praz) || !prEd() || S.view !== "processi") return; const p = prCur(); if (!p) return; const v = String(t.value || "").trim();
   if (d.praz) { const [id, k] = d.praz.split("|"), a = (p.azioni || []).find(x => x.id === id); if (!a) return; a[k] = v; prSalva(p, k === "chi" ? "Responsabile dell'azione salvato." : "Scadenza dell'azione salvata."); return; }
   const i0 = d.prown.indexOf("|"), kind = d.prown.slice(0, i0), key = d.prown.slice(i0 + 1);
   if (kind === "proc") { p[key] = v; prSalva(p, key === "owner" ? "Owner del processo salvato." : "Sostituto salvato."); return; }
@@ -5039,7 +5137,7 @@ function prMatriceBox(p, x, ed) {
       <tr class="prmattot"><td>Totale</td><td style="color:${colI(M.livIn)}">${lab(M.livIn)}</td><td style="color:${colI(M.livRes)}">${lab(M.livRes)}</td><td>${f1(M.rp)}</td><td>${f1(M.ri)}</td><td>100%</td></tr></tbody></table></details>
     ${ed && !uguale ? `<button type="button" class="btn sm" data-prmatusa="${esc(x.id)}">Usa come valutazione di ${esc(x.id)}</button>${R.valutato ? ` <small class="sub">ora è ${PR_LV4[R.livIn][0]} (P ${R.rp} × I ${R.ri}), scelto a mano</small>` : ""}` : uguale ? `<small class="sub">La valutazione di ${esc(x.id)} coincide con il totale.</small>` : ""}</div>`;
 }
-document.addEventListener("click", e => { const b = e.target.closest?.("[data-prmatusa]"); if (!b || !S.isEditor || S.view !== "processi") return; const p = prCur(); if (!p) return;
+document.addEventListener("click", e => { const b = e.target.closest?.("[data-prmatusa]"); if (!b || !prEd() || S.view !== "processi") return; const p = prCur(); if (!p) return;
   const x = prAde(p).find(y => y.id === b.dataset.prmatusa) || [..."sintetico standard analitico".split(" ")].flatMap(k => prAde(p, k)).find(y => y.id === b.dataset.prmatusa); const M = x && prMatrice(p, x); if (!M || !M.n) return;
   const T = prPIdaTot(M); prValSet(p, x.id, { esito: "", daConf: false, rp: T[2], ri: T[1], note: (prVal(p, x.id).note ? prVal(p, x.id).note + "\n" : "") + `Calcolata dai livelli sotto (${M.n} su ${M.tot}): P ${f1(M.rp)} × I ${f1(M.ri)}, residuo medio ${f1(M.livRes)}.` }, `${x.id}: valutazione totale applicata.`); });
 
@@ -5110,7 +5208,7 @@ document.addEventListener("change", e => { const t = e.target, d = t.dataset || 
   if (d.prdivsel) { (PR.modal.ass = PR.modal.ass || {})[d.prdivsel] = t.value; return; }
   if (d.prdivnome != null) { (PR.modal.nomi = PR.modal.nomi || [])[+d.prdivnome] = t.value; return; } });
 document.addEventListener("input", e => { const d = e.target.dataset || {}; if (PR.modal?.div && d.prdivnome != null) (PR.modal.nomi = PR.modal.nomi || [])[+d.prdivnome] = e.target.value; });
-document.addEventListener("click", e => { const b = e.target.closest?.("[data-prdividi],[data-prdivok],[data-prdivrip],[data-prdivman]"); if (!b || S.view !== "processi" || !S.isEditor) return; const p = prCur(); if (!p) return;
+document.addEventListener("click", e => { const b = e.target.closest?.("[data-prdividi],[data-prdivok],[data-prdivrip],[data-prdivman]"); if (!b || S.view !== "processi" || !prEd()) return; const p = prCur(); if (!p) return;
   if (b.dataset.prdividi) { const k = b.dataset.prdividi; if (PR.chk[k].size !== 1) return; PR.modal = { kind: k, div: [...PR.chk[k]][0], n: 2 }; render(); setTimeout(() => document.querySelector(".prdiv")?.scrollIntoView({ block: "start", behavior: "smooth" }), 60); return; }
   if (b.dataset.prdivrip) { prRipristina(p); return; }
   if (b.dataset.prdivman) { PR.modal.manuale = true; render(); return; }
@@ -5244,12 +5342,12 @@ async function prVersione(id, doc) { const k = id + "--" + oggiISO(); if (PR._ve
 
 function prCarica() {
   if (PR._sub || !S.db) return; PR._sub = true; try { prMemCarica(); } catch (e) {} try { prUtentiCarica(); } catch (e) {}
-  S.db.collection("processi").onSnapshot(s => { PR._memIdx = {}; const loc = Object.fromEntries((PR.lista || []).map(x => [x.id, x]));
+  PR._unsub = S.db.collection("processi").onSnapshot(s => { PR._memIdx = {}; const loc = Object.fromEntries((PR.lista || []).map(x => [x.id, x]));
     PR.lista = s.docs.map(d => { const o = prCl(d.data()); delete o.id; return { ...o, id: d.id }; }).map(x => { const l = loc[x.id], rs = JSON.stringify({ ...x, id: undefined });
       if (l && prPendente(x.id)) { const base = PR.sync[x.id] ? JSON.parse(PR.sync[x.id]) : x; PR.sync[x.id] = rs; const m = prMerge3(base, prCl(l), x); prDopoFusione(m); m.id = x.id; prOrig(m, rs); return m; }
       PR.sync[x.id] = rs; prScala4(x);   // conversione solo qui: si salva con la prossima modifica vera, così non scrivono tutti insieme
       prMaterializza(x); PR.base[x.id] = JSON.stringify(x); return prOrig(x, rs); })
-      .sort((a, b) => String(a.nome).localeCompare(String(b.nome)));
+      .filter(prVisibile).sort((a, b) => String(a.nome).localeCompare(String(b.nome)));
     PR.caricati = true; if (S.view === "processi") render(); },
     () => { PR.caricati = true; if (S.view === "processi") render(); });
 }
@@ -5299,7 +5397,7 @@ function prPropBox(p, vid, ed) {
   return `<div class="prprop ${dis ? "dis" : ""}"><div class="prvl">Chi l'ha valutato ${stato}${dis ? ` <span class="prchip ko">valutatori in disaccordo</span>` : ""}</div>
     ${P.map(([uid, x]) => `<div class="prpropr"><span>${esc(x.firma || (uid === io ? "tu" : "un collega"))}${x.ruolo ? ` <small>${esc(x.ruolo)}</small>` : ""}</span><span>${lv(x)}</span><small>${fmtD(x.data)}${x.note ? " · " + esc(x.note.slice(0, 120)) : ""}</small>${ed && uid !== io && !(v.stato === "approvata" && v.propostaScelta === uid) ? `<button type="button" class="btn sm" data-prappr="${esc(vid)}|${esc(uid)}">Approva questa</button>` : uid === io && ed ? `<small class="sub">la tua: serve un collega per approvarla</small>` : ""}</div>`).join("")}</div>`;
 }
-document.addEventListener("click", e => { const b = e.target.closest?.("[data-prappr]"); if (!b || !S.isEditor || S.view !== "processi") return; const p = prCur(); if (!p) return;
+document.addEventListener("click", e => { const b = e.target.closest?.("[data-prappr]"); if (!b || !prEd() || S.view !== "processi") return; const p = prCur(); if (!p) return;
   const [vid, uid] = b.dataset.prappr.split("|"), v = prVal(p, vid), x = (v.proposte || {})[uid]; if (!x) return;
   if (uid === prChi().uid) { toast("Non puoi approvare la tua valutazione: serve un'altra persona (quattro occhi)."); return; }
   const rec = { ...v, rp: x.rp, ri: x.ri, stato: "approvata", approvatoDa: prChi(), approvatoIl: oggiISO(), propostaScelta: uid, data: oggiISO() };
@@ -5311,7 +5409,7 @@ function prProfiloBox(p) {
   const c = prChi(), u = PR.utenti[PR.me.id] || {};
   if (!PR.me.id) return `<div class="panel prprof"><b>${prIco("persona", 16)} Il mio profilo</b> <span class="sub">Accedi con il tuo account per firmare le modifiche: senza accesso il sito non sa chi sei.</span></div>`;
   return `<div class="panel prprof"><b>${prIco("persona", 16)} Il mio profilo</b><span class="sub">Serve per sapere chi ha valutato, testato e approvato. Vale per tutti i processi.</span>
-    <div class="prrow2"><label>Come firmi<input data-prme="firma" value="${esc(u.firma || "")}" placeholder="es. G. Ferri" ${S.isEditor ? "" : "disabled"}></label><label>Il tuo ruolo (funzione)<input list="prruoli" data-prme="ruolo" value="${esc(u.ruolo || "")}" placeholder="es. Funzione Antiriciclaggio" ${S.isEditor ? "" : "disabled"}></label></div>
+    <div class="prrow2"><label>Come firmi<input data-prme="firma" value="${esc(u.firma || "")}" placeholder="es. G. Ferri" ${prEd() ? "" : "disabled"}></label><label>Il tuo ruolo (funzione)<input list="prruoli" data-prme="ruolo" value="${esc(u.ruolo || "")}" placeholder="es. Funzione Antiriciclaggio" ${prEd() ? "" : "disabled"}></label></div>
     ${c.ruolo ? "" : `<small class="prko">Senza ruolo il sito non può controllare se un test è indipendente.</small>`}</div>`;
 }
 document.addEventListener("change", e => { const t = e.target, k = t.dataset?.prme; if (!k || !PR.me.id || !S.db) return;
@@ -5325,7 +5423,7 @@ function prEntitaBox(p, ed) {
     ${prAml(p) ? `<div><div class="prvl">Esponente responsabile per l'antiriciclaggio</div><div class="prtrow"><input data-prent="esponenteAml.nome" value="${esc(E.nome || "")}" placeholder="consigliere" ${dis}><label class="prvl">Accettazione<input type="date" data-prent="esponenteAml.accettato" value="${esc(E.accettato || "")}" ${dis}></label><label class="prvl">Comunicato (Or.So.)<input type="date" data-prent="esponenteAml.comunicato" value="${esc(E.comunicato || "")}" ${dis}></label></div>
       ${giorni == null ? `<small class="sub">Nomina e cambi si comunicano alla Banca d'Italia entro 20 giorni dall'accettazione (provvedimento del 16/6/2026).</small>` : giorni > 20 ? `<small class="prko">${E.comunicato ? "Comunicato" : "Non ancora comunicato"} dopo ${giorni} giorni: il termine è 20.</small>` : `<small class="sub">${E.comunicato ? `Comunicato in ${giorni} giorni.` : `Restano ${20 - giorni} giorni per comunicarlo.`}</small>`}</div>` : ""}</div></div>`;
 }
-document.addEventListener("change", e => { const t = e.target, k = t.dataset?.prent; if (!k || !S.isEditor || S.view !== "processi") return; const p = prCur(); if (!p) return; const v = String(t.value || "").trim();
+document.addEventListener("change", e => { const t = e.target, k = t.dataset?.prent; if (!k || !prEd() || S.view !== "processi") return; const p = prCur(); if (!p) return; const v = String(t.value || "").trim();
   if (k === "entita") { if (v === (p.entita || "")) return; p.entita = v || undefined; if (!v) delete p.entita; PR._memIdx = {}; prSalva(p, `Entità: ${v || "la banca"}. Da ora la memoria condivisa è quella di questa entità.`); return; }
   const [o, f] = k.split("."); p[o] = { ...(p[o] || {}), [f]: v }; prSalva(p, "Esponente responsabile AML salvato."); });
 
@@ -5350,9 +5448,9 @@ function prPulisciAtt(p, del) { const nome = prAtt(p, del)?.nome || del, orf = [
   (p.rischi || []).forEach(r => { if ((r.attivita || []).includes(del)) r.attivita = r.attivita.filter(a => a !== del); });
   (p.adempimenti || []).forEach(a => { if ((a.attivita || []).includes(del)) a.attivita = a.attivita.filter(x => x !== del); });
   return orf; }
-document.addEventListener("change", e => { const t = e.target, id = t.dataset?.prfixatt; if (!id || !t.value || !S.isEditor) return; const p = prCur(), z = p?.presidi.find(x => x.id === id); if (!z) return;
+document.addEventListener("change", e => { const t = e.target, id = t.dataset?.prfixatt; if (!id || !t.value || !prEd()) return; const p = prCur(), z = p?.presidi.find(x => x.id === id); if (!z) return;
   z.attivita = t.value; delete z.attivitaPersa; prSalva(p, `${z.codice} ricollegato a «${prAtt(p, t.value)?.nome}».`); });
-document.addEventListener("click", e => { const b = e.target.closest?.("[data-prfixref],[data-prfixlink]"); if (!b || !S.isEditor || S.view !== "processi") return; const p = prCur(); if (!p) return;
+document.addEventListener("click", e => { const b = e.target.closest?.("[data-prfixref],[data-prfixlink]"); if (!b || !prEd() || S.view !== "processi") return; const p = prCur(); if (!p) return;
   const A = new Set(p.attivita.map(a => a.id)), Z = new Set(p.presidi.map(z => z.id)), R = new Set(p.rischi.map(r => r.id));
   if (b.dataset.prfixref) { p.rischi.forEach(r => r.attivita = (r.attivita || []).filter(a => A.has(a))); p.adempimenti.forEach(a => a.attivita = (a.attivita || []).filter(x => A.has(x))); prSalva(p, "Riferimenti ad attività cancellate tolti."); return; }
   p.rischi.forEach(r => { r.presidi = (r.presidi || []).filter(z => Z.has(z)); });
@@ -5373,7 +5471,7 @@ function prIncScad(x) {                                   // scadenze delle noti
 }
 const prFmtDT = s => s ? new Date(s).toLocaleString("it-IT", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "—";
 function prIncidenti(p) {
-  const ed = S.isEditor, dis = ed ? "" : "disabled", I = [...(p.incidenti || [])].sort((a, b) => String(b.rilevato).localeCompare(String(a.rilevato)));
+  const ed = prEd(), dis = ed ? "" : "disabled", I = [...(p.incidenti || [])].sort((a, b) => String(b.rilevato).localeCompare(String(a.rilevato)));
   const scCol = s => s === "in tempo" ? "var(--pr-ok)" : s === "da fare" ? "var(--pr-wa)" : s === "in attesa" ? "var(--muted)" : "var(--pr-ko)";
   const card = x => { const open = PR.incOpen === x.id, S2 = prIncScad(x), k = esc(x.id), f = (n, l, type = "text", extra = "") => `<label class="prvl">${l}<input type="${type}" data-princ="${k}|${n}" value="${esc(x[n] ?? "")}" ${extra} ${dis}></label>`;
     const durC = x.rilevato && x.classificato ? Math.round((new Date(x.classificato) - new Date(x.rilevato)) / 6e4) : null;
@@ -5394,9 +5492,9 @@ function prIncidenti(p) {
 }
 document.addEventListener("click", e => { const b = e.target.closest?.("[data-prinadd],[data-princopen]"); if (!b || S.view !== "processi") return; const p = prCur(); if (!p) return;
   if (b.dataset.princopen) { PR.incOpen = PR.incOpen === b.dataset.princopen ? null : b.dataset.princopen; render(); return; }
-  if (!S.isEditor) return; const n = (p.incidenti || []).length + 1, id = "EV-" + String(n).padStart(2, "0") + "-" + Date.now().toString(36).slice(-3);
+  if (!prEd()) return; const n = (p.incidenti || []).length + 1, id = "EV-" + String(n).padStart(2, "0") + "-" + Date.now().toString(36).slice(-3);
   (p.incidenti = p.incidenti || []).push({ id, titolo: "", tipo: (p.ambiti || []).some(a => /DORA/.test(a)) ? "incidente ICT grave" : "evento operativo", rilevato: prOra(), stato: "aperto", rischi: [], presidi: [] }); PR.incOpen = id; prSalva(p, "Evento registrato: completa i dati."); });
-document.addEventListener("change", e => { const t = e.target, d = t.dataset || {}; if (!(d.princ || d.princl) || !S.isEditor || S.view !== "processi") return; const p = prCur(); if (!p) return;
+document.addEventListener("change", e => { const t = e.target, d = t.dataset || {}; if (!(d.princ || d.princl) || !prEd() || S.view !== "processi") return; const p = prCur(); if (!p) return;
   if (d.princl) { const [id, k, v] = d.princl.split("|"), x = (p.incidenti || []).find(y => y.id === id); if (!x) return; const s = new Set(x[k] || []); t.checked ? s.add(v) : s.delete(v); x[k] = [...s]; prSalva(p); return; }
   const [id, k] = d.princ.split("|"), x = (p.incidenti || []).find(y => y.id === id); if (!x) return;
   x[k] = t.type === "checkbox" ? t.checked : t.type === "number" ? (t.value === "" ? null : +t.value) : t.value; prSalva(p, k === "tipo" ? "Tipo aggiornato." : undefined); });
@@ -5405,12 +5503,12 @@ function prIncRischio(p, r) { const da = addDays(oggiISO(), -365), I = (p.incide
 
 /* ---------- approvazione della valutazione del processo ---------- */
 function prApprBox(p) {
-  const v = p.valutazione || {}, ed = S.isEditor, st = v.stato || "bozza";
+  const v = p.valutazione || {}, ed = prEd(), st = v.stato || "bozza";
   return `<div class="panel prappr"><h2>${prIco("azione", 18)} Approvazione</h2><div class="prapst"><span class="${st === "bozza" ? "on" : ""}">Bozza</span>→<span class="${st === "in revisione" ? "on" : ""}">In revisione${v.inviataDa ? ` <small>da ${esc(prChiTxt(v.inviataDa))}, ${fmtD(v.inviataIl)}</small>` : ""}</span>→<span class="${st === "approvata" ? "on" : ""}">Approvata${v.approvataDa ? ` <small>da ${esc(prChiTxt(v.approvataDa))}, ${fmtD(v.approvataIl)}</small>` : ""}</span></div>
     ${ed ? `<div class="prrow">${st === "bozza" ? `<button type="button" class="btn sm" data-prvstato="in revisione">Invia in revisione</button>` : ""}${st === "in revisione" ? `<button type="button" class="btn" data-prvstato="approvata">Approva la valutazione</button><button type="button" class="btn sm" data-prvstato="bozza">Rimanda in bozza</button>` : ""}${st === "approvata" ? `<button type="button" class="btn sm" data-prvstato="bozza">Riapri</button>` : ""}</div>` : ""}
     <small class="sub">Chi approva deve essere una persona diversa da chi ha inviato in revisione.</small></div>`;
 }
-document.addEventListener("click", e => { const b = e.target.closest?.("[data-prvstato]"); if (!b || !S.isEditor || S.view !== "processi") return; const p = prCur(); if (!p) return;
+document.addEventListener("click", e => { const b = e.target.closest?.("[data-prvstato]"); if (!b || !prEd() || S.view !== "processi") return; const p = prCur(); if (!p) return;
   const v = p.valutazione = { ...(p.valutazione || {}) }, nuovo = b.dataset.prvstato, chi = prChi();
   if (nuovo === "in revisione") { if (!v.giudizio) { toast("Scegli prima il giudizio sul processo."); return; } v.stato = nuovo; v.inviataDa = chi; v.inviataIl = oggiISO(); }
   else if (nuovo === "approvata") { if (v.inviataDa && v.inviataDa.uid === chi.uid) { toast("L'hai inviata tu in revisione: deve approvarla un'altra persona."); return; } v.stato = nuovo; v.approvataDa = chi; v.approvataIl = oggiISO(); p.stato = "approvato"; }
@@ -5456,10 +5554,10 @@ async function prRegistroLista(id) { try { const c = S.db.collection("registro")
 function prTraccia(p) { const V = PR.verL?.[p.id], G = PR.regL?.[p.id];
   return `<details class="panel prtracc" ${PR.traccia ? "open" : ""}><summary data-prtraccia="1">${prIco("schema", 16)} Registro delle modifiche e versioni</summary>
     ${G ? `<div class="tbl flat"><table class="prtt"><thead><tr><th>Quando</th><th>Chi</th><th>Cosa</th></tr></thead><tbody>${G.slice(0, 60).map(r => `<tr><td>${new Date(r.quando).toLocaleString("it-IT")}</td><td>${esc(prChiTxt(r.chi))}</td><td>${esc(r.msg || "")}<div class="cosa">${esc((r.cambi || []).slice(0, 6).map(c => c.dove + (c.cosa ? " " + c.cosa : c.prima != null ? `: ${c.prima} → ${c.dopo}` : "")).join(" · "))}</div></td></tr>`).join("") || `<tr><td colspan="3"><em>Nessuna modifica registrata.</em></td></tr>`}</tbody></table></div>` : `<p class="sub">Carico…</p>`}
-    ${V ? `<div class="prvl">Versioni salvate (una al giorno)</div>${V.map(v => `<div class="printr"><span>${fmtD(v.data)} · ${esc(prChiTxt(v.chi))}</span>${S.isEditor ? `<button type="button" class="btn sm" data-prver="${esc(v.id)}">${PR.verConf === v.id ? "Confermi? Il processo torna a questa versione" : "Riporta a questa versione"}</button>` : ""}</div>`).join("") || "<em>nessuna</em>"}` : ""}</details>`; }
+    ${V ? `<div class="prvl">Versioni salvate (una al giorno)</div>${V.map(v => `<div class="printr"><span>${fmtD(v.data)} · ${esc(prChiTxt(v.chi))}</span>${prEd() ? `<button type="button" class="btn sm" data-prver="${esc(v.id)}">${PR.verConf === v.id ? "Confermi? Il processo torna a questa versione" : "Riporta a questa versione"}</button>` : ""}</div>`).join("") || "<em>nessuna</em>"}` : ""}</details>`; }
 document.addEventListener("click", async e => { const s = e.target.closest?.("[data-prtraccia],[data-prver]"); if (!s || S.view !== "processi") return; const p = prCur(); if (!p) return;
   if (s.dataset.prtraccia) { PR.traccia = !PR.traccia; if (PR.traccia) { PR.verL = { ...(PR.verL || {}), [p.id]: await prVersioniLista(p.id) }; PR.regL = { ...(PR.regL || {}), [p.id]: await prRegistroLista(p.id) }; } setTimeout(render, 0); return; }
-  if (!S.isEditor) return; const id = s.dataset.prver; if (PR.verConf !== id) { PR.verConf = id; render(); return; } PR.verConf = null;
+  if (!prEd()) return; const id = s.dataset.prver; if (PR.verConf !== id) { PR.verConf = id; render(); return; } PR.verConf = null;
   const v = (PR.verL?.[p.id] || []).find(x => x.id === id); if (!v) return; const d = prCl(v.doc); d.id = p.id; d.storia = [...(d.storia || []), { data: oggiISO(), cosa: `Processo riportato alla versione del ${fmtD(v.data)}` }];
   prSostituisci(p.id, d); prSalva(d, `Processo riportato alla versione del ${fmtD(v.data)}.`); });
 
