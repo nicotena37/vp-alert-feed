@@ -1,3 +1,8 @@
+> **FERMATO ALLA SCADENZA DI MARTEDÌ 13:00** (controllo dell'8/12/2026 12:53 UTC, già oltre le 12:00 UTC: nessun lavoro nuovo avviato).
+> Stato: **fatti** A0, A1, A2, A3, A4, A5 (sito pubblicato fino alla v138). **Da fare**: A6 (Consulenza NIS2/231: in corso dal 07/12 14:40 UTC, fette N1-N6 in fonti/nis2, non concluso), A7, A8, A9, A10, B1.
+> Sezione C: 2 ambiti letti (GRI 349 obblighi, OBG 141 obblighi, v137); 1 ambito rimasto «in_corso» dal 07/12 10:25 UTC; 2 segnati per A6; 82 da fare.
+> LOCK svuotato (era di attivita-programmata-1353, fermo dal 07/12 14:29 UTC). La disattivazione automatica dell'attività programmata (trig_01NMTxV4h9cRKbNaGTUsC1UY) è stata rifiutata dal sistema: **va disattivata da Nicola**.
+
 # Piano lavori – sito «Compliance dyAInamic» e letture automatiche
 
 Decisioni dell'utente (Nicola), 07/12/2026. Valgono per chi riprende il lavoro, anche un'attività programmata:
