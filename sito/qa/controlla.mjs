@@ -79,7 +79,7 @@ if (SOLO !== 'statico') {
   if (!fs.existsSync(path.join(DATI, 'dati'))) avvisi.push(`cartella dati non trovata (${DATI}): le pagine che leggono dati/*.json risulteranno vuote`);
   const {chromium} = await import('/opt/npm-tools/node_modules/playwright/index.mjs');
   const stub = fs.readFileSync(path.join(QA, 'stub.js'), 'utf8');
-  const viste = (process.env.VISTE || ',alert,iter,framework,statistiche,sanzioni,processi,policy,notizie,scadenzario,strumenti,qualita,dora,dora-panoramica,dora-obblighi,ra,banca-prova').split(',');
+  const viste = (process.env.VISTE || ',alert,iter,framework,statistiche,sanzioni,processi,policy,notizie,scadenzario,strumenti,qualita,dora,dora-panoramica,dora-obblighi,nis2,nis2-registrazione,m231,m231-reati,aml,aml-obblighi,ra,banca-prova').split(',');
   const browser = await chromium.launch();
   const servi = async r => {
     const u = new URL(r.request().url());
@@ -101,7 +101,7 @@ if (SOLO !== 'statico') {
     const righe = [];
     for (const v of viste) {
       vista = v || 'home';
-      await page.evaluate(h => location.hash = h, v); await page.waitForTimeout(v.startsWith('dora') || v === 'ra' ? 2000 : 700);
+      await page.evaluate(h => location.hash = h, v); await page.waitForTimeout(/^(dora|nis2|m231|aml)/.test(v) || v === 'ra' ? 2000 : 700);
       const i = await page.evaluate(() => ({len: document.getElementById('app')?.innerHTML.length || 0, sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth}));
       const ov = i.sw > i.cw + 2;
       if (ov) problemi.push(`scorrimento orizzontale ${vista} (editor=${editor}, ${vp.width}px): ${i.sw}>${i.cw}`);

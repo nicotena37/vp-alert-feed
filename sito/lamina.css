@@ -206,3 +206,13 @@ html body #app .esvista select{max-width:100%;min-width:0}
 /* ---------- 12. mappe di calore: scala scura, dal grigio al rosso ---------- */
 :root,:root:not([data-theme="light"]),:root[data-theme="dark"],:root[data-theme="light"]{
   --hm0:#0E0E0E; --hm1:#1A1A1A; --hm2:#3A3115; --hm3:#4D2619; --hm4:#62202A }
+
+/* ---------- 13. Consulenza NIS2, 231 e Antiriciclaggio (A6/B1, 08/12/2026) ---------- */
+html body .dx-nisinc{display:grid;gap:12px;max-width:640px;margin-bottom:16px}
+html body .dx-res{border:1px solid var(--l-line2);border-radius:12px;padding:14px 16px;background:var(--l1);max-width:760px}
+html body .dx-res.hi{border-color:#5a2427;background:var(--hi-soft)}
+html body .dx-res.lo{border-color:#1d4a30;background:var(--lo-soft)}
+html body .dx-res ul{margin:8px 0 0 18px;padding:0}
+html body .dx-da{margin:8px 0 12px 18px;padding:0;color:var(--l-mut);font-size:13.5px}
+html body .dx-nota input{font:inherit;font-size:14px;color:var(--l-ink);background:var(--l0);border:1px solid var(--l-line2);border-radius:8px;padding:7px 9px;width:100%;box-sizing:border-box;margin-top:4px}
+html body .dx-f select{height:36px;width:100%;padding:0 10px;font-size:14px}
