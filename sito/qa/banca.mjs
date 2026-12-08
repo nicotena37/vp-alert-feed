@@ -19,13 +19,13 @@ const scritti = page => page.evaluate(() => window.__writes.map(w => w.join(' ')
 // 1. cliente collegato alla banca
 { const {ctx, page} = await apri(false, {'accessi/u_test': {banca: 'prova'}, 'banche/prova': {nome: 'Banca Prova'}, 'processi/lib-av': proc}, 'nis2');
   await page.click('.dx-per'); await page.waitForTimeout(400); await page.evaluate(() => location.hash = 'nis2-autovalutazione'); await page.waitForTimeout(600);
-  if (!/condivisa con la banca Banca Prova/.test(await page.textContent('.dx-prof'))) errs.push('cliente: manca «condivisa con la banca»');
+  if (!/condivisa con Banca Prova/.test(await page.textContent('.dx-prof'))) errs.push('cliente: manca «condivisa con la banca»');
   await page.click('.dx-mac summary'); await page.waitForTimeout(300); await page.click('[data-dxs$="|si"] >> nth=0'); await page.waitForTimeout(2200);
   let w = await scritti(page); if (!w.some(x => /banche\/prova\/cons\/nis2/.test(x))) errs.push('cliente: autovalutazione non salvata nello spazio della banca: ' + w.join(', '));
   if (w.some(x => /data\/users\/u_test\/nis2/.test(x))) errs.push('cliente: autovalutazione salvata anche nello spazio personale');
   await page.click('[data-dxs$="|no"] >> nth=1'); await page.waitForTimeout(2200); w = await scritti(page); if (!w.some(x => /^update banche\/prova\/cons\/nis2/.test(x))) errs.push('cliente: la seconda risposta non usa update');
   await page.evaluate(() => location.hash = 'processi'); await page.waitForTimeout(1500); if (!(await page.evaluate(() => { const b = document.querySelector('[data-prsel="lib-av"]'); if (b) b.click(); return !!b; }))) errs.push('cliente: processo della libreria non visibile'); await page.waitForTimeout(800); await ov(page, 'processo libreria');
-  if (!(await page.$('[data-prcopia]'))) errs.push('cliente: manca «Copia per la banca»'); else { await page.click('[data-prcopia]'); await page.waitForTimeout(800); w = await scritti(page); if (!w.some(x => /^set processi\/lib-av-prova-/.test(x))) errs.push('cliente: copia non creata'); }
+  if (!(await page.$('[data-prcopia]'))) errs.push('cliente: manca «Copia per la banca»'); else { await page.click('[data-prcopia]'); await page.waitForTimeout(800); w = await scritti(page); if (!w.some(x => /^set banche\/prova\/processi\/lib-av-prova-/.test(x))) errs.push('cliente: copia non creata'); }
   const ed = await page.evaluate(() => prEd({banca: 'prova'}) && !prEd({id: 'x'}) && !prEd({banca: 'altra'})); if (!ed) errs.push('cliente: permessi di modifica dei processi sbagliati');   // il finto db non rimanda la nuova copia nella lista
   await ctx.close(); }
 // 2. cliente senza banca: richiesta di accesso

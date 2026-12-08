@@ -247,3 +247,26 @@ html body .rp-ind{font:600 16px var(--f-mono)}
 html body .rp-prova{border-left:2px solid var(--l-mid);padding-left:10px}
 html body .chip.lo{color:var(--l-ok)} html body .chip.mid{color:var(--l-mid)} html body .chip.hi{color:var(--l-hi)}
 @media (max-width:760px){ html body .rp-passi{grid-template-columns:1fr 1fr} html body .rp-passi li:last-child{grid-column:1/-1} }
+/* ---------- 16. Revisione finale A10 (08/12/2026): contrasto, 3D in Lamina, telefono ---------- */
+html body .dx-sos{background:#FF6369;color:#0A0A0A;box-shadow:none}
+html body .dx-sos:hover{filter:none;background:#ff7c81}
+html body .dx-tabs{-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent);scroll-padding-inline:16px;padding-right:32px}
+html body .dx-chipb{white-space:normal;max-width:100%;overflow-wrap:anywhere}
+html body:has(.dx-body) #vpfullfix,html body:has(.fw3d) #vpfullfix,html body:has(.rp-body) #vpfullfix{display:none!important}
+html body .rp-passi button:disabled{opacity:1;color:var(--l-dim);border-style:dashed}
+html body .rp-passi button:disabled span{color:var(--l-dim)}
+html body .acc-box{margin:4px 0 10px;padding:12px;font-size:13px}
+html body .acc-form input,html body .acc-form .btn{min-height:36px}
+/* Grafico 3D nei colori Lamina: grigi a gradini, bianco per il rischio valutato, rosso solo per la zona rossa */
+html body .fw3d{--f3ink:#EDEDED;--f3muted:#A1A1A1;--f3line:#333333;--f3accent:#EDEDED;--f3panel:#0A0A0A;--f3ra:#FF6369;--f3rest:#8A8A8A;--f3hot:#FF6369;--f3edge:#000000;--f3z0:#101010;--f3z1:#161616;--f3z2:#1E1A12;--f3z3:#2A1214;--f3floor:#0A0A0A;--f3grid:#333333}
+html body .fw3d .mono,html body .fw3d .f3lab span{font-family:var(--f-mono)}
+html body .fw3d .f3kpi b{font-weight:600}
+html body .fw3d button,html body .fw3d .f3lab.on{box-shadow:none!important}
+html body .fw3d input[type=range]{height:24px}
+html body .fw3d .f3leg{position:static;margin-top:8px}
+@media (max-width:760px){
+  html body .fw3d .f3lab{display:none}
+  html body .fw3d .f3ctrl button{min-height:36px}
+  html body #app input[type=checkbox]{width:20px;height:20px}
+  html body #app .dx-det>summary,html body #app .linkbtn{min-height:32px;padding-block:6px}
+}

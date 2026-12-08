@@ -242,3 +242,11 @@ Legenda scrittura: **A** = solo admin (regole del db); **U** = il singolo utente
 9. **Documenti scritti ma letti solo fuori dal sito**: `config/aggiornamento` (la legge Claude); `config/giro` lo scrive anche il PC.
    Non risultano collezioni scritte dal sito e mai lette.
 10. **Documentazione superata**: `docs/CONTESTO.md` parla di un solo `index.html` e di numeri di riga che non valgono più.
+
+
+## Aggiornamento 08/12/2026 (A6-A10, B1)
+- **Consulenza** (DORA, NIS2, Modello 231, Antiriciclaggio; app.js `CONS`): file `dati/legal_dora.json`, `legal_nis.json`, `legal_m231.json`, i 7 `legal_*.json` AML. Stato: senza banca `data/users/<uid>/<dora|nis2|m231|aml>` (+ copia nel browser, senza il registro whistleblowing); con banca `banche/<id>/cons/<ambito>` (update dei soli campi cambiati); il registro `segn` del 231 resta sempre in `data/users/<uid>/m231`.
+- **Banche e accessi**: `banche/<id>` {nome, perimetro}, `accessi/<uid>` {banca, ruolo} (solo team), `richieste/<uid>` (l'utente chiede l'accesso). Pagina Redazione → Clienti e accessi (#clienti).
+- **Processi**: libreria del team in `processi` (+ `registro`, `versioni`, `lock`, solo team); processi delle banche in `banche/<id>/processi` (+ `registro`, `versioni`, `lock` sotto la banca).
+- **Percorso del rischio** (#percorso): legge `dati/ra_prova`, `dati/quadro`, `legal_indice.json` e i legal_*, gli stati della Consulenza e i processi; scrive solo `banche/<id>.perimetro`.
+- **Regole db (10)**: root read view/write admin; bozze, config admin; data/users/{self} write interact; banche read/write interact; accessi read interact/write admin; richieste admin + richieste/{self} interact; utenti admin + utenti/{self} interact.
