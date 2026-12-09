@@ -274,3 +274,10 @@ html body .fw3d .f3leg{position:static;margin-top:8px}
 /* 09/12/2026: Grafico 3D come sotto-voce di Temi e framework; Guida come pulsante a parte nella barra */
 .lm-i.lm-sotto{padding-left:26px;border-left:1px solid var(--l-line,#262626);margin-left:12px;width:calc(100% - 12px);border-radius:0 8px 8px 0}
 #lm-guida[aria-current="true"]{background:var(--l2)}
+
+.lm-fs{display:grid;place-items:center;width:32px;height:32px;flex:none;margin:0 10px 0 -2px;border-radius:9px;border:1px solid var(--l-line,#262626);background:none;color:var(--l-ink);cursor:pointer}
+.lm-fs:hover{border-color:var(--l-mut)}
+.lm-fs[aria-pressed="true"]{background:var(--l2)}
+.lm-fs:focus-visible{outline:2px solid var(--l-ink);outline-offset:2px}
+#vpfullfix{display:none!important}   /* 09/12: lo schermo intero ora è il tasto accanto al logo */
+@media (max-width:440px){.lm-brand{margin-right:4px}.lm-fs{margin:0 6px 0 0}.lm-utente .role{display:none!important}}   /* 09/12: spazio per il tasto schermo intero sul telefono; la modalità resta nella striscia sotto la barra */

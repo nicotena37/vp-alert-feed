@@ -4281,6 +4281,7 @@ function prSchema(p) {
     ${(() => { const ER = prErrori(p), IG = prErrori(p, true).filter(er => (er.a.ignora || []).includes(er.k));
       return (ER.length ? `<div class="prerrbar" role="alert"><b>⚠ ${ER.length} ${ER.length === 1 ? "errore" : "errori"} nello schema</b><span class="sub">Si risolvono ricollegando l'elemento (trascina una freccia da Collegamenti, o tira la freccia dal pallino del box col lucchetto aperto). Se è voluto, puoi forzarlo con «ignora».</span><div class="prerrl">${ER.map(er => `<span class="prerri"><button type="button" data-prerr="${er.k}|${esc(er.a.id)}">${esc(er.t)}</button>${ed ? `<button type="button" class="prign" data-prign="${er.k}|${esc(er.a.id)}" title="Forza: non considerarlo un errore">ignora</button>` : ""}</span>`).join("")}</div></div>` : "")
         + (IG.length ? `<details class="prignbar"><summary>${IG.length} ${IG.length === 1 ? "errore forzato" : "errori forzati"} (ignorati)</summary><div class="prerrl">${IG.map(er => `<span class="prerri"><span class="prign0">${esc(er.t)}</span>${ed ? `<button type="button" class="prign" data-prunign="${er.k}|${esc(er.a.id)}">ripristina l'errore</button>` : ""}</span>`).join("")}</div></details>` : ""); })()}
+    ${PR.espanso ? `<div class="presctl" role="group" aria-label="Schema a tutto schermo">${comp ? "" : `<div class="przoom" role="group" aria-label="Zoom dello schema"><button type="button" data-przoom="-" aria-label="Riduci" title="Riduci">−</button><span id="pr-zl">${Math.round((PR.zl || .7) * 100)}%</span><button type="button" data-przoom="+" aria-label="Ingrandisci" title="Ingrandisci">+</button></div>`}<button type="button" class="presx" data-przoom="esp" aria-label="Esci da Espandi (Esc)" title="Esci da Espandi (Esc)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button></div>` : ""}
     ${prPalette(p, a, ed)}
     <div class="prschema"><div class="prcanvas ${comp ? "comp" : ""}">${tela}</div>${side}</div></div>`;
 }
@@ -4397,7 +4398,7 @@ document.addEventListener("dragover", e => { if (PR._dragF != null && e.target.c
   const c = PR._drag && e.target.closest?.(".prcanvas"); if (!c) return; e.preventDefault(); e.dataTransfer.dropEffect = "copy"; prGhost(e.clientX, e.clientY); });
 document.addEventListener("drop", e => { document.body.classList.remove("prdragging"); document.querySelectorAll(".prnode.meta").forEach(x => x.classList.remove("meta"));
   if (PR._dragF != null) { const k = PR._dragF; PR._dragF = null; const g = e.target.closest?.(".prsvg .prnode"); if (!g) return; e.preventDefault(); prFrecciaDa(g.dataset.pratt, k); return; } const c = PR._drag && e.target.closest?.(".prcanvas"); if (!c) return; e.preventDefault(); const t = PR._drag; PR._drag = null; $("#prghost")?.remove(); const p = prCur(); if (p && prEd()) { PR.pal = null; prDrop(p, t, e.clientX, e.clientY); }; });
-document.addEventListener("keydown", e => { if (e.key === "Escape" && PR.pal && S.view === "processi" && !$("#prmenu") && !e.target.closest?.("input,select,textarea")) { e.preventDefault(); PR.pal = null; render(); return; } if (e.key === "Escape" && PR.espanso && S.view === "processi" && !$("#prmenu") && !e.target.closest?.("input,select,textarea")) { e.preventDefault(); PR.espanso = false; render(); } });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && PR.pal && S.view === "processi" && !$("#prmenu") && !e.target.closest?.("input,select,textarea")) { e.preventDefault(); PR.pal = null; render(); return; } if (e.key === "Escape" && PR.espanso && S.view === "processi" && !$("#prmenu") && !e.target.closest?.("input,select,textarea")) { e.preventDefault(); prEspandi(false); } });
 
 function prAzionePal(p, cmd) {
   const [k, x, y] = cmd.split("|"), v = id => ($("#" + id)?.value || "").trim(), A = p.attivita = p.attivita || [];
@@ -4608,7 +4609,7 @@ document.addEventListener("click", async e => {
   if (S.view !== "processi") return;
   const t = e.target.closest("[data-prfreccia],[data-prign],[data-prunign],[data-prsalva],[data-prlinkno],[data-prundo],[data-prerr],[data-prli],[data-prmenubtn],[data-pradeopen],[data-prvales],[data-prvallv],[data-prpzat],[data-prpf],[data-prlock],[data-prvista],[data-prriord],[data-predge],[data-prpal],[data-prpa],[data-prliv],[data-prlivris],[data-prdrag],[data-prlivgo],[data-przoom],[data-prfocus],[data-prfasego],[data-pruniok],[data-prunino],[data-prsel],[data-prback],[data-prtab],[data-pratt],[data-prconf],[data-pradd],[data-prmove],[data-prdel],[data-prunisci],[data-prpasso],[data-prscala],[data-prvaluta],[data-prgo],[data-primpok],[data-primpno],[data-prresok],[data-prvuoto],[data-prdesc]"); if (!t) return;
   const d = t.dataset, p = prCur();
-  if (d.przoom) { if (d.przoom === "esp") { PR.espanso = !PR.espanso; prMenuChiudi(); render(); return; } prZoom(d.przoom); return; }
+  if (d.przoom) { if (d.przoom === "esp") { prEspandi(!PR.espanso); return; } prZoom(d.przoom); return; }
   if (d.prpal) { PR.pal = PR.pal === d.prpal ? null : d.prpal; PR._linkDa = PR._linkA = null; render(); return; }
   if (d.pradeopen) { PR.adeOpen = PR.adeOpen === d.pradeopen ? null : d.pradeopen; render(); return; }
   if (d.prpzat) { PR.selAtt = d.prpzat; PR.focus = "presidi"; PR._scrollTo = d.prpzat; prMenuChiudi(); render(); return; }
@@ -6164,3 +6165,19 @@ async function fw3dAttacca() {
 }
 
 render(); boot(); try { vpFullFix(); } catch (e) {}
+
+/* 09/12: Espandi dello schema dei processi = tutto lo schermo; esce con l'icona in alto o con Esc */
+function prEspandi(on) {
+  PR.espanso = !!on; prMenuChiudi(); render();
+  const d = document;
+  try {
+    if (on && !d.fullscreenElement && d.fullscreenEnabled !== false && d.documentElement.requestFullscreen) { const p = d.documentElement.requestFullscreen(); PR._fsAuto = true; if (p && p.catch) p.catch(() => { PR._fsAuto = false; }); }
+    else if (!on && PR._fsAuto && d.fullscreenElement && d.exitFullscreen) { PR._fsAuto = false; d.exitFullscreen().catch(() => {}); }
+  } catch (e) { PR._fsAuto = false; }
+}
+/* 09/12: tasto accanto al logo per vedere tutto il sito a schermo intero */
+const FS_ICO = { apri: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>', chiudi: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>' };
+function fsAgg() { const on = !!(document.fullscreenElement || document.webkitFullscreenElement), b = $("#lm-fs"); if (!on) PR._fsAuto = false; if (!b) return; b.setAttribute("aria-pressed", String(on)); b.title = b.ariaLabel = on ? "Esci dallo schermo intero" : "Schermo intero"; b.setAttribute("aria-label", b.title); b.innerHTML = on ? FS_ICO.chiudi : FS_ICO.apri; }
+function schermoIntero() { vpSchermoIntero(); }                 // stesso comportamento del vecchio pulsante flottante, ora accanto al logo
+document.addEventListener("click", e => { if (e.target.closest?.("#lm-fs")) { e.preventDefault(); schermoIntero(); } });
+document.addEventListener("fullscreenchange", fsAgg); document.addEventListener("webkitfullscreenchange", fsAgg);

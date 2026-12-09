@@ -2048,3 +2048,18 @@ body.prdragging .prcanvas{outline:2px dashed var(--pr-sel);outline-offset:-2px}
 .prgrkpi small{font-size:11.5px;color:var(--muted)}.prgrkpi b{font-size:20px}.prgrkpi span{font-size:12px;color:var(--muted)}.prgrkpi .ko b{color:var(--pr-ko)}
 .prgrside tr.ko td{background:color-mix(in srgb,var(--pr-ko) 9%,transparent)}.prgrdet{margin:8px 0 12px}.prgrdet summary{cursor:pointer;font-weight:600}
 /* 07/12/2026: lo strato «studio-v1» è stato sostituito da lamina.css (stile Lamina, A5) */
+
+/* 09/12: Espandi dello schema = tutto lo schermo; i dettagli dell'elemento scelto in basso */
+html:has(.prstage.espanso),html:has(.prstage.espanso) body{overflow:hidden}
+.prstage.espanso{display:flex;flex-direction:column;gap:8px;height:100vh;height:100dvh;overflow:hidden;padding:10px 14px 12px;z-index:1000}
+.prstage.espanso>.prtool,.prstage.espanso>.prerrbar,.prstage.espanso>.prignbar{display:none}
+.prstage.espanso>.prinsbar{margin-right:170px}
+.prstage.espanso .presctl{position:absolute;top:12px;right:14px;z-index:5;display:flex;gap:8px;align-items:center}
+.prstage.espanso .presctl .przoom{background:var(--surface)}
+.presx{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.presx:hover{border-color:var(--ink)}
+.presx:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.prstage.espanso>.prschema{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:8px}
+.prstage.espanso .prcanvas{flex:1 1 auto;min-height:120px;max-height:none;height:auto}
+.prstage.espanso .prschema .prside{flex:0 0 auto;height:min(46vh,480px);max-height:none;margin-top:0;overflow:auto;position:static;border-radius:14px}
+@media (max-width:700px){.prstage.espanso>.prinsbar{margin-right:0;margin-top:46px}.prstage.espanso .prschema .prside{height:52vh}}
