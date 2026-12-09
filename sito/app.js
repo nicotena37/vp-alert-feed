@@ -3071,6 +3071,7 @@ document.addEventListener("click",async e=>{
   if(d.fwsel!=null){ let x={}; try{x=JSON.parse(d.fwsel)}catch(err){} Object.assign(S.pg.f,{area:x.area||"",tema:x.tema||"",amb:x.amb||""}); if(x.drill!=null) S.pg.f.fwdrill=x.drill; delete S.pg.f.fw; delete S.pg.f.scheda; render(); if(x.area&&!x.drill) setTimeout(()=>document.getElementById("fwpan")?.scrollIntoView({behavior:"smooth",block:"start"}),30); return; }
   if(d.fwmode){ S.pg.f.mode=d.fwmode; delete S.pg.f.fwdrill; render(); return; }
   if(d.fw3d){ S.pg.f.g3d=true; render(); window.scrollTo(0,0); return; }
+  if(d.fw3dmenu){ if(typeof menuChiudi==="function") menuChiudi(); const apri=()=>{ S.pg.f.g3d=true; render(); window.scrollTo(0,0); }; if(S.view==="framework") apri(); else { addEventListener("hashchange",()=>setTimeout(apri,0),{once:true}); location.hash="framework"; } return; }
   if(d.fw3dback){ delete S.pg.f.g3d; render(); window.scrollTo(0,0); return; }
   if(d.fwdrill!=null){ S.pg.f.fwdrill=d.fwdrill; render(); return; }
   if(d.esinfo){ S.pg.f.esinfo=!S.pg.f.esinfo; render(); return; }
@@ -3205,12 +3206,12 @@ const MENU_E=[
   ["novita","Novità",[["alert","Alert della settimana","Le norme nuove, classificate e con impatto"],["notizie","Notizie dalle autorità","Pubblicazioni e comunicati delle autorità"],["iter","Iter normativi","Proposte e consultazioni: a che punto sono"],["scadenzario","Scadenzario","Date di applicazione e termini di legge"]]],
   ["rischio","Rischio",[["percorso","Percorso del rischio","In 5 passi: perimetro, mappa, scheda, presidi e piano d'azione"],["ra","Valutazione guidata","Risk assessment per ambito o per processo"],["sanzioni","Sanzioni del settore","Provvedimenti delle autorità, importi e motivi"],["statistiche","Indicatori e previsioni","Pressione normativa e dati esterni per tema"]]],
   ["processi","Processi e controlli",[["processi","Libreria dei processi","Schemi, rischi, presidi, test ed eventi"]]],
-  ["adeguamento","Adeguamento",[["policy","Policy interne","Inventario e modifiche in sospeso"],["framework","Temi e framework","Matrice dei temi e rischio per ambito"],["guida","Guida operativa","Come si usa il sito, funzione per funzione"]]],
+  ["adeguamento","Adeguamento",[["policy","Policy interne","Inventario e modifiche in sospeso"],["framework","Temi e framework","Matrice dei temi e rischio per ambito"],["framework3d","Grafico 3D","I temi per indice di attenzione, da ruotare e ingrandire"]]],
   ["consulenza","Consulenza",[["dora","DORA","Resilienza operativa digitale: strumenti e obblighi"],["nis2","NIS2","Cybersicurezza: cosa resta accanto a DORA, registrazione ACN"],["m231","Modello 231","Modello organizzativo, reati presupposto e whistleblowing"],["aml","Antiriciclaggio","Adeguata verifica, operazioni sospette, conservazione e altro"]]],
   ["redazione","Redazione",[["team","Approvazione alert","Bozze da controllare e pubblicare"],["strumenti","Importa e strumenti","Import settimanale, tassonomia, nuove voci"],["qualita","Qualità dei dati","Controlli sui dati del sito"],["clienti","Clienti e accessi","Banche clienti, richieste e utenti collegati"]]]
 ];
-const MENU_ATTR=k=>k==="clienti"||k==="percorso"?`data-door="${k}"`:k==="ra"?'data-raapri="1"':CONS[k]?`data-dxgo="panoramica" data-dxamb="${k}"`:k==="team"?'data-door="alert"':`data-door="${k}"`;
-const menuCur=(k,cur)=>k===cur||(k==="team"&&cur==="alert"&&teamMode())||(k==="alert"&&cur==="alert"&&!teamMode());
+const MENU_ATTR=k=>k==="framework3d"?'data-fw3dmenu="1"':k==="clienti"||k==="percorso"?`data-door="${k}"`:k==="ra"?'data-raapri="1"':CONS[k]?`data-dxgo="panoramica" data-dxamb="${k}"`:k==="team"?'data-door="alert"':`data-door="${k}"`;
+const menuCur=(k,cur)=>k==="framework3d"?cur==="framework"&&!!S.pg?.f?.g3d:k==="framework"&&cur==="framework"&&S.pg?.f?.g3d?false:k===cur||(k==="team"&&cur==="alert"&&teamMode())||(k==="alert"&&cur==="alert"&&!teamMode());
 const gruppoDi=k=>{ const g=MENU_E.find(([,,v])=>v.some(([x])=>x===k)); return g?g[1]:""; };
 const MENU={ open:null, q:"" };
 function pageNav(cur){
@@ -3222,11 +3223,12 @@ function pageNav(cur){
   $("#menu").innerHTML=gruppi.map(([id,tit,voci])=>{
     const attivo=voci.some(([k])=>menuCur(k,cur)), aperto=MENU.open===id;
     return `<div class="lm-g${attivo?" on":""}"><button type="button" class="lm-gb" data-menu="${id}" aria-expanded="${aperto}" aria-controls="lm-p-${id}">${esc(tit)}<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>`+
-      `<div class="lm-p" id="lm-p-${id}" ${aperto?"":"hidden"}>${voci.map(([k,l,dsc])=>`<button type="button" class="lm-i" ${MENU_ATTR(k)} aria-current="${menuCur(k,cur)}"><b>${esc(l)}${nq(k)}</b><span>${esc(dsc)}</span></button>`).join("")}</div></div>`;
+      `<div class="lm-p" id="lm-p-${id}" ${aperto?"":"hidden"}>${voci.map(([k,l,dsc])=>`<button type="button" class="lm-i${k==="framework3d"?" lm-sotto":""}" ${MENU_ATTR(k)} aria-current="${menuCur(k,cur)}"><b>${esc(l)}${nq(k)}</b><span>${esc(dsc)}</span></button>`).join("")}</div></div>`;
   }).join("");
   const sf=$("#sidefoot"); if(sf) sideFoot();
   if(S.doraMenu&&!DORA_D&&!DORA_ERR) doraCarica();
   menuUtente();
+  const gb=$("#lm-guida"); if(gb) gb.setAttribute("aria-current",String(cur==="guida"));
 }
 function menuUtente(){
   const el=$("#lm-u-lbl"); if(el) el.textContent=S.modo==="team"?"Team":"Cliente";
