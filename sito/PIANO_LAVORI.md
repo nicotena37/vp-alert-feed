@@ -1,4 +1,4 @@
-> **FERMATO ALLA SCADENZA DI MARTEDÌ 13:00** per l'attività programmata (controlli dall'8/12/2026 12:53 UTC al 9/12/2026 09:53 UTC). L'attività programmata (trig_01NMTxV4h9cRKbNaGTUsC1UY) non si è potuta disattivare da qui: **va disattivata da Nicola**; finché resta attiva, ogni esecuzione vede questa riga e termina.
+> **FERMATO ALLA SCADENZA DI MARTEDÌ 13:00** per l'attività programmata (controlli dall'8/12/2026 12:53 UTC al 9/12/2026 10:53 UTC). L'attività programmata (trig_01NMTxV4h9cRKbNaGTUsC1UY) non si è potuta disattivare da qui: **va disattivata da Nicola**; finché resta attiva, ogni esecuzione vede questa riga e termina.
 > **08/12/2026 sera, sessione con Nicola** (sua richiesta: «finisci solo A6, A7-A10 e B1»): **fatti A6, A7, A8, A9, A10 e B1** (sito pubblicato fino alla v142). Sezione C (doppia lettura degli altri ambiti) **non avviata** su indicazione di Nicola: 82 ambiti da fare, 1 «in_corso» dal 07/12.
 
 # Piano lavori – sito «Compliance dyAInamic» e letture automatiche
