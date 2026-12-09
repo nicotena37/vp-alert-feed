@@ -3360,7 +3360,7 @@ function renderHome(){
   $("#app").innerHTML=`${homeTicker()}
   <section class="wrap"><div class="homehero"><div class="eyebrow">${T?"Ambiente team":"Area riservata"} <span class="bcsep">/</span> ${esc(new Date().toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long",year:"numeric"}))}</div>
     <h1>${saluto}. Ecco il quadro di oggi.</h1>
-    ${radioBar()}${homeDash()}
+    ${radioBar()}
   </div></section>
   ${homeCal()}${homeTimeline()}
   <section class="wrap"><div class="sett">
