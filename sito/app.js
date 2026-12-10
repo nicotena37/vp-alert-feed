@@ -491,7 +491,7 @@ function homeTimeline(){
 /* renderHome: la versione valida è più in basso (copia vecchia tolta il 07/12/2026) */
 
 /* ===================== Pagine di lavoro ===================== */
-const PAGINE={alert:"Alert della settimana",framework:"Temi e framework",iter:"Iter normativi",statistiche:"Indicatori e previsioni",sanzioni:"Sanzioni del settore",processi:"Libreria dei processi",policy:"Policy interne",guida:"Guida operativa"};
+const PAGINE={alert:"Alert della settimana",framework:"Temi e framework",iter:"Iter normativi",statistiche:"Indicatori e previsioni",sanzioni:"Sanzioni del settore",processi:"Libreria dei processi",policy:"Policy interne",guida:"Guida operativa",gap:"Registro dei gap",biblioteca:"Documenti della banca",norme:"Norme"};
 const ICONE={dora:'<path d="M12 3l8 4v5c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V7z"/><path d="M8.5 12.5h7M12 9v7"/>',processi:'<rect x="2" y="3" width="6" height="5" rx="1"/><rect x="16" y="3" width="6" height="5" rx="1"/><rect x="9" y="16" width="6" height="5" rx="1"/><path d="M8 5.5h8M5 8v4h14V8M12 12v4"/>',home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',alert:'<path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',framework:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',statistiche:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',iter:'<circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12h3M14 12h3"/>',policy:'<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8 13h8M8 17h5"/>',sanzioni:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',guida:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6M9 11h6"/>',qualita:'<path d="M4 19h16"/><path d="M7 16V10M12 16V6M17 16v-4"/>',strumenti:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>'};
 const ico=k=>ICONE[k]?`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONE[k]}</svg>`:"";
 const ALTRE={notizie:"Notizie dalle autorità",scadenzario:"Scadenzario"};       // raggiungibili dal link, non più nel menu
@@ -529,7 +529,7 @@ const uniq=a=>[...new Set(a.filter(Boolean))].sort((x,y)=>x.localeCompare(y));
 function vuotoDati(cosa){ return teamMode()?`<div class="empty"><strong>Nessun dato ancora</strong>${cosa} arrivano dall'alert sul PC: chiedi a Claude di aggiornare il sito e compaiono qui.</div>`:`<div class="empty"><strong>Contenuti in preparazione</strong>${cosa} saranno disponibili a breve.</div>`; }
 function renderPagina(k){
   pageNav(k);
-  const R={guida:pgGuida,iter:pgIter,framework:pgFramework,statistiche:pgStatistiche,notizie:pgNotizie,sanzioni:pgSanzioni,processi:pgProcessi,policy:pgPolicy,scadenzario:pgScadenzario}[k];
+  const R={guida:pgGuida,iter:pgIter,framework:pgFramework,statistiche:pgStatistiche,notizie:pgNotizie,sanzioni:pgSanzioni,processi:pgProcessi,policy:pgPolicy,scadenzario:pgScadenzario,gap:()=>typeof pgGap==="function"?pgGap():`<div class="wrap loading">Carico…</div>`,biblioteca:()=>typeof pgBiblio==="function"?pgBiblio():`<div class="wrap loading">Carico…</div>`,norme:()=>typeof pgNorme==="function"?pgNorme():`<div class="wrap loading">Carico…</div>`}[k];
   const tieni = k === "processi" && S._ultimaPag === "processi", cv = tieni && $(".prcanvas"), sx = cv ? [cv.scrollLeft, cv.scrollTop] : null, ct = cv ? cv.getBoundingClientRect().top : null, wy = scrollY, side = tieni && $(".prschema .prside"), sy = side ? side.scrollTop : 0;
   $("#app").innerHTML=R(); S._ultimaPag = k;
   S._tieni = tieni ? { sx, ct, wy, sy } : null;   /* rimesso a posto alla fine di render(): lo schema resta fermo sullo schermo */
@@ -574,7 +574,8 @@ const DX_TOOLS=[
   ["piano","Piano di adeguamento","I gap diventano azioni con responsabile, scadenza e stato. Si scarica in Excel."],
   ["incidente","Incidente TIC","Classificazione grave/non grave con le soglie del Reg. (UE) 2024/1772 e calcolo dei termini di notifica."],
   ["fornitori","Fornitori e contratti TIC","Verifica delle clausole obbligatorie dell'art. 30 per ogni contratto e promemoria del registro delle informazioni."],
-  ["test","Test di resilienza","Programma dei test annuali sui sistemi critici e, se identificati, del TLPT triennale."],
+  ["test","Test di resilienza","Programma dei test annuali sui sistemi critici e, se identificati, del TLPT triennale. Ogni test si esegue e si registra qui."],
+  ["controlli","Test dei controlli","Test di disegno, walkthrough ed efficacia a campione dei controlli, con esiti e rilievi."],
   ["documenti","Documenti richiesti","Le evidenze che la vigilanza può chiedere, obbligo per obbligo: spuntate quelle che avete."],
   ["modelli","Modelli da compilare","I documenti che la banca deve avere: si compilano qui e si scaricano in Word o Excel."],
   ["scadenze","Termini e cadenze","Tutti i termini degli obblighi: ore per gli incidenti, cadenze annuali e triennali, altre scadenze."],
@@ -590,6 +591,7 @@ const T_CX={
   autovalutazione:["autovalutazione","Autovalutazione","Per ogni obbligo che vi riguarda: sì, in parte, no o non applicabile. Il punto di partenza."],
   piano:["piano","Piano di adeguamento","I gap diventano azioni con responsabile, scadenza e stato. Si scarica in Excel."],
   documenti:["documenti","Documenti richiesti","Le evidenze che la vigilanza può chiedere, obbligo per obbligo: spuntate quelle che avete."],
+  controlli:["controlli","Test dei controlli","Test di disegno, walkthrough ed efficacia a campione dei controlli, con esiti e rilievi."],
   modelli:["modelli","Modelli da compilare","I documenti che la banca deve avere: si compilano qui e si scaricano in Word o Excel."],
   scadenze:["scadenze","Termini e cadenze","Tutti i termini degli obblighi: ore e giorni, cadenze annuali, altre scadenze."],
   obblighi:["obblighi","Obblighi","La legal inventory del vostro perimetro, con testo della norma, azioni, processi e uffici."],
@@ -608,7 +610,7 @@ const CONS={
     tools:[T_CX.panoramica,["applicabilita","NIS2 e DORA","Cosa vi riguarda davvero: per chi è soggetto a DORA restano soprattutto registrazione e rapporti con l'ACN."],
       ["registrazione","Registrazione ACN","Il calendario annuale sulla piattaforma ACN (registrazione, elenco, dati di contatto) con le spunte per anno."],
       T_CX.autovalutazione,T_CX.piano,["incidente","Incidente significativo","Termini di pre-notifica (24 ore), notifica (72 ore) e relazione finale (un mese) al CSIRT Italia, per chi non segue DORA."],
-      T_CX.documenti,T_CX.modelli,T_CX.scadenze,T_CX.obblighi,T_CX.consulente],
+      T_CX.controlli,T_CX.documenti,T_CX.modelli,T_CX.scadenze,T_CX.obblighi,T_CX.consulente],
     scelte:[{id:"dora",d:"Vi si applica DORA?",s:"Banche, sedi di negoziazione e controparti centrali sono soggette a DORA: per loro non si applicano l'art. 17 e i Capi IV e V del d.lgs. 138/2024 (governance, misure, notifiche, vigilanza e sanzioni: art. 3, c. 14). Chi è esentato da DORA è escluso dall'intero decreto (art. 3, c. 15). «No» serve per le società del gruppo che rientrano nella NIS2 senza essere soggette a DORA.",opz:[["soggetto_dora","Sì, siamo soggetti a DORA"],["non_dora","No (società del gruppo non soggetta a DORA)"]],def:"soggetto_dora"},
       {id:"qual",d:"Che qualifica avete ai fini NIS2?",s:"Le grandi imprese dei settori dell'Allegato I sono di regola soggetti essenziali (art. 6); la qualifica è comunicata dall'ACN dopo la registrazione.",opz:[["soggetto_essenziale","Soggetto essenziale"],["soggetto_importante","Soggetto importante"]],def:"soggetto_essenziale"}],
     esperto:"NIS2 (direttiva (UE) 2022/2555 e d.lgs. 138/2024) e del suo coordinamento con DORA per banche e infrastrutture dei mercati finanziari italiane",esempio:"art. 7, c. 1 – NIS-007",
@@ -620,7 +622,7 @@ const CONS={
     sos:["segnalazioni","Ho ricevuto una segnalazione"],
     tools:[T_CX.panoramica,T_CX.autovalutazione,T_CX.piano,["reati","Mappa dei reati","Per ogni famiglia di reati presupposto: rilevanza per la banca, presidi e protocolli, responsabile."],
       ["segnalazioni","Segnalazioni","Registro delle segnalazioni whistleblowing con avviso entro 7 giorni, riscontro entro 3 mesi e conservazione."],
-      T_CX.documenti,T_CX.modelli,T_CX.scadenze,T_CX.obblighi,T_CX.consulente],
+      T_CX.controlli,T_CX.documenti,T_CX.modelli,T_CX.scadenze,T_CX.obblighi,T_CX.consulente],
     esperto:"responsabilità amministrativa degli enti (d.lgs. 231/2001), modelli organizzativi 231, Organismo di vigilanza e whistleblowing (d.lgs. 24/2023) per banche e intermediari italiani",esempio:"art. 6, c. 1 – M231-012",
     fonte:"legal inventory Modello 231 con doppia lettura (prima lettura e revisione indipendente) di d.lgs. 231/2001 e d.lgs. 24/2023",
     notaScad:"Molti termini decorrono da un evento (ricezione della segnalazione, avvio del procedimento): il registro delle segnalazioni li calcola per voi.",
@@ -628,7 +630,7 @@ const CONS={
   aml:{id:"aml",nome:"Antiriciclaggio",files:["dati/legal_av.json","dati/legal_co.json","dati/legal_sos.json","dati/legal_ft.json","dati/legal_org.json","dati/legal_com.json","dati/legal_cont.json"],db:"aml",ls:"vp_aml_st",titolo:"Antiriciclaggio, passo per passo",
     lede:"Il d.lgs. 231/2007, il d.lgs. 109/2007 e le disposizioni della Banca d'Italia e della UIF in sette aree: adeguata verifica, conservazione, operazioni sospette, finanziamento del terrorismo, organizzazione, comunicazioni e contante.",
     sos:null,
-    tools:[T_CX.panoramica,T_CX.autovalutazione,T_CX.piano,T_CX.documenti,T_CX.modelli,T_CX.scadenze,T_CX.obblighi,T_CX.consulente],
+    tools:[T_CX.panoramica,T_CX.autovalutazione,T_CX.piano,T_CX.controlli,T_CX.documenti,T_CX.modelli,T_CX.scadenze,T_CX.obblighi,T_CX.consulente],
     esperto:"antiriciclaggio e contrasto al finanziamento del terrorismo (d.lgs. 231/2007, d.lgs. 109/2007, disposizioni Banca d'Italia e UIF) per banche e intermediari italiani",esempio:"art. 17, c. 3 – AV-004",
     fonte:"legal inventory Antiriciclaggio (sette ambiti), letta parte per parte su d.lgs. 231/2007, d.lgs. 109/2007 e disposizioni della Banca d'Italia e della UIF",
     notaScad:"Le scadenze delle segnalazioni aggregate e delle comunicazioni oggettive sono fissate dalle istruzioni UIF.",
@@ -664,7 +666,7 @@ const DX_CL30B=[
   ["f","Strategie di uscita con periodo di transizione obbligatorio"]
 ];
 const DX_TEST=["Scansione delle vulnerabilità","Analisi open source","Sicurezza delle reti","Analisi delle carenze","Sicurezza fisica","Questionari e scansione del software","Esame del codice sorgente","Test basati su scenari","Compatibilità","Prestazioni","End-to-end","Penetration test"];
-const dxNuovo=()=>({tab:"panoramica",st:null,loaded:false,saveT:null,q:"",soloVuote:false,soloGap:false,openM:{},inc:null,chat:[],busy:false,dq:"",kitApri:null,kq:""});
+const dxNuovo=()=>({tab:"panoramica",st:null,loaded:false,saveT:null,q:"",soloVuote:false,soloGap:false,openM:{},inc:null,chat:[],busy:false,dq:"",kitApri:null,kq:"",tEsec:null,cEsec:null});
 let DX=dxNuovo();
 const dxE=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const dxDef=()=>({v:1,per:null,micro:false,tlpt:"no",cond:{},sc:{},val:{},piano:{},contratti:[],test:[],tlptUltimo:"",incidenti:[],doc:{},reati:{},segn:[],reg:{},agg:null});
@@ -764,7 +766,7 @@ function renderDora(){
   </section>`;
   let body;
   if(profilo) body=CX.id==="dora"?dxProfilo():dxProfiloGen();
-  else body=({panoramica:dxPanoramica,autovalutazione:dxAuto,piano:dxPiano,incidente:CX.id==="nis2"?dxNisInc:dxIncidente,fornitori:dxFornitori,test:dxTest,documenti:dxDocumenti,modelli:()=>typeof dxModelli==="function"?dxModelli():`<p class="sub">Carico i modelli…</p>`,scadenze:dxScadenze,obblighi:dxObblighi,consulente:dxConsulente,
+  else body=({panoramica:dxPanoramica,autovalutazione:dxAuto,piano:dxPiano,incidente:CX.id==="nis2"?dxNisInc:dxIncidente,fornitori:dxFornitori,test:dxTest,documenti:dxDocumenti,modelli:()=>typeof dxModelli==="function"?dxModelli():`<p class="sub">Carico i modelli…</p>`,controlli:()=>typeof dxControlli==="function"?dxControlli():`<p class="sub">Carico…</p>`,scadenze:dxScadenze,obblighi:dxObblighi,consulente:dxConsulente,
     applicabilita:dxNisApp,registrazione:dxNisReg,reati:dxReati,segnalazioni:dxSegn}[DX.tab]||dxPanoramica)();
   if(!profilo&&DX.tab!=="modelli"&&typeof kitBox==="function"){ const kb=kitBox(DX.tab); if(kb) body=DX.tab==="incidente"?body+kb:kb+body; }   // 10/12: i modelli anche nella sezione di riferimento
   if(DX.tab!=="modelli"&&DX.kitApri&&!profilo){ DX.kitApri=null; DX.kitDa=null; }
@@ -888,7 +890,7 @@ function dxPiano(){
   if(!R.length) return `<div class="empty"><strong>Nessun gap ancora</strong>Il piano si riempie da solo con gli obblighi segnati «No» o «In parte» nell'autovalutazione.<div style="margin-top:12px"><button type="button" class="btn primary" data-dxgo="autovalutazione">Vai all'autovalutazione</button></div></div>`;
   const fatte=R.filter(r=>r.x.stato==="fatto").length;
   return `<div class="dx-intro"><p>${R.length} azioni dai gap dell'autovalutazione · ${fatte} chiuse · in alto quelle in ritardo, poi i «No» prima degli «In parte».</p>
-    <div class="dx-btns"><button type="button" class="btn" data-dxact="csvpiano">Scarica il piano (CSV per Excel)</button></div></div>
+    <div class="dx-btns"><button type="button" class="btn" data-dxact="csvpiano">Scarica il piano (CSV per Excel)</button><button type="button" class="btn sm" data-gpdapiano="1">Porta i gap nel registro</button></div></div>
     <div class="dx-tablewrap"><table class="dx-table"><thead><tr><th>Obbligo</th><th>Gap</th><th>Cosa fare</th><th>Responsabile</th><th>Scadenza</th><th>Stato</th></tr></thead><tbody>
     ${R.map(({a,v,x})=>{ const tardi=x.scad&&x.scad<oggi&&x.stato!=="fatto"; return `<tr class="${tardi?"dx-late":""}"><td><b>${dxE(a.titolo)}</b><div class="doram">${dxE(a.punti[0].rif)} · ${dxE(a.id)}${a.uffici?.length?` · ${a.uffici.map(dxE).join(", ")}`:""}</div></td>
       <td><span class="chip ${v==="no"?"hi":"mid"}">${v==="no"?"No":"In parte"}</span></td>
@@ -997,10 +999,11 @@ function dxTest(){
   const tl=st.tlpt==="si"?`<div class="dx-tlpt"><b>TLPT</b><span>Almeno ogni tre anni sui sistemi di produzione delle funzioni essenziali (art. 26; Reg. (UE) 2025/1190).</span><label class="dx-f"><span>Ultimo TLPT concluso</span><input type="date" data-dxtl="1" value="${dxE(st.tlptUltimo||"")}"></label><span>${st.tlptUltimo?`Prossimo entro <b>${dxFmtD(dxAddY(st.tlptUltimo,3))}</b>${dxAddY(st.tlptUltimo,3)<oggi?" <span class='chip hi'>scaduto</span>":""}`:"Indicate la data dell'ultimo TLPT."}</span></div>`:st.tlpt==="nonso"?`<p class="sub">Nel profilo avete indicato di non sapere se siete identificati per il TLPT: verificatelo con la Banca d'Italia (art. 26, par. 8).</p>`:"";
   return `<div class="dx-intro"><p>Il programma di test (art. 24-25) deve coprire almeno una volta l'anno tutti i sistemi e le applicazioni TIC a supporto di funzioni essenziali o importanti, con test indipendenti e un processo per rimediare alle carenze.</p></div>${tl}
     <form class="dx-addc" data-dxform="test"><label class="dx-f"><span>Sistema o servizio</span><input name="nome" required placeholder="Es. home banking"></label><label class="opt"><input type="checkbox" name="ess" checked> Supporta funzioni essenziali o importanti</label><label class="dx-f"><span>Ultimo test</span><input type="date" name="ultimo"></label><button class="btn primary" type="submit">Aggiungi</button></form>
+    ${typeof testEsecBox==="function"?testEsecBox():""}
     ${L.length?`<div class="dx-tablewrap"><table class="dx-table"><thead><tr><th>Sistema</th><th>Ultimo test</th><th>Prossimo entro</th><th>Tipi di test svolti</th><th></th></tr></thead><tbody>${L.map(t=>{ const pros=t.essenziale?(t.ultimo?dxAddY(t.ultimo,1):""):""; const tardi=t.essenziale&&(!t.ultimo||pros<oggi);
       return `<tr class="${tardi?"dx-late":""}"><td><b>${dxE(t.nome)}</b><div class="doram">${t.essenziale?"Funzione essenziale o importante":"Altro sistema"}</div></td><td><input type="date" data-dxt="${dxE(t.id)}|ultimo" value="${dxE(t.ultimo||"")}" aria-label="Ultimo test"></td><td>${t.essenziale?(t.ultimo?dxFmtD(pros):"Mai testato"):"Secondo il programma"}${tardi?`<div class="dx-latet">Da fare</div>`:""}</td>
       <td><details class="dx-det"><summary>${(t.tipi||[]).length} di ${DX_TEST.length}</summary><div class="dx-tipi">${DX_TEST.map((n,i)=>`<label class="opt"><input type="checkbox" data-dxtt="${dxE(t.id)}|${i}" ${(t.tipi||[]).includes(i)?"checked":""}> ${n}</label>`).join("")}</div></details></td>
-      <td class="dx-rb"><button type="button" class="btn sm" data-dxact="tdel|${dxE(t.id)}">${DX.delT===t.id?"Conferma":"Elimina"}</button></td></tr>`; }).join("")}</tbody></table></div>`:`<p class="sub">Nessun sistema inserito.</p>`}`;
+      <td class="dx-rb"><button type="button" class="btn sm primary" data-teact="nuovo|${dxE(t.id)}">Esegui test</button><button type="button" class="btn sm" data-dxact="tdel|${dxE(t.id)}">${DX.delT===t.id?"Conferma":"Elimina"}</button>${typeof testStorico==="function"?testStorico(t):""}</td></tr>`; }).join("")}</tbody></table></div>`:`<p class="sub">Nessun sistema inserito.</p>`}`;
 }
 
 /* ---------- Documenti richiesti ---------- */
@@ -2789,6 +2792,7 @@ function bankDrawerHTML(v){
     <p class="full desest">${esc(v.descr_estesa||c.Descrizione)}</p>
     ${v.nota?`<div class="note"><b>Nota del team</b>${esc(v.nota)}</div>`:""}
     ${iaHTML(v,false)}
+    ${typeof anaBox==="function"?anaBox(v):""}
     ${v.perche?`<div class="note"><b>Perché è nell'alert${v.impatto?` · impatto ${esc(imp5(v.impatto))}/5 (${esc(v.impatto)} su 10)`:""}</b>${esc(v.perche)}${v.uffici?`<br>Uffici: ${esc(v.uffici)}`:""}</div>`:""}
     ${(()=>{ const E=esD(); if(!E||!v.campi) return ""; const p=pesoVoce(v,E), L=["destinatari","intervento","uffici","sistemi","clientela","sanzioni"]; return `<div class="note"><b>Peso nel calcolo del rischio: ×${esN(p.m)}</b>Impatto ${esN(p.imp)} su 10 (${esc(p.fonte)})${p.C?`: ${p.C.map((x,i)=>L[i]+" "+x).join(", ")} (ciascuno da 0 a 3; l'intervento conta doppio)`:""}. Il peso va da ×0,4 a ×5 e moltiplica quello della rilevanza (essenziale 1, importante 0,35, informativa 0,05).</div>`; })()}
     ${(v.funzioni||[]).length?`<h3>Funzioni della banca impattate</h3><div class="funz">${v.funzioni.map(f=>`<span class="fchip">${esc(f)}</span>`).join("")}</div>`:""}
@@ -3212,6 +3216,8 @@ const MENU_E=[
   ["processi","Processi e controlli",[["processi","Libreria dei processi","Schemi, rischi, presidi, test ed eventi"]]],
   ["adeguamento","Adeguamento",[["policy","Policy interne","Inventario e modifiche in sospeso"],["framework","Temi e framework","Matrice dei temi e rischio per ambito"],["framework3d","Grafico 3D","I temi per indice di attenzione, da ruotare e ingrandire"]]],
   ["consulenza","Consulenza",[["dora","DORA","Resilienza operativa digitale: strumenti e obblighi"],["nis2","NIS2","Cybersicurezza: cosa resta accanto a DORA, registrazione ACN"],["m231","Modello 231","Modello organizzativo, reati presupposto e whistleblowing"],["aml","Antiriciclaggio","Adeguata verifica, operazioni sospette, conservazione e altro"]]],
+  ["gap","Gap",[["gap","Registro dei gap","Gap da nuove norme, autovalutazioni, test, presidi, audit e risk assessment, con le azioni per chiuderli"]]],
+  ["biblioteca","Biblioteca",[["biblioteca","Documenti della banca","Policy, regolamenti, procedure e modelli in un unico posto"],["norme","Norme","Tutte le norme della biblioteca, per tematica e ambito"]]],
   ["redazione","Redazione",[["team","Approvazione alert","Bozze da controllare e pubblicare"],["strumenti","Importa e strumenti","Import settimanale, tassonomia, nuove voci"],["qualita","Qualità dei dati","Controlli sui dati del sito"],["clienti","Clienti e accessi","Banche clienti, richieste e utenti collegati"]]]
 ];
 const MENU_ATTR=k=>k==="framework3d"?'data-fw3dmenu="1"':k==="clienti"||k==="percorso"?`data-door="${k}"`:k==="ra"?'data-raapri="1"':CONS[k]?`data-dxgo="panoramica" data-dxamb="${k}"`:k==="team"?'data-door="alert"':`data-door="${k}"`;

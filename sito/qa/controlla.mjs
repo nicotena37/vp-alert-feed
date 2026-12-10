@@ -17,7 +17,7 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'qa-sito-'));
 
 // 1. Script inline + sintassi
 const html = fs.readFileSync(path.join(SITO, 'index.html'), 'utf8');
-const tutto = html + ['app.js', 'ra.js', 'kit.js', 'app.css', 'lamina.css'].map(f => fs.existsSync(path.join(SITO, f)) ? fs.readFileSync(path.join(SITO, f), 'utf8') : '').join('\n');
+const tutto = html + ['app.js', 'ra.js', 'kit.js', 'gap.js', 'app.css', 'lamina.css'].map(f => fs.existsSync(path.join(SITO, f)) ? fs.readFileSync(path.join(SITO, f), 'utf8') : '').join('\n');
 const re = /<script(\s[^>]*)?>([\s\S]*?)<\/script>/gi; let m, n = 0; const files = [];
 while ((m = re.exec(html))) {
   const attr = m[1] || ''; if (/importmap|json/.test(attr)) continue;
@@ -79,7 +79,7 @@ if (SOLO !== 'statico') {
   if (!fs.existsSync(path.join(DATI, 'dati'))) avvisi.push(`cartella dati non trovata (${DATI}): le pagine che leggono dati/*.json risulteranno vuote`);
   const {chromium} = await import('/opt/npm-tools/node_modules/playwright/index.mjs');
   const stub = fs.readFileSync(path.join(QA, 'stub.js'), 'utf8');
-  const viste = (process.env.VISTE || ',alert,percorso,iter,framework,statistiche,sanzioni,processi,policy,notizie,scadenzario,strumenti,qualita,clienti,dora,dora-panoramica,dora-obblighi,nis2,nis2-registrazione,m231,m231-reati,aml,aml-obblighi,dora-modelli,nis2-modelli,m231-modelli,aml-modelli,ra,banca-prova').split(',');
+  const viste = (process.env.VISTE || ',alert,percorso,iter,framework,statistiche,sanzioni,processi,policy,notizie,scadenzario,strumenti,qualita,clienti,dora,dora-panoramica,dora-obblighi,nis2,nis2-registrazione,m231,m231-reati,aml,aml-obblighi,dora-modelli,nis2-modelli,m231-modelli,aml-modelli,dora-test,dora-controlli,aml-controlli,gap,biblioteca,norme,ra,banca-prova').split(',');
   const browser = await chromium.launch();
   const servi = async r => {
     const u = new URL(r.request().url());
