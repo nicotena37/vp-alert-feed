@@ -115,6 +115,28 @@ const KIT = {
   ]
 };
 
+/* in quali strumenti della consulenza compare ogni modello (oltre a «Modelli da compilare») */
+const KIT_IN = {
+  dora: { roi: ["fornitori", "scadenze"], polterzi: ["fornitori"], uscita: ["fornitori"], registroinc: ["incidente"], costi: ["incidente", "scadenze"], test: ["test"], bcp: ["test"],
+    qrt: ["panoramica", "piano"], riesame: ["panoramica", "scadenze"], strategia: ["panoramica"], polsic: ["panoramica"], inventario: ["panoramica"], formazione: ["panoramica"] },
+  nis2: { applicab: ["applicabilita"], gruppo: ["applicabilita"], registrazione: ["registrazione", "scadenze"], aggiornamento: ["registrazione", "scadenze"], acn: ["registrazione"], procnot: ["incidente"] },
+  m231: { pg: ["panoramica"], codice: ["panoramica"], odv: ["panoramica"], flussi: ["panoramica"], pianoodv: ["panoramica"], relodv: ["panoramica"], form231: ["panoramica"], clausola: ["panoramica"],
+    ra231: ["reati"], disc: ["reati", "segnalazioni"], wbproc: ["segnalazioni"] },
+  aml: { policy: ["panoramica"], procav: ["panoramica"], profil: ["panoramica", "autovalutazione"], sos: ["panoramica"], liste: ["panoramica"], formaml: ["panoramica"],
+    autoval: ["autovalutazione", "scadenze"], relaz: ["autovalutazione", "scadenze"], uif: ["scadenze"] }
+};
+/* riquadro «Modelli di questa sezione» dentro gli altri strumenti */
+function kitBox(tab) {
+  const M = KIT_IN[CX.id] || {}, L = kitDocs().filter(d => (M[d.id] || []).includes(tab)); if (!L.length || !DX.st) return "";
+  const K = DX.st.kit || {}, nome = (cxTools().find(t => t[0] === tab) || [, "questa sezione"])[1];
+  return `<section class="kit-box" aria-label="Modelli da compilare per ${dxE(nome)}"><div class="kit-boxh"><h2 class="dx-h2">Modelli da compilare <span>${L.length}</span></h2><button type="button" class="linkbtn" data-dxgo="modelli">Tutti i modelli</button></div>
+    <div class="kit-mini">${L.map(d => { const s = K[d.id]?.stato || "", p = kitPct(d);
+      return `<div class="kit-mi"><div class="kit-mit"><span class="kit-tipo ${d.tipo}">${d.tipo === "xlsx" ? "Excel" : "Word"}</span><b>${dxE(d.t)}</b></div>
+        <small>${dxE(d.cad)}${d.invio && d.invio !== "—" ? " · " + dxE(d.invio) : ""}</small>
+        <div class="kit-mib"><div class="kit-bar" title="Compilato al ${p}%"><i style="width:${p}%"></i></div><span class="kit-st ${s || "nuovo"}">${(KIT_STATI.find(x => x[0] === s) || KIT_STATI[0])[1]}</span></div>
+        <div class="kit-act"><button type="button" class="btn sm" data-kitact="apri|${d.id}">${p ? "Continua" : "Compila"}</button><button type="button" class="btn sm ghost" data-kitact="dl|${d.id}">Scarica ${d.tipo === "xlsx" ? "Excel" : "Word"}</button></div></div>`; }).join("")}</div></section>`;
+}
+
 /* ---------- stato ---------- */
 const kitDocs = () => KIT[CX.id] || [];
 const kitSt = id => { const st = DX.st; st.kit = st.kit || {}; return st.kit[id] = st.kit[id] || {}; };
@@ -157,7 +179,7 @@ function kitEditor(d) {
     return `<div class="kit-foglio"><h4>${dxE(nome)} <small>${R.length} ${R.length === 1 ? "riga" : "righe"}</small></h4><div class="kit-tw"><table class="kit-t"><thead><tr>${col.map(([, h]) => `<th>${dxE(h)}</th>`).join("")}<th></th></tr></thead><tbody>
       ${R.map((r, ri) => `<tr>${col.map(([, h, , opz], ci) => `<td>${opz ? `<select data-kitc="${d.id}|${fi}|${ri}|${ci}" aria-label="${dxE(h)}"><option value=""></option>${opz.map(o => `<option ${r[ci] === o ? "selected" : ""}>${dxE(o)}</option>`).join("")}</select>` : `<input data-kitc="${d.id}|${fi}|${ri}|${ci}" value="${dxE(r[ci] || "")}" aria-label="${dxE(h)}">`}</td>`).join("")}<td><button type="button" class="kit-del" data-kitact="delriga|${d.id}|${fi}|${ri}" aria-label="Elimina la riga">×</button></td></tr>`).join("")}
       </tbody></table></div><button type="button" class="btn sm" data-kitact="riga|${d.id}|${fi}">+ Aggiungi riga</button></div>`; }).join("");
-  return `<div class="kit-ed"><div class="kit-edh"><button type="button" class="linkbtn" data-kitact="chiudi">← Tutti i modelli</button>
+  return `<div class="kit-ed"><div class="kit-edh"><button type="button" class="linkbtn" data-kitact="chiudi">← ${DX.kitDa ? "Torna a «" + dxE((cxTools().find(t => t[0] === DX.kitDa) || [, "sezione"])[1]) + "»" : "Tutti i modelli"}</button>
       <div class="kit-edt"><span class="kit-tipo ${d.tipo}">${d.tipo === "xlsx" ? "Excel" : "Word"}</span><h2>${dxE(d.t)}</h2></div>
       <p class="sub">${dxE(d.base)} · redige: ${dxE(d.chi)} · approva: ${dxE(d.appr)} · ${dxE(d.cad)}${d.invio && d.invio !== "—" ? " · invio: " + dxE(d.invio) : ""}</p>${d.desc ? `<p class="kit-desc">${dxE(d.desc)}</p>` : ""}</div>
     <div class="kit-row"><label>Stato<select data-kitstato="${d.id}">${KIT_STATI.map(([k, l]) => `<option value="${k}" ${(s.stato || "") === k ? "selected" : ""}>${l}</option>`).join("")}</select></label><div class="kit-bar big" title="Compilato al ${p}%"><i style="width:${p}%"></i></div><span class="sub" id="kit-pct">${p}% compilato</span>
@@ -254,8 +276,8 @@ async function kitIndice() {
 /* ---------- eventi ---------- */
 document.addEventListener("click", e => {
   const t = e.target.closest?.("[data-kitact]"); if (!t || !DX.st) return; const [a, id, fi, ri] = t.dataset.kitact.split("|");
-  if (a === "apri") { DX.kitApri = id; render(); window.scrollTo(0, 0); return; }
-  if (a === "chiudi") { DX.kitApri = null; render(); return; }
+  if (a === "apri") { DX.kitApri = id; DX.kitDa = DX.tab !== "modelli" ? DX.tab : null; window.scrollTo(0, 0); if (DX.tab === "modelli") render(); else location.hash = CX.id + "-modelli"; return; }
+  if (a === "chiudi") { DX.kitApri = null; const da = DX.kitDa; DX.kitDa = null; if (da) { location.hash = CX.id + "-" + da; window.scrollTo(0, 0); } else render(); return; }
   if (a === "dl") { kitScarica(id, false); return; }
   if (a === "vuoto") { kitScarica(id, true); return; }
   if (a === "indice") { kitIndice(); return; }

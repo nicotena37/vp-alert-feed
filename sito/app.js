@@ -766,6 +766,8 @@ function renderDora(){
   if(profilo) body=CX.id==="dora"?dxProfilo():dxProfiloGen();
   else body=({panoramica:dxPanoramica,autovalutazione:dxAuto,piano:dxPiano,incidente:CX.id==="nis2"?dxNisInc:dxIncidente,fornitori:dxFornitori,test:dxTest,documenti:dxDocumenti,modelli:()=>typeof dxModelli==="function"?dxModelli():`<p class="sub">Carico i modelli…</p>`,scadenze:dxScadenze,obblighi:dxObblighi,consulente:dxConsulente,
     applicabilita:dxNisApp,registrazione:dxNisReg,reati:dxReati,segnalazioni:dxSegn}[DX.tab]||dxPanoramica)();
+  if(!profilo&&DX.tab!=="modelli"&&typeof kitBox==="function"){ const kb=kitBox(DX.tab); if(kb) body=DX.tab==="incidente"?body+kb:kb+body; }   // 10/12: i modelli anche nella sezione di riferimento
+  if(DX.tab!=="modelli"&&DX.kitApri&&!profilo){ DX.kitApri=null; DX.kitDa=null; }
   $("#app").innerHTML=head+`<section class="wrap dx-body">${body}</section>`;
   if(DX.tab==="incidente"&&!profilo&&CX.id==="dora") dxIncCalc();
 }
