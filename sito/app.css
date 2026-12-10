@@ -2162,3 +2162,7 @@ html:has(.prstage.espanso),html:has(.prstage.espanso) body{overflow:hidden}
 .te-passi{display:flex;flex-direction:column;gap:4px}
 .te-st{margin:6px 0;padding-left:18px;font-size:12.5px}
 .dx-rb{white-space:normal}.dx-rb .btn{margin:2px}
+.gp-wait{display:flex;gap:12px;align-items:flex-start}.gp-wait p{margin:0 0 4px}
+.gp-spin{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--ink);animation:gpgira .9s linear infinite;margin-top:2px}
+@keyframes gpgira{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.gp-spin{animation:none}}
+.gp-err{color:var(--hi,#ff6b6b)}

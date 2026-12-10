@@ -103,6 +103,8 @@ async function anaCarica(v) {
   const A = anaStato(v.key); if (A.carica || !S.db) return; A.carica = true;
   const leggi = async p => { try { const s = await S.db.doc(p).get(); return s.exists ? s.data() : null; } catch (e) { return null; } };
   const d = (S.acc && await leggi(`banche/${S.acc.banca}/analisi/${v.key}`)) || await leggi(`analisi/${v.key}`);
+  const q = await leggi(S.acc ? `banche/${S.acc.banca}/coda_analisi/${v.key}` : `coda_analisi/${v.key}`);
+  if (q && !["fatto"].includes(q.stato) && !(d && d.dettaglio)) { A.coda = q; A.avviata = true; anaAscolta(v); }
   if (d) { if (d.dettaglio && !A.dettaglio) A.dettaglio = d.dettaglio; if (d.impatti && !A.impatti) A.impatti = d.impatti; if (S.openKey === v.key) gpRidisegna(); }
 }
 function anaBox(v) {
@@ -113,13 +115,12 @@ function anaBox(v) {
     const D = A.dettaglio;
     corpo = D ? `<div class="gp-anah"><span class="sub">${gpE(D.fonte || "")} · ${fmtD(D.data)}</span><span class="gp-sp"></span><button type="button" class="btn sm" data-anaact="dlana|dettaglio">Scarica Word</button><button type="button" class="btn sm ghost" data-anaact="rifai|dettaglio">Rifai l'analisi</button></div><div class="gp-md" id="gp-ana-out">${gpMd(D.testo)}</div>`
       : busy ? `<div class="gp-md" id="gp-ana-out"><p class="sub">${gpE(busy)}</p></div>`
-      : `<div class="gp-anapre"><p>Per un'analisi completa serve il testo dell'atto: caricate il PDF${c.Allegato ? ` (nel VP Alert è l'allegato <b>${gpE(c.Allegato)}</b>)` : ""} oppure scaricatelo dalla fonte. Il riassunto è proporzionato alla lunghezza del testo, fino a circa 3 pagine.</p>
-          <div class="gp-btns"><label class="btn primary gp-file">Carica il PDF dell'atto<input type="file" accept=".pdf,.docx,.txt,.html,.htm" data-anafile="${gpE(v.key)}" hidden></label>${safeLink(v.link) ? `<a class="btn" href="${linkSicuro(safeLink(v.link))}" target="_blank" rel="noopener noreferrer">Apri la fonte ↗</a>` : ""}<button type="button" class="btn ghost" data-anaact="scheda|dettaglio">Analizza solo la scheda</button></div></div>`;
+      : anaAttesaHTML(v, A);
   } else if (A.vista === "impatti") {
     const I = A.impatti, nb = (GP.bib || []).length;
     corpo = I ? anaImpattiHTML(v, I) : busy ? `<div class="gp-md"><p class="sub">${gpE(busy)}</p></div>`
       : `<div class="gp-anapre"><p>Claude confronta l'atto con le funzioni della banca, i processi della libreria e i documenti della Biblioteca (${nb ? `<b>${nb}</b> documenti caricati` : "<b>nessun documento ancora caricato</b>: l'analisi indicherà i tipi di documento da verificare"}), indica dove si aprono dei gap e come chiuderli.${A.dettaglio ? " Usa anche l'analisi di dettaglio già fatta." : " Se prima fate l'analisi di dettaglio, il risultato è più preciso."}</p>
-          <div class="gp-btns"><button type="button" class="btn primary" data-anaact="impatti">Analizza gli impatti</button><button type="button" class="btn ghost" data-go-biblio="1">Apri la Biblioteca</button></div></div>`;
+          <div class="gp-btns">${A.impattiDopo && !A.dettaglio ? `<p class="sub">Prima preparo l'analisi di dettaglio dell'atto: gli impatti partono da soli appena è pronta. ${gpE(A.statoTesto || "")}</p>` : `<button type="button" class="btn primary" data-anaact="impatti">Analizza gli impatti</button>`}<button type="button" class="btn ghost" data-go-biblio="1">Apri la Biblioteca</button></div></div>`;
   }
   return `<section class="gp-ana" aria-label="Analisi con Claude"><h3>Analisi con Claude</h3><div class="gp-anatabs">${tab("dettaglio", "Analizza nel dettaglio", "Cosa cambia e riassunto del testo")}${tab("impatti", "Impatti sulla banca", "Funzioni, procedure, policy, gap e soluzioni")}</div>${corpo}</section>`;
 }
@@ -161,7 +162,8 @@ ${testo ? "TESTO DELL'ATTO:\n" + testo.slice(0, 180000) : ""}`;
     const r = await sample(REGOLA_DATI + istr, { modelTier: parole > 15000 ? "complex" : "default", onText: ({ text }) => { const el = document.getElementById("gp-ana-out"); if (el && text) el.innerHTML = gpMd(text); } });
     A.dettaglio = { testo: (r && r.text || "") + (r && r.truncated ? "\n\n(Analisi interrotta per lunghezza.)" : ""), fonte, data: gpOggi(), parole };
     gpSalvaAna(k, { dettaglio: A.dettaglio });
-  } catch (e) { toast(gpErr(e)); }
+    if (A.impattiDopo && !A.impatti) { A.impattiDopo = false; setTimeout(() => anaImpatti(v), 0); }
+  } catch (e) { toast(gpErr(e)); A.errore = gpErr(e); A.avviata = false; }
   delete GP.busy["ana" + k]; gpRidisegna();
 }
 async function gpSalvaAna(k, dati) {
@@ -232,10 +234,13 @@ document.addEventListener("click", e => {
   const t = e.target.closest?.("[data-anav],[data-anaact],[data-go-biblio]"); if (!t) return; const v = (S.voci || []).find(x => x.key === S.openKey); if (!v) return;
   if (t.dataset.goBiblio) { closeDrawer(true); location.hash = "biblioteca"; return; }
   const A = anaStato(v.key);
-  if (t.dataset.anav) { A.vista = A.vista === t.dataset.anav ? null : t.dataset.anav; render(); return; }
+  if (t.dataset.anav) { A.vista = A.vista === t.dataset.anav ? null : t.dataset.anav; render();
+    if (A.vista === "dettaglio" && !A.dettaglio) anaAuto(v);
+    if (A.vista === "impatti" && !A.impatti && !A.dettaglio) { A.impattiDopo = true; anaAuto(v); }
+    return; }
   const [a, x] = t.dataset.anaact.split("|");
-  if (a === "scheda") { anaDettaglio(v, "", "Analisi della sola scheda dell'alert (senza testo completo)"); return; }
-  if (a === "impatti") { anaImpatti(v); return; }
+  if (a === "riprova") { A.coda = null; A.errore = null; A.avviata = false; anaAuto(v); return; }
+  if (a === "impatti") { if (!A.dettaglio) { A.impattiDopo = true; anaAuto(v); render(); return; } anaImpatti(v); return; }
   if (a === "rifai") { A[x] = null; render(); return; }
   if (a === "addgap") { anaAddGap(v, x); return; }
   if (a === "dlana") { kitSalvaFile(gpNomeFile((x === "dettaglio" ? "Analisi " : "Impatti ") + (v.campi?.["Riferimento normativo"] || v.key)) + ".docx", anaDocx(v, x)); return; }
@@ -246,6 +251,59 @@ document.addEventListener("change", async e => {
   try { const { testo, pagine } = await gpTestoFile(f); if (!testo.trim()) throw new Error("il file non contiene testo leggibile (forse è una scansione)"); delete GP.busy["ana" + v.key]; anaDettaglio(v, testo, `PDF «${f.name}», ${pagine} ${pagine === 1 ? "pagina" : "pagine"}`); }
   catch (er) { delete GP.busy["ana" + v.key]; toast("Non riesco a leggere il file: " + (er.message || er)); gpRidisegna(); }
 });
+
+/* ---------- analisi automatica: testo dell'atto preso dalla fonte ----------
+   1) testo già salvato (testi/<chiave>); 2) download diretto dalla fonte (PDF o pagina, se il browser lo consente);
+   3) richiesta all'analisi in cloud (coda_analisi): un'attività programmata scarica l'atto, scrive l'analisi in analisi/<chiave>
+      e la pagina la mostra appena arriva. Nessun passaggio manuale. */
+const ANA_TRIG = "";                                         // attività programmata «Analisi notizie dal sito» (avvio immediato dal tasto)
+function anaAttesaHTML(v, A) {
+  if (A.errore) return `<div class="gp-anapre"><p class="gp-err">${gpE(A.errore)}</p><div class="gp-btns"><button type="button" class="btn" data-anaact="riprova">Riprova</button></div></div>`;
+  const st = A.coda?.stato, msg = A.statoTesto || (st === "in lavorazione" ? "Sto leggendo l'atto dalla fonte e scrivo l'analisi…" : st ? "Richiesta in coda per lo scaricamento dell'atto dalla fonte." : "Preparo l'analisi…");
+  return `<div class="gp-anapre gp-wait"><span class="gp-spin" aria-hidden="true"></span><div><p><b>${gpE(msg)}</b></p>${A.coda ? `<p class="sub">L'atto si scarica dalla fonte e l'analisi compare qui da sola: potete chiudere la notizia e tornare dopo. ${A.coda.attesa ? gpE(A.coda.attesa) : ""}</p>` : ""}${A.coda?.messaggio && st === "errore" ? `<p class="gp-err">${gpE(A.coda.messaggio)}</p>` : ""}</div></div>`;
+}
+async function anaTestoFonte(url) {                         // download diretto: funziona solo se la fonte e il browser lo permettono
+  if (!/^https:\/\//.test(url || "")) return null;
+  const prendi = async u => { const c = new AbortController(), t = setTimeout(() => c.abort(), 12000); try { const r = await fetch(u, { signal: c.signal, credentials: "omit", redirect: "follow" }); if (!r.ok) return null; return r; } catch (e) { return null; } finally { clearTimeout(t); } };
+  const pdf = async r => { const b = await r.blob(); return await gpTestoFile(new File([b], "atto.pdf")); };
+  let r = await prendi(url); if (!r) return null;
+  const ct = (r.headers.get("content-type") || "").toLowerCase();
+  if (ct.includes("pdf") || /\.pdf($|\?)/i.test(url)) { try { const x = await pdf(r); return x.testo.trim().length > 500 ? { ...x, url } : null; } catch (e) { return null; } }
+  const html = await r.text(), doc = new DOMParser().parseFromString(html, "text/html");
+  const link = [...doc.querySelectorAll("a[href]")].map(a => { try { return new URL(a.getAttribute("href"), url).href; } catch (e) { return ""; } }).find(h => /^https:\/\//.test(h) && /\.pdf($|\?)/i.test(h));
+  if (link) { const r2 = await prendi(link); if (r2) { try { const x = await pdf(r2); if (x.testo.trim().length > 500) return { ...x, url: link }; } catch (e) {} } }
+  doc.querySelectorAll("script,style,nav,header,footer").forEach(n => n.remove());
+  const t = (doc.body?.innerText || doc.body?.textContent || "").replace(/\s+\n/g, "\n").trim();
+  return t.length > 2500 ? { testo: t, pagine: Math.max(1, Math.round(t.length / 3000)), url } : null;
+}
+async function anaAuto(v) {
+  const k = v.key, A = anaStato(k); if (A.avviata || A.dettaglio) return; A.avviata = true; A.errore = null; anaAscolta(v);
+  A.statoTesto = "Cerco il testo dell'atto…"; gpRidisegna();
+  for (const p of [S.acc ? `banche/${S.acc.banca}/analisi/${k}` : "", `analisi/${k}`].filter(Boolean)) { try { const s0 = await S.db.doc(p).get(); if (s0.exists && s0.data().dettaglio) { A.dettaglio = s0.data().dettaglio; if (!A.impatti && s0.data().impatti) A.impatti = s0.data().impatti; A.statoTesto = ""; A.avviata = false; if (A.impattiDopo && !A.impatti) { A.impattiDopo = false; anaImpatti(v); } gpRidisegna(); return; } } catch (e) {} }
+  try { const s = await S.db.doc("testi/" + k).get(); if (s.exists && String(s.data().testo || "").length > 500) { A.statoTesto = ""; await anaDettaglio(v, s.data().testo, `Testo dell'atto: ${s.data().url || v.link || ""}, circa ${s.data().pagine || 1} pagine`); return; } } catch (e) {}
+  A.statoTesto = "Scarico l'atto dalla fonte…"; gpRidisegna();
+  const x = await anaTestoFonte(v.link);
+  if (x) { A.statoTesto = ""; if (S.isEditor) { try { await S.db.doc("testi/" + k).set({ testo: x.testo.slice(0, 200000), url: x.url, pagine: x.pagine, data: gpOggi() }); } catch (e) {} }
+    await anaDettaglio(v, x.testo, `Testo dell'atto: ${x.url}, ${x.pagine} ${x.pagine === 1 ? "pagina" : "pagine"}`); return; }
+  await anaRichiedi(v);
+}
+async function anaRichiedi(v) {                             // la fonte non si scarica dal browser: lo fa l'analisi in cloud
+  const k = v.key, A = anaStato(k), c = v.campi || {}, p = S.acc ? `banche/${S.acc.banca}/coda_analisi/${k}` : `coda_analisi/${k}`;
+  const req = { voce: k, link: v.link || "", titolo: c["Riferimento normativo"] || "", ente: c.Ente || "", stato: "in coda", quando: new Date().toISOString(), da: S.uid || "", tentativi: 0 };
+  try { const ref = S.db.doc(p), s = await ref.get(); if (!s.exists || ["fatto", "errore"].includes(s.data().stato)) await ref.set(req); A.coda = { ...(s.exists ? s.data() : {}), ...req }; }
+  catch (e) { A.errore = "Non riesco a mettere in coda l'analisi: " + (e.message || e.code || "permessi insufficienti") + "."; A.avviata = false; gpRidisegna(); return; }
+  A.statoTesto = ""; A.coda.attesa = "Di solito servono pochi minuti.";
+  let partita = false;
+  if (ANA_TRIG && S.isEditor) { try { const mcp = await window.claude.use("mcp"); if (mcp) { await mcp.callTool("Claude Code Remote", "fire_trigger", { trigger_id: ANA_TRIG, text: `Analisi richiesta dal sito per la voce ${k}.` }); partita = true; } } catch (e) {} }
+  if (!partita) A.coda.attesa = "L'analisi in cloud passa ogni ora nei giorni feriali (8-19): appena l'atto è letto, il risultato compare qui.";
+  anaAscolta(v); gpRidisegna();
+}
+function anaAscolta(v) {                                    // risultato e stato della richiesta, dal vivo
+  const k = v.key, A = anaStato(k); if (A.ascolta || !S.db) return; A.ascolta = true;
+  try { S.db.doc("analisi/" + k).onSnapshot(s => { const d = s.exists ? s.data() : null; if (d && d.dettaglio && (!A.dettaglio || A.dettaglio.data !== d.dettaglio.data)) { A.dettaglio = d.dettaglio; A.coda = null; if (A.impattiDopo && !A.impatti) { A.impattiDopo = false; anaImpatti(v); } gpRidisegna(); } }, () => {}); } catch (e) {}
+  const p = S.acc ? `banche/${S.acc.banca}/coda_analisi/${k}` : `coda_analisi/${k}`;
+  try { S.db.doc(p).onSnapshot(s => { if (!s.exists || A.dettaglio) return; const d = s.data(); if (d.stato === "fatto") return; A.coda = { ...(A.coda || {}), ...d }; if (d.stato === "errore" && (d.tentativi || 0) >= 3) A.errore = "Non sono riuscito ad aprire l'atto dalla fonte: " + (d.messaggio || "sito non raggiungibile") + "."; gpRidisegna(); }, () => {}); } catch (e) {}
+}
 
 /* ===================== 2. Registro dei gap ===================== */
 function pgGap() {
