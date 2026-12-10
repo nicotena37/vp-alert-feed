@@ -576,6 +576,7 @@ const DX_TOOLS=[
   ["fornitori","Fornitori e contratti TIC","Verifica delle clausole obbligatorie dell'art. 30 per ogni contratto e promemoria del registro delle informazioni."],
   ["test","Test di resilienza","Programma dei test annuali sui sistemi critici e, se identificati, del TLPT triennale."],
   ["documenti","Documenti richiesti","Le evidenze che la vigilanza può chiedere, obbligo per obbligo: spuntate quelle che avete."],
+  ["modelli","Modelli da compilare","I documenti che la banca deve avere: si compilano qui e si scaricano in Word o Excel."],
   ["scadenze","Termini e cadenze","Tutti i termini degli obblighi: ore per gli incidenti, cadenze annuali e triennali, altre scadenze."],
   ["obblighi","Obblighi","La legal inventory DORA del vostro perimetro, con testo della norma, azioni, processi e uffici."],
   ["consulente","Chiedi al consulente","Domande libere a Claude, con risposta basata sugli obblighi del vostro perimetro."]
@@ -589,6 +590,7 @@ const T_CX={
   autovalutazione:["autovalutazione","Autovalutazione","Per ogni obbligo che vi riguarda: sì, in parte, no o non applicabile. Il punto di partenza."],
   piano:["piano","Piano di adeguamento","I gap diventano azioni con responsabile, scadenza e stato. Si scarica in Excel."],
   documenti:["documenti","Documenti richiesti","Le evidenze che la vigilanza può chiedere, obbligo per obbligo: spuntate quelle che avete."],
+  modelli:["modelli","Modelli da compilare","I documenti che la banca deve avere: si compilano qui e si scaricano in Word o Excel."],
   scadenze:["scadenze","Termini e cadenze","Tutti i termini degli obblighi: ore e giorni, cadenze annuali, altre scadenze."],
   obblighi:["obblighi","Obblighi","La legal inventory del vostro perimetro, con testo della norma, azioni, processi e uffici."],
   consulente:["consulente","Chiedi al consulente","Domande libere a Claude, con risposta basata sugli obblighi del vostro perimetro."]
@@ -606,7 +608,7 @@ const CONS={
     tools:[T_CX.panoramica,["applicabilita","NIS2 e DORA","Cosa vi riguarda davvero: per chi è soggetto a DORA restano soprattutto registrazione e rapporti con l'ACN."],
       ["registrazione","Registrazione ACN","Il calendario annuale sulla piattaforma ACN (registrazione, elenco, dati di contatto) con le spunte per anno."],
       T_CX.autovalutazione,T_CX.piano,["incidente","Incidente significativo","Termini di pre-notifica (24 ore), notifica (72 ore) e relazione finale (un mese) al CSIRT Italia, per chi non segue DORA."],
-      T_CX.documenti,T_CX.scadenze,T_CX.obblighi,T_CX.consulente],
+      T_CX.documenti,T_CX.modelli,T_CX.scadenze,T_CX.obblighi,T_CX.consulente],
     scelte:[{id:"dora",d:"Vi si applica DORA?",s:"Banche, sedi di negoziazione e controparti centrali sono soggette a DORA: per loro non si applicano l'art. 17 e i Capi IV e V del d.lgs. 138/2024 (governance, misure, notifiche, vigilanza e sanzioni: art. 3, c. 14). Chi è esentato da DORA è escluso dall'intero decreto (art. 3, c. 15). «No» serve per le società del gruppo che rientrano nella NIS2 senza essere soggette a DORA.",opz:[["soggetto_dora","Sì, siamo soggetti a DORA"],["non_dora","No (società del gruppo non soggetta a DORA)"]],def:"soggetto_dora"},
       {id:"qual",d:"Che qualifica avete ai fini NIS2?",s:"Le grandi imprese dei settori dell'Allegato I sono di regola soggetti essenziali (art. 6); la qualifica è comunicata dall'ACN dopo la registrazione.",opz:[["soggetto_essenziale","Soggetto essenziale"],["soggetto_importante","Soggetto importante"]],def:"soggetto_essenziale"}],
     esperto:"NIS2 (direttiva (UE) 2022/2555 e d.lgs. 138/2024) e del suo coordinamento con DORA per banche e infrastrutture dei mercati finanziari italiane",esempio:"art. 7, c. 1 – NIS-007",
@@ -618,7 +620,7 @@ const CONS={
     sos:["segnalazioni","Ho ricevuto una segnalazione"],
     tools:[T_CX.panoramica,T_CX.autovalutazione,T_CX.piano,["reati","Mappa dei reati","Per ogni famiglia di reati presupposto: rilevanza per la banca, presidi e protocolli, responsabile."],
       ["segnalazioni","Segnalazioni","Registro delle segnalazioni whistleblowing con avviso entro 7 giorni, riscontro entro 3 mesi e conservazione."],
-      T_CX.documenti,T_CX.scadenze,T_CX.obblighi,T_CX.consulente],
+      T_CX.documenti,T_CX.modelli,T_CX.scadenze,T_CX.obblighi,T_CX.consulente],
     esperto:"responsabilità amministrativa degli enti (d.lgs. 231/2001), modelli organizzativi 231, Organismo di vigilanza e whistleblowing (d.lgs. 24/2023) per banche e intermediari italiani",esempio:"art. 6, c. 1 – M231-012",
     fonte:"legal inventory Modello 231 con doppia lettura (prima lettura e revisione indipendente) di d.lgs. 231/2001 e d.lgs. 24/2023",
     notaScad:"Molti termini decorrono da un evento (ricezione della segnalazione, avvio del procedimento): il registro delle segnalazioni li calcola per voi.",
@@ -626,7 +628,7 @@ const CONS={
   aml:{id:"aml",nome:"Antiriciclaggio",files:["dati/legal_av.json","dati/legal_co.json","dati/legal_sos.json","dati/legal_ft.json","dati/legal_org.json","dati/legal_com.json","dati/legal_cont.json"],db:"aml",ls:"vp_aml_st",titolo:"Antiriciclaggio, passo per passo",
     lede:"Il d.lgs. 231/2007, il d.lgs. 109/2007 e le disposizioni della Banca d'Italia e della UIF in sette aree: adeguata verifica, conservazione, operazioni sospette, finanziamento del terrorismo, organizzazione, comunicazioni e contante.",
     sos:null,
-    tools:[T_CX.panoramica,T_CX.autovalutazione,T_CX.piano,T_CX.documenti,T_CX.scadenze,T_CX.obblighi,T_CX.consulente],
+    tools:[T_CX.panoramica,T_CX.autovalutazione,T_CX.piano,T_CX.documenti,T_CX.modelli,T_CX.scadenze,T_CX.obblighi,T_CX.consulente],
     esperto:"antiriciclaggio e contrasto al finanziamento del terrorismo (d.lgs. 231/2007, d.lgs. 109/2007, disposizioni Banca d'Italia e UIF) per banche e intermediari italiani",esempio:"art. 17, c. 3 – AV-004",
     fonte:"legal inventory Antiriciclaggio (sette ambiti), letta parte per parte su d.lgs. 231/2007, d.lgs. 109/2007 e disposizioni della Banca d'Italia e della UIF",
     notaScad:"Le scadenze delle segnalazioni aggregate e delle comunicazioni oggettive sono fissate dalle istruzioni UIF.",
@@ -662,7 +664,7 @@ const DX_CL30B=[
   ["f","Strategie di uscita con periodo di transizione obbligatorio"]
 ];
 const DX_TEST=["Scansione delle vulnerabilità","Analisi open source","Sicurezza delle reti","Analisi delle carenze","Sicurezza fisica","Questionari e scansione del software","Esame del codice sorgente","Test basati su scenari","Compatibilità","Prestazioni","End-to-end","Penetration test"];
-const dxNuovo=()=>({tab:"panoramica",st:null,loaded:false,saveT:null,q:"",soloVuote:false,soloGap:false,openM:{},inc:null,chat:[],busy:false,dq:""});
+const dxNuovo=()=>({tab:"panoramica",st:null,loaded:false,saveT:null,q:"",soloVuote:false,soloGap:false,openM:{},inc:null,chat:[],busy:false,dq:"",kitApri:null,kq:""});
 let DX=dxNuovo();
 const dxE=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const dxDef=()=>({v:1,per:null,micro:false,tlpt:"no",cond:{},sc:{},val:{},piano:{},contratti:[],test:[],tlptUltimo:"",incidenti:[],doc:{},reati:{},segn:[],reg:{},agg:null});
@@ -762,7 +764,7 @@ function renderDora(){
   </section>`;
   let body;
   if(profilo) body=CX.id==="dora"?dxProfilo():dxProfiloGen();
-  else body=({panoramica:dxPanoramica,autovalutazione:dxAuto,piano:dxPiano,incidente:CX.id==="nis2"?dxNisInc:dxIncidente,fornitori:dxFornitori,test:dxTest,documenti:dxDocumenti,scadenze:dxScadenze,obblighi:dxObblighi,consulente:dxConsulente,
+  else body=({panoramica:dxPanoramica,autovalutazione:dxAuto,piano:dxPiano,incidente:CX.id==="nis2"?dxNisInc:dxIncidente,fornitori:dxFornitori,test:dxTest,documenti:dxDocumenti,modelli:()=>typeof dxModelli==="function"?dxModelli():`<p class="sub">Carico i modelli…</p>`,scadenze:dxScadenze,obblighi:dxObblighi,consulente:dxConsulente,
     applicabilita:dxNisApp,registrazione:dxNisReg,reati:dxReati,segnalazioni:dxSegn}[DX.tab]||dxPanoramica)();
   $("#app").innerHTML=head+`<section class="wrap dx-body">${body}</section>`;
   if(DX.tab==="incidente"&&!profilo&&CX.id==="dora") dxIncCalc();

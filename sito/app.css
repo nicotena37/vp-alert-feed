@@ -2063,3 +2063,37 @@ html:has(.prstage.espanso),html:has(.prstage.espanso) body{overflow:hidden}
 .prstage.espanso .prcanvas{flex:1 1 auto;min-height:120px;max-height:none;height:auto}
 .prstage.espanso .prschema .prside{flex:0 0 auto;height:min(46vh,480px);max-height:none;margin-top:0;overflow:auto;position:static;border-radius:14px}
 @media (max-width:700px){.prstage.espanso>.prinsbar{margin-right:0;margin-top:46px}.prstage.espanso .prschema .prside{height:52vh}}
+
+/* 10/12: Consulenza · Modelli da compilare */
+.kit-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;margin-top:12px}
+.kit-card{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.kit-card h3{margin:0;font-size:16px;line-height:1.3}
+.kit-top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.kit-tipo{font-size:11px;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid var(--line);letter-spacing:.02em}
+.kit-tipo.xlsx{color:#3fb37f;border-color:#3fb37f66}.kit-tipo.docx{color:#6aa8ff;border-color:#6aa8ff66}
+.kit-st{font-size:11.5px;color:var(--muted)}.kit-st.bozza{color:var(--warn,#d9a400)}.kit-st.pronto{color:var(--ink)}.kit-st.appr{color:#3fb37f}
+.kit-desc{margin:0;font-size:13px;color:var(--muted)}
+.kit-dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:0;font-size:12.5px}
+.kit-dl dt{color:var(--muted)}.kit-dl dd{margin:0;overflow-wrap:anywhere}
+.kit-bar{height:5px;border-radius:99px;background:var(--line);overflow:hidden;flex:none;width:100%}.kit-row .kit-bar{flex:1 1 120px;width:auto;max-width:260px}.kit-bar i{display:block;height:100%;background:var(--ink);border-radius:inherit}
+.kit-bar.big{height:7px}
+.kit-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.kit-nota{margin-top:14px}
+.kit-ed{display:flex;flex-direction:column;gap:14px}
+.kit-edh h2{margin:4px 0;font-size:22px}.kit-edt{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.kit-row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;position:sticky;top:0;z-index:3;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line)}
+.kit-row label{display:flex;gap:8px;align-items:center;font-size:13px}.kit-sp{flex:1}
+.kit-testa{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px;margin:0}
+.kit-testa legend{font-weight:600;font-size:13px;padding:0 6px}
+.kit-testa label,.kit-sez label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted)}
+.kit-testa input,.kit-row select,.kit-sez textarea,.kit-t input,.kit-t select{border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:var(--surface);color:var(--ink);font:inherit;font-size:13.5px;min-width:0;width:100%;box-sizing:border-box}
+.kit-row select{width:auto}
+.kit-sez{display:flex;flex-direction:column;gap:6px}.kit-sez b{color:var(--ink);font-size:14.5px}.kit-sez small{font-size:12.5px}
+.kit-sez textarea{min-height:96px;resize:vertical;line-height:1.5}
+.kit-foglio h4{margin:6px 0;font-size:15px}.kit-foglio h4 small{color:var(--muted);font-weight:400}
+.kit-tw{overflow:auto;border:1px solid var(--line);border-radius:12px;max-width:100%;margin-bottom:8px}
+.kit-t{border-collapse:collapse;min-width:100%;font-size:13px}
+.kit-t th{position:sticky;top:0;background:var(--surface);text-align:left;font-weight:600;font-size:12px;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.kit-t td{padding:4px;border-bottom:1px solid var(--line);min-width:120px}.kit-t td:last-child{min-width:0;width:36px}
+.kit-t input,.kit-t select{padding:5px 7px;font-size:13px}
+.kit-del{border:0;background:none;color:var(--muted);font-size:18px;cursor:pointer;padding:2px 8px;border-radius:6px}.kit-del:hover{color:var(--ink);background:var(--line)}
