@@ -256,7 +256,7 @@ document.addEventListener("change", async e => {
    1) testo già salvato (testi/<chiave>); 2) download diretto dalla fonte (PDF o pagina, se il browser lo consente);
    3) richiesta all'analisi in cloud (coda_analisi): un'attività programmata scarica l'atto, scrive l'analisi in analisi/<chiave>
       e la pagina la mostra appena arriva. Nessun passaggio manuale. */
-const ANA_TRIG = "";                                         // attività programmata «Analisi notizie dal sito» (avvio immediato dal tasto)
+const ANA_TRIG = "trig_01AxpFHufdp4N3bQWZruH6MC";                                         // attività programmata «Analisi notizie dal sito» (avvio immediato dal tasto)
 function anaAttesaHTML(v, A) {
   if (A.errore) return `<div class="gp-anapre"><p class="gp-err">${gpE(A.errore)}</p><div class="gp-btns"><button type="button" class="btn" data-anaact="riprova">Riprova</button></div></div>`;
   const st = A.coda?.stato, msg = A.statoTesto || (st === "in lavorazione" ? "Sto leggendo l'atto dalla fonte e scrivo l'analisi…" : st ? "Richiesta in coda per lo scaricamento dell'atto dalla fonte." : "Preparo l'analisi…");
@@ -294,8 +294,8 @@ async function anaRichiedi(v) {                             // la fonte non si s
   catch (e) { A.errore = "Non riesco a mettere in coda l'analisi: " + (e.message || e.code || "permessi insufficienti") + "."; A.avviata = false; gpRidisegna(); return; }
   A.statoTesto = ""; A.coda.attesa = "Di solito servono pochi minuti.";
   let partita = false;
-  if (ANA_TRIG && S.isEditor) { try { const mcp = await window.claude.use("mcp"); if (mcp) { await mcp.callTool("Claude Code Remote", "fire_trigger", { trigger_id: ANA_TRIG, text: `Analisi richiesta dal sito per la voce ${k}.` }); partita = true; } } catch (e) {} }
-  if (!partita) A.coda.attesa = "L'analisi in cloud passa ogni ora nei giorni feriali (8-19): appena l'atto è letto, il risultato compare qui.";
+  if (ANA_TRIG) { try { const mcp = await window.claude.use("mcp"); if (mcp) { await mcp.callTool("Claude Code Remote", "fire_trigger", { trigger_id: ANA_TRIG, text: `Analisi richiesta dal sito per la voce ${k}.` }); partita = true; } } catch (e) {} }
+  if (!partita) A.coda.attesa = "Non sono riuscito ad avviare subito l'analisi in cloud (serve il collegamento «Claude Code Remote» del team): la richiesta resta in coda e parte alla prossima analisi avviata dal team.";
   anaAscolta(v); gpRidisegna();
 }
 function anaAscolta(v) {                                    // risultato e stato della richiesta, dal vivo
