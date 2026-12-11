@@ -2491,3 +2491,19 @@ html:has(.prside.prfs){overflow:hidden}
 .prvt-pzl{font-size:13px}
 .prvt td:last-child{white-space:nowrap}
 @media (max-width:700px){.prtoolr{margin-left:0;max-width:100%;flex-wrap:wrap}.prsalv small{display:none}.prsalv{max-width:100%}}
+/* 11/12: dettaglio della tabella di valutazione senza sovrapposizioni; presidi su più attività */
+.prvt-det>td{white-space:normal!important}
+.prvt-dg section{overflow:hidden;overflow-wrap:anywhere}.prvt-dg .prfcm{white-space:normal;flex-wrap:wrap}
+.prvt-dg .prprop{display:flex;flex-direction:column;gap:6px}.prvt-dg .prprop *{white-space:normal;max-width:100%}
+.prvt-dg .prprop>div,.prvt-dg .prprop>table{display:block}
+.prvt-pz{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 8px;align-items:start}.prvt-pz .linkbtn{text-align:left;white-space:normal}.prvt-pz .prvt-dv,.prvt-pz small{grid-column:2}.prvt-pz .prx{grid-column:3;grid-row:1}
+.prchip.dv-qui{border-color:var(--st-done);color:var(--st-done)}.prchip.dv-monte,.prchip.dv-valle,.prchip.dv-altro{border-color:var(--st-doing);color:var(--st-doing);border-style:solid}.prchip.dv-perso{border-color:var(--st-late);color:var(--st-late)}
+.prvt-dv.dv-altro{color:var(--st-doing)}.prvt-dv.dv-perso{color:var(--st-late)}
+.prvt-legp{display:inline-flex;gap:6px;align-items:center;font-size:12.5px;color:var(--muted)}.prvt-legp i{width:10px;height:10px;border-radius:3px;border:2px solid;margin-left:6px}.prvt-legp i.dv-qui{border-color:var(--st-done)}.prvt-legp i.dv-monte{border-color:var(--st-doing)}.prvt-legp i.dv-perso{border-color:var(--st-late)}
+.prpzanche{font-size:12.5px;color:var(--muted);margin:-4px 0 6px 6px}
+/* 11/12: l'attività come finestra grande sopra lo schema sfumato */
+.prside.prfs{background:rgba(8,14,18,.38);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);align-items:center;padding:24px}
+.prfs-in{width:min(1400px,100%);height:100%;border-radius:16px;border:1px solid var(--line)}
+@media (max-width:760px){.prside.prfs{padding:0}.prfs-in{border-radius:0;border:0}}
+.prvt-det td,.prvt-dg,.prvt-dg *{text-align:left}.prric{margin-top:4px;border:1px solid var(--st-late);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit;font-size:12.5px;padding:3px 6px;max-width:100%}
+.prvt-pz .prric{grid-column:2/-1;width:100%;min-width:0}.prvt-pz>*{min-width:0}
