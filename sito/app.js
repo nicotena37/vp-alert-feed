@@ -4062,9 +4062,11 @@ function pgProcessi() {
   if (!p) return head + `</section><div class="wrap work">${PR.busy ? `<div class="prbusy">${prIco("ia", 20)}${esc(PR.busy)}</div>` : ""}${prElenco()}</div>`;
   const TABS = [["dashboard", "Dashboard", "dashboard"], ["schema", "Schema", "schema"], ["adempimenti", "Adempimenti e rischi", "adempimento"], ["valutazione", "Valutazione del rischio", "rischio"], ["presidi", "Presidi e controlli", "presidio"], ["incidenti", "Eventi e incidenti", "test"]];
   const sg = prSegnali(p);
-  return head + `<div class="prtop"><button type="button" class="linkbtn" data-prback="1">← Tutti i processi</button><div class="prtitle"><h2>${esc(p.nome)}</h2><span class="prchip ${p.stato === "approvato" ? "ok" : ""}">${p.stato === "approvato" ? "approvato" : "bozza"}</span><span class="prmeta">v${esc(p.versione || "0.1")} · ${esc(p.owner || "owner da indicare")} · aggiornato il ${fmtD(p.aggiornato)}${p.origine?.file ? ` · da ${esc(p.origine.file)}` : ""}</span></div>
-    <div class="prtopact">${prTopAzioni(p)}</div><nav class="prtabs" role="tablist">${TABS.map(([k, l, ic]) => `<button type="button" role="tab" aria-selected="${PR.tab === k}" data-prtab="${k}">${prIco(ic, 16)}${l}${k === "dashboard" && sg.filter(x => x.liv === "ko").length ? `<span class="navbadge">${sg.filter(x => x.liv === "ko").length}</span>` : ""}</button>`).join("")}</nav></div></section>
-    <div class="wrap work">${prBancaAvviso(p)}${PR.modal ? prModal(p) : ""}${prRuoliDL(p)}${prFornDL(p)}${prStorico(p)}${["dashboard", "presidi", "schema"].includes(PR.tab) ? prScadStrip(p) : ""}${PR.tab === "dashboard" ? prScadNorm(p) + prIntegrita(p, prEd()) + prProfiloBox(p) + prOwnerPanel(p, prEd()) + prEntitaBox(p, prEd()) : ""}${{ dashboard: prDash, schema: prSchema, adempimenti: prAdeRischi, valutazione: (q, g) => prValuta(q, g) + ((q.valutazione || {}).passo === 4 ? prApprBox(q) : ""), presidi: prPresidi, incidenti: prIncidenti }[PR.tab](p, sg)}${PR.tab === "dashboard" ? prTraccia(p) : ""}</div>`;
+  const h2 = pagehead("processi", esc(p.nome), esc([p.descrizione, `Versione ${p.versione || "0.1"} · ${p.owner || "owner da indicare"} · aggiornato il ${fmtD(p.aggiornato)}${p.origine?.file ? " · da " + p.origine.file : ""}`].filter(Boolean).join(" — ")), null);
+  const nko = sg.filter(x => x.liv === "ko").length;
+  return h2 + `<div class="prtop prtop2"><div class="prtop2r"><button type="button" class="vpback" data-prback="1">‹ Tutti i processi</button><span class="stt ${p.stato === "approvato" ? "fatto" : "dafare"}">${p.stato === "approvato" ? "approvato" : "bozza"}</span><span class="prtopact">${prTopAzioni(p)}</span></div>
+    <nav class="prtabs" role="tablist">${TABS.map(([k, l, ic]) => `<button type="button" role="tab" aria-selected="${PR.tab === k}" data-prtab="${k}">${prIco(ic, 16)}${l}${k === "dashboard" && nko ? `<span class="navbadge">${nko}</span>` : ""}</button>`).join("")}</nav></div></section>
+    <div class="wrap work">${prBancaAvviso(p)}${PR.modal ? prModal(p) : ""}${prRuoliDL(p)}${prFornDL(p)}${{ dashboard: prDash, schema: prSchema, adempimenti: prAdeRischi, valutazione: (q, g) => prValuta(q, g) + ((q.valutazione || {}).passo === 4 ? prApprBox(q) : ""), presidi: prPresidi, incidenti: prIncidenti }[PR.tab](p, sg)}</div>`;
 }
 function prBancaAvviso(p) {
   if (S.isEditor) return p.banca ? `<div class="prbanca sub">Processo della banca «${esc(p.banca)}»: lo modificano anche gli utenti di quella banca.</div>` : "";
@@ -4075,20 +4077,19 @@ document.addEventListener("click", async e => { const b = e.target.closest?.("[d
   const c = JSON.parse(JSON.stringify(p)); c.id = String(p.id).slice(0, 50) + "-" + S.acc.banca.slice(0, 20) + "-" + Date.now().toString(36).slice(-4); c.banca = S.acc.banca; c.copiaDa = p.id; c.stato = "bozza"; c.aggiornato = oggiISO();
   c.storia = [...(c.storia || []), { data: oggiISO(), cosa: `Copia per la banca ${accNome()} dal processo della libreria «${p.nome}»` }];
   try { await S.db.doc(prBaseP(c) + "processi/" + c.id).set(c); PR.sel = c.id; toast("Copia creata: ora potete modificarla."); render(); } catch (er) { toast("Non riesco a creare la copia: " + (er.message || er.code || "")); } });
-function prElenco() {
-  const card = p => { const sg = prSegnali(p), ko = sg.filter(x => x.liv === "ko").length, rs = (p.rischi || []).map(r => prResiduo(p, r).residuo), mx = rs.length ? Math.max(...rs) : 0, [lv, c] = prLiv(mx || 1);
-    return `<button type="button" class="prcard" data-prsel="${esc(p.id)}"><span class="prcardh">${prIco("schema", 20)}<b>${esc(p.nome)}</b></span><small>${esc(p.descrizione || "")}</small>
-      <span class="prcardk"><span>${(p.attivita || []).length} attività</span><span>${(p.adempimenti || []).length} adempimenti</span><span>${(p.presidi || []).length} presidi</span></span>
-      <span class="prcardf"><span class="prdot" style="background:${c}"></span>rischio residuo ${mx ? lv + " (" + mx + ")" : "da valutare"}${ko ? ` · <b class="ko">${ko} segnali rossi</b>` : ""}</span></button>`; };
-  return `<h2 class="sect">Libreria dei processi <span>${PR.lista.length ? PR.lista.length + " schemi" : "nessuno schema ancora"}</span></h2>
-    ${PR.lista.length ? `<div class="prgrid">${PR.lista.map(card).join("")}</div>` : ""}
-    <h2 class="sect" style="margin-top:22px">Nuovo processo <span>l'IA propone, tu correggi: ogni elemento proposto resta segnato «IA» finché non lo confermi</span></h2>
-    <div class="prnew">
-      <div class="prnewc"><span class="prnewi">${prIco("pdf", 28)}</span><b>Da PDF o Word</b><small>Carica la procedura interna: l'IA ricostruisce corsie, attività, adempimenti, rischi e controlli citando il paragrafo da cui li prende.</small><label class="btn sm">${prIco("upload", 15)} Scegli il PDF<input type="file" accept="application/pdf" id="pr-pdf" hidden></label></div>
-      <div class="prnewc"><span class="prnewi">${prIco("ia", 28)}</span><b>Da descrizione</b><small>Racconta il processo con parole tue (chi fa cosa, con quali sistemi, quali controlli): l'IA lo trasforma in schema.</small><textarea id="pr-desc" rows="4" placeholder="Es. Il cliente chiede l'apertura in filiale, il gestore lo identifica e compila il questionario…"></textarea><button type="button" class="btn sm" data-prdesc="1">${prIco("ia", 15)} Crea con l'IA</button></div>
-      <div class="prnewc"><span class="prnewi">${prIco("vuoto", 28)}</span><b>Da zero o da modello</b><small>Parti da uno schema vuoto e disegna tu, oppure apri il modello di esempio dell'adeguata verifica (banca fittizia).</small><div class="prrow"><button type="button" class="btn sm" data-prvuoto="zero">Schema vuoto</button><button type="button" class="btn sm" data-prvuoto="esempio">Modello adeguata verifica</button></div></div>
+function prElenco() {                                          // 11/12: tabella dei processi; «+ Nuovo processo» apre le tre strade
+  const riga = p => { const sg = prSegnali(p), ko = sg.filter(x => x.liv === "ko").length, rs = (p.rischi || []).map(r => prResiduo(p, r).residuo), mx = rs.length ? Math.max(...rs) : 0, [lv, c] = prLiv(mx || 1);
+    return `<button type="button" class="tv-tr pr-tr" data-prsel="${esc(p.id)}"><span class="tv-tt"><b>${esc(p.nome)}</b></span><span class="tv-tf">${(p.attivita || []).length} attività · ${(p.presidi || []).length} presidi</span><span class="pr-rr"><span class="prdot" style="background:${c}"></span>${mx ? esc(lv) : "da valutare"}</span><span>${ko ? `<span class="stt late">${ko} segnali</span>` : `<span class="stt fatto">in ordine</span>`}</span><span class="tv-ta" aria-hidden="true">›</span></button>`; };
+  const nuovo = `<div class="prnew">
+      <div class="prnewc"><span class="prnewi">${prIco("pdf", 28)}</span><b>Da PDF o Word</b><small>L'IA ricostruisce lo schema dalla procedura.</small><label class="btn sm">${prIco("upload", 15)} Scegli il PDF<input type="file" accept="application/pdf" id="pr-pdf" hidden></label></div>
+      <div class="prnewc"><span class="prnewi">${prIco("ia", 28)}</span><b>Da descrizione</b><small>Raccontate chi fa cosa: l'IA lo trasforma in schema.</small><textarea id="pr-desc" rows="3" placeholder="Es. Il cliente chiede l'apertura in filiale, il gestore lo identifica…"></textarea><button type="button" class="btn sm" data-prdesc="1">${prIco("ia", 15)} Crea con l'IA</button></div>
+      <div class="prnewc"><span class="prnewi">${prIco("vuoto", 28)}</span><b>Da zero o da modello</b><small>Schema vuoto o modello di esempio.</small><div class="prrow"><button type="button" class="btn sm" data-prvuoto="zero">Schema vuoto</button><button type="button" class="btn sm" data-prvuoto="esempio">Modello adeguata verifica</button></div></div>
     </div>`;
+  return `<div class="tv-top"><span class="sub">${PR.lista.length ? PR.lista.length + (PR.lista.length === 1 ? " processo" : " processi") : ""}</span><span style="flex:1"></span><button type="button" class="btn ${PR.nuovo ? "ghost" : "primary"}" data-prnuovo="1">${PR.nuovo ? "Chiudi" : "+ Nuovo processo"}</button></div>
+    ${PR.nuovo ? nuovo : ""}
+    ${PR.lista.length ? `<div class="tv-tbl pr-tbl"><div class="tv-th"><span>Processo</span><span class="tv-tf">Contenuto</span><span>Rischio residuo</span><span>Segnali</span><span></span></div>${PR.lista.map(riga).join("")}</div>` : !PR.nuovo ? `<div class="empty"><strong>Nessun processo ancora</strong><button type="button" class="btn primary" data-prnuovo="1">+ Crea il primo processo</button></div>` : ""}`;
 }
+document.addEventListener("click", e => { if (e.target.closest?.("[data-prnuovo]")) { PR.nuovo = !PR.nuovo; render(); return; } const z = e.target.closest?.("[data-prpzapri]"); if (z) { VP_FOC = { view: S.view, key: "pz:" + z.dataset.prpzapri, y: scrollY }; PR.pzApri = z.dataset.prpzapri; render(); } });
 function prDash(p, sg) {
   const att = new Set((p.attivita || []).map(a => a.id)), ade = p.adempimenti || [], cop = ade.filter(a => (a.attivita || []).some(x => att.has(x))).length;
   const R = (p.rischi || []).map(r => ({ r, ...prResiduo(p, r) })), mx = R.length ? Math.max(...R.map(x => x.residuo)) : 0, [lv, lc] = prLiv(mx || 1);
@@ -4103,20 +4104,29 @@ function prDash(p, sg) {
   const ris = pz.flatMap(z => (z.risultati || []).map(r => ({ ...r, z })));
   const bars = mesi.map(m => { const xs = ris.filter(r => String(r.data).startsWith(m)); const c = e => xs.filter(r => r.esito === e).length, tot = Math.max(1, xs.length);
     return `<div class="prbarc"><div class="prbar">${xs.length ? `<i style="height:${c("superato") / tot * 100}%;background:var(--pr-ok)"></i><i style="height:${c("superato con rilievi") / tot * 100}%;background:var(--pr-wa)"></i><i style="height:${c("non superato") / tot * 100}%;background:var(--pr-ko)"></i>` : ""}</div><b>${xs.length || ""}</b><small>${new Date(m + "-15").toLocaleDateString("it-IT", { month: "short" })}</small></div>`; }).join("");
-  return `<div class="prtiles">
-      ${tile("rischio", "Rischio residuo del processo", mx ? lv : "—", mx ? `peggiore ${mx}/16 su ${R.length} rischi` : "nessun rischio valutato", lc)}
-      ${tile("adempimento", "Adempimenti coperti", `${cop}/${ade.length}`, ade.length - cop ? `${ade.length - cop} scoperti` : "tutti agganciati a un'attività", ade.length - cop ? "var(--pr-ko)" : "")}
-      ${tile("presidio", "Presidi testati", `${testati}/${pz.length}`, `${cnt("superato")} superati · ${cnt("con rilievi")} con rilievi · ${cnt("non superato")} non superati`, cnt("non superato") ? "var(--pr-ko)" : "")}
-      ${tile("azione", "Azioni aperte", az.length, az.length ? `prima: ${esc(az[0].testo.slice(0, 50))}` : "nessuna", az.length ? "var(--pr-wa)" : "")}
-      ${tile("ia", "Da confermare", ia, ia ? "attività proposte dall'IA" : "schema confermato", ia ? "var(--pr-ia)" : "")}
-      ${tile("calendario", "Ultima valutazione", p.valutazione?.data ? fmtD(p.valutazione.data) : "—", p.valutazione?.giudizio ? `giudizio: ${esc(p.valutazione.giudizio)}` : "da fare", "")}
-    </div>
-    <div class="prdash2"><div class="panel"><h2>Segnali da guardare</h2><p class="sub">Controlli automatici sullo schema: adempimenti scoperti, rischi senza presidio, test scaduti o non superati, passaggi tra funzioni senza controllo.</p>
-      ${sg.length ? `<ul class="prsig">${sg.slice(0, Math.max(14, sg.filter(x => x.liv === "ko").length)).map(x => `<li class="${x.liv}"><button type="button" data-prgo="${esc(x.ref.join("|"))}">${prIco(x.ico, 16)}<span>${esc(x.t)}</span></button></li>`).join("")}</ul>${sg.length > Math.max(14, sg.filter(x => x.liv === "ko").length) ? `<p class="sub">e altri ${sg.length - Math.max(14, sg.filter(x => x.liv === "ko").length)}</p>` : ""}` : `<div class="empty">Nessun segnale: schema in ordine.</div>`}</div>
-      <div class="panel"><h2>Mappa dei rischi residui</h2><p class="sub">Ogni rischio nella casella di probabilità e impatto dopo i presidi.</p>${mat}
-      <h2 style="margin-top:14px">Esiti dei controlli, ultimi 6 mesi</h2><div class="prbars">${bars}</div><p class="sub prleg"><i style="background:var(--pr-ok)"></i>superato <i style="background:var(--pr-wa)"></i>con rilievi <i style="background:var(--pr-ko)"></i>non superato</p></div></div>
-    <div class="panel" style="margin-top:14px"><h2>Ambiti del risk assessment collegati</h2><p class="sub">Il rischio residuo del processo entra in questi ambiti come valutazione di processo.</p><div class="prchips">${(p.ambiti || []).map(a => `<span class="prchip">${esc(a.replace("||", " › "))}</span>`).join("") || "<em>nessuno</em>"}</div></div>`;
+  const ed = prEd(), k = (tab, v, l, cl) => `<button type="button" class="stat ${cl || ""}" data-prtab="${tab}"><div class="n">${v}</div><div class="l">${l}</div></button>`;
+  const nko = sg.filter(x => x.liv === "ko").length, SG = sg.slice(0, 6);
+  const scad = (p.presidi || []).map(z => prRinnovo(p, z)), nS = scad.filter(R => R.stato === "scaduto").length, nI = scad.filter(R => R.stato === "in scadenza").length;
+  const riga = (key, titolo, info, html, cl) => { if (!html || !String(html).trim()) return "";
+    const h = String(html).replace(/^(\s*<details)(?![^>]*\bopen\b)/, "$1 open");
+    return `<details class="pr-row1" data-prrow="${key}"><summary><b>${titolo}</b><span class="kit-rn">${info || ""}</span>${cl ? `<span class="kit-rp ${cl[0]}">${cl[1]}</span>` : ""}</summary><div class="pr-rowb">${h}</div></details>`; };
+  const prof = prProfiloBox(p), profMancante = /Senza ruolo|non può controllare/i.test(prof);
+  return `<div class="dx-kstrip pr-kstrip">${k("valutazione", mx ? lv : "—", "rischio residuo", mx >= 9 ? "hi" : "")}${k("adempimenti", `${cop}/${ade.length}`, "adempimenti coperti", ade.length - cop ? "hi" : "")}${k("presidi", `${testati}/${pz.length}`, "presidi testati", cnt("non superato") ? "hi" : "")}${k("presidi", nS, "test scaduti", nS ? "hi" : "")}${k("schema", ia, "da confermare", ia ? "az" : "")}</div>
+    <div class="dx-pcols"><section><h3 class="dx-h3">Da guardare${nko ? ` · <span class="lv-late">${nko} rossi</span>` : ""}</h3><div class="dx-rows">${profMancante ? `<button type="button" class="dx-r" data-prgoprof="1"><span>Indicate nome e ruolo nel vostro profilo</span><i aria-hidden="true">›</i></button>` : ""}${SG.length ? SG.map(x => `<button type="button" class="dx-r pr-sg ${x.liv}" data-prgo="${esc(x.ref.join("|"))}"><span>${esc(x.t)}</span><i aria-hidden="true">›</i></button>`).join("") : `<div class="dx-r vuoto"><span>Nessun segnale: schema in ordine</span></div>`}${sg.length > 6 ? `<details class="dx-rmore"><summary>Altri ${sg.length - 6} segnali</summary>${sg.slice(6).map(x => `<button type="button" class="dx-r pr-sg ${x.liv}" data-prgo="${esc(x.ref.join("|"))}"><span>${esc(x.t)}</span><i aria-hidden="true">›</i></button>`).join("")}</details>` : ""}</div></section>
+    <section><h3 class="dx-h3">Approfondimenti</h3><div class="pr-righe">
+      ${riga("scad", "Scadenze dei test", `${pz.length} presidi`, prScadStrip(p), nS ? ["", `${nS} scaduti`] : nI ? ["", `${nI} in scadenza`] : ["ok", "in regola"])}
+      ${riga("norm", "Scadenze normative", "", prScadNorm(p))}
+      ${riga("mappa", "Mappa dei rischi ed esiti dei controlli", `${R.length} rischi`, `<div class="pr-mapw"><div><h4 class="dx-h3">Rischi residui</h4>${mat}</div><div><h4 class="dx-h3">Esiti, ultimi 6 mesi</h4><div class="prbars">${bars}</div><p class="sub prleg"><i style="background:var(--pr-ok)"></i>superato <i style="background:var(--pr-wa)"></i>con rilievi <i style="background:var(--pr-ko)"></i>non superato</p></div></div>`)}
+      ${riga("integr", "Collegamenti da sistemare", "", prIntegrita(p, ed))}
+      ${riga("storico", "Storico degli aggiornamenti", "norme, test, eventi", prStorico(p))}
+      ${riga("ambiti", "Ambiti del risk assessment collegati", `${(p.ambiti || []).length}`, `<div class="prchips">${(p.ambiti || []).map(a => `<span class="prchip">${esc(a.replace("||", " › "))}</span>`).join("") || "<em>nessuno</em>"}</div>`)}
+      ${riga("owner", "Owner e responsabili", "", prOwnerPanel(p, ed))}
+      ${riga("entita", "Entità ed esponente responsabile", "", prEntitaBox(p, ed))}
+      ${riga("profilo", "Il mio profilo", "chi valuta, testa e approva", prof, profMancante ? ["", "da compilare"] : null)}
+      ${riga("traccia", "Registro delle modifiche e versioni", "", prTraccia(p))}
+    </div></section></div>`;
 }
+document.addEventListener("click", e => { if (!e.target.closest?.("[data-prgoprof]")) return; const d = document.querySelector('details.pr-row1[data-prrow="profilo"]'); if (d) { VP_FOC_UTENTE = d; VP_FOC = { view: S.view, key: "profilo", y: scrollY }; d.open = true; } });
 /* ---------- livelli degli adempimenti: li sceglie la banca (27/11/2026) ---------- */
 const PR_LIV = {
   sintetico: ["Sintetico", "Pochi macro-adempimenti per area: vista d'insieme, report al CdA."],
@@ -4627,11 +4637,14 @@ function prPresidi(p) {
       <div class="prpzm"><span>${prIco(z.natura === "manuale" ? "manuale" : "automatica", 13)} ${esc(z.natura || "")}</span><span>${esc(z.tipo || "")}</span><span>${esc(z.livello || "")} livello</span><span>${prIco("calendario", 13)} ${esc(z.frequenza || "frequenza?")}</span><span>${prIco("manuale", 13)} ${esc(z.responsabile || "responsabile?")}</span><span>attività: ${esc(prAtt(p, z.attivita)?.nome || "—")}</span></div>
       ${prRinnovoRiga(p, z)}<div class="prpzr">${rr.length ? rr.map(r => `<i title="${esc(fmtD(r.data) + " · " + r.esito + " · " + r.eccezioni + "/" + r.campione + (r.note ? " · " + r.note : ""))}" style="background:${r.esito === "superato" ? "var(--pr-ok)" : r.esito === "non superato" ? "var(--pr-ko)" : "var(--pr-wa)"}"></i>`).join("") : "<em>nessun risultato registrato</em>"}${rr.length ? `<small>ultimo: ${fmtD(rr.at(-1).data)} · ${rr.at(-1).eccezioni}/${rr.at(-1).campione} eccezioni${rr.at(-1).note ? " · " + esc(rr.at(-1).note) : ""}</small>` : ""}</div>
       ${ed ? `<details class="prris"><summary>+ Registra un risultato</summary><div class="prrow"><input type="date" data-prres="${esc(z.id)}|data" value="${oggiISO()}"><input type="number" min="0" placeholder="campione (consigliato ${prRinnovo(p, z).campione})" data-prres="${esc(z.id)}|campione"><input type="number" min="0" placeholder="eccezioni" data-prres="${esc(z.id)}|eccezioni"><select data-prres="${esc(z.id)}|esito">${PR_ESITI.map(x => `<option>${x}</option>`).join("")}</select><input placeholder="note" data-prres="${esc(z.id)}|note" style="flex:1;min-width:160px"><button type="button" class="btn sm" data-prresok="${esc(z.id)}">Salva</button></div>${prTestMetodo("data", esc(z.id))}</details>` : ""}</div>`; };
-  return imp + `<div class="prtblh"><h2>${prIco("presidio", 18)} Presidi e controlli</h2>${ed ? `<div class="prrow"><label class="btn sm">${prIco("upload", 15)} Importa risultati (CSV o Excel)<input type="file" accept=".csv,.xlsx,.xls" id="pr-imp" hidden></label><a class="btn sm" href="dati/Esempio_risultati_controlli_AV.csv" download>File di esempio (CSV)</a></div>` : ""}</div>
-    <p class="sub">Ogni riga del file = un'esecuzione di un controllo (Data, Codice presidio, Esito; facoltativi campione, eccezioni, note). I pallini sono lo storico degli esiti, dal più vecchio al più recente. Sotto ogni presidio c'è la data entro cui rifare il test.</p>
-    <details class="prpolbox"><summary>${prIco("calendario", 15)} Regole di rinnovo dei test: ogni quanto si rifanno</summary>${prPolCard(p, ed)}</details>
-    <h3 class="prgh"><span class="prchip ea">ex ante</span> prima che l'attività produca effetti · ${grp("ex ante").length}</h3><div class="prpzs">${grp("ex ante").map(card).join("") || "<em>nessuno</em>"}</div>
-    <h3 class="prgh"><span class="prchip ep">ex post</span> dopo: riconciliazioni, campioni, monitoraggi · ${grp("ex post").length}</h3><div class="prpzs">${grp("ex post").map(card).join("") || "<em>nessuno</em>"}</div>`;
+  const R0 = (p.presidi || []).map(z => ({ z, R: prRinnovo(p, z), s: prStatoPz(z) })), zA = PR.pzApri && R0.find(x => x.z.id === PR.pzApri);
+  if (zA) return imp + `<div class="prpz-foc" data-vpfk="pz:${esc(zA.z.id)}" data-vpfn="${esc(zA.z.codice + " · " + zA.z.nome)}"><div class="prpzs uno">${card(zA.z)}</div></div>`;
+  const ORD = { scaduto: 0, "in scadenza": 1, "da fare": 2, "in regola": 3 };
+  const riga = ({ z, R, s }) => `<button type="button" class="tv-tr pz-tr" data-prpzapri="${esc(z.id)}"><span class="tv-tt"><b>${esc(z.codice)}</b> ${esc(z.nome)}</span><span class="tv-tf">${esc(z.momento || "")} · ${esc(z.natura || "")}</span><span class="stt ${s[0] === "superato" ? "fatto" : s[0] === "non superato" ? "late" : s[0] === "con rilievi" ? "dafare" : ""}">${esc(s[0])}</span><span class="${R.stato === "scaduto" ? "lv-late" : ""}">${fmtD(R.prossimo)}</span><span class="tv-ta" aria-hidden="true">›</span></button>`;
+  const lista = m => R0.filter(x => x.z.momento === m).sort((a, b) => ORD[a.R.stato] - ORD[b.R.stato] || a.R.prossimo.localeCompare(b.R.prossimo));
+  return imp + `<div class="dx-sech"><h2 class="dx-h2">Presidi e controlli</h2>${ed ? `<label class="btn sm dx-addb">${prIco("upload", 15)} Importa risultati<input type="file" accept=".csv,.xlsx,.xls" id="pr-imp" hidden></label><a class="btn sm ghost" href="dati/Esempio_risultati_controlli_AV.csv" download>File di esempio</a>` : ""}<p class="sub">Cliccate un presidio per vederne la scheda, lo storico degli esiti e registrare un risultato. Il file da importare ha una riga per ogni esecuzione di un controllo (Data, Codice presidio, Esito; facoltativi campione, eccezioni, note).</p></div>
+    ${["ex ante", "ex post"].map(m => { const L = lista(m); return L.length ? `<h3 class="dx-h3 pr-mh">${m === "ex ante" ? "Ex ante · prima che l'attività produca effetti" : "Ex post · riconciliazioni, campioni, monitoraggi"} · ${L.length}</h3><div class="tv-tbl pz-tbl"><div class="tv-th"><span>Presidio</span><span class="tv-tf">Tipo</span><span>Ultimo esito</span><span>Prossimo test</span><span></span></div>${L.map(riga).join("")}</div>` : ""; }).join("")}
+    <details class="prpolbox pr-row1" data-prrow="rinnovo"><summary><b>Regole di rinnovo dei test</b><span class="kit-rn">ogni quanto si rifanno</span></summary><div class="pr-rowb">${prPolCard(p, ed)}</div></details>`;
 }
 
 function prModal(p) { if (PR.modal.div) return prModalDividi(p); const k = PR.modal.kind, xs = p[k].filter(x => PR.chk[k].has(x.id));
@@ -4652,8 +4665,8 @@ document.addEventListener("click", async e => {
   if (d.prfocus != null) { PR.focus = d.prfocus === "scheda" ? null : d.prfocus; render(); return; }
   if (d.prfasego) { const c = $(".prcanvas"); if (c) c.scrollTo({ left: Math.max(0, +d.prfasego * (PR.zl || .8) - 120), behavior: "smooth" }); return; }
   if (d.prsel) { PR.sel = d.prsel; PR.tab = "dashboard"; PR.selAtt = null; PR.zl = null; PR.focus = null; render(); window.scrollTo(0, 0); return; }
-  if (d.prback) { PR.sel = null; PR.selAtt = null; PR.imp = null; render(); return; }
-  if (d.prtab) { PR.tab = d.prtab; render(); return; }
+  if (d.prback) { PR.sel = null; PR.selAtt = null; PR.imp = null; PR.pzApri = null; render(); return; }
+  if (d.prtab) { PR.tab = d.prtab; PR.pzApri = null; render(); window.scrollTo(0, 0); return; }
   if (d.prvuoto) { prNuovoVuoto(d.prvuoto); return; }
   if (d.prdesc) { const v = ($("#pr-desc")?.value || "").trim(); if (v.length < 40) { toast("Descrivi il processo con qualche frase in più (chi fa cosa)."); return; } prGeneraIA(v, "descrizione a parole"); return; }
   if (!p) return;
@@ -4818,7 +4831,7 @@ document.addEventListener("change", e => { if (e.target.dataset?.radiorate == nu
 /* ===================== Ordine in tutto il sito: sezioni che si aprono con un clic e tasto indietro (27/11/2026) ===================== */
 const VP_ACC = (() => { try { return JSON.parse(localStorage.getItem("vp_acc2") || "{}"); } catch (e) { return {}; } })();
 const vpAccSalva = () => { try { localStorage.setItem("vp_acc2", JSON.stringify(VP_ACC)); } catch (e) {} };
-const VP_NOACC = ".prstage,.prside,.radio,.prmodal,.drawer,#prmenu,.acc-b,.acc-h,.rp-body,.cl-grid,.dx-body";
+const VP_NOACC = ".prstage,.prside,.radio,.prmodal,.drawer,#prmenu,.acc-b,.acc-h,.rp-body,.cl-grid,.dx-body,.pr-righe,.prpz-foc,.gp-wrap,.tv-wrap";
 function vpSezioni() {
   const app = $("#app"); if (!app || ["alert", "banca"].includes(S.view)) return 0;
   const units = [];
@@ -4869,7 +4882,54 @@ function vpAccToggle(h, forza) {
   const box = h.nextElementSibling?.classList.contains("acc-b") ? h.nextElementSibling : h.parentElement.querySelector(":scope > .acc-b"); if (!box) return;
   const ap = forza != null ? forza : box.hidden; box.hidden = !ap; h.classList.toggle("chiuso", !ap); h.setAttribute("aria-expanded", ap); 
   VP_ACC[h.dataset.acc] = ap; vpAccSalva(); setTimeout(() => { try { vpStrisce3(); } catch (e) {} }, 0);
+  if (forza == null && !VP_FOCX) { if (ap) vpFocOn(h); else if (h.classList.contains("vp-focused")) vpFocOff(); }
 }
+/* ===================== 11/12/2026: aprendo una sezione si vede solo quella; la barra in alto riporta alla pagina intera ===================== */
+const VP_FOC_SEL = "details.kit-row1,details.pr-row1,details.doramac,details.gp-tg,details.dx-rmore,details.gp-bg,details.tv-adet,details.prpolbox";
+let VP_FOC = null, VP_FOCX = false, VP_FOC_UTENTE = null;
+const vpFocKey = el => el.dataset.acc || el.dataset.kitrow || el.dataset.prrow || el.dataset.dxmac || el.dataset.gpnt || el.dataset.vpfk || (el.tagName + "|" + ((el.tagName === "DETAILS" ? el.querySelector(":scope > summary") : el) || el).textContent.trim().replace(/\s+/g, " ").slice(0, 60));
+const vpFocNome = el => { if (el.dataset.vpfn) return el.dataset.vpfn; const t = el.tagName === "DETAILS" ? el.querySelector(":scope > summary") : el; const b = t && t.querySelector("b,h2,h3"); return ((b || t || el).textContent || "").replace(/\s+/g, " ").trim().slice(0, 80); };
+function vpFocOn(el, nome) {
+  const app = $("#app"); if (!app || !app.contains(el) || el.closest("#tv-ov,.drawer,.prstage.espanso")) return;
+  const prima = app.querySelector(".vp-focused"); if (prima && prima !== el) vpFocOff(true);
+  const key = vpFocKey(el); if (!VP_FOC || VP_FOC.key !== key || VP_FOC.view !== S.view) VP_FOC = { view: S.view, key, y: VP_FOC && VP_FOC.key === key ? VP_FOC.y : scrollY };
+  const tieni = new Set([el]); if (el.classList.contains("acc-h")) { const box = el.nextElementSibling?.classList.contains("acc-b") ? el.nextElementSibling : el.parentElement.querySelector(":scope > .acc-b"); if (box) tieni.add(box); }
+  el.classList.add("vp-focused"); app.classList.add("vp-fmode");
+  let x = el; while (x && x !== app && x.parentElement) { for (const sib of x.parentElement.children) if (!tieni.has(sib) && sib !== x && !sib.matches(".head,.vp-fbar,script,style,datalist,dialog")) sib.classList.add("vp-fhide"); x = x.parentElement; }
+  if (!app.querySelector(".vp-fbar")) el.insertAdjacentHTML("beforebegin", `<div class="vp-fbar"><button type="button" class="vpback" data-vpfoff="1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Torna alla pagina</button><b>${esc(nome || vpFocNome(el))}</b></div>`);
+  const bar = app.querySelector(".vp-fbar"); if (bar) { const y = bar.getBoundingClientRect().top + scrollY - 64; if (Math.abs(scrollY - y) > 4) scrollTo(0, Math.max(0, y)); }
+}
+function vpFocOff(silenzioso) {
+  const app = $("#app"); const y = VP_FOC ? VP_FOC.y : null; VP_FOC = null; if (!app) return;
+  const el = app.querySelector(".vp-focused");
+  app.querySelectorAll(".vp-fhide").forEach(x => x.classList.remove("vp-fhide")); app.querySelectorAll(".vp-fbar").forEach(x => x.remove()); app.classList.remove("vp-fmode");
+  if (el) { el.classList.remove("vp-focused"); VP_FOCX = true;
+    try { if (el.tagName === "DETAILS") el.open = false; else if (el.classList.contains("acc-h")) vpAccToggle(el, false);
+      else if (el.classList.contains("gp-rowo") && typeof GP !== "undefined") { GP.apri = null; if (!silenzioso) render(); }
+      else if (el.classList.contains("prpz-foc")) { PR.pzApri = null; if (!silenzioso) render(); } } finally { setTimeout(() => { VP_FOCX = false; }, 0); } }
+  if (!silenzioso && y != null) requestAnimationFrame(() => scrollTo(0, y));
+}
+function vpFocRipristina() {                                     // dopo un nuovo disegno della pagina si torna sulla stessa sezione
+  const app = $("#app"); if (!app) return;
+  const auto = app.querySelector(".gp-rowo,.prpz-foc"); if (auto) { if (!VP_FOC || VP_FOC.key !== vpFocKey(auto)) VP_FOC = { view: S.view, key: vpFocKey(auto), y: VP_FOC ? VP_FOC.y : 0 }; vpFocOn(auto); return; }
+  if (!VP_FOC) return; if (VP_FOC.view !== S.view) { VP_FOC = null; return; }
+  const el = [...app.querySelectorAll(VP_FOC_SEL + ",.acc-h")].find(x => vpFocKey(x) === VP_FOC.key);
+  if (!el) { VP_FOC = null; return; }
+  VP_FOCX = true; try { if (el.tagName === "DETAILS") el.open = true; else if (el.classList.contains("acc-h")) vpAccToggle(el, true); } finally { setTimeout(() => { VP_FOCX = false; }, 0); }
+  vpFocOn(el);
+}
+document.addEventListener("click", e => {
+  if (e.target.closest?.("[data-vpfoff]")) { e.preventDefault(); vpFocOff(); return; }
+  const sm = e.target.closest?.("summary"), d = sm && sm.parentElement;
+  if (d && d.matches(VP_FOC_SEL) && d.closest("#app") && !d.parentElement.closest(".vp-focused")) { VP_FOC_UTENTE = d; if (!d.open) VP_FOC = { view: S.view, key: vpFocKey(d), y: scrollY }; }
+}, true);
+document.addEventListener("toggle", e => {
+  const d = e.target; if (!d.matches || !d.matches(VP_FOC_SEL) || VP_FOCX || !d.isConnected) return;
+  if (VP_FOC_UTENTE !== d) return; VP_FOC_UTENTE = null;
+  if (d.open) vpFocOn(d); else if (d.classList.contains("vp-focused")) vpFocOff();
+}, true);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && document.querySelector("#app .vp-focused") && !document.querySelector("#tv-ov,.drawer,dialog[open],.dx-gmenu:not([hidden]),.tv-menul:not([hidden])") && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) { e.preventDefault(); vpFocOff(); } });
+addEventListener("hashchange", () => { VP_FOC = null; });
 document.addEventListener("click", e => {
   const tutti = e.target.closest?.("[data-acctutti]"); if (tutti) { const ap = tutti.dataset.acctutti === "1"; document.querySelectorAll("#app .acc-h").forEach(h => vpAccToggle(h, ap)); return; }
   const h = e.target.closest?.(".acc-h"); if (!h) return; const ia = e.target.closest("button,a,input,select,textarea,label,[data-bc]"); if (ia && ia !== h && h.contains(ia)) return;
@@ -4914,6 +4974,7 @@ function vpDopoRender() {
   const app = $("#app"); if (!app) return;
   let n = 0; try { n = vpSezioni(); } catch (e) { console.warn("sezioni", e); }
   try { vpInfo(); } catch (e) { console.warn("info", e); }
+  try { vpFocRipristina(); } catch (e) { console.warn("focus", e); }
   if (app.querySelector(".vpnav")) return;
   const puoi = VP_NAV.length > 1 || S.view !== "home";
   const bar = document.createElement("div"); bar.className = "vpnav";

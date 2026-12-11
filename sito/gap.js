@@ -344,7 +344,7 @@ function gpCard(g) {                                         // 11/12: una riga 
   const o = gpOggi(), aperto = GP.apri === g.id, st = g.stato || "aperto", tardi = ["aperto", "lavorazione"].includes(st) && g.scadenza && g.scadenza < o;
   const az = g.azioni || [], fatte = az.filter(a => a.stato === "Completata").length, gr = g.gravita || "Media";
   const testa = `<button type="button" class="gp-tr ${aperto ? "sel" : ""}" data-gpapri="${gpE(g.id)}" aria-expanded="${aperto}"><span><span class="gp-g ${gr.toLowerCase()}">${gpE(gr)}</span></span><span class="gp-tt">${gpE(g.titolo)}${st === "chiuso" ? ` <span class="stt fatto">chiuso</span>` : st === "lavorazione" ? ` <span class="stt incorso">in lavorazione</span>` : ""}</span><span class="gp-hm sub">${gpE(gpFonte(g.fonte)[1])}</span><span class="${tardi ? "lv-late" : ""}">${g.scadenza ? fmtD(g.scadenza) + (tardi ? " · scaduto" : "") : "—"}</span><span class="gp-hm">${az.length ? `${fatte}/${az.length}` : "—"}</span><span class="tv-ta" aria-hidden="true">${aperto ? "▾" : "›"}</span></button>`;
-  return aperto ? `<div class="gp-rowo">${testa}<div class="gp-det">${g.fonteRif ? `<p class="sub">${gpE(gpFonte(g.fonte)[1])} · ${gpE(g.fonteRif)}</p>` : ""}${gpForm(g)}</div></div>` : testa;
+  return aperto ? `<div class="gp-rowo" data-vpfk="gap:${gpE(g.id)}" data-vpfn="${gpE(g.titolo)}">${testa}<div class="gp-det">${g.fonteRif ? `<p class="sub">${gpE(gpFonte(g.fonte)[1])} · ${gpE(g.fonteRif)}</p>` : ""}${gpForm(g)}</div></div>` : testa;
 }
 function gpForm(g) {
   const id = g.id || "nuovo", sel = (k, opz, v) => `<select data-gpe="${id}|${k}">${opz.map(([a, b]) => `<option value="${gpE(a)}" ${String(v ?? "") === String(a) ? "selected" : ""}>${gpE(b)}</option>`).join("")}</select>`;
