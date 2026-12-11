@@ -40,7 +40,7 @@ function gpCarica() {
 function gpRidisegna() {
   if (S.openKey && document.querySelector("#drawer .drawer")) { anaAggiorna(); return; }   // pannello aperto: si aggiorna solo il riquadro, senza rifare il pannello (che altrimenti «vibra»)
   const a = document.activeElement; if (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName) && a.closest(".gp-wrap,.drawer,.dx-body")) return;
-  if (["gap", "biblioteca", "norme"].includes(S.view)) render(); else anaTabAgg();
+  if (["gap", "biblioteca", "norme"].includes(S.view)) render(); else { anaTabAgg(); if (typeof tvAreeAgg === "function") tvAreeAgg(); }
 }
 async function gpSalva(coll, id, dati, unisci) {
   if (!S.db) { toast("Archivio non disponibile in questa vista."); return false; }

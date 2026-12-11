@@ -770,6 +770,7 @@ function renderDora(){
     applicabilita:dxNisApp,registrazione:dxNisReg,reati:dxReati,segnalazioni:dxSegn}[DX.tab]||dxPanoramica)();
   if(!profilo&&DX.tab!=="modelli"&&typeof kitBox==="function"){ const kb=kitBox(DX.tab); if(kb) body=DX.tab==="incidente"?body+kb:kb+body; }   // 10/12: i modelli anche nella sezione di riferimento
   if(DX.tab!=="modelli"&&DX.kitApri&&!profilo){ DX.kitApri=null; DX.kitDa=null; }
+  if(!profilo&&typeof tvAreaBox==="function"){ const sez=(T_CX[DX.tab]||[])[1]||""; body=tvAreaBox({id:"cx-"+CX.id,nome:CX.nome,chiavi:["tema:"+CX.id],nuovo:{origine:{tipo:"area",tema:CX.id,titolo:CX.nome+(sez?" · "+sez:"")},aree:["tema:"+CX.id]},nuovoNome:CX.nome})+body; }   // 11/12: tavoli tra funzioni collegati alla sezione
   $("#app").innerHTML=head+`<section class="wrap dx-body">${body}</section>`;
   if(DX.tab==="incidente"&&!profilo&&CX.id==="dora") dxIncCalc();
 }
