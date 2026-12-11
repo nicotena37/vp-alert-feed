@@ -3863,7 +3863,7 @@ function prSvg(p, o = {}) {
   A.forEach(a => { const pz = pzOf(a.id); if (!pz.length) return; const x = X(a.id), cy = Y(a.id) + BH / 2;
     [["ex ante", x - 50, "ea"], ["ex post", x + BW + 50, "ep"]].forEach(([m, cx, k]) => { const zs = pz.filter(z => z.momento === m); if (!zs.length) return;
       const w = zs.map(prStatoPz).sort((u, v) => ORD.indexOf(u[0]) - ORD.indexOf(v[0]))[0];
-      s += `<g class="prpzic ${zs.some(z => z.nuovo) ? "prnuovo" : ""}" data-prpzat="${esc(a.id)}" tabindex="0" role="button" aria-label="${zs.length} presidi ${m} di ${esc(a.nome)}"><title>${zs.length} presidi ${m}: ${zs.map(z => z.codice + " " + z.nome).join("; ")}</title><circle cx="${cx}" cy="${cy}" r="18" fill="var(--pr-box)" stroke="${w[1]}" stroke-width="2.4"/>${prIcoSvg("presidio", cx - 12, cy - 12, 24, w[1])}${zs.length > 1 ? `<circle cx="${cx + 13}" cy="${cy - 13}" r="8" fill="${w[1]}"/><text x="${cx + 13}" y="${cy - 9.5}" text-anchor="middle" class="prbadge2">${zs.length}</text>` : ""}<text x="${cx}" y="${cy + 33}" text-anchor="middle" class="prpzl" fill="${w[1]}">${k === "ea" ? "ante" : "post"}</text></g>`; }); });
+      s += `<g class="prpzic ${zs.some(z => z.nuovo) ? "prnuovo" : ""}" data-prpzat="${esc(a.id)}" tabindex="0" role="button" aria-label="${zs.length} presidi ${m} di ${esc(a.nome)}"><title>${zs.length} presidi ${m}: ${zs.map(z => z.codice + " " + z.nome).join("; ")}</title><circle cx="${cx}" cy="${cy}" r="18" fill="var(--pr-box)" stroke="${w[1]}" stroke-width="2.4"/>${prIcoSvg("presidio", cx - 12, cy - 12, 24, w[1])}${zs.length > 1 ? `<g class="prpzn"><circle cx="${cx}" cy="${cy - 27}" r="10" fill="${w[1]}" stroke="var(--pr-box)" stroke-width="2"/><text x="${cx}" y="${cy - 22.5}" text-anchor="middle" class="prbadge3">${zs.length}</text></g>` : ""}<text x="${cx}" y="${cy + 33}" text-anchor="middle" class="prpzl" fill="${w[1]}">${k === "ea" ? "ante" : "post"}</text></g>`; }); });
   s += MANIGLIE.join("");
   return s + `</svg>`;
 }
@@ -4465,7 +4465,7 @@ document.addEventListener("dragover", e => { if (PR._dragF != null && e.target.c
   const c = PR._drag && e.target.closest?.(".prcanvas"); if (!c) return; e.preventDefault(); e.dataTransfer.dropEffect = "copy"; prGhost(e.clientX, e.clientY); });
 document.addEventListener("drop", e => { document.body.classList.remove("prdragging"); document.querySelectorAll(".prnode.meta").forEach(x => x.classList.remove("meta"));
   if (PR._dragF != null) { const k = PR._dragF; PR._dragF = null; const g = e.target.closest?.(".prsvg .prnode"); if (!g) return; e.preventDefault(); prFrecciaDa(g.dataset.pratt, k); return; } const c = PR._drag && e.target.closest?.(".prcanvas"); if (!c) return; e.preventDefault(); const t = PR._drag; PR._drag = null; $("#prghost")?.remove(); const p = prCur(); if (p && prEd()) { PR.pal = null; prDrop(p, t, e.clientX, e.clientY); }; });
-document.addEventListener("keydown", e => { if (e.key === "Escape" && PR.pal && S.view === "processi" && !$("#prmenu") && !e.target.closest?.("input,select,textarea")) { e.preventDefault(); PR.pal = null; render(); return; } if (e.key === "Escape" && PR.espanso && S.view === "processi" && !$("#prmenu") && !e.target.closest?.("input,select,textarea")) { e.preventDefault(); prEspandi(false); } });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && PR.pal && S.view === "processi" && !$("#prmenu") && !e.target.closest?.("input,select,textarea")) { e.preventDefault(); PR.pal = null; render(); return; } if (e.key === "Escape" && PR.espanso && S.view === "processi" && !document.querySelector(".prside.prfs") && !$("#prmenu") && !e.target.closest?.("input,select,textarea")) { e.preventDefault(); prEspandi(false); } });
 
 function prAzionePal(p, cmd) {
   const [k, x, y] = cmd.split("|"), v = id => ($("#" + id)?.value || "").trim(), A = p.attivita = p.attivita || [];
@@ -4652,7 +4652,7 @@ document.addEventListener("change", e => { const t = e.target; if (!t.dataset ||
   if (!z.attivita || !prAtt(p, z.attivita)) z.attivita = aid; else if (!prPzSu(z, aid)) z.altre = [...(z.altre || []), aid]; prSalva(p, `${z.codice} ora sta anche su «${prAtt(p, aid)?.nome || aid}».`); });
 document.addEventListener("click", e => { const b = e.target.closest?.("[data-prpztogli]"); if (!b || S.view !== "processi") return; const p = prCur(); if (!p || !prEd()) return; const [zid, aid] = b.dataset.prpztogli.split("|"), z = (p.presidi || []).find(x => x.id === zid); if (!z) return;
   z.altre = (z.altre || []).filter(x => x !== aid); prSalva(p, `${z.codice} tolto da «${prAtt(p, aid)?.nome || aid}».`); });
-document.addEventListener("keydown", e => { if (e.key === "Escape" && S.view === "processi" && PR.selAtt && document.querySelector(".prside.prfs") && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) && !PR.link) { e.preventDefault(); PR.selAtt = null; PR.vtOpen = null; render(); } });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && S.view === "processi" && PR.selAtt && document.querySelector(".prside.prfs") && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) && !PR.link) { e.preventDefault(); e.stopImmediatePropagation(); PR.selAtt = null; PR.vtOpen = null; render(); } });
 
 function prSideAtt(p, a, ed, opt) {
   const n = prConti(p, a.id), f = ({ adempimenti: "norme", rischi: "valuta", test: "presidi" })[PR.focus] || PR.focus || "scheda";
