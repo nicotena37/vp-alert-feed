@@ -2509,3 +2509,25 @@ html:has(.prside.prfs){overflow:hidden}
 .prvt-pz .prric{grid-column:2/-1;width:100%;min-width:0}.prvt-pz>*{min-width:0}
 .prside.prfs{z-index:1100}
 .prbadge3{font-size:12px;font-weight:800;fill:#fff}
+/* 11/12: presidi dell'attività in due colonne e finestra del test */
+.prpzcols{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}@media (max-width:900px){.prpzcols{grid-template-columns:1fr}}
+.prpzcol{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:12px;display:flex;flex-direction:column;gap:8px}
+.prpzcol.ea{border-top:3px solid #2bb3a3}.prpzcol.ep{border-top:3px solid #e0607e}
+.prpzcolh{display:flex;align-items:center;gap:10px}.prpzcolh>div{flex:1;display:flex;flex-direction:column}.prpzcolh b{font-size:15px}.prpzcolh small{color:var(--muted);font-size:12.5px}
+.prpzcoladd{align-self:flex-start}
+.prpzr2{border:1px solid var(--line);border-radius:10px;background:var(--bg)}.prpzr2.open{border-color:var(--accent)}
+.prpzr2h{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:8px 10px}
+.prpzr2n{grid-column:1/-1;border:0;background:none;color:var(--ink);font:inherit;font-size:14px;text-align:left;cursor:pointer;padding:0;display:flex;flex-direction:column;gap:2px}.prpzr2n small{font-size:12px}
+.prpzr2s{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.prpzr2s small{font-size:12px}
+.prpzr2a{display:flex;gap:6px;justify-self:end}
+.prpzr2d{border-top:1px solid var(--line);padding:8px 10px;display:flex;flex-direction:column;gap:6px}
+.prtm{position:fixed;inset:0;z-index:1200;background:rgba(8,14,18,.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:24px}
+.prtm-in{width:min(720px,100%);max-height:100%;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.4);padding:18px 20px;display:flex;flex-direction:column;gap:14px;animation:slide .18s ease-out}
+.prtm-h{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}.prtm-h h3{margin:6px 0 2px;font-size:20px}.prtm-h p{margin:0;color:var(--muted)}
+.prtm section{display:flex;flex-direction:column;gap:6px}.prtm-come{margin:0;font-size:14px}
+.prtm .prtform{border:0;padding:0;background:none}.prtm .prtform>.prvl:first-child{display:none}
+.prtm-st{display:flex;flex-direction:column;gap:4px;font-size:13px}
+@media (max-width:640px){.prtm{padding:0}.prtm-in{border-radius:0;height:100%}}
+.prtm .prtform{display:flex;flex-direction:column;gap:8px}.prtm .prtform .prves{order:9;display:flex;flex-wrap:wrap;gap:8px;padding-top:6px;border-top:1px solid var(--line)}
+.prtm .prtform .prves::before{content:"Registra il test con l'esito:";flex-basis:100%;font-size:12.5px;color:var(--muted)}
+.prtm .prtform .prves .prve{font-size:14px;padding:8px 14px}.prtm .prtform>small{order:10}
