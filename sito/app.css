@@ -2450,3 +2450,44 @@ html body .dx-kstrip .stat{border-radius:0;box-shadow:none;border-top:0;border-l
 @media (max-width:700px){.pr-sl small{display:none}}
 button.prchip.prlink{cursor:pointer;font:inherit;font-size:12px}button.prchip.prlink:hover{border-color:var(--accent);color:var(--accent)}
 .pr-sub{margin:0 0 14px}.pr-sub .stt{margin-left:4px}
+/* 11/12: attività a tutto schermo */
+.prside.prfs{position:fixed;inset:0;z-index:960;background:rgba(10,20,26,.45);display:flex;justify-content:center;padding:0;margin:0;border:0;max-height:none;width:auto}
+.prfs-in{background:var(--bg);width:min(1280px,100%);height:100%;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.35);overscroll-behavior:contain}
+html:has(.prside.prfs){overflow:hidden}
+.prfs-h{position:sticky;top:0;z-index:3;display:flex;gap:16px;align-items:flex-start;justify-content:space-between;background:var(--surface);border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top,0px) + 12px) 20px 0}
+.prfs-t{min-width:0;flex:1}.prfs-t h2{margin:8px 0 2px;font-size:21px;display:flex;gap:8px;align-items:center}.prfs-t>.sub{margin:0 0 10px;font-size:13px}
+.prfs-tabs{display:flex;gap:2px;flex-wrap:wrap}.prfs-tabs button{display:inline-flex;align-items:center;gap:6px;border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);font:inherit;font-size:14px;font-weight:600;padding:9px 12px;cursor:pointer}
+.prfs-tabs button.on{color:var(--ink);border-bottom-color:var(--accent)}.prfs-tabs button b{font-size:11px;background:var(--sunk);border-radius:9px;padding:0 6px;color:var(--ink)}
+.prfs-map{flex:none;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:6px 8px;margin-bottom:10px}
+.prfs-maph{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.prmm{display:block}.prmm path{fill:none;stroke:var(--muted);stroke-width:1.4;opacity:.7}
+.prmm-n rect{fill:var(--surface);stroke:var(--line);stroke-width:1.2}.prmm-n text{font-size:9.5px;fill:var(--ink)}
+.prmm-n[data-prmmatt]{cursor:pointer}.prmm-n[data-prmmatt]:hover rect{stroke:var(--accent)}
+.prmm-n.on rect{fill:color-mix(in srgb,var(--accent) 18%,var(--surface));stroke:var(--accent);stroke-width:2}.prmm-n.on text{font-weight:700}
+.prmm-s circle{stroke:var(--surface);stroke-width:1.5}.prmm-s.ea circle{fill:#2bb3a3}.prmm-s.ep circle{fill:#e0607e}.prmm-s text,.prmm-c text{font-size:9px;font-weight:700;fill:#fff}
+.prmm-c circle{fill:var(--muted)}.prmm-t{font-size:10px;fill:var(--muted)}
+.prfs-legm{display:flex;gap:6px;align-items:center;font-size:10.5px;color:var(--muted);margin-top:2px}.prfs-legm span{display:inline-grid;place-items:center;width:14px;height:14px;border-radius:50%;color:#fff;font-weight:700;font-size:8.5px}.prfs-legm .ea{background:#2bb3a3}.prfs-legm .ep{background:#e0607e}.prfs-legm .c{background:var(--muted)}
+.prfs-b{padding:18px 20px 40px;display:flex;flex-direction:column;gap:10px}
+.prfs-b>label,.prfs-b .prrow2{max-width:760px}
+@media (max-width:760px){.prfs-h{flex-direction:column-reverse;padding:10px 12px 0}.prfs-map{align-self:stretch;overflow-x:auto}.prfs-b{padding:14px 12px 30px}}
+/* valutazione come un foglio di calcolo */
+.prvt-leg{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:13px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--surface)}
+.prvt-h{margin:10px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}.prvt-h small{font-size:12px}
+.prvt-w{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.prvt{width:100%;border-collapse:collapse;font-size:13.5px;min-width:780px}.prnt{min-width:640px}
+.prvt th{position:sticky;top:0;background:var(--sunk);text-align:left;font-size:12px;font-weight:600;color:var(--muted);padding:7px 10px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);white-space:nowrap}
+.prvt td{padding:6px 10px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);vertical-align:middle}.prvt th:last-child,.prvt td:last-child{border-right:0}
+.prvt tbody tr:hover>td{background:color-mix(in srgb,var(--accent) 5%,transparent)}.prvt tr.open>td{background:color-mix(in srgb,var(--accent) 9%,transparent)}.prvt tr.na>td{opacity:.55}
+.prvt td:first-child{width:34px;text-align:center}.prvt-n{border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;padding:0}.prvt-n:hover{color:var(--accent)}
+.prpi-sel{border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;font-size:13px;padding:4px 6px;min-width:130px}.prpi-sel.prop{border-style:dashed;color:var(--muted)}
+.prlvc{display:inline-flex;gap:6px;align-items:center;font-size:12px;color:var(--c);white-space:nowrap}.prlvc b{display:inline-grid;place-items:center;min-width:24px;height:22px;border-radius:6px;border:1.5px solid var(--c);font-size:12.5px}
+.prvt-pzc{max-width:220px}.prvt-pzc .prchip{margin:1px}.prchip.dv-monte,.prchip.dv-valle{border-style:dashed}.prchip.dv-altro{border-color:var(--st-late);color:var(--st-late)}
+.prvt-x{border:0;background:none;color:var(--muted);cursor:pointer;font-size:13px;margin-left:4px}
+.prvt-det>td{background:var(--bg)!important;padding:12px 14px}
+.prvt-dg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}@media (max-width:900px){.prvt-dg{grid-template-columns:1fr}}
+.prvt-dg section{display:flex;flex-direction:column;gap:6px;min-width:0}.prvt-dg textarea,.prvt-dg select{border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;font-size:13px;padding:6px 8px;width:100%;box-sizing:border-box}
+.prvt-pz{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;border-bottom:1px dashed var(--line);padding-bottom:6px;font-size:13px}
+.prvt-dv{font-size:12px;font-weight:600}.prvt-dv.dv-qui{color:var(--st-done)}.prvt-dv.dv-monte,.prvt-dv.dv-valle{color:var(--st-doing)}.prvt-dv.dv-altro{color:var(--st-late)}
+.prvt-pzl{font-size:13px}
+.prvt td:last-child{white-space:nowrap}
+@media (max-width:700px){.prtoolr{margin-left:0;max-width:100%;flex-wrap:wrap}.prsalv small{display:none}.prsalv{max-width:100%}}
