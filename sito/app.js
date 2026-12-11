@@ -4054,19 +4054,39 @@ function prImportaConferma() {
 }
 
 /* ---------- pagina ---------- */
+/* 11/12/2026: un percorso chiaro dentro il processo: riepilogo e 5 passi, ognuno dice cosa si fa lì */
+const PR_TABS = [["dashboard", "Riepilogo", "dashboard", "", "a che punto è"], ["schema", "Attività", "schema", "1", "lo schema"], ["adempimenti", "Norme e rischi", "adempimento", "2", "solo elenco"], ["valutazione", "Valutazione", "rischio", "3", "si valuta qui"], ["presidi", "Controlli", "presidio", "4", "test e risultati"], ["incidenti", "Eventi", "test", "5", "registro"]];
+const PR_GUIDA = {
+  schema: ["Si disegna qui", "Le attività del processo, chi le fa e dove stanno i controlli. Cliccate un'attività per vederne norme, rischi e presidi collegati.", "dafare"],
+  adempimenti: ["Elenco", "Le norme che si applicano al processo, già collegate alle attività, e i rischi che ne derivano. Qui non si valuta: si controlla che l'elenco sia completo e collegato.", ""],
+  valutazione: ["Si valuta qui", "In 4 passi: rischio inerente (probabilità × impatto), presidi, rischio residuo, giudizio e azioni.", "incorso"],
+  presidi: ["Si registra qui", "I controlli che riducono i rischi: cliccate un presidio per registrare il risultato di un test.", "dafare"],
+  incidenti: ["Si registra qui", "Eventi e incidenti accaduti: alzano la probabilità dei rischi collegati per 12 mesi.", "dafare"]
+};
+function prGuida(tab) {
+  const G = PR_GUIDA[tab]; if (!G) return ""; const i = PR_TABS.findIndex(t => t[0] === tab), nx = PR_TABS[i + 1], T = PR_TABS[i];
+  return `<div class="pr-guida"><span class="pr-sn big">${T[3]}</span><div class="pr-gt"><b>${T[1]}</b><span>${G[1]}</span></div><span class="stt ${G[2]}">${G[0]}</span>${nx ? `<button type="button" class="btn sm ghost" data-prtab="${nx[0]}">Passo ${nx[3]}: ${nx[1]} ›</button>` : ""}</div>`;
+}
 function pgProcessi() {
   prCarica();
   const p = prCur();
   const head = pagehead("processi", "Libreria dei processi", "Gli schemi dei processi della banca collegati al risk assessment: attività, adempimenti, rischi, presidi ex ante ed ex post e i risultati dei controlli.", null);
   if (!PR.caricati) return head + `</section><div class="wrap work"><div class="loading">Carico i processi…</div></div>`;
   if (!p) return head + `</section><div class="wrap work">${PR.busy ? `<div class="prbusy">${prIco("ia", 20)}${esc(PR.busy)}</div>` : ""}${prElenco()}</div>`;
-  const TABS = [["dashboard", "Dashboard", "dashboard"], ["schema", "Schema", "schema"], ["adempimenti", "Adempimenti e rischi", "adempimento"], ["valutazione", "Valutazione del rischio", "rischio"], ["presidi", "Presidi e controlli", "presidio"], ["incidenti", "Eventi e incidenti", "test"]];
+  const TABS = PR_TABS;
   const sg = prSegnali(p);
   const h2 = pagehead("processi", esc(p.nome), esc([p.descrizione, `Versione ${p.versione || "0.1"} · ${p.owner || "owner da indicare"} · aggiornato il ${fmtD(p.aggiornato)}${p.origine?.file ? " · da " + p.origine.file : ""}`].filter(Boolean).join(" — ")), null);
   const nko = sg.filter(x => x.liv === "ko").length;
   return h2 + `<div class="prtop prtop2"><div class="prtop2r"><button type="button" class="vpback" data-prback="1">‹ Tutti i processi</button><span class="stt ${p.stato === "approvato" ? "fatto" : "dafare"}">${p.stato === "approvato" ? "approvato" : "bozza"}</span><span class="prtopact">${prTopAzioni(p)}</span></div>
-    <nav class="prtabs" role="tablist">${TABS.map(([k, l, ic]) => `<button type="button" role="tab" aria-selected="${PR.tab === k}" data-prtab="${k}">${prIco(ic, 16)}${l}${k === "dashboard" && nko ? `<span class="navbadge">${nko}</span>` : ""}</button>`).join("")}</nav></div></section>
-    <div class="wrap work">${prBancaAvviso(p)}${PR.modal ? prModal(p) : ""}${prRuoliDL(p)}${prFornDL(p)}${{ dashboard: prDash, schema: prSchema, adempimenti: prAdeRischi, valutazione: (q, g) => prValuta(q, g) + ((q.valutazione || {}).passo === 4 ? prApprBox(q) : ""), presidi: prPresidi, incidenti: prIncidenti }[PR.tab](p, sg)}</div>`;
+    <nav class="prtabs pr-steps" role="tablist">${TABS.map(([k, l, ic, n, sub]) => `<button type="button" role="tab" aria-selected="${PR.tab === k}" data-prtab="${k}">${n ? `<span class="pr-sn">${n}</span>` : prIco(ic, 16)}<span class="pr-sl"><b>${l}${k === "dashboard" && nko ? `<span class="navbadge">${nko}</span>` : ""}</b><small>${sub}</small></span></button>`).join("")}</nav></div></section>
+    <div class="wrap work pr-work">${prBancaAvviso(p)}${PR.modal ? prModal(p) : ""}${prRuoliDL(p)}${prFornDL(p)}${prGuida(PR.tab)}${{ dashboard: prDash, schema: prSchema, adempimenti: prAdeRischi, valutazione: (q, g) => prValuta(q, g) + ((q.valutazione || {}).passo === 4 ? prApprBox(q) : ""), presidi: prPresidi, incidenti: prIncidenti }[PR.tab](p, sg)}</div>`;
+}
+function prVaiA(cod) {                                         // porta alla riga di un adempimento o di un rischio e la evidenzia
+  PR.vai = null; const app = $("#app"); if (!app) return;
+  const el = [...app.querySelectorAll(".pr-work td, .pr-work b, .pr-work span, .pr-work div")].find(x => x.children.length === 0 && x.textContent.trim() === cod);
+  if (!el) { window.scrollTo(0, 0); toast(cod + ": non trovato in questa scheda."); return; }
+  const row = el.closest("tr,.prfc,.prade,li") || el; let x = row; while (x && x !== app) { if (x.tagName === "DETAILS") x.open = true; if (x.classList?.contains("acc-b")) x.hidden = false; x = x.parentElement; }
+  requestAnimationFrame(() => { row.scrollIntoView({ block: "center", behavior: "smooth" }); row.classList.remove("pr-flash"); void row.offsetWidth; row.classList.add("pr-flash"); });
 }
 function prBancaAvviso(p) {
   if (S.isEditor) return p.banca ? `<div class="prbanca sub">Processo della banca «${esc(p.banca)}»: lo modificano anche gli utenti di quella banca.</div>` : "";
@@ -4570,7 +4590,7 @@ function prSideAtt(p, a, ed, opt) {
 function prAdeRischi(p) {
   const ed = prEd(), nA = PR.chk.adempimenti.size, nR = PR.chk.rischi.size, att = id => prAtt(p, id)?.nome || id;
   const liv = prLivAde(p), AV = prAde(p, liv), groups = [...new Set((p.adempimenti || []).map(prMacro))];
-  const attChips = v => (v.attivita || []).length ? v.attivita.map(x => `<span class="prchip">${esc(att(x))}</span>`).join("") : `<span class="prchip ko">scoperto</span>`;
+  const attChips = v => (v.attivita || []).length ? v.attivita.map(x => `<button type="button" class="prchip prlink" data-prgo="attivita|${esc(x)}" title="Apri l'attività nello schema">${esc(att(x))}</button>`).join("") : `<button type="button" class="prchip ko prlink" data-prgo="schema" title="Collegatelo a un'attività nello schema">scoperto · collega ›</button>`;
   let righe;
   if (liv === "sintetico") righe = `<thead><tr><th>Codice</th><th>Macro-adempimento</th><th>Comprende</th><th>Norme</th><th>Attività</th></tr></thead><tbody>${AV.map(v => `<tr><td><b>${esc(v.id)}</b>${v.nuovo ? ` <span class="prchip info">nuovo</span>` : ""}</td>
       <td>${ed ? `<input class="prin" data-prmacro="${esc(v.macro)}" value="${esc(v.titolo)}" aria-label="Nome del gruppo">` : `<b>${esc(v.titolo)}</b>`}<div class="cosa">${v.figli.length} obblighi</div></td>
@@ -4582,8 +4602,11 @@ function prAdeRischi(p) {
       <td>${ed ? `<input class="prin" data-pred="adempimenti|${esc(a.id)}|titolo" value="${esc(a.titolo)}">` : `<b>${esc(a.titolo)}</b>`}<div class="cosa">${esc(a.testo || "")}</div></td>
       <td>${ed ? `<input class="prin" data-pred="adempimenti|${esc(a.id)}|norma" value="${esc(a.norma || "")}"><input class="prin" data-pred="adempimenti|${esc(a.id)}|articolo" value="${esc(a.articolo || "")}">` : `${esc(a.norma || "")}<div class="cosa">${esc(a.articolo || "")}</div>`}</td>
       <td>${ed ? `<input class="prin" list="pr-grp" data-pred="adempimenti|${esc(a.id)}|macro" value="${esc(prMacro(a))}" aria-label="Gruppo">` : `<span class="cosa">${esc(prMacro(a))}</span>`}</td><td>${attChips(a)}</td></tr>`).join("")}</tbody>`;
-  const tabA = `${prLIBox(p)}<section class="panel prlivbox"><h2>${prIco("adempimento", 18, "blue")} Che livello di adempimenti usa la banca?</h2><p class="sub">Lo stesso processo si può leggere a tre livelli di dettaglio. Quello scelto vale per lo schema, il menu delle attività e l'elenco qui sotto; i dati restano gli stessi.</p>${prLivSel(p, liv)}</section>
-    <div class="prtblh"><h2>${prIco("adempimento", 18, "blue")} Adempimenti · ${PR_LIV[liv][0].toLowerCase()} <span class="sub">${AV.length}</span></h2>${ed && liv === "standard" ? `<div class="prrow"><button type="button" class="btn sm" data-pradd="adempimento">+ Adempimento</button><button type="button" class="btn sm" ${nA < 2 ? "disabled" : ""} data-prunisci="adempimenti">${prIco("unisci", 15)} Unisci selezionati (${nA})</button> <button type="button" class="btn sm" ${nA !== 1 ? "disabled" : ""} data-prdividi="adempimenti" title="Dividi in più voci, ognuna con la sua valutazione">${prIco("unisci", 15)} Dividi il selezionato</button></div>` : ""}</div>
+  const sub = PR.arSub === "ris" ? "ris" : "ade", nScop = (p.adempimenti || []).filter(a => !(a.attivita || []).length).length, nSenza = (p.rischi || []).filter(r => !(r.presidi || []).length).length;
+  const testa = `<nav class="gp-subnav pr-sub"><button type="button" data-prarsub="ade" aria-current="${sub === "ade"}">Adempimenti <span class="tv-n">${AV.length}</span>${nScop ? ` <span class="stt late">${nScop} scoperti</span>` : ""}</button><button type="button" data-prarsub="ris" aria-current="${sub === "ris"}">Rischi <span class="tv-n">${(p.rischi || []).length}</span>${nSenza ? ` <span class="stt late">${nSenza} senza presidio</span>` : ""}</button></nav>`;
+  const fondo = `<div class="pr-righe" style="margin-top:18px"><details class="pr-row1" data-prrow="li"><summary><b>Da dove vengono le norme</b><span class="kit-rn">legal inventory, fonti e testi da analizzare</span></summary><div class="pr-rowb">${prLIBox(p)}</div></details>
+    <details class="pr-row1" data-prrow="liv"><summary><b>Livello di dettaglio</b><span class="kit-rn">${esc(PR_LIV[liv][0])} · ${esc(PR_LIV[liv][1])}</span></summary><div class="pr-rowb">${prLivSel(p, liv)}</div></details></div>`;
+  const tabA = `<div class="prtblh"><h2>${prIco("adempimento", 18, "blue")} Adempimenti · ${PR_LIV[liv][0].toLowerCase()} <span class="sub">${AV.length}</span></h2>${ed && liv === "standard" ? `<div class="prrow"><button type="button" class="btn sm" data-pradd="adempimento">+ Adempimento</button><button type="button" class="btn sm" ${nA < 2 ? "disabled" : ""} data-prunisci="adempimenti">${prIco("unisci", 15)} Unisci selezionati (${nA})</button> <button type="button" class="btn sm" ${nA !== 1 ? "disabled" : ""} data-prdividi="adempimenti" title="Dividi in più voci, ognuna con la sua valutazione">${prIco("unisci", 15)} Dividi il selezionato</button></div>` : ""}</div>
     ${liv !== "standard" ? `<p class="sub">${liv === "sintetico" ? "Puoi rinominare i gruppi. Per spostare un obbligo in un altro gruppo, o per unire o aggiungere adempimenti," : "Questa vista divide gli obblighi per riferimento normativo. Per modificarli o unirli"} passa al livello <button type="button" class="linkbtn" data-prliv="standard">standard</button>.</p>` : ""}
     <datalist id="pr-grp">${groups.map(g => `<option value="${esc(g)}">`).join("")}</datalist>
     <div class="tbl flat"><table class="prtbl">${righe}</table></div>`;
@@ -4592,11 +4615,12 @@ function prAdeRischi(p) {
     ${(p.rischi || []).map(r => { const x = prResiduo(p, r), [lv, c] = prLiv(x.residuo), [li, ci] = prLiv(x.inerente);
       return `<tr class="${PR.chk.rischi.has(r.id) ? "sel" : ""}"><td><input type="checkbox" data-prchk="rischi" value="${esc(r.id)}" ${PR.chk.rischi.has(r.id) ? "checked" : ""} aria-label="Seleziona ${esc(r.id)}"></td><td><b>${esc(r.id)}</b>${(r.origine || []).length ? `<div class="cosa">unisce ${esc(r.origine.join(", "))}</div>` : ""}</td>
       <td>${ed ? `<input class="prin" data-pred="rischi|${esc(r.id)}|titolo" value="${esc(r.titolo)}">` : `<b>${esc(r.titolo)}</b>`}<div class="cosa">${esc(r.categoria || "")} · attività: ${esc((r.attivita || []).map(att).join(", "))}</div></td>
-      <td>${(r.adempimenti || []).map(a => `<span class="prchip">${esc(a)}</span>`).join("")}</td><td><span class="prlv" style="--c:${ci}">${x.inerente}</span><div class="cosa">P${esc(r.p)} × I${esc(r.i)}</div></td>
-      <td>${(r.presidi || []).length ? r.presidi.map(z => `<span class="prchip">${esc(z)}</span>`).join("") : `<span class="prchip ko">nessuno</span>`}</td><td><span class="prlv" style="--c:${c}">${x.residuo}</span><div class="cosa">${lv}</div></td></tr>`; }).join("")}</tbody></table></div>
+      <td>${(r.adempimenti || []).map(a => `<button type="button" class="prchip prlink" data-prgo="adempimenti|${esc(a)}">${esc(a)}</button>`).join("")}</td><td><span class="prlv" style="--c:${ci}">${x.inerente}</span><div class="cosa">P${esc(r.p)} × I${esc(r.i)}</div></td>
+      <td>${(r.presidi || []).length ? r.presidi.map(z => `<button type="button" class="prchip prlink" data-prgo="presidi|${esc(z)}">${esc((p.presidi || []).find(y => y.id === z)?.codice || z)}</button>`).join("") : `<button type="button" class="prchip ko prlink" data-prgo="schema" title="Aggiungete un presidio sull'attività nello schema">nessuno · aggiungi ›</button>`}</td><td><span class="prlv" style="--c:${c}">${x.residuo}</span><div class="cosa">${lv}</div></td></tr>`; }).join("")}</tbody></table></div>
     <p class="sub">Unire: spunta due o più voci e premi «Unisci»: nasce una voce unica che somma norme, testi, attività e collegamenti (per i rischi tiene probabilità e impatto più alti); le voci originali restano elencate in «unisce».</p>`;
-  return tabA + tabR;
+  return testa + (sub === "ris" ? tabR.replace('style="margin-top:18px"', "") : tabA) + fondo;
 }
+document.addEventListener("click", e => { const b = e.target.closest?.("[data-prarsub]"); if (!b) return; PR.arSub = b.dataset.prarsub; render(); });
 function prValuta(p) {
   const v = p.valutazione = p.valutazione || { passo: 1 }, ed = prEd(), P = v.passo || 1;
   const steps = ["Rischio inerente", "Presidi", "Rischio residuo", "Giudizio e azioni"];
@@ -4666,7 +4690,7 @@ document.addEventListener("click", async e => {
   if (d.prfasego) { const c = $(".prcanvas"); if (c) c.scrollTo({ left: Math.max(0, +d.prfasego * (PR.zl || .8) - 120), behavior: "smooth" }); return; }
   if (d.prsel) { PR.sel = d.prsel; PR.tab = "dashboard"; PR.selAtt = null; PR.zl = null; PR.focus = null; render(); window.scrollTo(0, 0); return; }
   if (d.prback) { PR.sel = null; PR.selAtt = null; PR.imp = null; PR.pzApri = null; render(); return; }
-  if (d.prtab) { PR.tab = d.prtab; PR.pzApri = null; render(); window.scrollTo(0, 0); return; }
+  if (d.prtab) { PR.tab = d.prtab; PR.pzApri = null; VP_FOC = null; render(); window.scrollTo(0, 0); return; }
   if (d.prvuoto) { prNuovoVuoto(d.prvuoto); return; }
   if (d.prdesc) { const v = ($("#pr-desc")?.value || "").trim(); if (v.length < 40) { toast("Descrivi il processo con qualche frase in più (chi fa cosa)."); return; } prGeneraIA(v, "descrizione a parole"); return; }
   if (!p) return;
@@ -4677,7 +4701,13 @@ document.addEventListener("click", async e => {
     if (d.pratt === L.from) return; PR.link = null; document.querySelectorAll("#prfilo").forEach(x => x.remove()); if (prCollega(p, L.from, d.pratt, L.et || "")) { PR.selAtt = d.pratt; prSalva(p, "Collegamento creato."); } else render(); return; }
   if (d.prmenubtn) { const r = t.getBoundingClientRect(); prMenuApri(d.prmenubtn, r.left, r.bottom + 4); return; }
   if (d.pratt != null) { prMenuChiudi(); if (d.pratt && t.closest(".prsvg")) { PR.selAtt = d.pratt; PR._scrollTo = d.pratt; PR.focus = PR.focus || "adempimenti"; render(); setTimeout(() => $(".prschema .prside")?.scrollIntoView({ block: "nearest", behavior: "smooth" }), 60); return; } PR.selAtt = d.pratt || null; PR.focus = null; render(); return; }
-  if (d.prgo) { const [k, id] = d.prgo.split("|"); if (k === "attivita") { PR.tab = "schema"; PR.selAtt = id; PR.focus = null; } else PR.tab = ["presidi", "schema", "valutazione", "incidenti", "dashboard"].includes(k) ? k : "adempimenti"; render(); return; }
+  if (d.prgo) { const [k, id] = d.prgo.split("|"); PR.pzApri = null;
+    if (k === "attivita") { PR.tab = "schema"; PR.selAtt = id; PR.focus = null; }
+    else if (k === "presidi" && id) { const z = (p.presidi || []).find(y => y.id === id || y.codice === id); PR.tab = "presidi"; if (z) { PR.pzApri = z.id; VP_FOC = { view: S.view, key: "pz:" + z.id, y: 0 }; } }
+    else if (k === "dashboard" && id) { PR.tab = "dashboard"; VP_FOC = { view: S.view, key: id, y: scrollY }; }
+    else { PR.tab = ["presidi", "schema", "valutazione", "incidenti", "dashboard"].includes(k) ? k : "adempimenti"; if (k === "rischi") PR.arSub = "ris"; else if (k === "adempimenti" || k === "adem") PR.arSub = "ade"; PR.vai = id || null; }
+    render(); if (k === "dashboard" && id) { const r = document.querySelector(`details.pr-row1[data-prrow="${id}"]`); if (r) { VP_FOCX = true; r.open = true; setTimeout(() => { VP_FOCX = false; }, 0); vpFocOn(r); } }
+    if (PR.vai) prVaiA(PR.vai); else window.scrollTo(0, 0); return; }
   if (d.prpasso) { p.valutazione = { ...(p.valutazione || {}), passo: +d.prpasso }; render(); return; }
   if (!prEd()) { toast("Solo il team può modificare i processi."); return; }
   if (d.prundo) { prAnnulla(); return; }
@@ -4831,7 +4861,7 @@ document.addEventListener("change", e => { if (e.target.dataset?.radiorate == nu
 /* ===================== Ordine in tutto il sito: sezioni che si aprono con un clic e tasto indietro (27/11/2026) ===================== */
 const VP_ACC = (() => { try { return JSON.parse(localStorage.getItem("vp_acc2") || "{}"); } catch (e) { return {}; } })();
 const vpAccSalva = () => { try { localStorage.setItem("vp_acc2", JSON.stringify(VP_ACC)); } catch (e) {} };
-const VP_NOACC = ".prstage,.prside,.radio,.prmodal,.drawer,#prmenu,.acc-b,.acc-h,.rp-body,.cl-grid,.dx-body,.pr-righe,.prpz-foc,.gp-wrap,.tv-wrap";
+const VP_NOACC = ".pr-work,.prstage,.prside,.radio,.prmodal,.drawer,#prmenu,.acc-b,.acc-h,.rp-body,.cl-grid,.dx-body,.pr-righe,.prpz-foc,.gp-wrap,.tv-wrap";
 function vpSezioni() {
   const app = $("#app"); if (!app || ["alert", "banca"].includes(S.view)) return 0;
   const units = [];
@@ -4851,6 +4881,7 @@ function vpSezioni() {
   app.querySelectorAll("section.fwhm > .fwhmhead").forEach(hd => { if (hd.closest(VP_NOACC)) return; const h = hd.querySelector("h2"); if (!h) return;
     const body = []; let n = hd.nextElementSibling; while (n) { body.push(n); n = n.nextElementSibling; } if (body.length) units.push({ head: hd, title: h.textContent, body, aperto: true });
   });
+  if (units.length < 3) return 0;                               // 11/12: con una o due sezioni si lasciano aperte (niente pagine che sembrano vuote)
   units.sort((a, b) => a.head.compareDocumentPosition(b.head) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
   units.forEach((u, k) => {
     const key = S.view + "|" + u.title.trim().replace(/\s+/g, " ").slice(0, 50), aperto = key in VP_ACC ? VP_ACC[key] : false;   // dal 29/11/2026: tutte chiuse di default, si aprono con un clic
@@ -5334,7 +5365,7 @@ document.addEventListener("change", e => {
 });
 function prSegnaliOwner(p) {
   const out = [];
-  if (!p.owner) out.push({ liv: "ko", ico: "persona", t: "Processo senza owner", ref: ["dashboard"] });
+  if (!p.owner) out.push({ liv: "ko", ico: "persona", t: "Processo senza owner", ref: ["dashboard", "owner"] });
   (p.presidi || []).forEach(z => { if (z.tester && prNorm(z.tester) === prNorm(z.responsabile)) out.push({ liv: "ko", ico: "test", t: `Test non indipendente: ${z.codice} è testato da chi lo esegue (${z.tester})`, ref: ["presidi", z.id] });
     else if (!z.tester) out.push({ liv: "info", ico: "test", t: `Indica chi testa ${z.codice} ${z.nome}`, ref: ["presidi", z.id] }); });
   (p.rischi || []).forEach(r => { if (!r.escluso && prResiduo(p, r).residuo >= 12 && !prOwnerRis(p, r).owner) out.push({ liv: "ko", ico: "rischio", t: `Rischio alto senza risk owner: ${r.id} ${r.titolo}`, ref: ["rischi", r.id] }); });
@@ -5862,8 +5893,8 @@ const prTestMetodo = (attr, id) => { const a = n => attr === "name" ? `name="${n
     <div class="prtrow prtmet"><label class="opt"><input type="checkbox" ${a("esterno")}><span>Test fatto da un soggetto esterno o da un'altra entità del gruppo</span></label><input ${a("esternoNome")} placeholder="chi (società di revisione, capogruppo…)"></div>`; };
 function prSegnaliCollaudo(p) {
   const out = [];
-  const X = prRotti(p); X.pzAtt.forEach(z => out.push({ liv: "ko", ico: "presidio", t: `${z.codice} è collegato a un'attività che non esiste più: non si può testare dallo schema`, ref: ["dashboard"] }));
-  if (X.refAtt.length || X.unSenso.length || X.refPz.length) out.push({ liv: "wa", ico: "schema", t: `${X.refAtt.length + X.unSenso.length + X.refPz.length} collegamenti da sistemare (vedi «Collegamenti da sistemare»)`, ref: ["dashboard"] });
+  const X = prRotti(p); X.pzAtt.forEach(z => out.push({ liv: "ko", ico: "presidio", t: `${z.codice} è collegato a un'attività che non esiste più: non si può testare dallo schema`, ref: ["dashboard", "integr"] }));
+  if (X.refAtt.length || X.unSenso.length || X.refPz.length) out.push({ liv: "wa", ico: "schema", t: `${X.refAtt.length + X.unSenso.length + X.refPz.length} collegamenti da sistemare (vedi «Collegamenti da sistemare»)`, ref: ["dashboard", "integr"] });
   const vids = Object.keys(p.valAde || {}).concat(["standard", "analitico"].flatMap(l => prAde(p, l).map(x => x.id))); const visti = new Set();
   let dis = 0, da = 0; vids.forEach(v => { if (visti.has(v)) return; visti.add(v); const r = prVal(p, v); if (prDisaccordo(r) && r.stato !== "approvata") dis++; else if (r.stato === "proposta") da++; });
   if (dis) out.push({ liv: "ko", ico: "rischio", t: `${dis} valutazioni con valutatori in disaccordo, da decidere`, ref: ["valutazione"] });
@@ -5871,8 +5902,8 @@ function prSegnaliCollaudo(p) {
   (p.presidi || []).forEach(z => { const u = prUltimo(z); if (u && u.indipendente === false) out.push({ liv: "wa", ico: "test", t: `L'ultimo test di ${z.codice} l'ha fatto chi esegue il presidio (${prChiTxt(u.chi)})`, ref: ["presidi", z.id] }); });
   (p.incidenti || []).forEach(x => prIncScad(x).forEach(s => { if (s.st === "scaduta") out.push({ liv: "ko", ico: "rischio", t: `${x.id}: ${s.t} scaduta il ${prFmtDT(s.entro)}`, ref: ["incidenti"] }); else if (s.st === "da fare") out.push({ liv: "wa", ico: "rischio", t: `${x.id}: ${s.t} entro il ${prFmtDT(s.entro)}`, ref: ["incidenti"] }); }));
   (p.rischi || []).forEach(r => { const I = prIncRischio(p, r); if (I && (r.p || 1) < I.sug) out.push({ liv: "wa", ico: "rischio", t: `${r.id}: ${I.n} ${I.n === 1 ? "evento" : "eventi"} negli ultimi 12 mesi, probabilità ${r.p} forse sottostimata (suggerita ${I.sug})`, ref: ["valutazione"] }); });
-  prScadNormList(p).filter(x => x.gg <= 45).forEach(x => out.push({ liv: x.gg <= 15 ? "ko" : "wa", ico: "calendario", t: `Scadenza normativa il ${fmtD(x.d)}: ${x.t}`, ref: ["dashboard"] }));
-  if (prAml(p)) { const E = p.esponenteAml || {}; if (E.accettato && !E.comunicato && Math.round((new Date(oggiISO()) - new Date(E.accettato)) / 864e5) > 20) out.push({ liv: "ko", ico: "persona", t: "Esponente responsabile AML non comunicato alla Banca d'Italia entro 20 giorni", ref: ["dashboard"] }); }
+  prScadNormList(p).filter(x => x.gg <= 45).forEach(x => out.push({ liv: x.gg <= 15 ? "ko" : "wa", ico: "calendario", t: `Scadenza normativa il ${fmtD(x.d)}: ${x.t}`, ref: ["dashboard", "norm"] }));
+  if (prAml(p)) { const E = p.esponenteAml || {}; if (E.accettato && !E.comunicato && Math.round((new Date(oggiISO()) - new Date(E.accettato)) / 864e5) > 20) out.push({ liv: "ko", ico: "persona", t: "Esponente responsabile AML non comunicato alla Banca d'Italia entro 20 giorni", ref: ["dashboard", "entita"] }); }
   ["standard"].flatMap(l => prAde(p, l)).forEach(x => { const r = prRaRec(p, x), R = r && prAdeRischio(p, x); if (r && R && R.valutato && !R.na && prLvIdx(R.inerente) !== r.livIn) out.push({ liv: "wa", ico: "norma", t: `${x.id}: rischio inerente diverso dal risk assessment (${PR_LV4[prLvIdx(R.inerente)][0]} qui, ${PR_LV4[r.livIn][0]} nel RA)`, ref: ["adempimenti", x.id] }); });
   return out;
 }
