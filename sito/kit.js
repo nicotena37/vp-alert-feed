@@ -126,16 +126,15 @@ const KIT_IN = {
     autoval: ["autovalutazione", "scadenze"], relaz: ["autovalutazione", "scadenze"], uif: ["scadenze"] }
 };
 /* riquadro «Modelli di questa sezione» dentro gli altri strumenti */
-function kitBox(tab) {
+function kitBox(tab) {                                        // 11/12: una riga chiusa in fondo alla sezione; si apre come tabella
   const M = KIT_IN[CX.id] || {}, L = kitDocs().filter(d => (M[d.id] || []).includes(tab)); if (!L.length || !DX.st) return "";
-  const K = DX.st.kit || {}, nome = (cxTools().find(t => t[0] === tab) || [, "questa sezione"])[1];
-  return `<section class="kit-box" aria-label="Modelli da compilare per ${dxE(nome)}"><div class="kit-boxh"><h2 class="dx-h2">Modelli da compilare <span>${L.length}</span></h2><button type="button" class="linkbtn" data-dxgo="modelli">Tutti i modelli</button></div>
-    <div class="kit-mini">${L.map(d => { const s = K[d.id]?.stato || "", p = kitPct(d);
-      return `<div class="kit-mi"><div class="kit-mit"><span class="kit-tipo ${d.tipo}">${d.tipo === "xlsx" ? "Excel" : "Word"}</span><b>${dxE(d.t)}</b></div>
-        <small>${dxE(d.cad)}${d.invio && d.invio !== "—" ? " · " + dxE(d.invio) : ""}</small>
-        <div class="kit-mib"><div class="kit-bar" title="Compilato al ${p}%"><i style="width:${p}%"></i></div><span class="kit-st ${s || "nuovo"}">${(KIT_STATI.find(x => x[0] === s) || KIT_STATI[0])[1]}</span></div>
-        <div class="kit-act"><button type="button" class="btn sm" data-kitact="apri|${d.id}">${p ? "Continua" : "Compila"}</button><button type="button" class="btn sm ghost" data-kitact="dl|${d.id}">Scarica ${d.tipo === "xlsx" ? "Excel" : "Word"}</button></div></div>`; }).join("")}</div></section>`;
+  const K = DX.st.kit || {}, pronti = L.filter(d => ["pronto", "appr"].includes(K[d.id]?.stato)).length, ap = !!(DX.kitRow || {})[CX.id + "|" + tab];
+  return `<details class="kit-row1" data-kitrow="${dxE(CX.id + "|" + tab)}" ${ap ? "open" : ""}><summary><b>Modelli da compilare</b><span class="tv-n">${L.length}</span><span class="kit-rn">${L.map(d => dxE(d.t)).join(" · ")}</span><span class="kit-rp ${pronti === L.length ? "ok" : ""}">${pronti}/${L.length} pronti</span></summary>
+    <div class="kit-rows">${L.map(d => { const s = K[d.id]?.stato || "", p = kitPct(d);
+      return `<div class="kit-r"><span class="kit-tipo ${d.tipo}">${d.tipo === "xlsx" ? "Excel" : "Word"}</span><b title="${dxE(d.cad)}">${dxE(d.t)}</b><span class="kit-st ${s || "nuovo"}">${(KIT_STATI.find(x => x[0] === s) || KIT_STATI[0])[1]}${p && !s ? ` · ${p}%` : ""}</span><span class="kit-ra"><button type="button" class="btn sm" data-kitact="apri|${d.id}">${p ? "Continua" : "Compila"}</button><button type="button" class="btn sm ghost" data-kitact="dl|${d.id}" title="Scarica ${d.tipo === "xlsx" ? "Excel" : "Word"}" aria-label="Scarica ${d.tipo === "xlsx" ? "Excel" : "Word"}">↓</button></span></div>`; }).join("")}
+      <button type="button" class="linkbtn" data-dxgo="modelli">Tutti i modelli ›</button></div></details>`;
 }
+document.addEventListener("toggle", e => { const d = e.target; if (!d.dataset || !d.dataset.kitrow || typeof DX === "undefined") return; DX.kitRow = DX.kitRow || {}; DX.kitRow[d.dataset.kitrow] = d.open; }, true);
 
 /* ---------- stato ---------- */
 const kitDocs = () => KIT[CX.id] || [];

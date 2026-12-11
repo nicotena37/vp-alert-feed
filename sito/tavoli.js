@@ -68,12 +68,12 @@ function tvRidisegna(msg) {
     if (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName) && ov && ov.contains(a)) { if (msg) tvMsgBoxAgg(); return; }
     tvOvRender(); return;
   }
-  if (S.view !== "compiti") { if (typeof gpRidisegna === "function" && S.view === "gap") render(); return; }
+  if (S.view !== "compiti" && S.view !== "lavoro") { if (typeof gpRidisegna === "function" && S.view === "gap") render(); return; }
   const a = document.activeElement;
   if (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName) && a.closest(".tv-wrap")) { if (msg) tvMsgBoxAgg(); return; }   // si sta scrivendo: si aggiornano solo i messaggi
   render();
 }
-const tvR = () => { if (TV.ov || TV.chatFs) tvOvRender(); else if (S.view === "compiti") render(); else tvAreeAgg(); };
+const tvR = () => { if (TV.ov || TV.chatFs) tvOvRender(); else if (S.view === "compiti" || S.view === "lavoro") render(); else tvAreeAgg(); };
 async function tvScrivi(path, dati, unisci) {
   try { const ref = S.db.doc(tvBase() + path); dati = JSON.parse(JSON.stringify(dati)); if (unisci) await ref.update(dati).catch(() => ref.set(dati)); else await ref.set(dati); return true; }
   catch (e) { toast("Non riesco a salvare: " + (e && (e.message || e.code) || "permessi insufficienti")); return false; }
@@ -106,11 +106,10 @@ function tvAvvisaMenzioni() {
   if (!ult) { tvLS.s("tv_menz_avv", tvOra()); return; }
   if (nuove.length) { tvLS.s("tv_menz_avv", nuove[0].m.quando); toast(`${nuove[0].m.da || "Qualcuno"} vi ha menzionato nel tavolo «${nuove[0].t.titolo.slice(0, 60)}»`); }
 }
-const tvMenzNuove = () => { const v = tvLS.g("tv_menz_visto") || ""; return tvMieMenzioni().filter(x => x.m.quando > v).length; };
 
 /* ---------- apertura di un tavolo ---------- */
 function tvApri(id, opz = {}) {
-  tvCarica(); TV.ov = id; TV.apri = id; TV.vista = "tavolo"; TV.thread = opz.thread || null; TV.chatFs = opz.chat ? id : null; TV.prop = TV.prop && TV.prop.tid === id ? TV.prop : null; TV.tedit = null; tvOvRender();
+  tvCarica(); TV.popAperto = null; document.querySelectorAll(".tv-pop:not([hidden])").forEach(p => p.hidden = true); TV.ov = id; TV.apri = id; TV.cedit = null; TV.vista = "tavolo"; TV.thread = opz.thread || null; TV.chatFs = opz.chat ? id : null; TV.prop = TV.prop && TV.prop.tid === id ? TV.prop : null; TV.tedit = null; tvOvRender();
 }
 async function tvCrea(dati, apriChat) {
   const id = tvId();
@@ -131,25 +130,38 @@ async function tvDaGap(g) {
   tvApri(id);
 }
 
-/* ---------- riquadro «Tavoli collegati» nelle aree (DORA, NIS2, 231, AML, risk assessment) ---------- */
+/* ---------- tavoli collegati alle aree (DORA, NIS2, 231, AML, risk assessment): un bottone col numero, l'elenco si apre al clic ---------- */
+function tvAreaMatch(cfg) {
+  const L = TV.lista || [], tocca = (t, chiavi, pref) => tvAree(t).some(k => (chiavi || []).includes(k) || (pref && k.startsWith(pref)));
+  const P = L.filter(t => tocca(t, cfg.chiavi, cfg.prefisso)), Q = cfg.altre ? L.filter(t => !P.includes(t) && tocca(t, cfg.altre)) : [];
+  return { P, Q, aperti: P.filter(t => t.stato !== "chiuso"), chiusi: P.filter(t => t.stato === "chiuso") };
+}
+const tvStatoT = t => { const a = tvAvanz(t.id); return t.stato === "chiuso" ? ["fatto", "chiuso"] : !a.n ? ["dafare", "da dividere"] : a.f === a.n ? ["fatto", "da chiudere"] : a.b ? ["late", `${a.b} bloccati`] : ["incorso", `${a.f}/${a.n} fatti`]; };
+function tvRigaT(t, attr) {
+  const s = tvStatoT(t), mie = (TV.compiti[t.id] || []).filter(c => c.funzione === TV.mia && c.stato !== "fatto").length, mz = (t.menz || []).filter(m => tvPerMe(m) && m.daUid !== S.uid && m.quando > (tvLS.g("tv_menz_visto") || "")).length;
+  return `<button type="button" class="tv-tr ${t.stato === "chiuso" ? "chiuso" : ""}" ${attr}="${tvE(t.id)}"><span class="tv-tt">${tvE(t.titolo)}</span><span class="tv-tf">${(t.funzioni || []).length} funzioni</span><span class="stt ${s[0]}">${tvE(s[1])}</span><span class="tv-tb">${mie ? `<span class="tv-badge" title="Compiti per la vostra funzione">${mie}</span>` : ""}${mz ? `<span class="tv-badge az" title="Menzioni">@${mz}</span>` : ""}</span><span class="tv-ta" aria-hidden="true">›</span></button>`;
+}
 function tvAreaBox(cfg) {
-  tvCarica(); if (typeof gpCarica === "function") { try { gpCarica(); } catch (e) {} } TV.box[cfg.id] = cfg; const L = TV.lista;
-  const tocca = (t, chiavi, pref) => { const A = tvAree(t); return A.some(k => (chiavi || []).includes(k) || (pref && k.startsWith(pref))); };
-  const P = L ? L.filter(t => tocca(t, cfg.chiavi, cfg.prefisso)) : [], Q = L && cfg.altre ? L.filter(t => !P.includes(t) && tocca(t, cfg.altre)) : [];
-  const aperti = P.filter(t => t.stato !== "chiuso"), chiusi = P.filter(t => t.stato === "chiuso"), nf = TV.aNuovo === cfg.id;
-  if (!L) return `<div class="tv-abox" data-tvbox="${tvE(cfg.id)}"><div class="tv-abh"><b>Tavoli tra funzioni</b><small class="sub">carico…</small></div></div>`;
+  tvCarica(); if (typeof gpCarica === "function") { try { gpCarica(); } catch (e) {} } TV.box[cfg.id] = cfg;
+  if (!TV.lista) return `<div class="tv-abox" data-tvbox="${tvE(cfg.id)}"><p class="sub">Carico i tavoli…</p></div>`;
+  const { Q, aperti, chiusi, P } = tvAreaMatch(cfg), nf = TV.aNuovo === cfg.id;
   if (cfg.nascondiVuoto && !P.length && !Q.length) return `<div class="tv-abox vuoto" data-tvbox="${tvE(cfg.id)}" hidden></div>`;
-  const riga = t => { const a = tvAvanz(t.id), mie = (TV.compiti[t.id] || []).filter(c => c.funzione === TV.mia && c.stato !== "fatto").length, mz = (t.menz || []).filter(m => tvPerMe(m) && m.daUid !== S.uid && m.quando > (tvLS.g("tv_menz_visto") || "")).length;
-    return `<button type="button" class="tv-arow ${t.stato === "chiuso" ? "chiuso" : ""}" data-tvov="${tvE(t.id)}"><span class="tv-ct"><b>${tvE(t.titolo)}</b><small>${tvE((t.funzioni || []).slice(0, 4).join(", "))}${(t.funzioni || []).length > 4 ? "…" : ""} · aggiornato ${tvQuando(t.agg)}</small></span><span class="tv-arp"><span class="kit-bar"><i style="width:${a.n ? Math.round(100 * a.f / a.n) : 0}%"></i></span><small>${a.n ? `${a.f}/${a.n} fatti` : "da distribuire"}${a.b ? ` · <b class="tv-blk">${a.b} bloccati</b>` : ""}${mie ? ` · <b>${mie} per te</b>` : ""}${mz ? ` · <b class="tv-blk">@ ${mz}</b>` : ""}</small></span></button>`; };
-  return `<div class="tv-abox" data-tvbox="${tvE(cfg.id)}"><div class="tv-abh"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c0-3 3-5 6-5s6 2 6 5M14 19c0-2 1.5-4 4-4s3 1.5 3 3"/></svg><b>Tavoli tra funzioni · ${tvE(cfg.nome)}</b><span class="tv-n">${aperti.length ? `${aperti.length} ${aperti.length === 1 ? "aperto" : "aperti"}` : "nessuno aperto"}</span>
-      <span class="tv-abb">${cfg.nuovo ? `<button type="button" class="btn sm" data-tvanew="${tvE(cfg.id)}">+ Apri un tavolo${cfg.nuovoNome ? " su " + tvE(cfg.nuovoNome) : ""}</button>` : ""}<button type="button" class="btn sm ghost" data-tvact="vaicompiti">Tutti i tavoli</button></span></div>
-    ${nf ? `<form class="tv-anf" data-tvanf="${tvE(cfg.id)}"><input name="titolo" required placeholder="Su cosa lavorate? Es. Aggiornare la procedura incidenti TIC" aria-label="Titolo del tavolo" value="${tvE(cfg.titoloSugg || "")}"><input name="descr" placeholder="Dettagli (facoltativo)" aria-label="Dettagli"><button class="btn sm primary" type="submit">Apri il tavolo</button><button class="btn sm ghost" type="button" data-tvanew="">Annulla</button></form>` : ""}
-    ${aperti.length ? `<div class="tv-arows">${aperti.slice(0, 3).map(riga).join("")}</div>${aperti.length > 3 ? `<details class="tv-adet" data-k="piu"><summary>Altri ${aperti.length - 3} tavoli aperti</summary><div class="tv-arows">${aperti.slice(3).map(riga).join("")}</div></details>` : ""}` : !nf ? `<p class="sub tv-avuoto">${tvE(cfg.vuoto || "Nessun tavolo aperto qui. Apritene uno per dividere il lavoro tra le funzioni.")}</p>` : ""}
-    ${Q.length ? `<details class="tv-adet" data-k="altre"><summary>${tvE(cfg.altreNome || "Altri tavoli collegati")} <span class="tv-n">${Q.length}</span></summary><div class="tv-arows">${Q.map(riga).join("")}</div></details>` : ""}
-    ${chiusi.length ? `<details class="tv-adet" data-k="chiusi"><summary>Tavoli chiusi <span class="tv-n">${chiusi.length}</span></summary><div class="tv-arows">${chiusi.map(riga).join("")}</div></details>` : ""}</div>`;
+  return `<div class="tv-abox" data-tvbox="${tvE(cfg.id)}"><div class="tv-abh"><b>Tavoli${cfg.nome ? " · " + tvE(cfg.nome) : ""}</b>${cfg.nuovo && !nf ? `<button type="button" class="btn sm primary" data-tvanew="${tvE(cfg.id)}">+ Nuovo tavolo</button>` : ""}</div>
+    ${nf ? `<form class="tv-anf" data-tvanf="${tvE(cfg.id)}"><input name="titolo" required placeholder="Su cosa lavorate?" aria-label="Titolo del tavolo" value="${tvE(cfg.titoloSugg || "")}"><button class="btn sm primary" type="submit">Apri</button><button class="btn sm ghost" type="button" data-tvanew="">Annulla</button></form>` : ""}
+    ${aperti.length ? `<div class="tv-rows">${aperti.map(t => tvRigaT(t, "data-tvov")).join("")}</div>` : !nf ? `<div class="tv-avuoto"><span>Nessun tavolo aperto</span>${cfg.nuovo ? `<button type="button" class="btn sm" data-tvanew="${tvE(cfg.id)}">Apri il primo</button>` : ""}</div>` : ""}
+    ${Q.length ? `<details class="tv-adet" data-k="altre"><summary>${tvE(cfg.altreNome || "Altri tavoli collegati")} · ${Q.length}</summary><div class="tv-rows">${Q.map(t => tvRigaT(t, "data-tvov")).join("")}</div></details>` : ""}
+    ${chiusi.length ? `<details class="tv-adet" data-k="chiusi"><summary>Chiusi · ${chiusi.length}</summary><div class="tv-rows">${chiusi.map(t => tvRigaT(t, "data-tvov")).join("")}</div></details>` : ""}
+    <button type="button" class="linkbtn tv-tutti" data-tvact="vaicompiti">Tutti i tavoli ›</button></div>`;
+}
+function tvChip(cfg) {
+  tvCarica(); TV.chip = TV.chip || {}; TV.chip[cfg.id] = cfg;
+  const n = TV.lista ? tvAreaMatch(cfg).aperti.length : 0, ap = TV.popAperto === cfg.id;
+  return `<div class="tv-chipw" data-tvchip="${tvE(cfg.id)}"><button type="button" class="tv-chipb" data-tvpop="${tvE(cfg.id)}" aria-expanded="${ap}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c0-3 3-5 6-5s6 2 6 5M14 19c0-2 1.5-4 4-4s3 1.5 3 3"/></svg>Tavoli${n ? ` <b>${n}</b>` : ""}</button><div class="tv-pop" ${ap ? "" : "hidden"}>${tvAreaBox(cfg)}</div></div>`;
 }
 function tvAreeAgg() {
-  document.querySelectorAll("[data-tvbox]").forEach(el => { const cfg = TV.box[el.dataset.tvbox]; if (!cfg || el.contains(document.activeElement) && /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return; const aperti = [...el.querySelectorAll("details[open]")].map(d => d.dataset.k); el.outerHTML = tvAreaBox(cfg);
+  const scrive = el => el.contains(document.activeElement) && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
+  document.querySelectorAll("[data-tvchip]").forEach(el => { const cfg = (TV.chip || {})[el.dataset.tvchip]; if (cfg && !scrive(el)) el.outerHTML = tvChip(cfg); });
+  document.querySelectorAll("[data-tvbox]").forEach(el => { if (el.closest("[data-tvchip]")) return; const cfg = TV.box[el.dataset.tvbox]; if (!cfg || scrive(el)) return; const aperti = [...el.querySelectorAll("details[open]")].map(d => d.dataset.k); el.outerHTML = tvAreaBox(cfg);
     const n = document.querySelector(`[data-tvbox="${CSS.escape(cfg.id)}"]`); if (n) aperti.forEach(k => { const dd = n.querySelector(`details[data-k="${k}"]`); if (dd) dd.open = true; }); });
   if (S.view === "ra") tvRaBox();
 }
@@ -159,50 +171,62 @@ function tvRaBox() {
   if (el.contains(document.activeElement) && /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
   let cfg;
   if (r && r.id) { const temi = tvTemiDa(r.ambLab || []);
-    cfg = { id: "ra", nome: "questo risk assessment", chiavi: ["ra:" + r.id], altre: temi.map(k => "tema:" + k), altreNome: temi.length ? `Altri tavoli ${temi.map(tvTemaNome).join(", ")}` : "", nuovo: { origine: { tipo: "ra", id: r.id, titolo: r.titolo, ambiti: r.ambLab || [] }, aree: ["ra:" + r.id, ...temi.map(k => "tema:" + k)] }, titoloSugg: `Risk assessment «${r.titolo}»: valutazione e rimedi`,
-      vuoto: "Nessun tavolo su questo risk assessment. Apritene uno per far valutare adempimenti e presidi dalle funzioni." };
-  } else cfg = { id: "ra", nome: "risk assessment", prefisso: "ra:", nascondiVuoto: true };
-  el.innerHTML = tvAreaBox(cfg);
+    cfg = { id: "ra", nome: "", chiavi: ["ra:" + r.id], altre: temi.map(k => "tema:" + k), altreNome: temi.length ? `Altri tavoli ${temi.map(tvTemaNome).join(", ")}` : "", nuovo: { origine: { tipo: "ra", id: r.id, titolo: r.titolo, ambiti: r.ambLab || [] }, aree: ["ra:" + r.id, ...temi.map(k => "tema:" + k)] }, titoloSugg: `Risk assessment «${r.titolo}»` };
+  } else cfg = { id: "ra", nome: "", prefisso: "ra:" };
+  el.innerHTML = `<div class="tv-rabar"><span class="sub">${r && r.id ? "Tavoli su questo risk assessment" : "Tavoli sui risk assessment"}</span>${tvChip(cfg)}</div>`;
 }
 window.__raCambio = () => { try { tvRaBox(); } catch (e) {} };
 
 /* ---------- pagina Compiti e tavoli ---------- */
+function tvChiSiete() {
+  return `<div class="tv-me">${TV.mia && !TV.cambia ? `<span>${tvE(TV.nome || "—")} · <b>${tvE(TV.mia)}</b></span> <button type="button" class="linkbtn" data-tvact="cambiafunz">cambia</button>` : `<span>Chi siete?</span><input data-tvnome placeholder="Nome e cognome" value="${tvE(TV.nomeTmp ?? TV.nome)}" aria-label="Il vostro nome"><select data-tvfunz aria-label="La vostra funzione"><option value="">Funzione…</option>${FUNZIONI.map(f => `<option ${(TV.fzTmp || TV.mia) === f ? "selected" : ""}>${tvE(f)}</option>`).join("")}</select><button type="button" class="btn sm primary" data-tvact="salvame">Salva</button>`}</div>`;
+}
 function pgCompiti() {
   tvCarica(); const L = TV.lista;
-  const head = pagehead("compiti", "Compiti e tavoli tra funzioni", "Ogni lavoro tra più funzioni ha il suo tavolo: compiti per funzione, ognuno con la sua discussione, e una chat generale dove si commentano compiti e tabelle e si taggano funzioni e persone. I tavoli si aprono anche dalle sezioni collegate (DORA, risk assessment, gap).", null);
-  const funz = `<div class="tv-me">${TV.mia && !TV.cambia ? `<span>Siete <b>${tvE(TV.nome || "—")}</b> · <b>${tvE(TV.mia)}</b></span> <button type="button" class="linkbtn" data-tvact="cambiafunz">cambia</button>` : `<span>Chi siete?</span><input data-tvnome placeholder="Nome e cognome" value="${tvE(TV.nomeTmp ?? TV.nome)}" aria-label="Il vostro nome"><select data-tvfunz aria-label="La vostra funzione"><option value="">Funzione…</option>${FUNZIONI.map(f => `<option ${(TV.fzTmp || TV.mia) === f ? "selected" : ""}>${tvE(f)}</option>`).join("")}</select><button type="button" class="btn sm" data-tvact="salvame">Salva</button>`}</div>`;
-  if (!L) return head + `</section><div class="wrap loading">Carico i tavoli…</div>`;
-  const t = TV.apri && L.find(x => x.id === TV.apri), nm = tvMenzNuove();
-  const tabs = `<nav class="gp-subnav" aria-label="Compiti e tavoli"><button type="button" data-tvvista="miei" aria-current="${TV.vista === "miei"}">I miei compiti${nm ? ` <span class="tv-badge">${nm}</span>` : ""}</button><button type="button" data-tvvista="tavoli" aria-current="${TV.vista === "tavoli" || TV.vista === "tavolo"}">Tavoli <span class="tv-n">${L.filter(x => x.stato !== "chiuso").length}</span></button>${t && TV.vista === "tavolo" ? `<button type="button" aria-current="true" class="tv-cur">${tvE(t.titolo.slice(0, 40))}${t.titolo.length > 40 ? "…" : ""}</button>` : ""}</nav>`;
-  let corpo;
-  if (TV.vista === "tavolo" && t) corpo = tvTavolo(t);
-  else if (TV.vista === "miei") corpo = tvMiei();
-  else corpo = tvLista(L);
-  return head + funz + tabs + `</section><div class="wrap work tv-wrap">${corpo}</div>`;
+  const head = pagehead("compiti", "Tavoli tra funzioni", "Un tavolo per ogni lavoro che coinvolge più funzioni: Claude divide i compiti, ognuno aggiorna i suoi, alla fine si chiude. Si apre anche dalle sezioni collegate (DORA, risk assessment, gap).", null);
+  if (!L) return head + tvChiSiete() + `</section><div class="wrap loading">Carico i tavoli…</div>`;
+  const t = TV.apri && L.find(x => x.id === TV.apri);
+  if (TV.vista === "tavolo" && t) return head + tvChiSiete() + `</section><div class="wrap work tv-wrap"><button type="button" class="vpback" data-tvvista="tavoli">‹ Tutti i tavoli</button>${tvTavolo(t)}</div>`;
+  return head + tvChiSiete() + `</section><div class="wrap work tv-wrap">${tvLista(L)}</div>`;
 }
 function tvAvanz(id) { const C = TV.compiti[id] || []; return { n: C.length, f: C.filter(c => c.stato === "fatto").length, b: C.filter(c => c.stato === "bloccato").length }; }
-const tvAreeChips = t => tvAree(t).map(k => `<span class="tv-area">${tvE(tvAreaNome(k, t))}</span>`).join("");
 function tvLista(L) {
   const q = (TV.filtro || "").toLowerCase(), V = L.filter(t => !q || (t.titolo + " " + (t.funzioni || []).join(" ") + " " + tvAree(t).map(k => tvAreaNome(k, t)).join(" ")).toLowerCase().includes(q));
-  const card = t => { const a = tvAvanz(t.id), mie = (TV.compiti[t.id] || []).filter(c => c.funzione === TV.mia && c.stato !== "fatto").length;
-    return `<button type="button" class="tv-card ${t.stato === "chiuso" ? "chiuso" : ""}" data-tvapri="${tvE(t.id)}"><span class="tv-ct"><b>${tvE(t.titolo)}</b><small>aggiornato ${tvQuando(t.agg)}${t.stato === "chiuso" ? " · chiuso" : ""}</small></span>
-      <span class="tv-chips">${tvAreeChips(t)}${(t.funzioni || []).map(f => `<span class="fchip">${tvE(f)}</span>`).join("")}</span>
-      <span class="tv-prog"><span class="kit-bar"><i style="width:${a.n ? Math.round(100 * a.f / a.n) : 0}%"></i></span><small>${a.n ? `${a.f}/${a.n} compiti fatti` : "compiti da distribuire"}${a.b ? ` · <b class="tv-blk">${a.b} bloccati</b>` : ""}${mie ? ` · <b>${mie} per te</b>` : ""}</small></span></button>`; };
-  const temi = Object.keys(typeof CONS !== "undefined" ? CONS : {});
-  return `<div class="tv-top"><div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="tv-q" type="search" placeholder="Cerca un tavolo, una funzione o un'area (es. DORA)…" value="${tvE(TV.filtro)}" aria-label="Cerca un tavolo"></div><button type="button" class="btn primary" data-tvact="nuovo">+ Nuovo tavolo</button></div>
-    ${TV.nuovo ? `<div class="gp-form tv-nf"><h3>Nuovo tavolo</h3><label class="full">Titolo<input data-tvnf="titolo" value="${tvE(TV.nuovo.titolo || "")}" placeholder="Es. Aggiornare la procedura di adeguata verifica rafforzata"></label><label class="full">Di cosa si tratta<textarea data-tvnf="descr" rows="2">${tvE(TV.nuovo.descr || "")}</textarea></label><div class="full"><span class="gp-lab">Funzioni coinvolte</span><div class="chiptog">${FUNZIONI.map(f => `<button type="button" data-tvnfun="${tvE(f)}" aria-pressed="${(TV.nuovo.funzioni || []).includes(f)}">${tvE(f)}</button>`).join("")}</div></div>${temi.length ? `<div class="full"><span class="gp-lab">Collegato a (il tavolo si apre anche in queste sezioni)</span><div class="chiptog">${temi.map(k => `<button type="button" data-tvnftema="${tvE(k)}" aria-pressed="${(TV.nuovo.temi || []).includes(k)}">${tvE(tvTemaNome(k))}</button>`).join("")}</div></div>` : ""}<div class="full gp-btns"><button type="button" class="btn primary" data-tvact="crea">Apri il tavolo</button><button type="button" class="btn ghost" data-tvact="annulla">Annulla</button></div></div>` : ""}
-    ${V.length ? `<div class="tv-list">${V.filter(t => t.stato !== "chiuso").map(card).join("")}</div>${V.some(t => t.stato === "chiuso") ? `<details class="gp-bg"><summary><b>Tavoli chiusi</b><span>${V.filter(t => t.stato === "chiuso").length}</span></summary><div class="tv-list">${V.filter(t => t.stato === "chiuso").map(card).join("")}</div></details>` : ""}`
-      : `<div class="empty"><strong>Nessun tavolo</strong>Aprite un tavolo da un gap, da una sezione (DORA, risk assessment…) o con «Nuovo tavolo».</div>`}`;
+  const temi = Object.keys(typeof CONS !== "undefined" ? CONS : {}), ap = V.filter(t => t.stato !== "chiuso"), ch = V.filter(t => t.stato === "chiuso");
+  return `<div class="tv-top"><div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="tv-q" type="search" placeholder="Cerca un tavolo…" value="${tvE(TV.filtro)}" aria-label="Cerca un tavolo"></div><a class="btn ghost" href="#lavoro">Il mio lavoro</a><button type="button" class="btn primary" data-tvact="nuovo">+ Nuovo tavolo</button></div>
+    ${TV.nuovo ? `<div class="gp-form tv-nf"><h3>Nuovo tavolo</h3><label class="full">Su cosa lavorate?<input data-tvnf="titolo" value="${tvE(TV.nuovo.titolo || "")}" placeholder="Es. Aggiornare la procedura di adeguata verifica rafforzata"></label><div class="full"><span class="gp-lab">Funzioni coinvolte</span><div class="chiptog">${FUNZIONI.map(f => `<button type="button" data-tvnfun="${tvE(f)}" aria-pressed="${(TV.nuovo.funzioni || []).includes(f)}">${tvE(f)}</button>`).join("")}</div></div>${temi.length ? `<div class="full"><span class="gp-lab">Si apre anche in</span><div class="chiptog">${temi.map(k => `<button type="button" data-tvnftema="${tvE(k)}" aria-pressed="${(TV.nuovo.temi || []).includes(k)}">${tvE(tvTemaNome(k))}</button>`).join("")}</div></div>` : ""}<div class="full gp-btns"><button type="button" class="btn primary" data-tvact="crea">Apri il tavolo</button><button type="button" class="btn ghost" data-tvact="annulla">Annulla</button></div></div>` : ""}
+    ${ap.length ? `<div class="tv-tbl"><div class="tv-th"><span>Tavolo</span><span class="tv-tf">Funzioni</span><span>Stato</span><span></span><span></span></div>${ap.map(t => tvRigaT(t, "data-tvapri")).join("")}</div>`
+      : `<div class="empty"><strong>${L.length ? "Nessun tavolo aperto" : "Nessun tavolo ancora"}</strong><button type="button" class="btn primary" data-tvact="nuovo">+ Apri il primo tavolo</button></div>`}
+    ${ch.length ? `<details class="tv-adet"><summary>Chiusi · ${ch.length}</summary><div class="tv-tbl">${ch.map(t => tvRigaT(t, "data-tvapri")).join("")}</div></details>` : ""}`;
 }
-function tvMiei() {
-  if (!TV.mia) return `<div class="empty"><strong>Dite chi siete</strong>Scegliete nome e funzione qui sopra: così qui compaiono i compiti assegnati a voi e le menzioni.</div>`;
-  const visto = tvLS.g("tv_menz_visto") || "", MZ = tvMieMenzioni().slice(0, 12); setTimeout(() => tvLS.s("tv_menz_visto", tvOra()), 1500);
-  const mz = MZ.length ? `<h3 class="tv-h3">Vi hanno menzionato</h3><div class="tv-miei">${MZ.map(({ t, m }) => `<button type="button" class="tv-mc ${m.quando > visto ? "nuova" : ""}" data-tvov="${tvE(t.id)}" data-tvchat="1"><span class="tv-st">@ ${tvE(m.k === "u" ? "voi" : m.v)}</span><span class="tv-ct"><b>${tvE(m.testo)}</b><small>${tvE(m.da || "")} · ${tvE(t.titolo)}</small></span><span class="tv-sc">${tvQuando(m.quando)}</span></button>`).join("")}</div><h3 class="tv-h3">I vostri compiti</h3>` : "";
-  const R = (TV.lista || []).flatMap(t => (TV.compiti[t.id] || []).filter(c => c.funzione === TV.mia || (c.coinvolte || []).includes(TV.mia)).map(c => ({ t, c })))
-    .sort((a, b) => (a.c.stato === "fatto") - (b.c.stato === "fatto") || String(a.c.scad || "9").localeCompare(String(b.c.scad || "9")));
-  if (!R.length) return mz + `<div class="empty"><strong>Nessun compito per ${tvE(TV.mia)}</strong>Quando un tavolo vi assegna un compito, lo trovate qui.</div>`;
-  const o = oggiISO();
-  return mz + `<div class="tv-miei">${R.map(({ t, c }) => `<button type="button" class="tv-mc ${c.stato === "fatto" ? "fatto" : ""}" data-tvapri="${tvE(t.id)}" data-tvthread="${tvE(c.id)}"><span class="tv-st ${c.stato.replace(" ", "")}">${tvE((TV_STATI.find(s => s[0] === c.stato) || TV_STATI[0])[1])}</span><span class="tv-ct"><b>${tvE(c.titolo)}</b><small>${tvE(t.titolo)}${c.funzione !== TV.mia ? ` · coinvolti (responsabile: ${tvE(c.funzione)})` : ""}</small></span><span class="tv-sc ${c.scad && c.scad < o && c.stato !== "fatto" ? "late" : ""}">${c.scad ? fmtD(c.scad) : "senza scadenza"}</span></button>`).join("")}</div>`;
+
+/* ---------- Il mio lavoro: tutto quello che tocca a voi, in ordine di urgenza ---------- */
+function tvLavoroVoci() {
+  const V = [], o = oggiISO(), mia = TV.mia;
+  for (const t of TV.lista || []) for (const c of TV.compiti[t.id] || []) if (c.funzione === mia || (c.coinvolte || []).includes(mia)) V.push({ tipo: "Compito", t: c.titolo, dove: t.titolo, scad: c.scad || "", stato: c.stato, fatto: c.stato === "fatto", attr: `data-tvov="${tvE(t.id)}" data-tvthr="${tvE(c.id)}"` });
+  for (const { t, m } of tvMieMenzioni().slice(0, 20)) V.push({ tipo: "Menzione", t: m.testo, dove: `${m.da || ""} · ${t.titolo}`, scad: "", stato: m.quando > (tvLS.g("tv_menz_visto") || "") ? "nuova" : "letta", fatto: false, menz: true, quando: m.quando, attr: `data-tvov="${tvE(t.id)}" data-tvchat="1"` });
+  if (typeof GP !== "undefined") for (const g of GP.gap || []) { const ap = ["aperto", "lavorazione"].includes(g.stato || "aperto");
+    if (ap && (g.owner === mia || (g.funzioni || []).includes(mia))) V.push({ tipo: "Gap", t: g.titolo, dove: g.gravita ? "gravità " + g.gravita.toLowerCase() : "", scad: g.scadenza || "", stato: g.stato === "lavorazione" ? "in corso" : "da fare", fatto: false, attr: `data-lvgap="${tvE(g.id)}"` });
+    (g.azioni || []).forEach(a => { if (ap && a.resp === mia && a.stato !== "Completata") V.push({ tipo: "Azione", t: a.t, dove: g.titolo, scad: a.scad || "", stato: a.stato === "In corso" ? "in corso" : "da fare", fatto: false, attr: `data-lvgap="${tvE(g.id)}"` }); }); }
+  const rank = v => v.fatto ? 4 : v.scad && v.scad < o ? 0 : v.menz && v.stato === "nuova" ? 1 : v.scad && v.scad <= addDays(o, 7) ? 2 : 3;
+  return V.map(v => ({ ...v, r: rank(v) })).sort((a, b) => a.r - b.r || String(a.scad || "9").localeCompare(String(b.scad || "9")) || String(b.quando || "").localeCompare(String(a.quando || "")));
+}
+function pgLavoro() {
+  tvCarica(); if (typeof gpCarica === "function") gpCarica();
+  const head = pagehead("lavoro", "Il mio lavoro", "Compiti dei tavoli, menzioni, gap e azioni di rimedio assegnati alla vostra funzione, dal più urgente.", null);
+  if (!TV.mia) return head + tvChiSiete() + `</section><div class="wrap work"><div class="empty"><strong>Dite chi siete</strong>Scegliete nome e funzione qui sopra: la pagina mostra solo il vostro lavoro.</div></div>`;
+  if (!TV.lista) return head + tvChiSiete() + `</section><div class="wrap loading">Carico…</div>`;
+  const V = tvLavoroVoci(), o = oggiISO(), f = TV.lvF || "tutto", aperte = V.filter(v => !v.fatto);
+  const late = aperte.filter(v => v.r === 0), sett = aperte.filter(v => v.r === 2), mz = V.filter(v => v.menz && v.stato === "nuova");
+  const W = f === "ritardo" ? late : f === "settimana" ? sett : f === "menzioni" ? V.filter(v => v.menz) : f === "fatti" ? V.filter(v => v.fatto) : aperte;
+  setTimeout(() => { if (f === "menzioni" || f === "tutto") tvLS.s("tv_menz_visto", tvOra()); }, 3000);
+  const k = (id, n, l, cl) => `<button type="button" class="stat ${cl || ""} ${f === id ? "on" : ""}" data-lvf="${id}"><div class="n">${n}</div><div class="l">${l}</div></button>`;
+  const st = v => v.fatto ? `<span class="stt fatto">fatto</span>` : v.r === 0 ? `<span class="stt late">in ritardo</span>` : v.menz ? `<span class="stt ${v.stato === "nuova" ? "incorso" : ""}">${v.stato}</span>` : `<span class="stt ${v.stato === "in corso" ? "incorso" : v.stato === "bloccato" ? "late" : "dafare"}">${tvE(v.stato)}</span>`;
+  return head + tvChiSiete() + `</section><div class="wrap work tv-wrap">
+    <div class="dx-kstrip">${k("tutto", aperte.length, "da fare")}${k("ritardo", late.length, "in ritardo", late.length ? "hi" : "")}${k("settimana", sett.length, "entro 7 giorni")}${k("menzioni", mz.length, "menzioni nuove", mz.length ? "az" : "")}</div>
+    ${W.length ? `<div class="tv-tbl lv"><div class="tv-th"><span>Cosa</span><span class="tv-tf">Dove</span><span>Entro</span><span>Stato</span><span></span></div>${W.map(v => `<button type="button" class="tv-tr" ${v.attr}><span class="tv-tt"><small class="lv-tipo">${v.tipo}</small>${tvE(v.t)}</span><span class="tv-tf">${tvE(v.dove)}</span><span class="${v.scad && v.scad < o && !v.fatto ? "lv-late" : ""}">${v.scad ? fmtD(v.scad) : v.quando ? tvQuando(v.quando) : "—"}</span>${st(v)}<span class="tv-ta" aria-hidden="true">›</span></button>`).join("")}</div>`
+      : `<div class="empty"><strong>${f === "tutto" ? "Niente da fare per " + tvE(TV.mia) : "Niente qui"}</strong>${f === "tutto" ? `<a class="btn primary" href="#compiti">Vai ai tavoli</a>` : `<button type="button" class="btn" data-lvf="tutto">Vedi tutto</button>`}</div>`}
+    ${f !== "fatti" && V.some(v => v.fatto) ? `<button type="button" class="linkbtn" data-lvf="fatti">Mostra i compiti fatti</button>` : ""}</div>`;
 }
 
 /* ---------- messaggi ---------- */
@@ -225,35 +249,45 @@ function tvMsgHTML(m, fs) {
     return `<div class="tv-m ${m.tipo} ${mio ? "mio" : ""}" data-tvmid="${tvE(m.id)}"><div class="tv-mh"><b>${tvE(m.tipo === "agente" ? "Coordinatore (Claude)" : m.funzione)}</b>${m.nome ? `<span class="tv-nm">${tvE(m.nome)}</span>` : ""}${mio ? " <span>tu</span>" : ""}<small>${tvQuando(m.quando)}</small>${fs && m.tipo !== "sistema" ? `<button type="button" class="tv-mq" data-tvcitamsg="${tvE(m.id)}" title="Rispondi citando" aria-label="Rispondi citando">❝</button>` : ""}</div>${(m.rif || []).map(r => tvRifHTML(r)).join("")}<div class="tv-mt">${tvTesto(m)}</div></div>`; }
 }
 
-/* ---------- il tavolo ---------- */
+/* ---------- il tavolo: tre fasi, compiti in tabella, dettaglio a lato, chat dietro un pulsante ---------- */
+const TV_STC = { "da fare": "dafare", "in corso": "incorso", "bloccato": "late", "fatto": "fatto" };
+function tvNuoviMsg(t) { const v = tvLS.g("tv_letto_" + t.id) || ""; return (TV.msg[t.id] || []).filter(m => !m.compito && m.tipo !== "sistema" && m.uid !== S.uid && String(m.quando) > v).length; }
 function tvTavolo(t) {
   tvSubCompiti(t.id); tvSubMsg(t.id);
-  const C = TV.compiti[t.id] || [], cre = tvCreatore(t), a = tvAvanz(t.id), o = oggiISO();
-  const funzioni = [...new Set([...(t.funzioni || []), ...C.map(c => c.funzione)])];
-  const gruppi = funzioni.map(f => [f, C.filter(c => c.funzione === f)]);
-  const compito = c => { const aperto = TV.thread === c.id, mia = c.funzione === TV.mia, ncom = (TV.msg[t.id] || []).filter(m => m.compito === c.id).length, puoStato = cre || mia;
-    return `<div class="tv-comp ${c.stato.replace(" ", "")} ${aperto ? "open" : ""}"><div class="tv-cr" draggable="true" data-tvel="c:${tvE(c.id)}" title="Trascinate il compito nella chat per commentarlo"><select data-tvstato="${tvE(c.id)}" ${puoStato ? "" : "disabled"} aria-label="Stato">${TV_STATI.map(([k, l]) => `<option value="${k}" ${c.stato === k ? "selected" : ""}>${l}</option>`).join("")}</select>
-        <button type="button" class="tv-cb" data-tvthread="${tvE(c.id)}" aria-expanded="${aperto}"><b>${tvE(c.titolo)}</b><small>${c.scad ? `entro ${fmtD(c.scad)}${c.scad < o && c.stato !== "fatto" ? " · <span class='tv-late'>in ritardo</span>" : ""}` : "senza scadenza"}${(c.dipende || []).length ? ` · dopo: ${(c.dipende || []).map(d => tvE(C.find(x => x.id === d)?.titolo?.slice(0, 30) || "")).join(", ")}` : ""}${ncom ? ` · ${ncom} commenti` : ""}${c.richiesta?.stato === "aperta" ? ` · <span class="tv-late">richiesta di modifica</span>` : ""}</small></button>${cre ? `<button type="button" class="tv-ed" data-tvthread="${tvE(c.id)}" title="Modifica il compito" aria-label="Modifica il compito">✎</button>` : ""}</div>
-      ${aperto ? `<div class="tv-cd">${cre ? `<div class="tv-edit"><label class="full">Compito<input data-tvc="${tvE(c.id)}|titolo" value="${tvE(c.titolo)}"></label><label class="full">Cosa fare<textarea data-tvc="${tvE(c.id)}|descr" rows="2">${tvE(c.descr || "")}</textarea></label><label>Funzione<select data-tvc="${tvE(c.id)}|funzione">${FUNZIONI.map(f => `<option ${c.funzione === f ? "selected" : ""}>${tvE(f)}</option>`).join("")}</select></label><label>Scadenza<input type="date" data-tvc="${tvE(c.id)}|scad" value="${tvE(c.scad || "")}"></label><label class="full">Evidenza da produrre<input data-tvc="${tvE(c.id)}|evidenza" value="${tvE(c.evidenza || "")}"></label><div class="full"><span class="gp-lab">Altre funzioni coinvolte</span><div class="chiptog">${FUNZIONI.filter(f => f !== c.funzione).map(f => `<button type="button" data-tvcco="${tvE(c.id)}|${tvE(f)}" aria-pressed="${(c.coinvolte || []).includes(f)}">${tvE(f)}</button>`).join("")}</div></div></div>`
-          : `<p>${tvE(c.descr || "")}</p>${c.evidenza ? `<p class="sub">Evidenza da produrre: ${tvE(c.evidenza)}</p>` : ""}${(c.coinvolte || []).length ? `<p class="sub">Coinvolte: ${(c.coinvolte || []).map(tvE).join(", ")}</p>` : ""}`}
-        ${c.richiesta?.stato === "aperta" ? `<div class="tv-req"><b>Richiesta di modifica da ${tvE(c.richiesta.funzione)}</b><p>${tvE(c.richiesta.testo)}</p>${cre ? `<div class="gp-btns"><button type="button" class="btn sm" data-tvreq="ok|${tvE(c.id)}">Accetta</button><button type="button" class="btn sm ghost" data-tvreq="no|${tvE(c.id)}">Rifiuta</button></div>` : `<p class="sub">In attesa di chi ha aperto il tavolo.</p>`}</div>` : ""}
-        <div class="tv-msgs sm" data-tvmsgbox="${tvE(t.id)}|${tvE(c.id)}">${tvMsgList(t.id, c.id)}</div>
-        <form class="tv-send" data-tvsend="${tvE(t.id)}|${tvE(c.id)}"><textarea name="t" rows="1" placeholder="Commenta questo compito… (@ per taggare)" aria-label="Commento sul compito"></textarea><button class="btn sm primary" type="submit">Invia</button></form>
-        <div class="gp-btns">${!cre && mia ? `<button type="button" class="btn sm ghost" data-tvact="chiedimod|${tvE(c.id)}">Chiedi una modifica</button>` : ""}${cre ? `<button type="button" class="btn sm danger" data-tvact="delc|${tvE(c.id)}">${TV.conf === c.id ? "Conferma: elimina il compito" : "Elimina compito"}</button>` : ""}</div>
-        ${TV.chiedi === c.id ? `<form class="tv-send" data-tvreqsend="${tvE(c.id)}"><textarea name="t" rows="2" placeholder="Cosa vorreste cambiare (testo, scadenza, funzione) e perché" aria-label="Richiesta di modifica"></textarea><button class="btn sm" type="submit">Invia la richiesta</button></form>` : ""}</div>` : ""}</div>`; };
-  const prop = TV.prop && TV.prop.tid === t.id ? TV.prop : null;
-  const M = (TV.msg[t.id] || []).filter(m => !m.compito), ult = M.slice(-3), ed = TV.tedit && TV.tedit.tid === t.id ? TV.tedit : null;
+  const C = TV.compiti[t.id] || [], cre = tvCreatore(t), a = tvAvanz(t.id), o = oggiISO(), chiuso = t.stato === "chiuso";
+  const fase = chiuso ? 4 : !a.n ? 1 : a.f === a.n ? 3 : 2, nm = tvNuoviMsg(t), sel = C.find(c => c.id === TV.thread);
+  const prop = TV.prop && TV.prop.tid === t.id ? TV.prop : null, ed = TV.tedit && TV.tedit.tid === t.id ? TV.tedit : null;
   const temi = Object.keys(typeof CONS !== "undefined" ? CONS : {}), fisse = tvAree(t).filter(k => !k.startsWith("tema:"));
-  return `<div class="tv-head"><div><h2>${tvE(t.titolo)}</h2><p class="sub">aperto da ${tvE(t.creatoFunz || "—")} · ${a.f}/${a.n} compiti fatti${t.stato === "chiuso" ? " · tavolo chiuso" : ""}</p>
-        <div class="tv-coll"><span class="sub">Collegato a:</span> ${tvAree(t).map(k => `<button type="button" class="tv-area" data-tvvai="${tvE(k)}" title="Vai alla sezione">${tvE(tvAreaNome(k, t))}</button>`).join("") || `<span class="sub">nessuna sezione</span>`}${cre ? ` <button type="button" class="linkbtn" data-tvact="tedit|${tvE(t.id)}">modifica</button>` : ""}</div>${t.descr ? `<p class="tv-descr">${tvE(t.descr)}</p>` : ""}</div>
-      <div class="gp-btns">${cre ? `<button type="button" class="btn primary" data-tvact="coord|${tvE(t.id)}" ${TV.busy.coord ? "disabled" : ""}>${TV.busy.coord ? "Il coordinatore sta lavorando…" : C.length ? "Il coordinatore ridistribuisce" : "Il coordinatore distribuisce i compiti"}</button><button type="button" class="btn" data-tvact="addc|${tvE(t.id)}">+ Compito</button>` : ""}<button type="button" class="btn ghost" data-tvact="riep|${tvE(t.id)}" ${TV.busy.riep ? "disabled" : ""}>${TV.busy.riep ? "Riassumo…" : "Riepilogo e prossimi passi"}</button>${cre ? `<button type="button" class="btn ghost" data-tvact="chiudi|${tvE(t.id)}">${t.stato === "chiuso" ? "Riapri il tavolo" : a.n && a.f === a.n ? "Chiudi il tavolo (tutto fatto)" : "Chiudi il tavolo"}</button>` : ""}</div></div>
-    ${ed ? `<div class="gp-form tv-nf"><h3>Modifica il tavolo</h3><label class="full">Titolo<input data-tvte="titolo" value="${tvE(ed.titolo)}"></label><label class="full">Di cosa si tratta<textarea data-tvte="descr" rows="2">${tvE(ed.descr)}</textarea></label><div class="full"><span class="gp-lab">Funzioni del tavolo</span><div class="chiptog">${FUNZIONI.map(f => `<button type="button" data-tvtef="${tvE(f)}" aria-pressed="${ed.funzioni.includes(f)}">${tvE(f)}</button>`).join("")}</div></div><div class="full"><span class="gp-lab">Sezioni dove si apre il tavolo</span><div class="chiptog">${fisse.map(k => `<button type="button" disabled aria-pressed="true" title="Collegamento d'origine">${tvE(tvAreaNome(k, t))}</button>`).join("")}${temi.map(k => `<button type="button" data-tvtet="${tvE(k)}" aria-pressed="${ed.temi.includes(k)}">${tvE(tvTemaNome(k))}</button>`).join("")}</div></div><div class="full gp-btns"><button type="button" class="btn primary" data-tvact="tsalva|${tvE(t.id)}">Salva</button><button type="button" class="btn ghost" data-tvact="tannulla">Annulla</button></div></div>` : ""}
+  const passo = (n, l) => `<div class="${fase > n ? "ok" : fase === n ? "on" : ""}"><b>${fase > n ? "✓" : n}</b>${l}</div>`;
+  let az = "";
+  if (chiuso) az = cre ? `<button type="button" class="btn" data-tvact="chiudi|${tvE(t.id)}">Riapri il tavolo</button>` : "";
+  else if (fase === 1) az = cre ? `<button type="button" class="btn primary" data-tvact="coord|${tvE(t.id)}" ${TV.busy.coord ? "disabled" : ""}>${TV.busy.coord ? "Claude sta dividendo i compiti…" : "Fai dividere i compiti a Claude"}</button><button type="button" class="linkbtn" data-tvact="addc|${tvE(t.id)}">o aggiungine uno a mano</button>` : `<span class="sub">Chi ha aperto il tavolo sta dividendo i compiti.</span>`;
+  else if (fase === 2) az = `<button type="button" class="btn" data-tvact="riep|${tvE(t.id)}" ${TV.busy.riep ? "disabled" : ""}>${TV.busy.riep ? "Riassumo…" : "A che punto siamo?"}</button>`;
+  else az = cre ? `<button type="button" class="btn primary" data-tvact="chiudi|${tvE(t.id)}">Tutto fatto: chiudi il tavolo</button>` : `<span class="sub">Tutti i compiti sono fatti.</span>`;
+  const menu = `<div class="tv-menu"><button type="button" class="btn ghost tv-dots" data-tvmenu="1" aria-label="Altre azioni" aria-expanded="false">⋯</button><div class="tv-menul" hidden>${cre ? `<button type="button" data-tvact="addc|${tvE(t.id)}">+ Aggiungi un compito</button><button type="button" data-tvact="coord|${tvE(t.id)}">Fai ridividere i compiti a Claude</button><button type="button" data-tvact="tedit|${tvE(t.id)}">Modifica il tavolo</button>` : ""}<button type="button" data-tvact="riep|${tvE(t.id)}">Riepilogo e prossimi passi</button>${cre && !chiuso ? `<button type="button" data-tvact="chiudi|${tvE(t.id)}">Chiudi il tavolo</button>` : ""}${TV.ov ? `<button type="button" data-tvact="vaicompiti">Apri in Tavoli tra funzioni</button>` : ""}</div></div>`;
+  const riga = c => { const late = c.scad && c.scad < o && c.stato !== "fatto";
+    return `<button type="button" class="tv-tr ${TV.thread === c.id ? "sel" : ""}" data-tvthread="${tvE(c.id)}" draggable="true" data-tvel="c:${tvE(c.id)}"><span class="tv-cf">${tvE(c.funzione)}${c.funzione === TV.mia ? ` <small class="lv-tipo">voi</small>` : ""}</span><span class="tv-tt">${tvE(c.titolo)}${c.richiesta?.stato === "aperta" ? ` <small class="lv-late">· modifica richiesta</small>` : ""}</span><span class="stt ${late ? "late" : TV_STC[c.stato] || "dafare"}">${late ? "in ritardo" : tvE((TV_STATI.find(s => s[0] === c.stato) || TV_STATI[0])[1].toLowerCase())}</span><span class="tv-cs ${late ? "lv-late" : ""}">${c.scad ? fmtD(c.scad) : "—"}</span></button>`; };
+  return `<div class="tv-head2"><div class="tv-h2t"><h2>${tvE(t.titolo)}</h2><div class="tv-coll">${tvAree(t).map(k => `<button type="button" class="tv-area" data-tvvai="${tvE(k)}" title="Vai alla sezione">${tvE(tvAreaNome(k, t))}</button>`).join("")}${t.descr ? `<button type="button" class="vpi h2i" data-tvdescr="1" aria-label="Descrizione" aria-expanded="${!!TV.descr}">i</button>` : ""}</div>${t.descr && TV.descr ? `<p class="tv-descr">${tvE(t.descr)}</p>` : ""}</div>
+      <div class="tv-hact"><button type="button" class="btn tv-chatb" data-tvact="chat|${tvE(t.id)}" data-tvdrop="${tvE(t.id)}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg>Chat${nm ? ` <span class="tv-badge">${nm}</span>` : ""}</button>${menu}</div></div>
+    <div class="tv-steps">${passo(1, "Dividere i compiti")}${passo(2, `Lavorare${a.n ? ` · ${a.f}/${a.n}` : ""}`)}${passo(3, "Verificare e chiudere")}</div>
+    ${az ? `<div class="tv-azione">${az}</div>` : ""}
+    ${ed ? `<div class="gp-form tv-nf"><h3>Modifica il tavolo</h3><label class="full">Titolo<input data-tvte="titolo" value="${tvE(ed.titolo)}"></label><label class="full">Di cosa si tratta<textarea data-tvte="descr" rows="2">${tvE(ed.descr)}</textarea></label><div class="full"><span class="gp-lab">Funzioni del tavolo</span><div class="chiptog">${FUNZIONI.map(f => `<button type="button" data-tvtef="${tvE(f)}" aria-pressed="${ed.funzioni.includes(f)}">${tvE(f)}</button>`).join("")}</div></div><div class="full"><span class="gp-lab">Si apre anche in</span><div class="chiptog">${fisse.map(k => `<button type="button" disabled aria-pressed="true">${tvE(tvAreaNome(k, t))}</button>`).join("")}${temi.map(k => `<button type="button" data-tvtet="${tvE(k)}" aria-pressed="${ed.temi.includes(k)}">${tvE(tvTemaNome(k))}</button>`).join("")}</div></div><div class="full gp-btns"><button type="button" class="btn primary" data-tvact="tsalva|${tvE(t.id)}">Salva</button><button type="button" class="btn ghost" data-tvact="tannulla">Annulla</button></div></div>` : ""}
     ${prop ? tvPropHTML(t, prop) : ""}
-    <div class="tv-grid"><section class="tv-col" aria-label="Compiti per funzione"><h3>Compiti per funzione</h3>${gruppi.length ? gruppi.map(([f, xs]) => `<div class="tv-g"><div class="tv-gh"><b>${tvE(f)}</b><small>${xs.filter(c => c.stato === "fatto").length}/${xs.length}</small>${f === TV.mia ? `<span class="chip lo">la tua funzione</span>` : ""}</div>${xs.map(compito).join("") || `<p class="sub">Nessun compito.</p>`}</div>`).join("") : `<p class="sub">Nessuna funzione ancora: chiedete al coordinatore di distribuire i compiti.</p>`}</section>
-      <section class="tv-col tv-chat" aria-label="Chat generale" data-tvdrop="${tvE(t.id)}"><div class="tv-chh"><h3>Chat generale</h3><small class="sub">${M.length} messaggi</small></div>
-        <div class="tv-msgs prev">${ult.length ? ult.map(m => tvMsgHTML(m)).join("") : `<p class="sub tv-vuoto">Nessun messaggio ancora.</p>`}</div>
-        <button type="button" class="btn primary tv-chatbtn" data-tvact="chat|${tvE(t.id)}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg>Apri la chat generale a tutto schermo</button>
-        <p class="sub tv-hint">Nella chat: trascinate compiti, righe o celle di tabella per commentarli · @ per taggare funzioni e persone · @coordinatore per chiedere a Claude.</p></section></div>`;
+    ${C.length ? `<div class="tv-grid2"><div class="tv-tbl tc"><div class="tv-th"><span>Funzione</span><span>Compito</span><span>Stato</span><span>Entro</span></div>${C.map(riga).join("")}</div>
+      <aside class="tv-det" aria-label="Dettaglio del compito">${sel ? tvDettaglio(t, sel, cre) : `<p class="sub tv-dvuoto">Cliccate un compito per vederne dettagli e commenti.</p>`}</aside></div>`
+      : !prop ? `<div class="empty"><strong>Nessun compito ancora</strong>${cre ? `<button type="button" class="btn primary" data-tvact="coord|${tvE(t.id)}">Fai dividere i compiti a Claude</button>` : "Chi ha aperto il tavolo li sta preparando."}</div>` : ""}`;
+}
+function tvDettaglio(t, c, cre) {
+  const mia = c.funzione === TV.mia, puoStato = cre || mia, C = TV.compiti[t.id] || [], o = oggiISO(), late = c.scad && c.scad < o && c.stato !== "fatto", edit = cre && TV.cedit === c.id;
+  return `<div class="tv-dh"><h3>${tvE(c.titolo)}</h3><button type="button" class="tv-x sm" data-tvthread="${tvE(c.id)}" aria-label="Chiudi il dettaglio">×</button></div>
+    <div class="tv-dm"><span>${tvE(c.funzione)}</span><span class="${late ? "lv-late" : ""}">${c.scad ? "entro " + fmtD(c.scad) : "senza scadenza"}</span><select class="stt-sel ${TV_STC[c.stato] || ""}" data-tvstato="${tvE(c.id)}" ${puoStato ? "" : "disabled"} aria-label="Stato">${TV_STATI.map(([k, l]) => `<option value="${k}" ${c.stato === k ? "selected" : ""}>${l}</option>`).join("")}</select></div>
+    ${edit ? `<div class="tv-edit"><label class="full">Compito<input data-tvc="${tvE(c.id)}|titolo" value="${tvE(c.titolo)}"></label><label class="full">Cosa fare<textarea data-tvc="${tvE(c.id)}|descr" rows="3">${tvE(c.descr || "")}</textarea></label><label>Funzione<select data-tvc="${tvE(c.id)}|funzione">${FUNZIONI.map(f => `<option ${c.funzione === f ? "selected" : ""}>${tvE(f)}</option>`).join("")}</select></label><label>Scadenza<input type="date" data-tvc="${tvE(c.id)}|scad" value="${tvE(c.scad || "")}"></label><label class="full">Evidenza da produrre<input data-tvc="${tvE(c.id)}|evidenza" value="${tvE(c.evidenza || "")}"></label><div class="full"><span class="gp-lab">Altre funzioni coinvolte</span><div class="chiptog">${FUNZIONI.filter(f => f !== c.funzione).map(f => `<button type="button" data-tvcco="${tvE(c.id)}|${tvE(f)}" aria-pressed="${(c.coinvolte || []).includes(f)}">${tvE(f)}</button>`).join("")}</div></div><div class="full gp-btns"><button type="button" class="btn sm primary" data-tvact="cedit|${tvE(c.id)}">Fatto</button><button type="button" class="btn sm danger" data-tvact="delc|${tvE(c.id)}">${TV.conf === c.id ? "Conferma: elimina" : "Elimina compito"}</button></div></div>`
+      : `${c.descr ? `<p>${tvE(c.descr)}</p>` : ""}${c.evidenza ? `<p class="sub">Da produrre: ${tvE(c.evidenza)}</p>` : ""}${(c.coinvolte || []).length ? `<p class="sub">Coinvolte: ${(c.coinvolte || []).map(tvE).join(", ")}</p>` : ""}${(c.dipende || []).length ? `<p class="sub">Dopo: ${(c.dipende || []).map(d => tvE(C.find(x => x.id === d)?.titolo || "")).join(", ")}</p>` : ""}
+      <div class="gp-btns">${cre ? `<button type="button" class="btn sm" data-tvact="cedit|${tvE(c.id)}">✎ Modifica</button>` : ""}${!cre && mia ? `<button type="button" class="btn sm ghost" data-tvact="chiedimod|${tvE(c.id)}">Chiedi una modifica</button>` : ""}</div>`}
+    ${c.richiesta?.stato === "aperta" ? `<div class="tv-req"><b>${tvE(c.richiesta.funzione)} chiede una modifica</b><p>${tvE(c.richiesta.testo)}</p>${cre ? `<div class="gp-btns"><button type="button" class="btn sm" data-tvreq="ok|${tvE(c.id)}">Accetta</button><button type="button" class="btn sm ghost" data-tvreq="no|${tvE(c.id)}">Rifiuta</button></div>` : ""}</div>` : ""}
+    ${TV.chiedi === c.id ? `<form class="tv-send" data-tvreqsend="${tvE(c.id)}"><textarea name="t" rows="2" placeholder="Cosa cambiare e perché" aria-label="Richiesta di modifica"></textarea><button class="btn sm" type="submit">Invia</button></form>` : ""}
+    <h4 class="tv-h4">Commenti</h4><div class="tv-msgs sm" data-tvmsgbox="${tvE(t.id)}|${tvE(c.id)}">${tvMsgList(t.id, c.id)}</div>
+    <form class="tv-send" data-tvsend="${tvE(t.id)}|${tvE(c.id)}"><textarea name="t" rows="1" placeholder="Scrivete un commento… (@ per taggare)" aria-label="Commento sul compito"></textarea><button class="btn sm primary" type="submit">Invia</button></form>`;
 }
 function tvPropHTML(t, prop) {
   const pe = TV.propEdit;
@@ -311,8 +345,8 @@ function tvOvRender() {
   document.documentElement.classList.add("tv-lock");
   const sc = el.querySelector(".tv-ovp,.tv-fsel"), st = sc ? sc.scrollTop : 0, mb = el.querySelector(".tv-msgs.big"), mst = mb ? mb.scrollHeight - mb.scrollTop - mb.clientHeight : 0;
   if (!t) { el.innerHTML = `<div class="tv-ovp"><div class="tv-ovbar"><span>Tavolo</span><button type="button" class="tv-x" data-tvact="chiudiov" aria-label="Chiudi">×</button></div><div class="wrap loading">${TV.lista ? "Tavolo non trovato." : "Carico il tavolo…"}</div></div>`; return; }
-  if (TV.chatFs) { el.innerHTML = tvChatFs(t); const m = el.querySelector(".tv-msgs.big"); if (m) m.scrollTop = mb && mst > 80 ? m.scrollHeight - m.clientHeight - mst : m.scrollHeight; }
-  else el.innerHTML = `<div class="tv-ovp" role="dialog" aria-modal="true" aria-label="Tavolo tra funzioni"><div class="tv-ovbar"><span>Tavolo tra funzioni</span><button type="button" class="btn sm ghost" data-tvact="vaicompiti">Apri in Compiti e tavoli</button><button type="button" class="tv-x" data-tvact="chiudiov" aria-label="Chiudi">×</button></div><div class="tv-wrap tv-ovb">${tvTavolo(t)}</div></div>`;
+  if (TV.chatFs) { tvLS.s("tv_letto_" + t.id, tvOra()); el.innerHTML = tvChatFs(t); const m = el.querySelector(".tv-msgs.big"); if (m) m.scrollTop = mb && mst > 80 ? m.scrollHeight - m.clientHeight - mst : m.scrollHeight; }
+  else el.innerHTML = `<div class="tv-ovp" role="dialog" aria-modal="true" aria-label="Tavolo tra funzioni"><div class="tv-ovbar"><span>Tavolo tra funzioni</span><button type="button" class="tv-x" data-tvact="chiudiov" aria-label="Chiudi">×</button></div><div class="tv-wrap tv-ovb">${tvTavolo(t)}</div></div>`;
   const sc2 = el.querySelector(".tv-ovp,.tv-fsel"); if (sc2 && st) sc2.scrollTop = st;
 }
 function tvChiudiTop() {
@@ -411,9 +445,18 @@ document.addEventListener("click", async e => {
   const ms = e.target.closest?.("[data-tvmsel]"); if (ms) { e.preventDefault(); tvMpopScegli(+ms.dataset.tvmsel); return; }
   if (TV.mpop && !e.target.closest?.("#tv-mpop")) tvMpopChiudi();
   if (e.target.closest?.("#tv-ov [data-door]")) { TV.ov = null; TV.chatFs = null; tvOvRender(); return; }
+  const mn = e.target.closest?.("[data-tvmenu]"); document.querySelectorAll(".tv-menul:not([hidden])").forEach(m => { if (!mn || m.previousElementSibling !== mn) m.hidden = true; });
+  if (mn) { const m = mn.nextElementSibling; m.hidden = !m.hidden; mn.setAttribute("aria-expanded", String(!m.hidden)); return; }
+  if (e.target.closest?.(".tv-menul button")) e.target.closest(".tv-menul").hidden = true;
+  const pp = e.target.closest?.("[data-tvpop]");
+  if (!pp && TV.popAperto && !e.target.closest?.(".tv-chipw,#tv-ov")) { TV.popAperto = null; document.querySelectorAll(".tv-pop:not([hidden])").forEach(p => { p.hidden = true; p.previousElementSibling?.setAttribute("aria-expanded", "false"); }); }
+  if (pp) { const p = pp.nextElementSibling, ap = p.hidden; document.querySelectorAll(".tv-pop:not([hidden])").forEach(x => x.hidden = true); p.hidden = !ap; pp.setAttribute("aria-expanded", String(ap)); TV.popAperto = ap ? pp.dataset.tvpop : null; return; }
+  const lf = e.target.closest?.("[data-lvf]"); if (lf) { TV.lvF = lf.dataset.lvf; render(); return; }
+  const lg = e.target.closest?.("[data-lvgap]"); if (lg) { if (typeof GP !== "undefined") GP.apri = lg.dataset.lvgap; location.hash = "gap"; return; }
+  if (e.target.closest?.("[data-tvdescr]")) { TV.descr = !TV.descr; tvR(); return; }
   const el = e.target.closest?.("[data-tvact],[data-tvapri],[data-tvov],[data-tvvista],[data-tvthread],[data-tvnfun],[data-tvnftema],[data-tvreq],[data-gptavolo],[data-tvanew],[data-tvvai],[data-tvcita],[data-tvcitamsg],[data-tvcitx],[data-tvrif],[data-tvcco],[data-tvpec],[data-tvped],[data-tvtef],[data-tvtet]"); if (!el) return; const d = el.dataset;
   if (d.gptavolo) { const g = (GP.gap || []).find(x => x.id === d.gptavolo); tvDaGap(g); return; }
-  if (d.tvov) { tvApri(d.tvov, { chat: !!d.tvchat }); return; }
+  if (d.tvov) { tvApri(d.tvov, { chat: !!d.tvchat, thread: d.tvthr || null }); return; }
   if (d.tvvai) { tvVai(d.tvvai); return; }
   if (d.tvanew != null) { TV.aNuovo = d.tvanew || null; tvAreeAgg(); setTimeout(() => document.querySelector(`[data-tvanf] input[name=titolo]`)?.focus(), 30); return; }
   if (d.tvcita) { const tid = TV.chatFs; if (tid) tvCita(tid, TV.el[d.tvcita]); return; }
@@ -425,7 +468,7 @@ document.addEventListener("click", async e => {
     return; }
   if (d.tvvista) { TV.vista = d.tvvista; if (d.tvvista !== "tavolo") TV.thread = null; render(); return; }
   if (d.tvapri && !e.target.closest(".tv-comp")) { TV.apri = d.tvapri; TV.vista = "tavolo"; TV.thread = d.tvthread || null; if (location.hash !== "#compiti") location.hash = "compiti"; else render(); window.scrollTo(0, 0); return; }
-  if (d.tvthread) { TV.thread = TV.thread === d.tvthread ? null : d.tvthread; TV.chiedi = null; TV.conf = null; tvR(); return; }
+  if (d.tvthread) { TV.thread = TV.thread === d.tvthread ? null : d.tvthread; TV.chiedi = null; TV.conf = null; TV.cedit = null; tvR(); if (TV.thread && window.innerWidth < 900) setTimeout(() => document.querySelector(".tv-det")?.scrollIntoView({ block: "start", behavior: "smooth" }), 50); return; }
   if (d.tvnfun) { const s = new Set(TV.nuovo.funzioni || []); s.has(d.tvnfun) ? s.delete(d.tvnfun) : s.add(d.tvnfun); TV.nuovo.funzioni = [...s]; render(); return; }
   if (d.tvnftema) { const s = new Set(TV.nuovo.temi || []); s.has(d.tvnftema) ? s.delete(d.tvnftema) : s.add(d.tvnftema); TV.nuovo.temi = [...s]; render(); return; }
   if (d.tvtef && TV.tedit) { const s = new Set(TV.tedit.funzioni); s.has(d.tvtef) ? s.delete(d.tvtef) : s.add(d.tvtef); TV.tedit.funzioni = [...s]; tvR(); return; }
@@ -448,6 +491,7 @@ document.addEventListener("click", async e => {
     const id = await tvCrea({ titolo: n.titolo, descr: n.descr || "", funzioni: n.funzioni || [], aree: (n.temi || []).map(k => "tema:" + k), origine: { tipo: "progetto" } });
     if (id) { TV.nuovo = null; TV.apri = id; TV.vista = "tavolo"; render(); } return; }
   if (a === "padd" && TV.prop) { TV.prop.compiti.push({ funzione: TV.mia || FUNZIONI[0], titolo: "Nuovo compito", descr: "", giorni: 15, evidenza: "", coinvolte: [], dipende: [] }); TV.propEdit = TV.prop.compiti.length - 1; tvR(); return; }
+  if (a === "cedit") { TV.cedit = TV.cedit === x ? null : x; TV.conf = null; tvR(); return; }
   if (a === "pedit") { TV.propEdit = TV.propEdit === +x ? null : +x; tvR(); return; }
   if (a === "pdel" && TV.prop) { const i = +x; TV.prop.compiti.splice(i, 1); TV.prop.compiti.forEach(c => c.dipende = (c.dipende || []).filter(dd => dd !== i).map(dd => dd > i ? dd - 1 : dd)); TV.propEdit = null; tvR(); return; }
   if (a === "propno") { TV.prop = null; TV.propEdit = null; tvR(); return; }
@@ -488,6 +532,7 @@ document.addEventListener("keydown", e => {
     if (e.key === "Enter" || e.key === "Tab") { e.preventDefault(); tvMpopScegli(TV.mpop.i); return; }
     if (e.key === "Escape") { e.preventDefault(); tvMpopChiudi(); return; }
   }
+  if (e.key === "Escape") { const m = document.querySelector(".tv-menul:not([hidden]),.tv-pop:not([hidden])"); if (m) { m.hidden = true; TV.popAperto = null; e.preventDefault(); return; } }
   if (e.key === "Escape" && (TV.ov || TV.chatFs) && !e.target.closest?.(".tv-edit")) { if (tvChiudiTop()) e.preventDefault(); return; }
   if (e.key === "Enter" && !e.shiftKey && e.target.matches?.(".tv-send textarea")) { e.preventDefault(); e.target.form?.requestSubmit(); }
 });

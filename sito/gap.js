@@ -320,30 +320,31 @@ function pgGap() {
   const V = L.filter(g => (!f.stato ? ["aperto", "lavorazione"].includes(g.stato || "aperto") : f.stato === "tutti" || (g.stato || "aperto") === f.stato) && (!f.fonte || g.fonte === f.fonte) && (!f.grav || g.gravita === f.grav) && (!f.funz || (g.funzioni || []).includes(f.funz))
     && (!q || [g.titolo, g.descr, g.fonteRif, g.norma, g.ambito, g.docNome, g.owner].join(" ").toLowerCase().includes(q)))
     .sort((a, b) => GP_GRAV.indexOf(b.gravita) - GP_GRAV.indexOf(a.gravita) || String(a.scadenza || "9").localeCompare(String(b.scadenza || "9")));
-  const kpi = (n, l, cl) => `<div class="gp-kpi ${cl || ""}"><b>${n}</b><span>${l}</span></div>`;
-  const perFonte = GP_FONTI.map(([k, l]) => [l, aperti.filter(g => g.fonte === k).length, k]).filter(x => x[1]);
-  return head + `<div class="pagebar"><div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="gp-q" type="search" placeholder="Cerca un gap, una norma, un documento…" aria-label="Cerca nel registro dei gap" value="${gpE(GP.q)}"></div>
-      <select data-gpf="stato" aria-label="Stato"><option value="">Aperti e in lavorazione</option>${GP_STATI.map(([k, l]) => `<option value="${k}" ${f.stato === k ? "selected" : ""}>${l}</option>`).join("")}<option value="tutti" ${f.stato === "tutti" ? "selected" : ""}>Tutti</option></select>
-      <select data-gpf="fonte" aria-label="Origine"><option value="">Origine: tutte</option>${GP_FONTI.map(([k, l]) => `<option value="${k}" ${f.fonte === k ? "selected" : ""}>${l}</option>`).join("")}</select>
-      <select data-gpf="grav" aria-label="Gravità"><option value="">Gravità: tutte</option>${GP_GRAV.map(x => `<option ${f.grav === x ? "selected" : ""}>${x}</option>`).join("")}</select>
-      <select data-gpf="funz" aria-label="Funzione"><option value="">Funzione: tutte</option>${FUNZIONI.map(x => `<option ${f.funz === x ? "selected" : ""}>${gpE(x)}</option>`).join("")}</select></div></section>
+  const kpi = (id, n, l, cl) => `<button type="button" class="stat ${cl || ""} ${(GP.kf || "") === id ? "on" : ""}" data-gpkf="${id}"><div class="n">${n}</div><div class="l">${l}</div></button>`;
+  const W = GP.kf === "alta" ? V.filter(g => ["Alta", "Critica"].includes(g.gravita)) : GP.kf === "scad" ? V.filter(g => g.scadenza && g.scadenza < o) : V;
+  const nf = ["stato", "fonte", "grav", "funz"].filter(k => f[k]).length + (q ? 1 : 0), fApri = GP.filtri || nf > 0;
+  return head + `</section>
     <div class="wrap work gp-wrap">
-      <div class="gp-kpis">${kpi(aperti.length, "gap aperti")}${kpi(alti.length, "di gravità alta o critica", alti.length ? "hi" : "")}${kpi(scad.length, "scaduti", scad.length ? "hi" : "")}${kpi(chiusi.length, "chiusi negli ultimi 90 giorni", "lo")}</div>
-      ${perFonte.length ? `<div class="gp-fonti">${perFonte.map(([l, n, k]) => `<button type="button" class="gp-fchip ${f.fonte === k ? "on" : ""}" data-gpfonte="${k}">${gpE(l)} <b>${n}</b></button>`).join("")}</div>` : ""}
-      <div class="gp-azioni"><button type="button" class="btn primary" data-gpact="nuovo">+ Nuovo gap</button><button type="button" class="btn" data-gpact="cerca">${GP.cerca ? "Cerco…" : "Cerca nuovi gap nel sito"}</button><button type="button" class="btn ghost" data-gpact="xlsx">Scarica il registro in Excel</button></div>
+      <div class="gp-bar"><div class="dx-kstrip">${kpi("", aperti.length, "aperti")}${kpi("alta", alti.length, "gravità alta", alti.length ? "hi" : "")}${kpi("scad", scad.length, "scaduti", scad.length ? "hi" : "")}${kpi("chiusi", chiusi.length, "chiusi (90 gg)")}</div>
+        <div class="gp-tools"><button type="button" class="btn ghost" data-gpact="filtri" aria-expanded="${fApri}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Cerca${nf ? ` <span class="tv-badge az">${nf}</span>` : ""}</button>
+          <div class="tv-menu"><button type="button" class="btn ghost tv-dots" data-tvmenu="1" aria-label="Altre azioni" aria-expanded="false">⋯</button><div class="tv-menul" hidden><button type="button" data-gpact="cerca">${GP.cerca ? "Cerco…" : "Cerca nuovi gap nel sito"}</button><button type="button" data-gpact="xlsx">Scarica il registro in Excel</button><button type="button" data-gpact="origini">Da dove nascono i gap</button></div></div>
+          <button type="button" class="btn primary" data-gpact="nuovo">+ Nuovo gap</button></div></div>
+      ${fApri ? `<div class="pagebar gp-filtri"><div class="search"><input id="gp-q" type="search" placeholder="Cerca un gap, una norma, un documento…" aria-label="Cerca nel registro dei gap" value="${gpE(GP.q)}"></div>
+        <select data-gpf="stato" aria-label="Stato"><option value="">Aperti e in lavorazione</option>${GP_STATI.map(([k, l]) => `<option value="${k}" ${f.stato === k ? "selected" : ""}>${l}</option>`).join("")}<option value="tutti" ${f.stato === "tutti" ? "selected" : ""}>Tutti</option></select>
+        <select data-gpf="fonte" aria-label="Origine"><option value="">Origine: tutte</option>${GP_FONTI.map(([k, l]) => `<option value="${k}" ${f.fonte === k ? "selected" : ""}>${l}</option>`).join("")}</select>
+        <select data-gpf="grav" aria-label="Gravità"><option value="">Gravità: tutte</option>${GP_GRAV.map(x => `<option ${f.grav === x ? "selected" : ""}>${x}</option>`).join("")}</select>
+        <select data-gpf="funz" aria-label="Funzione"><option value="">Funzione: tutte</option>${FUNZIONI.map(x => `<option ${f.funz === x ? "selected" : ""}>${gpE(x)}</option>`).join("")}</select>${nf ? `<button type="button" class="linkbtn" data-gpact="nofiltri">Togli i filtri</button>` : ""}</div>` : ""}
       ${GP.edit && GP.edit.nuovo ? gpForm(GP.edit) : ""}
       ${gpProposteHTML()}
-      ${V.length ? `<div class="gp-list">${V.map(gpCard).join("")}</div>` : `<div class="empty"><strong>${L.length ? "Nessun gap con questi filtri" : "Il registro è vuoto"}</strong>${L.length ? "Togliete un filtro o cercate altro." : "Aggiungete un gap a mano, dall'analisi di una notizia dell'alert («Impatti sulla banca») o con «Cerca nuovi gap nel sito»."}</div>`}
-      <details class="gp-origini"><summary>Da dove nascono i gap</summary><div class="gp-ogrid">${GP_FONTI.map(([k, l, d]) => `<div><b>${l}</b><p>${d}</p></div>`).join("")}</div></details>
+      ${W.length ? `<div class="gp-tbl"><div class="gp-th"><span>Gravità</span><span>Gap</span><span class="gp-hm">Origine</span><span>Scadenza</span><span class="gp-hm">Azioni</span><span></span></div>${W.map(gpCard).join("")}</div>` : `<div class="empty"><strong>${L.length ? "Nessun gap qui" : "Il registro è vuoto"}</strong>${L.length ? `<button type="button" class="btn" data-gpact="nofiltri">Vedi tutti i gap aperti</button>` : `<button type="button" class="btn primary" data-gpact="nuovo">+ Aggiungi il primo gap</button>`}</div>`}
+      ${GP.origini ? `<div class="gp-origini2"><div class="gp-ogrid">${GP_FONTI.map(([k, l, d]) => `<div><b>${l}</b><p>${d}</p></div>`).join("")}</div><button type="button" class="linkbtn" data-gpact="origini">Chiudi</button></div>` : ""}
     </div>`;
 }
-function gpCard(g) {
+function gpCard(g) {                                         // 11/12: una riga di tabella; il dettaglio si apre sotto
   const o = gpOggi(), aperto = GP.apri === g.id, st = g.stato || "aperto", tardi = ["aperto", "lavorazione"].includes(st) && g.scadenza && g.scadenza < o;
-  const az = g.azioni || [], fatte = az.filter(a => a.stato === "Completata").length;
-  const testa = `<button type="button" class="gp-ch" data-gpapri="${gpE(g.id)}" aria-expanded="${aperto}"><span class="chip ${["Alta", "Critica"].includes(g.gravita) ? "hi" : g.gravita === "Media" ? "mid" : ""}">${gpE(g.gravita || "Media")}</span><span class="gp-ct"><b>${gpE(g.titolo)}</b><small>${gpE(gpFonte(g.fonte)[1])}${g.fonteRif ? " · " + gpE(g.fonteRif) : ""}</small></span>
-    <span class="gp-cm">${(GP_STATI.find(x => x[0] === st) || GP_STATI[0])[1]}${g.scadenza ? ` · entro ${fmtD(g.scadenza)}` : ""}${tardi ? ` <span class="chip hi">scaduto</span>` : ""}${az.length ? ` · azioni ${fatte}/${az.length}` : ""}</span></button>`;
-  if (!aperto) return `<article class="gp-card">${testa}</article>`;
-  return `<article class="gp-card open">${testa}${gpForm(g)}</article>`;
+  const az = g.azioni || [], fatte = az.filter(a => a.stato === "Completata").length, gr = g.gravita || "Media";
+  const testa = `<button type="button" class="gp-tr ${aperto ? "sel" : ""}" data-gpapri="${gpE(g.id)}" aria-expanded="${aperto}"><span><span class="gp-g ${gr.toLowerCase()}">${gpE(gr)}</span></span><span class="gp-tt">${gpE(g.titolo)}${st === "chiuso" ? ` <span class="stt fatto">chiuso</span>` : st === "lavorazione" ? ` <span class="stt incorso">in lavorazione</span>` : ""}</span><span class="gp-hm sub">${gpE(gpFonte(g.fonte)[1])}</span><span class="${tardi ? "lv-late" : ""}">${g.scadenza ? fmtD(g.scadenza) + (tardi ? " · scaduto" : "") : "—"}</span><span class="gp-hm">${az.length ? `${fatte}/${az.length}` : "—"}</span><span class="tv-ta" aria-hidden="true">${aperto ? "▾" : "›"}</span></button>`;
+  return aperto ? `<div class="gp-rowo">${testa}<div class="gp-det">${g.fonteRif ? `<p class="sub">${gpE(gpFonte(g.fonte)[1])} · ${gpE(g.fonteRif)}</p>` : ""}${gpForm(g)}</div></div>` : testa;
 }
 function gpForm(g) {
   const id = g.id || "nuovo", sel = (k, opz, v) => `<select data-gpe="${id}|${k}">${opz.map(([a, b]) => `<option value="${gpE(a)}" ${String(v ?? "") === String(a) ? "selected" : ""}>${gpE(b)}</option>`).join("")}</select>`;
@@ -472,7 +473,8 @@ document.addEventListener("change", e => {
   if (d.gpdocadd && t.value) { const id = d.gpdocadd, g = gpTrova(id); if (!g) return; gpAgg(id, { documenti: [...new Set([...(g.documenti || []), t.value])] }, true); render(); return; }
 });
 document.addEventListener("click", async e => {
-  const t = e.target.closest?.("[data-gpact],[data-gpapri],[data-gpfun],[data-gpazdel],[data-gpdocdel],[data-gpprop],[data-gpfonte]"); if (!t) return; const d = t.dataset;
+  const t = e.target.closest?.("[data-gpact],[data-gpapri],[data-gpfun],[data-gpazdel],[data-gpdocdel],[data-gpprop],[data-gpfonte],[data-gpkf]"); if (!t) return; const d = t.dataset;
+  if (d.gpkf != null) { const k = d.gpkf; if (k === "chiusi") { GP.f.stato = GP.f.stato === "chiuso" ? "" : "chiuso"; GP.kf = GP.f.stato ? "chiusi" : ""; } else { GP.kf = GP.kf === k ? "" : k; if (GP.f.stato === "chiuso") GP.f.stato = ""; } render(); return; }
   if (d.gpapri) { GP.apri = GP.apri === d.gpapri ? null : d.gpapri; GP.conf = null; render(); return; }
   if (d.gpfonte) { GP.f.fonte = GP.f.fonte === d.gpfonte ? "" : d.gpfonte; render(); return; }
   if (d.gpfun) { const [id, f] = d.gpfun.split("|"); const g = gpTrova(id); if (!g) return; const s = new Set(g.funzioni || []); s.has(f) ? s.delete(f) : s.add(f); gpAgg(id, { funzioni: [...s] }, true); render(); return; }
@@ -487,6 +489,9 @@ document.addEventListener("click", async e => {
   if (a === "annulla") { GP.edit = null; render(); return; }
   if (a === "crea") { const g = GP.edit; if (!g || !String(g.titolo || "").trim()) { toast("Scrivete almeno il titolo del gap."); return; } const { nuovo, id: _, ...dati } = g; const nid = gpId(); if (await gpSalva("gap", nid, { ...dati, chiave: "man|" + nid, creato: gpOggi(), agg: gpOggi() })) { GP.edit = null; GP.apri = nid; toast("Gap salvato."); render(); } return; }
   if (a === "cerca") { gpCerca(); return; }
+  if (a === "filtri") { GP.filtri = !GP.filtri; render(); if (GP.filtri) setTimeout(() => document.getElementById("gp-q")?.focus(), 30); return; }
+  if (a === "nofiltri") { GP.f = {}; GP.q = ""; GP.kf = ""; GP.filtri = false; render(); return; }
+  if (a === "origini") { GP.origini = !GP.origini; render(); return; }
   if (a === "chiudiprop") { GP.prop = null; render(); return; }
   if (a === "xlsx") { gpXlsx(); return; }
   if (a === "azione") { const g = gpTrova(id); if (!g) return; g.azioni = [...(g.azioni || []), { t: "", resp: g.owner || "", scad: g.scadenza || "", stato: "Da avviare" }]; gpAgg(id, { azioni: g.azioni }, true); render(); return; }

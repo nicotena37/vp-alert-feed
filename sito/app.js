@@ -491,7 +491,7 @@ function homeTimeline(){
 /* renderHome: la versione valida è più in basso (copia vecchia tolta il 07/12/2026) */
 
 /* ===================== Pagine di lavoro ===================== */
-const PAGINE={alert:"Alert della settimana",framework:"Temi e framework",iter:"Iter normativi",statistiche:"Indicatori e previsioni",sanzioni:"Sanzioni del settore",processi:"Libreria dei processi",policy:"Policy interne",guida:"Guida operativa",gap:"Registro dei gap",compiti:"Compiti e tavoli",reputazione:"Reputazione presso la clientela",biblioteca:"Documenti della banca",norme:"Norme"};
+const PAGINE={alert:"Alert della settimana",framework:"Temi e framework",iter:"Iter normativi",statistiche:"Indicatori e previsioni",sanzioni:"Sanzioni del settore",processi:"Libreria dei processi",policy:"Policy interne",guida:"Guida operativa",gap:"Registro dei gap",lavoro:"Il mio lavoro",compiti:"Compiti e tavoli",reputazione:"Reputazione presso la clientela",biblioteca:"Documenti della banca",norme:"Norme"};
 const ICONE={dora:'<path d="M12 3l8 4v5c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V7z"/><path d="M8.5 12.5h7M12 9v7"/>',processi:'<rect x="2" y="3" width="6" height="5" rx="1"/><rect x="16" y="3" width="6" height="5" rx="1"/><rect x="9" y="16" width="6" height="5" rx="1"/><path d="M8 5.5h8M5 8v4h14V8M12 12v4"/>',home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',alert:'<path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',framework:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',statistiche:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',iter:'<circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12h3M14 12h3"/>',policy:'<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8 13h8M8 17h5"/>',sanzioni:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',guida:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6M9 11h6"/>',qualita:'<path d="M4 19h16"/><path d="M7 16V10M12 16V6M17 16v-4"/>',strumenti:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>'};
 const ico=k=>ICONE[k]?`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONE[k]}</svg>`:"";
 const ALTRE={notizie:"Notizie dalle autorità",scadenzario:"Scadenzario"};       // raggiungibili dal link, non più nel menu
@@ -529,7 +529,7 @@ const uniq=a=>[...new Set(a.filter(Boolean))].sort((x,y)=>x.localeCompare(y));
 function vuotoDati(cosa){ return teamMode()?`<div class="empty"><strong>Nessun dato ancora</strong>${cosa} arrivano dall'alert sul PC: chiedi a Claude di aggiornare il sito e compaiono qui.</div>`:`<div class="empty"><strong>Contenuti in preparazione</strong>${cosa} saranno disponibili a breve.</div>`; }
 function renderPagina(k){
   pageNav(k);
-  const R={guida:pgGuida,iter:pgIter,framework:pgFramework,statistiche:pgStatistiche,notizie:pgNotizie,sanzioni:pgSanzioni,processi:pgProcessi,policy:pgPolicy,scadenzario:pgScadenzario,gap:()=>typeof pgGap==="function"?pgGap():`<div class="wrap loading">Carico…</div>`,biblioteca:()=>typeof pgBiblio==="function"?pgBiblio():`<div class="wrap loading">Carico…</div>`,norme:()=>typeof pgNorme==="function"?pgNorme():`<div class="wrap loading">Carico…</div>`,compiti:()=>typeof pgCompiti==="function"?pgCompiti():`<div class="wrap loading">Carico…</div>`,reputazione:()=>typeof pgReputazione==="function"?pgReputazione():`<div class="wrap loading">Carico…</div>`}[k];
+  const R={lavoro:()=>typeof pgLavoro==="function"?pgLavoro():`<div class="wrap loading">Carico…</div>`,guida:pgGuida,iter:pgIter,framework:pgFramework,statistiche:pgStatistiche,notizie:pgNotizie,sanzioni:pgSanzioni,processi:pgProcessi,policy:pgPolicy,scadenzario:pgScadenzario,gap:()=>typeof pgGap==="function"?pgGap():`<div class="wrap loading">Carico…</div>`,biblioteca:()=>typeof pgBiblio==="function"?pgBiblio():`<div class="wrap loading">Carico…</div>`,norme:()=>typeof pgNorme==="function"?pgNorme():`<div class="wrap loading">Carico…</div>`,compiti:()=>typeof pgCompiti==="function"?pgCompiti():`<div class="wrap loading">Carico…</div>`,reputazione:()=>typeof pgReputazione==="function"?pgReputazione():`<div class="wrap loading">Carico…</div>`}[k];
   const tieni = k === "processi" && S._ultimaPag === "processi", cv = tieni && $(".prcanvas"), sx = cv ? [cv.scrollLeft, cv.scrollTop] : null, ct = cv ? cv.getBoundingClientRect().top : null, wy = scrollY, side = tieni && $(".prschema .prside"), sy = side ? side.scrollTop : 0;
   $("#app").innerHTML=R(); S._ultimaPag = k;
   S._tieni = tieni ? { sx, ct, wy, sy } : null;   /* rimesso a posto alla fine di render(): lo schema resta fermo sullo schermo */
@@ -751,6 +751,31 @@ function dxProfRiga(){
   if(CX.id==="dora") return bk.replace(/^ · /,"")+(bk?" ":"")+`<b>${dxE(P?P.nome:st.per)}</b> · ${P&&P.regime==="semplificato"?"quadro semplificato (art. 16)":"quadro completo (artt. 5-15)"}${st.micro?" · microimpresa":""}${st.tlpt==="si"?" · identificata per il TLPT":""}`;
   return `<b>${dxE(P?P.nome:st.per)}</b>${(CX.scelte||[]).map(g=>" · "+dxE((g.opz.find(o=>o[0]===dxScelta(g))||[])[1]||"")).join("")}${bk}`;
 }
+/* 11/12/2026: schede raggruppate in pochi menù, intestazione di sezione corta */
+const CX_GRUPPI=[["valutare","Valutare",["autovalutazione","applicabilita","obblighi","reati"]],["agire","Mettere a posto",["piano","controlli","test","fornitori","registrazione"]],["documenti","Documenti",["documenti","modelli"]],["strumenti","Strumenti",["incidente","segnalazioni","scadenze","consulente"]]];
+function dxNav(T){
+  const ks=T.map(t=>t[0]), nome=k=>(T.find(t=>t[0]===k)||[])[1]||k, usati=new Set(["panoramica"]);
+  const G=CX_GRUPPI.map(([id,n,L])=>{ const x=L.filter(k=>ks.includes(k)); x.forEach(k=>usati.add(k)); return [id,n,x]; });
+  const altri=ks.filter(k=>!usati.has(k)); if(altri.length) G[G.length-1][2].push(...altri);
+  return `<nav class="dx-tabs dx-gtabs" aria-label="Sezioni ${dxE(CX.nome)}">${ks.includes("panoramica")?`<button type="button" data-dxgo="panoramica" aria-current="${DX.tab==="panoramica"}">Panoramica</button>`:""}${G.filter(g=>g[2].length).map(([id,n,L])=>{ const on=L.includes(DX.tab);
+    if(L.length===1) return `<button type="button" data-dxgo="${L[0]}" aria-current="${on}">${dxE(nome(L[0]))}</button>`;
+    return `<div class="dx-gm"><button type="button" data-dxgm="${id}" aria-current="${on}" aria-expanded="false" aria-haspopup="true">${on?`<small>${dxE(n)}</small>${dxE(nome(DX.tab))}`:dxE(n)}<span class="dx-car" aria-hidden="true"></span></button><div class="dx-gmenu" hidden>${L.map(k=>`<button type="button" data-dxgo="${k}" aria-current="${DX.tab===k}">${dxE(nome(k))}</button>`).join("")}</div></div>`; }).join("")}</nav>`;
+}
+const DX_ADD={test:"+ Aggiungi sistema",fornitori:"+ Aggiungi contratto",segnalazioni:"+ Nuova segnalazione",incidente:"+ Nuovo incidente"};
+function dxSezHead(body,T){
+  let intro=""; body=body.replace(/<div class="dx-intro"><p>([\s\S]*?)<\/p>/,(m,t)=>{ intro=t; return '<div class="dx-intro">'; });
+  const haForm=/class="dx-addc"/.test(body), apri=DX.addApri===DX.tab;
+  if(haForm&&!apri) body=body.replace(/class="dx-addc"/g,'class="dx-addc" hidden');
+  const nome=(T.find(t=>t[0]===DX.tab)||[])[1]||"";
+  return `<div class="dx-sech"><h2 class="dx-h2">${dxE(nome)}</h2>${haForm?`<button type="button" class="btn ${apri?"ghost":"primary"} sm dx-addb" data-dxadd="1">${apri?"Chiudi":dxE(DX_ADD[DX.tab]||"+ Aggiungi")}</button>`:""}${intro?`<p class="sub">${intro}</p>`:""}</div>`+body;
+}
+document.addEventListener("click",e=>{
+  const gm=e.target.closest?.("[data-dxgm]");
+  document.querySelectorAll(".dx-gm .dx-gmenu:not([hidden])").forEach(m=>{ if(!gm||m.previousElementSibling!==gm){ m.hidden=true; m.previousElementSibling.setAttribute("aria-expanded","false"); } });
+  if(gm){ const m=gm.nextElementSibling; m.hidden=!m.hidden; gm.setAttribute("aria-expanded",String(!m.hidden)); return; }
+  const ad=e.target.closest?.("[data-dxadd]"); if(ad){ DX.addApri=DX.addApri===DX.tab?null:DX.tab; render(); if(DX.addApri) setTimeout(()=>document.querySelector(".dx-addc input")?.focus(),30); }
+});
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") document.querySelectorAll(".dx-gm .dx-gmenu:not([hidden])").forEach(m=>{ m.hidden=true; m.previousElementSibling.setAttribute("aria-expanded","false"); }); });
 function renderDora(){
   pageNav(CX.id);
   if(!DORA_D&&!DORA_ERR){ doraCarica(); $("#app").innerHTML=`<div class="wrap loading">Carico la legal inventory ${dxE(CX.nome)}…</div>`; return; }
@@ -758,19 +783,19 @@ function renderDora(){
   if(!DX.loaded){ dxLoad(); $("#app").innerHTML=`<div class="wrap loading">Carico il vostro profilo ${dxE(CX.nome)}…</div>`; return; }
   if(!DX.st){ $("#app").innerHTML=`<div class="wrap loading">Carico il vostro profilo ${dxE(CX.nome)}…</div>`; return; }
   const st=DX.st, profilo=!st.per||DX.tab==="profilo", T=cxTools();
+  const tvc=typeof tvChip==="function"&&st.per?tvChip({id:"cx-"+CX.id,nome:CX.nome,chiavi:["tema:"+CX.id],nuovo:{origine:{tipo:"area",tema:CX.id,titolo:CX.nome},aree:["tema:"+CX.id]},nuovoNome:CX.nome}):"";
   const head=`<section class="wrap head dx-head"><div class="headrow"><div><div class="eyebrow"><span>Consulenza</span><span class="bcsep">/</span><span>${dxE(CX.nome)}</span></div>
-    <h1>${dxE(CX.titolo)}</h1><p class="lede">${dxE(CX.lede)}</p></div>
-    ${st.per&&CX.sos?`<div class="dx-headside"><button type="button" class="dx-sos" data-dxgo="${CX.sos[0]}">${dxE(CX.sos[1])}</button></div>`:""}</div>
-    ${st.per?`<div class="dx-prof"><span>${dxProfRiga()}</span><button type="button" class="btn sm" data-dxgo="profilo">Cambia profilo</button></div>`:""}
-    ${st.per&&!profilo?`<nav class="dx-tabs" aria-label="Strumenti ${dxE(CX.nome)}">${T.map(([k,n])=>`<button type="button" data-dxgo="${k}" aria-current="${DX.tab===k}">${n}</button>`).join("")}</nav>`:""}
+    <h1>${dxE(CX.titolo)}</h1><p class="lede">${dxE(CX.lede)}</p>${st.per?`<p class="dx-profs">${dxProfRiga()} · <button type="button" class="linkbtn" data-dxgo="profilo">cambia</button></p>`:""}</div>
+    ${st.per?`<div class="dx-headside">${tvc}${CX.sos?`<button type="button" class="dx-sos" data-dxgo="${CX.sos[0]}">${dxE(CX.sos[1])}</button>`:""}</div>`:""}</div>
+    ${st.per&&!profilo?dxNav(T):""}
   </section>`;
   let body;
   if(profilo) body=CX.id==="dora"?dxProfilo():dxProfiloGen();
   else body=({panoramica:dxPanoramica,autovalutazione:dxAuto,piano:dxPiano,incidente:CX.id==="nis2"?dxNisInc:dxIncidente,fornitori:dxFornitori,test:dxTest,documenti:dxDocumenti,modelli:()=>typeof dxModelli==="function"?dxModelli():`<p class="sub">Carico i modelli…</p>`,controlli:()=>typeof dxControlli==="function"?dxControlli():`<p class="sub">Carico…</p>`,scadenze:dxScadenze,obblighi:dxObblighi,consulente:dxConsulente,
     applicabilita:dxNisApp,registrazione:dxNisReg,reati:dxReati,segnalazioni:dxSegn}[DX.tab]||dxPanoramica)();
-  if(!profilo&&DX.tab!=="modelli"&&typeof kitBox==="function"){ const kb=kitBox(DX.tab); if(kb) body=DX.tab==="incidente"?body+kb:kb+body; }   // 10/12: i modelli anche nella sezione di riferimento
+  if(!profilo&&DX.tab!=="panoramica") body=dxSezHead(body,T);   // 11/12: titolo della sezione, descrizione nella «i», modulo dietro «+ Aggiungi»
+  if(!profilo&&DX.tab!=="modelli"&&typeof kitBox==="function"){ const kb=kitBox(DX.tab); if(kb) body=body+kb; }   // 10/12: i modelli anche nella sezione di riferimento (11/12: una riga chiusa in fondo)
   if(DX.tab!=="modelli"&&DX.kitApri&&!profilo){ DX.kitApri=null; DX.kitDa=null; }
-  if(!profilo&&typeof tvAreaBox==="function"){ const sez=(T_CX[DX.tab]||[])[1]||""; body=tvAreaBox({id:"cx-"+CX.id,nome:CX.nome,chiavi:["tema:"+CX.id],nuovo:{origine:{tipo:"area",tema:CX.id,titolo:CX.nome+(sez?" · "+sez:"")},aree:["tema:"+CX.id]},nuovoNome:CX.nome})+body; }   // 11/12: tavoli tra funzioni collegati alla sezione
   $("#app").innerHTML=head+`<section class="wrap dx-body">${body}</section>`;
   if(DX.tab==="incidente"&&!profilo&&CX.id==="dora") dxIncCalc();
 }
@@ -827,19 +852,15 @@ function dxPanoramica(){
   else if(cok<ctot) passi.push(["fornitori",`${ctot-cok} contratti con clausole mancanti`,"Rinegoziate le clausole obbligatorie dell'art. 30."]);
   if(!st.test.length) passi.push(["test","Pianificate i test di resilienza","Ogni sistema a supporto di funzioni essenziali va testato almeno una volta l'anno (art. 24, par. 6)."]);
   else if(tScad) passi.push(["test",`${tScad} sistemi critici con il test annuale scaduto`,"Programmate il prossimo test."]); }
-  const extra=dxPanExtra(passi);
-  return `<div class="stats dx-kpi">
-      <div class="stat"><div class="n">${p.tot}</div><div class="l">Obblighi che vi riguardano</div></div>
-      <div class="stat"><div class="n">${p.risp?p.pct+"%":"—"}</div><div class="l">Conformità dichiarata${p.risp?` · ${p.risp} risposte su ${p.tot}`:""}</div></div>
-      <div class="stat"><div class="n">${p.gap}</div><div class="l">Gap aperti (no o in parte)</div></div>
-      <div class="stat"><div class="n">${ritardo}</div><div class="l">Azioni in ritardo</div></div>
-      ${ha("fornitori")?`<div class="stat"><div class="n">${ctot?cok+"/"+ctot:"—"}</div><div class="l">Contratti TIC completi</div></div>`:""}
-      ${ha("incidente")&&CX.id==="dora"?`<div class="stat"><div class="n">${st.incidenti.length}</div><div class="l">Incidenti nel registro</div></div>`:""}${extra}</div>
-    ${passi.length?`<h2 class="dx-h2">Prossimi passi</h2><div class="dx-passi">${passi.slice(0,4).map(([k,t,s])=>`<button type="button" class="dx-passo" data-dxgo="${k}"><b>${dxE(t)}</b><span>${dxE(s)}</span><i aria-hidden="true">→</i></button>`).join("")}</div>`:`<h2 class="dx-h2">Prossimi passi</h2><p class="sub">Nessuna azione urgente: tenete aggiornati autovalutazione e piano.</p>`}
-    <h2 class="dx-h2">Conformità per area</h2>
-    <div class="dx-aree">${macro.map(({m,xs,p})=>`<button type="button" class="dx-area" data-dxgo="autovalutazione" data-dxm="${m.id}"><span class="t">${dxE(m.titolo)}</span>${dxBar(p.risp?p.pct:0,p.pct>=80?"lo":p.pct>=50?"mid":"hi")}<span class="n">${p.risp?p.pct+"%":"da valutare"} · ${p.risp}/${xs.length} risposte${p.gap?` · <b>${p.gap} gap</b>`:""}</span></button>`).join("")}</div>
-    <h2 class="dx-h2">Tutti gli strumenti</h2>
-    <div class="dx-tools">${cxTools().filter(([k])=>k!=="panoramica").map(([k,n,d])=>`<button type="button" class="dx-tool" data-dxgo="${k}"><b>${n}</b><span>${d}</span></button>`).join("")}</div>`;
+  const extra=dxPanExtra(passi), nk=typeof kitDocs==="function"&&CX.id==="dora"?kitDocs().length:0, kp=nk?kitDocs().filter(d=>["pronto","appr"].includes((st.kit||{})[d.id]?.stato)).length:0;
+  const area=({m,xs,p})=>`<button type="button" class="dx-r" data-dxgo="autovalutazione" data-dxm="${m.id}"><span>${dxE(m.titolo)}</span>${dxBar(p.risp?p.pct:0,p.pct>=80?"lo":p.pct>=50?"mid":"hi")}<small>${p.risp?p.pct+"%":"—"}${p.gap?` · <b class="dx-rk">${p.gap} gap</b>`:""}</small></button>`;
+  return `<div class="dx-kstrip">
+      <button type="button" class="stat" data-dxgo="autovalutazione"><div class="n">${p.risp?p.pct+"%":"—"}</div><div class="l">conformità</div></button>
+      <button type="button" class="stat ${p.gap?"hi":""}" data-dxgo="piano"><div class="n">${p.gap}</div><div class="l">gap aperti</div></button>
+      <button type="button" class="stat ${ritardo?"hi":""}" data-dxgo="piano"><div class="n">${ritardo}</div><div class="l">azioni in ritardo</div></button>
+      ${nk?`<button type="button" class="stat" data-dxgo="modelli"><div class="n">${kp}/${nk}</div><div class="l">modelli pronti</div></button>`:""}${extra}</div>
+    <div class="dx-pcols"><section><h3 class="dx-h3">Da fare adesso</h3><div class="dx-rows">${passi.length?passi.slice(0,5).map(([k,t,d])=>`<button type="button" class="dx-r" data-dxgo="${k}" title="${dxE(d)}"><span>${dxE(t)}</span><i aria-hidden="true">›</i></button>`).join(""):`<div class="dx-r vuoto"><span>Niente di urgente</span></div>`}</div></section>
+    <section><h3 class="dx-h3">Conformità per area</h3><div class="dx-rows">${macro.slice(0,5).map(area).join("")}${macro.length>5?`<details class="dx-rmore"><summary>Altre ${macro.length-5} aree</summary>${macro.slice(5).map(area).join("")}</details>`:""}</div></section></div>`;
 }
 
 /* ---------- Autovalutazione ---------- */
@@ -989,7 +1010,7 @@ function dxFornitori(){
         <div class="dx-cl"><p class="crk">Art. 30, par. 2 – tutti i contratti</p>${DX_CL30.map(([k,t])=>`<label class="opt"><input type="checkbox" data-dxcl="${dxE(c.id)}|cl|${k}" ${c.cl?.[k]?"checked":""}> <b>${k})</b> ${dxE(t)}</label>`).join("")}
         ${c.essenziale?`<p class="crk">Art. 30, par. 3 – funzioni essenziali o importanti</p>${DX_CL30B.map(([k,t])=>`<label class="opt"><input type="checkbox" data-dxcl="${dxE(c.id)}|clb|${k}" ${c.clb?.[k]?"checked":""}> <b>${k})</b> ${dxE(t)}</label>`).join("")}<p class="sub">Per i servizi a supporto di funzioni essenziali servono anche strategie di uscita testate (art. 28, par. 8) e la politica sui contratti del Reg. (UE) 2024/1773.</p>`:""}
         <p class="sub">${manca.length?`Da rinegoziare: ${manca.join(", ")}.`:"Tutte le clausole obbligatorie sono presenti."}</p>
-        <div class="dx-btns"><button type="button" class="btn sm" data-dxact="cdel|${dxE(c.id)}">${DX.delC===c.id?"Conferma eliminazione":"Elimina contratto"}</button></div></div></details>`; }).join(""):`<p class="sub">Nessun contratto inserito.</p>`}
+        <div class="dx-btns"><button type="button" class="btn sm" data-dxact="cdel|${dxE(c.id)}">${DX.delC===c.id?"Conferma eliminazione":"Elimina contratto"}</button></div></div></details>`; }).join(""):`<div class="empty"><strong>Nessun contratto ancora</strong><button type="button" class="btn primary" data-dxadd="1">+ Aggiungi il primo contratto</button></div>`}
     ${L.length?`<div class="dx-btns" style="margin-top:12px"><button type="button" class="btn" data-dxact="csvcontr">Scarica la verifica (CSV per Excel)</button></div>`:""}
     <details class="doramac" style="margin-top:18px"><summary><b>Registro delle informazioni</b><span class="n">${roi.length} obblighi</span></summary><div class="dx-cl"><p>Tutti gli accordi TIC vanno nel registro (art. 28, par. 3), con i modelli dell'ITS (UE) 2024/2956, da trasmettere alla Banca d'Italia nei termini che comunica. Gli obblighi collegati:</p><ul>${roi.map(a=>`<li><b>${dxE(a.titolo)}</b> <span class="doram">${dxE(a.punti[0].rif)}</span></li>`).join("")}</ul></div></details>`;
 }
@@ -1004,7 +1025,7 @@ function dxTest(){
     ${L.length?`<div class="dx-tablewrap"><table class="dx-table"><thead><tr><th>Sistema</th><th>Ultimo test</th><th>Prossimo entro</th><th>Tipi di test svolti</th><th></th></tr></thead><tbody>${L.map(t=>{ const pros=t.essenziale?(t.ultimo?dxAddY(t.ultimo,1):""):""; const tardi=t.essenziale&&(!t.ultimo||pros<oggi);
       return `<tr class="${tardi?"dx-late":""}"><td><b>${dxE(t.nome)}</b><div class="doram">${t.essenziale?"Funzione essenziale o importante":"Altro sistema"}</div></td><td><input type="date" data-dxt="${dxE(t.id)}|ultimo" value="${dxE(t.ultimo||"")}" aria-label="Ultimo test"></td><td>${t.essenziale?(t.ultimo?dxFmtD(pros):"Mai testato"):"Secondo il programma"}${tardi?`<div class="dx-latet">Da fare</div>`:""}</td>
       <td><details class="dx-det"><summary>${(t.tipi||[]).length} di ${DX_TEST.length}</summary><div class="dx-tipi">${DX_TEST.map((n,i)=>`<label class="opt"><input type="checkbox" data-dxtt="${dxE(t.id)}|${i}" ${(t.tipi||[]).includes(i)?"checked":""}> ${n}</label>`).join("")}</div></details></td>
-      <td class="dx-rb"><button type="button" class="btn sm primary" data-teact="nuovo|${dxE(t.id)}">Esegui test</button><button type="button" class="btn sm" data-dxact="tdel|${dxE(t.id)}">${DX.delT===t.id?"Conferma":"Elimina"}</button>${typeof testStorico==="function"?testStorico(t):""}</td></tr>`; }).join("")}</tbody></table></div>`:`<p class="sub">Nessun sistema inserito.</p>`}`;
+      <td class="dx-rb"><button type="button" class="btn sm primary" data-teact="nuovo|${dxE(t.id)}">Esegui test</button><button type="button" class="btn sm" data-dxact="tdel|${dxE(t.id)}">${DX.delT===t.id?"Conferma":"Elimina"}</button>${typeof testStorico==="function"?testStorico(t):""}</td></tr>`; }).join("")}</tbody></table></div>`:`<div class="empty"><strong>Nessun sistema ancora</strong><button type="button" class="btn primary" data-dxadd="1">+ Aggiungi il primo sistema</button></div>`}`;
 }
 
 /* ---------- Documenti richiesti ---------- */
@@ -3219,7 +3240,7 @@ const MENU_E=[
   ["processi","Processi e controlli",[["processi","Libreria dei processi","Schemi, rischi, presidi, test ed eventi"]]],
   ["adeguamento","Adeguamento",[["policy","Policy interne","Inventario e modifiche in sospeso"],["framework","Temi e framework","Matrice dei temi e rischio per ambito"],["framework3d","Grafico 3D","I temi per indice di attenzione, da ruotare e ingrandire"]]],
   ["consulenza","Consulenza",[["dora","DORA","Resilienza operativa digitale: strumenti e obblighi"],["nis2","NIS2","Cybersicurezza: cosa resta accanto a DORA, registrazione ACN"],["m231","Modello 231","Modello organizzativo, reati presupposto e whistleblowing"],["aml","Antiriciclaggio","Adeguata verifica, operazioni sospette, conservazione e altro"]]],
-  ["gap","Gap",[["gap","Registro dei gap","Gap da nuove norme, autovalutazioni, test, presidi, audit e risk assessment, con le azioni per chiuderli"],["compiti","Compiti e tavoli","Chi fa cosa tra le funzioni: compiti, chat e coordinatore"]]],
+  ["gap","Gap",[["lavoro","Il mio lavoro","Compiti, menzioni, gap e azioni assegnati a voi, in ordine di urgenza"],["gap","Registro dei gap","Gap da nuove norme, autovalutazioni, test, presidi, audit e risk assessment, con le azioni per chiuderli"],["compiti","Compiti e tavoli","Chi fa cosa tra le funzioni: compiti, chat e coordinatore"]]],
   ["biblioteca","Biblioteca",[["biblioteca","Documenti della banca","Policy, regolamenti, procedure e modelli in un unico posto"],["norme","Norme","Tutte le norme della biblioteca, per tematica e ambito"]]],
   ["redazione","Redazione",[["team","Approvazione alert","Bozze da controllare e pubblicare"],["strumenti","Importa e strumenti","Import settimanale, tassonomia, nuove voci"],["qualita","Qualità dei dati","Controlli sui dati del sito"],["clienti","Clienti e accessi","Banche clienti, richieste e utenti collegati"]]]
 ];
