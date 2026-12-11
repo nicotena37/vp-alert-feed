@@ -2564,7 +2564,7 @@ function renderBank(){
   if(!a){ $("#app").innerHTML=`<div class="wrap"><div class="empty" style="margin-top:40px"><strong>Ambiente non trovato</strong>Il link non corrisponde a nessun ambiente attivo. Chiedi al team il link corretto.</div></div>`; return; }
   const defs=facetDefs("banca");
   const daLeggere=list.filter(v=>!S.letti[v.key]), letti=list.filter(v=>S.letti[v.key]);
-  const tabList = S.bankTab==="daleggere"?daLeggere : S.bankTab==="letti"?letti : list;
+  const tabList = S.bankTab==="daleggere"?daLeggere : S.bankTab==="letti"?letti : S.bankTab==="analizzate"&&typeof anaAnalizzate==="function"?anaAnalizzate(list) : list;
   const shown=applyFacets(tabList,defs).sort(S.sort==="data"?sortData:sortImp);
   const ess=list.filter(v=>v.importanza==="Essenziale"&&!S.letti[v.key]).length;
   const sc=list.filter(v=>v.campi["Scadenza di legge"]).length;
@@ -2590,7 +2590,7 @@ function renderBank(){
     <aside class="filters" id="filters">${filtersHTML(tabList,defs)}</aside>
     <main>
       <div class="tabs" role="group" aria-label="Stato di lettura">
-        ${[["daleggere","Da leggere",daLeggere.length],["letti","Già letti",letti.length],["tutte","Tutte",list.length]].map(([k,l,n])=>`<button type="button" data-btab="${k}" aria-pressed="${S.bankTab===k}">${l}<span class="n">${n}</span></button>`).join("")}
+        ${[["daleggere","Da leggere",daLeggere.length],["letti","Già letti",letti.length],["tutte","Tutte",list.length]].map(([k,l,n])=>`<button type="button" data-btab="${k}" aria-pressed="${S.bankTab===k}">${l}<span class="n">${n}</span></button>`).join("")}${typeof anaTabHTML==="function"?`<button type="button" data-btab="analizzate" aria-pressed="${S.bankTab==="analizzate"}">${anaTabHTML(list)}</button>`:""}
       </div>
       <div class="toolbar">
         <button class="btn sm toggle-filters" type="button" data-tf="1" aria-controls="filters" aria-expanded="${!S.filtriChiusi}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11M4.5 8h7M6.5 12h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg><span class="tf-l">${S.filtriChiusi?"Mostra filtri":"Nascondi filtri"}</span><span class="tf-m">Filtri</span></button>
@@ -2600,7 +2600,7 @@ function renderBank(){
           ${S.bankTab==="daleggere"&&shown.length?`<button class="btn sm" type="button" data-readall="1">Segna tutte come lette</button>`:""}
         </div>
       </div>
-      <div id="feed">${bankFeed(shown,list.length)}</div>
+      <div id="feed">${S.bankTab==="analizzate"&&typeof anaFeed==="function"?anaFeed(list):bankFeed(shown,list.length)}</div>
     </main>
   </div>`;
 }
@@ -2772,7 +2772,9 @@ function renderDrawer(){
     else { const keep=d.querySelector(".checks-wrap"); if(keep) keep.innerHTML=checksHTML(); }
   } else {
     const v=S.voci.find(x=>x.key===S.openKey); if(!v){ closeDrawer(); return; }
-    d.innerHTML=bankDrawerHTML(v);
+    const gia=!d.hidden&&d.dataset.key===v.key&&d.querySelector(".drawer"), sc=gia?d.querySelector(".drawer").scrollTop:0;
+    d.innerHTML=bankDrawerHTML(v); d.dataset.key=v.key;
+    if(gia){ d.querySelectorAll(".drawer,.scrim").forEach(x=>x.style.animation="none"); d.querySelector(".drawer").scrollTop=sc; }   // stesso pannello ridisegnato: niente animazione d'ingresso (non «vibra»)
   }
   d.hidden=false;
 }

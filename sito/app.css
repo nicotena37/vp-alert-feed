@@ -2166,3 +2166,12 @@ html:has(.prstage.espanso),html:has(.prstage.espanso) body{overflow:hidden}
 .gp-spin{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--ink);animation:gpgira .9s linear infinite;margin-top:2px}
 @keyframes gpgira{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.gp-spin{animation:none}}
 .gp-err{color:var(--hi,#ff6b6b)}
+
+/* 11/12: sezione Analizzate e volo dell'analisi */
+.gp-spin.sm{width:12px;height:12px;border-width:2px;display:inline-block;vertical-align:-1px;margin:0 2px 0 6px}
+.gp-volo{position:fixed;z-index:3000;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;box-shadow:0 8px 30px rgb(0 0 0/.35);display:flex;align-items:center;gap:6px;transform:translate(-50%,-50%);white-space:nowrap}
+.gp-volo .gp-spin{border-color:color-mix(in srgb,var(--bg) 35%,transparent);border-top-color:var(--bg);margin:0}
+.gp-pulsa{animation:gppulsa .9s ease}@keyframes gppulsa{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ink) 55%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
+@media (prefers-reduced-motion:reduce){.gp-pulsa{animation:none}}
+.gp-anst{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:4px}
+.gp-anc .gp-ant{font-size:15px;font-weight:600;text-align:left}

@@ -37,7 +37,11 @@ function gpCarica() {
   S.db.doc(b + "gap_cfg/ignorati").get().then(s => { GP.ign = s.exists ? (s.data().chiavi || []) : []; }).catch(() => {});
   setTimeout(() => { if (!GP.gap) { GP.gap = []; gpRidisegna(); } if (!GP.bib) { GP.bib = []; gpRidisegna(); } }, 10000);
 }
-function gpRidisegna() { const a = document.activeElement; if (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName) && a.closest(".gp-wrap,.drawer,.dx-body")) return; if (["gap", "biblioteca", "norme"].includes(S.view) || S.openKey) render(); }
+function gpRidisegna() {
+  if (S.openKey && document.querySelector("#drawer .drawer")) { anaAggiorna(); return; }   // pannello aperto: si aggiorna solo il riquadro, senza rifare il pannello (che altrimenti «vibra»)
+  const a = document.activeElement; if (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName) && a.closest(".gp-wrap,.drawer,.dx-body")) return;
+  if (["gap", "biblioteca", "norme"].includes(S.view)) render(); else anaTabAgg();
+}
 async function gpSalva(coll, id, dati, unisci) {
   if (!S.db) { toast("Archivio non disponibile in questa vista."); return false; }
   try { const ref = S.db.doc(gpBase() + coll + "/" + id); dati = JSON.parse(JSON.stringify(dati)); if (unisci) await ref.update(dati).catch(() => ref.set(dati)); else await ref.set(dati); return true; }
@@ -113,7 +117,7 @@ function anaBox(v) {
   let corpo = "";
   if (A.vista === "dettaglio") {
     const D = A.dettaglio;
-    corpo = D ? `<div class="gp-anah"><span class="sub">${gpE(D.fonte || "")} · ${fmtD(D.data)}</span><span class="gp-sp"></span><button type="button" class="btn sm" data-anaact="dlana|dettaglio">Scarica Word</button><button type="button" class="btn sm ghost" data-anaact="rifai|dettaglio">Rifai l'analisi</button></div><div class="gp-md" id="gp-ana-out">${gpMd(D.testo)}</div>`
+    corpo = D ? `<div class="gp-anah"><span class="sub">${gpE(D.fonte || "")} · ${fmtD(D.data)}</span><span class="gp-sp"></span><button type="button" class="btn sm" data-anaact="pdf">Scarica PDF</button><button type="button" class="btn sm ghost" data-anaact="dlana|dettaglio">Word</button><button type="button" class="btn sm ghost" data-anaact="rifai|dettaglio">Rifai l'analisi</button></div><div class="gp-md" id="gp-ana-out">${gpMd(D.testo)}</div>`
       : busy ? `<div class="gp-md" id="gp-ana-out"><p class="sub">${gpE(busy)}</p></div>`
       : anaAttesaHTML(v, A);
   } else if (A.vista === "impatti") {
@@ -127,7 +131,7 @@ function anaBox(v) {
 function anaImpattiHTML(v, I) {
   const J = I.json || {}, pres = new Set((GP.gap || []).map(g => g.chiave));
   const li = (arr, f) => (arr || []).length ? `<ul>${arr.map(f).join("")}</ul>` : `<p class="sub">Nessuno.</p>`;
-  return `<div class="gp-anah"><span class="sub">${fmtD(I.data)} · ${I.nDoc || 0} documenti della Biblioteca considerati</span><span class="gp-sp"></span><button type="button" class="btn sm" data-anaact="dlana|impatti">Scarica Word</button><button type="button" class="btn sm ghost" data-anaact="rifai|impatti">Rifai l'analisi</button></div>
+  return `<div class="gp-anah"><span class="sub">${fmtD(I.data)} · ${I.nDoc || 0} documenti della Biblioteca considerati</span><span class="gp-sp"></span><button type="button" class="btn sm" data-anaact="pdf">Scarica PDF</button><button type="button" class="btn sm ghost" data-anaact="dlana|impatti">Word</button><button type="button" class="btn sm ghost" data-anaact="rifai|impatti">Rifai l'analisi</button></div>
     <div class="gp-md">${J.sintesi ? `<p><b>${gpE(J.sintesi)}</b></p>` : ""}
       <h4 class="gp-h2">Funzioni della banca coinvolte</h4>${li(J.funzioni, f => `<li><b>${gpE(f.funzione)}</b>: ${gpE(f.perche)}</li>`)}
       <h4 class="gp-h2">Processi coinvolti</h4>${li(J.processi, p => `<li><b>${gpE(p.processo)}</b>: ${gpE(p.impatto)}</li>`)}
@@ -161,7 +165,7 @@ ${testo ? "TESTO DELL'ATTO:\n" + testo.slice(0, 180000) : ""}`;
   try {
     const r = await sample(REGOLA_DATI + istr, { modelTier: parole > 15000 ? "complex" : "default", onText: ({ text }) => { const el = document.getElementById("gp-ana-out"); if (el && text) el.innerHTML = gpMd(text); } });
     A.dettaglio = { testo: (r && r.text || "") + (r && r.truncated ? "\n\n(Analisi interrotta per lunghezza.)" : ""), fonte, data: gpOggi(), parole };
-    gpSalvaAna(k, { dettaglio: A.dettaglio });
+    gpSalvaAna(k, { dettaglio: A.dettaglio }); anaPronta(v, "dettaglio");
     if (A.impattiDopo && !A.impatti) { A.impattiDopo = false; setTimeout(() => anaImpatti(v), 0); }
   } catch (e) { toast(gpErr(e)); A.errore = gpErr(e); A.avviata = false; }
   delete GP.busy["ana" + k]; gpRidisegna();
@@ -194,7 +198,7 @@ DOCUMENTI DELLA BIBLIOTECA (JSON): ${JSON.stringify(docs.map(({ d }) => ({ id: d
   try {
     const j = await sample.json(REGOLA_DATI + istr, { modelTier: "complex" });
     if (!j || typeof j !== "object") throw new Error("risposta vuota");
-    A.impatti = { json: j, data: gpOggi(), nDoc: docs.length }; gpSalvaAna(k, { impatti: A.impatti });
+    A.impatti = { json: j, data: gpOggi(), nDoc: docs.length }; gpSalvaAna(k, { impatti: A.impatti }); anaPronta(v, "impatti");
   } catch (e) { toast(gpErr(e)); }
   delete GP.busy["ana" + k]; gpRidisegna();
 }
@@ -234,15 +238,16 @@ document.addEventListener("click", e => {
   const t = e.target.closest?.("[data-anav],[data-anaact],[data-go-biblio]"); if (!t) return; const v = (S.voci || []).find(x => x.key === S.openKey); if (!v) return;
   if (t.dataset.goBiblio) { closeDrawer(true); location.hash = "biblioteca"; return; }
   const A = anaStato(v.key);
-  if (t.dataset.anav) { A.vista = A.vista === t.dataset.anav ? null : t.dataset.anav; render();
-    if (A.vista === "dettaglio" && !A.dettaglio) anaAuto(v);
-    if (A.vista === "impatti" && !A.impatti && !A.dettaglio) { A.impattiDopo = true; anaAuto(v); }
+  if (t.dataset.anav) { A.vista = A.vista === t.dataset.anav ? null : t.dataset.anav; anaAggiorna();
+    if (A.vista === "dettaglio" && !A.dettaglio && !A.avviata) { anaVola(t); anaAuto(v); }
+    if (A.vista === "impatti" && !A.impatti && !A.dettaglio && !A.avviata) { anaVola(t); A.impattiDopo = true; anaAuto(v); }
     return; }
   const [a, x] = t.dataset.anaact.split("|");
   if (a === "riprova") { A.coda = null; A.errore = null; A.avviata = false; anaAuto(v); return; }
-  if (a === "impatti") { if (!A.dettaglio) { A.impattiDopo = true; anaAuto(v); render(); return; } anaImpatti(v); return; }
-  if (a === "rifai") { A[x] = null; render(); return; }
+  if (a === "impatti") { anaVola(t); if (!A.dettaglio) { A.impattiDopo = true; anaAuto(v); anaAggiorna(); return; } anaImpatti(v); return; }
+  if (a === "rifai") { A[x] = null; if (x === "dettaglio") { A.avviata = false; anaVola(t); anaAuto(v, true); } anaAggiorna(); return; }
   if (a === "addgap") { anaAddGap(v, x); return; }
+  if (a === "pdf") { anaPdf(v); return; }
   if (a === "dlana") { kitSalvaFile(gpNomeFile((x === "dettaglio" ? "Analisi " : "Impatti ") + (v.campi?.["Riferimento normativo"] || v.key)) + ".docx", anaDocx(v, x)); return; }
 });
 document.addEventListener("change", async e => {
@@ -276,10 +281,10 @@ async function anaTestoFonte(url) {                         // download diretto:
   const t = (doc.body?.innerText || doc.body?.textContent || "").replace(/\s+\n/g, "\n").trim();
   return t.length > 2500 ? { testo: t, pagine: Math.max(1, Math.round(t.length / 3000)), url } : null;
 }
-async function anaAuto(v) {
+async function anaAuto(v, rifai) {
   const k = v.key, A = anaStato(k); if (A.avviata || A.dettaglio) return; A.avviata = true; A.errore = null; anaAscolta(v);
   A.statoTesto = "Cerco il testo dell'atto…"; gpRidisegna();
-  for (const p of [S.acc ? `banche/${S.acc.banca}/analisi/${k}` : "", `analisi/${k}`].filter(Boolean)) { try { const s0 = await S.db.doc(p).get(); if (s0.exists && s0.data().dettaglio) { A.dettaglio = s0.data().dettaglio; if (!A.impatti && s0.data().impatti) A.impatti = s0.data().impatti; A.statoTesto = ""; A.avviata = false; if (A.impattiDopo && !A.impatti) { A.impattiDopo = false; anaImpatti(v); } gpRidisegna(); return; } } catch (e) {} }
+  if (!rifai) for (const p of [S.acc ? `banche/${S.acc.banca}/analisi/${k}` : "", `analisi/${k}`].filter(Boolean)) { try { const s0 = await S.db.doc(p).get(); if (s0.exists && s0.data().dettaglio) { A.dettaglio = s0.data().dettaglio; if (!A.impatti && s0.data().impatti) A.impatti = s0.data().impatti; A.statoTesto = ""; A.avviata = false; if (A.impattiDopo && !A.impatti) { A.impattiDopo = false; anaImpatti(v); } gpRidisegna(); return; } } catch (e) {} }
   try { const s = await S.db.doc("testi/" + k).get(); if (s.exists && String(s.data().testo || "").length > 500) { A.statoTesto = ""; await anaDettaglio(v, s.data().testo, `Testo dell'atto: ${s.data().url || v.link || ""}, circa ${s.data().pagine || 1} pagine`); return; } } catch (e) {}
   A.statoTesto = "Scarico l'atto dalla fonte…"; gpRidisegna();
   const x = await anaTestoFonte(v.link);
@@ -300,7 +305,7 @@ async function anaRichiedi(v) {                             // la fonte non si s
 }
 function anaAscolta(v) {                                    // risultato e stato della richiesta, dal vivo
   const k = v.key, A = anaStato(k); if (A.ascolta || !S.db) return; A.ascolta = true;
-  try { S.db.doc("analisi/" + k).onSnapshot(s => { const d = s.exists ? s.data() : null; if (d && d.dettaglio && (!A.dettaglio || A.dettaglio.data !== d.dettaglio.data)) { A.dettaglio = d.dettaglio; A.coda = null; if (A.impattiDopo && !A.impatti) { A.impattiDopo = false; anaImpatti(v); } gpRidisegna(); } }, () => {}); } catch (e) {}
+  try { S.db.doc("analisi/" + k).onSnapshot(s => { const d = s.exists ? s.data() : null; if (d && d.dettaglio && (!A.dettaglio || A.dettaglio.data !== d.dettaglio.data)) { const attesa = !!A.coda || A.avviata; A.dettaglio = d.dettaglio; A.coda = null; A.avviata = false; if (attesa) anaPronta(v, "dettaglio"); if (A.impattiDopo && !A.impatti) { A.impattiDopo = false; anaImpatti(v); } gpRidisegna(); } }, () => {}); } catch (e) {}
   const p = S.acc ? `banche/${S.acc.banca}/coda_analisi/${k}` : `coda_analisi/${k}`;
   try { S.db.doc(p).onSnapshot(s => { if (!s.exists || A.dettaglio) return; const d = s.data(); if (d.stato === "fatto") return; A.coda = { ...(A.coda || {}), ...d }; if (d.stato === "errore" && (d.tentativi || 0) >= 3) A.errore = "Non sono riuscito ad aprire l'atto dalla fonte: " + (d.messaggio || "sito non raggiungibile") + "."; gpRidisegna(); }, () => {}); } catch (e) {}
 }
@@ -710,3 +715,101 @@ async function gpDaPiano() {
 document.addEventListener("click", e => { if (e.target.closest?.("[data-gpdapiano]")) gpDaPiano(); });
 
 if (["gap", "biblioteca", "norme"].includes(S.view) || S.view === "dora") { try { render(); } catch (e) {} }
+
+
+/* ===================== Alert: sezione «Analizzate», volo dell'analisi, notifica e PDF (11/12/2026) ===================== */
+const GA = { root: {}, banca: {}, coda: {}, codaB: {}, sub: false };
+function anaListaCarica() {
+  if (GA.sub || !S.db) return; GA.sub = true;
+  const on = (coll, k) => { try { S.db.collection(coll).onSnapshot(s => { GA[k] = Object.fromEntries(s.docs.map(d => [d.id, d.data()])); anaTabAgg(); if (S.view === "alert" && S.bankTab === "analizzate" && !S.openKey) render(); }, () => {}); } catch (e) {} };
+  on("analisi", "root"); on("coda_analisi", "coda");
+  if (S.acc) { on(`banche/${S.acc.banca}/analisi`, "banca"); on(`banche/${S.acc.banca}/coda_analisi`, "codaB"); }
+}
+function anaInfo(k) {                                       // {pronta, data, corso}
+  const A = GP.ana[k] || {}, d = (GA.banca[k] || {}).dettaglio || (GA.root[k] || {}).dettaglio || A.dettaglio, im = (GA.banca[k] || {}).impatti || (GA.root[k] || {}).impatti || A.impatti;
+  const q = GA.codaB[k] || GA.coda[k], corso = !!(GP.busy["ana" + k] || (A.avviata && !A.dettaglio) || (q && ["in coda", "in lavorazione"].includes(q.stato) && !d));
+  return { pronta: !!d, impatti: !!im, data: d?.data || im?.data || "", corso, errore: q && q.stato === "errore" && (q.tentativi || 0) >= 3 ? q.messaggio || "errore" : "" };
+}
+function anaAnalizzate(list) { anaListaCarica(); return list.filter(v => { const i = anaInfo(v.key); return i.pronta || i.impatti || i.corso || i.errore; }); }
+function anaTabHTML(list) {
+  const L = anaAnalizzate(list), inCorso = L.some(v => anaInfo(v.key).corso);
+  return `Analizzate${inCorso ? `<span class="gp-spin sm" aria-label="analisi in corso"></span>` : ""}<span class="n">${L.length}</span>`;
+}
+function anaTabAgg() {
+  const b = document.querySelector('[data-btab="analizzate"]'); if (!b || typeof bankBase !== "function") return;
+  try { b.innerHTML = anaTabHTML(bankBase().list); } catch (e) {}
+  if (S.view === "alert" && S.bankTab === "analizzate" && S.openKey) { const f = document.getElementById("feed"); if (f) try { f.innerHTML = anaFeed(bankBase().list); } catch (e) {} }
+}
+function anaFeed(list) {
+  const L = anaAnalizzate(list).sort((a, b) => (anaInfo(b.key).corso - anaInfo(a.key).corso) || String(anaInfo(b.key).data).localeCompare(String(anaInfo(a.key).data)));
+  if (!L.length) return `<div class="empty"><strong>Nessuna notizia analizzata</strong>Aprite una notizia e premete «Analizza nel dettaglio» o «Impatti sulla banca»: l'analisi compare qui.</div>`;
+  return `<div class="list">${L.map(v => { const i = anaInfo(v.key), c = v.campi || {};
+    return `<article class="card v2 gp-anc" data-imp="${esc(v.importanza)}"><div class="body"><div class="vtop"><span class="meta"><span class="imp" data-i="${esc(v.importanza)}">${esc(v.importanza)}</span><span class="ente">${esc(c.Ente)}</span><span>${fmtD(c.Data)}</span></span>
+      <span class="gp-anst">${i.corso ? `<span class="gp-spin sm"></span> Analisi in corso` : i.errore ? `<span class="chip hi">non riuscita</span>` : `<span class="chip lo">pronta</span>${i.data ? " · " + fmtD(i.data) : ""}${i.impatti ? " · con impatti" : ""}`}</span></div>
+      <button type="button" class="main-col" data-anaopen="${esc(v.key)}"><b class="gp-ant">${esc(c["Riferimento normativo"] || "")}</b></button>
+      <div class="vacts">${i.pronta || i.impatti ? `<button type="button" class="btn sm" data-anaopen="${esc(v.key)}">Vedi l'analisi</button><button type="button" class="btn sm ghost" data-anapdf="${esc(v.key)}">Scarica PDF</button>` : `<button type="button" class="btn sm ghost" data-anaopen="${esc(v.key)}">Apri</button>`}</div></div></article>`; }).join("")}</div>`;
+}
+function anaAggiorna() {
+  const v = (S.voci || []).find(x => x.key === S.openKey), box = document.querySelector("#drawer .gp-ana");
+  if (v && box) { const a = document.activeElement, dentro = a && /INPUT|TEXTAREA|SELECT/.test(a.tagName) && box.contains(a); const tmp = document.createElement("div"); tmp.innerHTML = anaBox(v); const n = tmp.firstElementChild; if (n && !dentro) box.replaceWith(n); }
+  anaTabAgg();
+}
+function anaVola(da) {                                      // l'analisi «vola» dal pulsante alla sezione Analizzate
+  try {
+    const dest = document.querySelector('[data-btab="analizzate"]'), r0 = da.getBoundingClientRect();
+    const r1 = dest ? dest.getBoundingClientRect() : { left: innerWidth - 120, top: 70, width: 100, height: 30 };
+    const el = document.createElement("div"); el.className = "gp-volo"; el.innerHTML = `<span class="gp-spin sm"></span> Analisi`; document.body.appendChild(el);
+    const x0 = r0.left + r0.width / 2, y0 = r0.top + r0.height / 2, x1 = r1.left + r1.width / 2, y1 = r1.top + r1.height / 2;
+    el.style.left = x0 + "px"; el.style.top = y0 + "px";
+    const dx = x1 - x0, dy = y1 - y0, mx = dx * .5, my = dy * .5 - 120;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { el.remove(); dest?.classList.add("gp-pulsa"); setTimeout(() => dest?.classList.remove("gp-pulsa"), 900); return; }
+    const an = el.animate([{ transform: "translate(-50%,-50%) scale(1)", opacity: 1 }, { transform: `translate(calc(-50% + ${mx}px), calc(-50% + ${my}px)) scale(.9)`, opacity: 1, offset: .55 }, { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(.45)`, opacity: .2 }], { duration: 1100, easing: "cubic-bezier(.45,0,.2,1)" });
+    an.onfinish = () => { el.remove(); if (dest) { dest.classList.add("gp-pulsa"); setTimeout(() => dest.classList.remove("gp-pulsa"), 900); } };
+  } catch (e) {}
+}
+function anaPronta(v, cosa) {
+  const t = String(v.campi?.["Riferimento normativo"] || "").slice(0, 70);
+  toast(`${cosa === "impatti" ? "Impatti pronti" : "Analisi pronta"}: ${t}${t.length >= 70 ? "…" : ""} · la trovate in «Analizzate».`);
+  anaTabAgg(); const b = document.querySelector('[data-btab="analizzate"]'); if (b) { b.classList.add("gp-pulsa"); setTimeout(() => b.classList.remove("gp-pulsa"), 1500); }
+  try { if (document.hidden && "Notification" in window && window.Notification.permission === "granted") new window.Notification("Compliance dyAInamic", { body: (cosa === "impatti" ? "Impatti pronti: " : "Analisi pronta: ") + t }); } catch (e) {}
+}
+document.addEventListener("click", async e => {
+  const t = e.target.closest?.("[data-anaopen],[data-anapdf]"); if (!t) return;
+  if (t.dataset.anaopen) { const k = t.dataset.anaopen, A = anaStato(k), i = anaInfo(k); A.vista = i.pronta || i.corso ? "dettaglio" : i.impatti ? "impatti" : null; S.openKey = k; render(); return; }
+  const v = (S.voci || []).find(x => x.key === t.dataset.anapdf); if (v) { await anaCarica(v); const A = anaStato(v.key); if (!A.dettaglio) A.dettaglio = (GA.banca[v.key] || GA.root[v.key] || {}).dettaglio || null; if (!A.impatti) A.impatti = (GA.banca[v.key] || GA.root[v.key] || {}).impatti || null; anaPdf(v); }
+});
+
+/* PDF con jsPDF (cdnjs): titoli, elenchi e grassetti */
+let gpJsPdf = null;
+function gpCaricaJsPdf() {
+  if (window.jspdf) return Promise.resolve(window.jspdf);
+  return gpJsPdf || (gpJsPdf = new Promise((ok, ko) => { const sc = document.createElement("script"); sc.src = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"; sc.onload = () => window.jspdf ? ok(window.jspdf) : ko(new Error("jsPDF")); sc.onerror = () => { gpJsPdf = null; ko(new Error("jsPDF")); }; document.head.appendChild(sc); }));
+}
+const gpPdfTxt = s => String(s || "").replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, "-").replace(/…/g, "...").replace(/[≥]/g, ">=").replace(/[≤]/g, "<=").replace(/[→]/g, "->").replace(/[^\x00-\xFF€•«»]/g, "");
+async function anaPdf(v) {
+  const A = anaStato(v.key); if (!A.dettaglio && !A.impatti) { toast("L'analisi non è ancora pronta."); return; }
+  let J; try { J = await gpCaricaJsPdf(); } catch (e) { toast("Non riesco a preparare il PDF: ricaricate la pagina."); return; }
+  const c = v.campi || {}, doc = new J.jsPDF({ unit: "mm", format: "a4" }), W = 210, H = 297, M = 18, LW = W - 2 * M; let y = M;
+  const nuova = h => { if (y + h > H - M) { doc.addPage(); y = M; } };
+  const testo = (t, o = {}) => {                             // riga con grassetti (**…**), a capo automatico, rientro per gli elenchi
+    const sz = o.sz || 10.5, lh = sz * .45, x0 = M + (o.ind || 0), larg = LW - (o.ind || 0); doc.setFontSize(sz); doc.setTextColor(o.col || 20);
+    const pezzi = gpPdfTxt(t).split(/(\*\*[^*]+\*\*)/).filter(Boolean).flatMap(p => { const b = /^\*\*.*\*\*$/.test(p) || o.b; return (b && /^\*\*/.test(p) ? p.slice(2, -2) : p).split(/(\s+)/).filter(w => w !== "").map(w => ({ w, b })); });
+    let x = x0; nuova(lh + 1);
+    if (o.punto) { doc.setFont("helvetica", "normal"); doc.text(o.punto, x0 - 4.5, y); }
+    for (const { w, b } of pezzi) { doc.setFont("helvetica", b ? "bold" : "normal"); const ww = doc.getTextWidth(w);
+      if (/^\s+$/.test(w)) { if (x > x0) x += ww; continue; }
+      if (x + ww > x0 + larg && x > x0) { y += lh; nuova(lh); x = x0; }
+      doc.text(w, x, y); x += ww; }
+    y += lh + (o.dopo ?? 1.6);
+  };
+  testo(c["Riferimento normativo"] || "Analisi", { sz: 15, b: true, dopo: 2 });
+  testo(`${c.Ente || ""} · ${c.Data ? fmtD(c.Data) : ""} · ${c.ID || ""}`, { sz: 9.5, col: 110, dopo: 4 });
+  const md = righe => { for (const r of righe) { if (!String(r).trim()) { y += 1; continue; } const h = r.match(/^#{1,4}\s+(.*)/), l = r.match(/^(\s*)[-*•]\s+(.*)/), n = r.match(/^(\s*)(\d+[.)])\s+(.*)/);
+    if (h) { y += 2; testo(h[1], { sz: 12.5, b: true, dopo: 1.5 }); } else if (l) testo(l[2], { ind: l[1].length >= 2 ? 11 : 6, punto: l[1].length >= 2 ? "–" : "•" }); else if (n) testo(n[3], { ind: 6, punto: n[2] }); else testo(r); } };
+  if (A.dettaglio) { testo("Analisi di dettaglio", { sz: 13.5, b: true, dopo: 1 }); testo(A.dettaglio.fonte || "", { sz: 8.5, col: 120, dopo: 3 }); md(String(A.dettaglio.testo || "").split("\n")); }
+  if (A.impatti) { const I = A.impatti.json || {}; y += 4; nuova(20); testo("Impatti sulla banca", { sz: 13.5, b: true, dopo: 2 });
+    md([I.sintesi ? "**" + I.sintesi + "**" : "", "## Funzioni coinvolte", ...(I.funzioni || []).map(f => `- **${f.funzione}**: ${f.perche}`), "## Processi coinvolti", ...(I.processi || []).map(p => `- **${p.processo}**: ${p.impatto}`),
+      "## Policy, procedure e documenti da rivedere", ...(I.documenti || []).map(d => `- **${d.documento}**${d.inBiblioteca ? "" : " (non in Biblioteca)"}: ${d.modifica}`), "## Gap e soluzioni", ...(I.gap || []).flatMap(g => [`- **${g.titolo}** (${g.gravita || "Media"}): ${g.descrizione}`, ...(g.soluzioni || []).map(x => "  - " + x)])]); }
+  const np = doc.getNumberOfPages(); for (let i = 1; i <= np; i++) { doc.setPage(i); doc.setFont("helvetica", "normal"); doc.setFontSize(8); doc.setTextColor(140); doc.text(gpPdfTxt(`Compliance dyAInamic · analisi generata con Claude, da verificare · pagina ${i} di ${np}`), M, H - 9); }
+  await kitSalvaFile(gpNomeFile("Analisi " + (c["Riferimento normativo"] || v.key)) + ".pdf", doc.output("blob"));
+}
